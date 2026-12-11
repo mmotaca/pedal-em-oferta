@@ -58,30 +58,32 @@ def checar(link):
 
 
 def aplicar(p, c):
-    """Atualiza o produto p com o resultado c. Devolve texto do que mudou."""
+    """Atualiza o produto p com o resultado c. Devolve texto do que mudou.
+
+    A página pública não mostra cupom (só aparece logado). Por isso aqui só conferimos
+    se o anúncio existe e o preço sem cupom. Preço com cupom é conferido na busca logada (BUSCA.md).
+    """
     if c is None:
         return "não conferido (página não carregou)"
     if not c["ativo"]:
         p["ativo"] = False
         return "SAIU: anúncio indisponível"
+    p["preco_sem_cupom"] = c["preco"]
+    ref = float(p.setdefault("preco_ref", p.get("preco") or c["preco"]))
+    atual = float(p.get("preco") or c["preco"])
     mud = []
-    if abs(float(p.get("preco") or 0) - c["preco"]) > 0.009:
-        mud.append(f"preço {p.get('preco')} -> {c['preco']}")
-    p["preco"] = c["preco"]
-    p["antigo"] = c["antigo"] if c["antigo"] and c["antigo"] > c["preco"] else None
-    if bool(p.get("cupom")) != bool(c["cupom"]):
-        mud.append("cupom " + ("entrou" if c["cupom"] else "acabou"))
-    p["cupom"] = c["cupom"]
-    if not p.get("cupom"):
-        p["contras"] = ""
-    pct = round((1 - c["preco"] / c["antigo"]) * 100) if p["antigo"] else 0
-    ref = float(p.setdefault("preco_ref", c["preco"]))  # preço de quando a oferta foi escolhida
-    mais_barato = c["preco"] <= ref * 1.05
-    p["ativo"] = pct >= DESCONTO_MINIMO or bool(c["cupom"]) or mais_barato
-    if not p["ativo"]:
-        mud.append(f"SAIU: subiu para {brl(c['preco'])} (era {brl(ref)}) e desconto de só {pct}%")
+    if c["preco"] < atual - 0.009:  # ficou mais barato que o anunciado: atualiza
+        mud.append(f"baixou para {brl(c['preco'])}")
+        p["preco"] = c["preco"]
+        if c["antigo"] and c["antigo"] > c["preco"]:
+            p["antigo"] = c["antigo"]
+    if c["preco"] > ref * 1.5 and not p.get("cupom"):
+        p["ativo"] = False
+        mud.append(f"SAIU: subiu para {brl(c['preco'])} (era {brl(ref)})")
+    else:
+        p["ativo"] = True
     p["data"] = hoje()
-    return ", ".join(mud) or "ok, sem mudança"
+    return ", ".join(mud) or f"ok (sem cupom: {brl(c['preco'])})"
 
 
 def main():
