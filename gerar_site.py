@@ -1,4 +1,4 @@
-"""Gera o site vitrine (site/index.html) a partir de ofertas.json. O Netlify roda isto a cada atualização."""
+"""Gera o site vitrine (site/index.html) a partir de ofertas.json. O GitHub Pages (site.yml) roda isto a cada atualização."""
 import html
 import json
 from pathlib import Path
