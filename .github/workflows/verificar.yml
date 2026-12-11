@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python3 verificar.py
-      - name: Salvar (o Netlify atualiza o site sozinho)
+      - name: Salvar (o site se atualiza sozinho)
         run: |
           git config user.name "pedal-bot"
           git config user.email "pedal-bot@users.noreply.github.com"

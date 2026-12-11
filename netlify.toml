@@ -1,3 +1,0 @@
-[build]
-  command = "python3 gerar_site.py"
-  publish = "site"
