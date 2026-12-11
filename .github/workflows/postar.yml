@@ -30,7 +30,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL || '@pedalemoferta' }}
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://pedalemoferta.netlify.app' }}
         run: python3 postar.py
       - name: Salvar o que já foi postado
         run: |

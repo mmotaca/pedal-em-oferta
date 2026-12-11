@@ -2,7 +2,7 @@
  "cfg": {
   "nome": "Pedal em Oferta",
   "slogan": "As melhores ofertas de ciclismo e esporte no Mercado Livre, escolhidas a dedo",
-  "url": "",
+  "url": "https://pedalemoferta.netlify.app",
   "desc": "Ofertas selecionadas de bicicletas, peças, acessórios e roupas de ciclismo e esporte no Mercado Livre. Atualizado toda semana.",
   "cats": [
    "Bicicletas",
