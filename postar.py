@@ -115,6 +115,9 @@ def main():
         estado = {"postados": [], "ciclo": estado.get("ciclo", 1) + 1}
         pendentes = produtos
     p = pendentes[0]
+    if not os.environ.get("TELEGRAM_TOKEN", "").strip() or not os.environ.get("TELEGRAM_CANAL", "").strip():
+        print("TELEGRAM_TOKEN ou TELEGRAM_CANAL ainda não configurados: nada postado.")
+        return
     enviar(p)
     estado["postados"].append(p["id"])
     ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
