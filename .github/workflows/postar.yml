@@ -36,6 +36,6 @@ jobs:
         run: |
           git config user.name "pedal-bot"
           git config user.email "pedal-bot@users.noreply.github.com"
-          git add estado.json
+          git add estado.json ofertas.json
           git diff --cached --quiet || git commit -m "Oferta postada [skip ci]"
           git push

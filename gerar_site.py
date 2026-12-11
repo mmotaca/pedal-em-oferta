@@ -8,7 +8,7 @@ from postar import brl, desconto, ordenar
 BASE = Path(__file__).resolve().parent
 db = json.loads((BASE / "ofertas.json").read_text(encoding="utf-8"))
 cfg = db.get("cfg", {})
-produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("titulo")])
+produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("titulo") and p.get("ativo", True)])
 e = lambda s: html.escape(str(s or ""), quote=True)
 nome = cfg.get("nome") or "Pedal em Oferta"
 cor = cfg.get("cor") or "#0b6e4f"

@@ -104,7 +104,7 @@ def enviar(p):
 
 def main():
     db = json.loads(OFERTAS.read_text(encoding="utf-8"))
-    produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("titulo")])
+    produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("titulo") and p.get("ativo", True)])
     if "--previa" in sys.argv:
         for p in produtos:
             print(legenda(p), "\n", "-" * 40)
@@ -114,12 +114,24 @@ def main():
     if not pendentes:
         estado = {"postados": [], "ciclo": estado.get("ciclo", 1) + 1}
         pendentes = produtos
-    p = pendentes[0]
     if not os.environ.get("TELEGRAM_TOKEN", "").strip() or not os.environ.get("TELEGRAM_CANAL", "").strip():
         print("TELEGRAM_TOKEN ou TELEGRAM_CANAL ainda não configurados: nada postado.")
         return
-    enviar(p)
-    estado["postados"].append(p["id"])
+    from verificar import aplicar, checar
+
+    escolhido = None
+    for p in pendentes[:6]:  # confere o preço na hora; se a oferta caiu, pula para a próxima
+        print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
+        if p.get("ativo", True):
+            escolhido = p
+            break
+        estado["postados"].append(p["id"])
+    OFERTAS.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
+    if escolhido:
+        enviar(escolhido)
+        estado["postados"].append(escolhido["id"])
+    else:
+        print("Nenhuma oferta válida para postar agora.")
     ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
