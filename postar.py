@@ -1,0 +1,124 @@
+"""Robô do canal Pedal em Oferta: posta 1 oferta por execução no Telegram.
+
+Roda no GitHub Actions nos horários do arquivo .github/workflows/postar.yml.
+Prioridade: ofertas com cupom primeiro, depois maior desconto, depois destaques.
+Quando todas já foram postadas, começa um novo ciclo.
+
+Variáveis: TELEGRAM_TOKEN (segredo), TELEGRAM_CANAL (ex.: @pedalemoferta), SITE_URL (opcional).
+Uso local para conferir o texto sem postar:  python3 postar.py --previa
+"""
+import html
+import io
+import json
+import os
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+OFERTAS = BASE / "ofertas.json"
+ESTADO = BASE / "estado.json"
+
+
+def brl(v):
+    s = f"{float(v):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return "R$ " + s
+
+
+def desconto(p):
+    try:
+        a, n = float(p.get("antigo") or 0), float(p.get("preco") or 0)
+        return round((1 - n / a) * 100) if a > n > 0 else 0
+    except (TypeError, ValueError):
+        return 0
+
+
+def ordenar(produtos):
+    return sorted(
+        produtos,
+        key=lambda p: (0 if p.get("cupom") else 1, -desconto(p), 0 if p.get("dest") else 1),
+    )
+
+
+def legenda(p):
+    t = html.escape(p["titulo"])
+    linhas = [f"🚴 <b>{t}</b>", ""]
+    d = desconto(p)
+    if d:
+        linhas.append(f"<s>{brl(p['antigo'])}</s> ➜ <b>{brl(p['preco'])}</b> ({d}% OFF)")
+    else:
+        linhas.append(f"<b>{brl(p['preco'])}</b>")
+    if p.get("cupom"):
+        c = p["cupom"].strip()
+        if c.lower().startswith("ative"):
+            linhas.append("🎟️ Tem cupom: ative no anúncio antes de comprar")
+        else:
+            linhas.append(f"🎟️ Cupom: <code>{html.escape(c)}</code>")
+    if p.get("desc"):
+        linhas += ["", html.escape(p["desc"])]
+    linhas += ["", f"👉 <a href=\"{html.escape(p['link'], quote=True)}\">Ver oferta no Mercado Livre</a>"]
+    linhas += ["", "<i>Preço e cupom podem mudar a qualquer momento. Link de afiliado: posso ganhar comissão, sem custo extra pra você.</i>"]
+    return "\n".join(linhas)
+
+
+def botoes(p):
+    linhas = [[{"text": "🛒 Ver oferta", "url": p["link"]}]]
+    site = os.environ.get("SITE_URL", "").strip()
+    if site:
+        linhas.append([{"text": "📋 Todas as ofertas", "url": site}])
+    return json.dumps({"inline_keyboard": linhas})
+
+
+def baixar_foto(url):
+    """Baixa a foto e converte para JPG (o Telegram não aceita bem .webp como foto)."""
+    import requests
+    from PIL import Image
+
+    r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+    r.raise_for_status()
+    img = Image.open(io.BytesIO(r.content)).convert("RGB")
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=90)
+    out.seek(0)
+    return out
+
+
+def enviar(p):
+    import requests
+
+    token = os.environ["TELEGRAM_TOKEN"].strip()
+    canal = os.environ["TELEGRAM_CANAL"].strip()
+    api = f"https://api.telegram.org/bot{token}"
+    dados = {"chat_id": canal, "caption": legenda(p), "parse_mode": "HTML", "reply_markup": botoes(p)}
+    try:
+        foto = baixar_foto(p["img"])
+        r = requests.post(f"{api}/sendPhoto", data=dados, files={"photo": ("oferta.jpg", foto, "image/jpeg")}, timeout=60)
+    except Exception as e:  # foto falhou: manda só o texto
+        print("Foto falhou, enviando só texto:", e)
+        dados = {"chat_id": canal, "text": legenda(p), "parse_mode": "HTML", "reply_markup": botoes(p)}
+        r = requests.post(f"{api}/sendMessage", data=dados, timeout=60)
+    resp = r.json()
+    if not resp.get("ok"):
+        sys.exit(f"Telegram recusou: {resp}")
+    print("Postado:", p["titulo"])
+
+
+def main():
+    db = json.loads(OFERTAS.read_text(encoding="utf-8"))
+    produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("titulo")])
+    if "--previa" in sys.argv:
+        for p in produtos:
+            print(legenda(p), "\n", "-" * 40)
+        return
+    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"postados": [], "ciclo": 1}
+    pendentes = [p for p in produtos if p["id"] not in estado["postados"]]
+    if not pendentes:
+        estado = {"postados": [], "ciclo": estado.get("ciclo", 1) + 1}
+        pendentes = produtos
+    p = pendentes[0]
+    enviar(p)
+    estado["postados"].append(p["id"])
+    ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
