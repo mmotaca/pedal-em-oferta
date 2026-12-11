@@ -14,6 +14,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from postar import brl
+
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -73,9 +75,11 @@ def aplicar(p, c):
     if not p.get("cupom"):
         p["contras"] = ""
     pct = round((1 - c["preco"] / c["antigo"]) * 100) if p["antigo"] else 0
-    p["ativo"] = pct >= DESCONTO_MINIMO or bool(c["cupom"])
+    ref = float(p.setdefault("preco_ref", c["preco"]))  # preço de quando a oferta foi escolhida
+    mais_barato = c["preco"] <= ref * 1.05
+    p["ativo"] = pct >= DESCONTO_MINIMO or bool(c["cupom"]) or mais_barato
     if not p["ativo"]:
-        mud.append(f"SAIU: desconto caiu para {pct}%")
+        mud.append(f"SAIU: subiu para {brl(c['preco'])} (era {brl(ref)}) e desconto de só {pct}%")
     p["data"] = hoje()
     return ", ".join(mud) or "ok, sem mudança"
 
