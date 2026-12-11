@@ -39,7 +39,8 @@
    "data": "11/12/2026",
    "criado": 1797012703320,
    "ativo": true,
-   "preco_ref": 411.73
+   "preco_ref": 411.73,
+   "preco_sem_cupom": 441.99
   },
   {
    "id": "ml1",
@@ -58,7 +59,8 @@
    "data": "11/12/2026",
    "criado": 1797012703319,
    "ativo": true,
-   "preco_ref": 460
+   "preco_ref": 460,
+   "preco_sem_cupom": 480.0
   },
   {
    "id": "ml2",
@@ -77,14 +79,15 @@
    "data": "11/12/2026",
    "criado": 1797012703318,
    "ativo": true,
-   "preco_ref": 35.63
+   "preco_ref": 35.63,
+   "preco_sem_cupom": 35.63
   },
   {
    "id": "ml3",
    "slug": "selim-ddk-243-para-bmx-dirt-jump-e-freeride",
    "link": "https://meli.la/1t88WSA",
    "titulo": "Selim DDK 243 para BMX, Dirt Jump e Freeride",
-   "preco": 119.98,
+   "preco": 110.0,
    "antigo": 185,
    "cat": "Peças e componentes",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_638515-MLA99501243422_112025-E.webp",
@@ -96,7 +99,8 @@
    "data": "11/12/2026",
    "criado": 1797012703317,
    "ativo": true,
-   "preco_ref": 119.98
+   "preco_ref": 119.98,
+   "preco_sem_cupom": 110.0
   },
   {
    "id": "ml4",
@@ -115,7 +119,8 @@
    "data": "11/12/2026",
    "criado": 1797012703316,
    "ativo": true,
-   "preco_ref": 68.99
+   "preco_ref": 68.99,
+   "preco_sem_cupom": 68.99
   },
   {
    "id": "ml5",
@@ -134,7 +139,8 @@
    "data": "11/12/2026",
    "criado": 1797012703315,
    "ativo": true,
-   "preco_ref": 519.4
+   "preco_ref": 519.4,
+   "preco_sem_cupom": 539.4
   },
   {
    "id": "ml6",
@@ -153,7 +159,8 @@
    "data": "11/12/2026",
    "criado": 1797012703314,
    "ativo": true,
-   "preco_ref": 115.9
+   "preco_ref": 115.9,
+   "preco_sem_cupom": 115.9
   },
   {
    "id": "ml7",
@@ -172,7 +179,8 @@
    "data": "11/12/2026",
    "criado": 1797012703313,
    "ativo": true,
-   "preco_ref": 850
+   "preco_ref": 850,
+   "preco_sem_cupom": 870.0
   },
   {
    "id": "ml8",
@@ -191,7 +199,8 @@
    "data": "11/12/2026",
    "criado": 1797012703312,
    "ativo": true,
-   "preco_ref": 99.9
+   "preco_ref": 99.9,
+   "preco_sem_cupom": 99.9
   },
   {
    "id": "ml9",
@@ -210,7 +219,8 @@
    "data": "11/12/2026",
    "criado": 1797012703311,
    "ativo": true,
-   "preco_ref": 516.15
+   "preco_ref": 516.15,
+   "preco_sem_cupom": 551.08
   },
   {
    "id": "ml10",
@@ -229,14 +239,15 @@
    "data": "11/12/2026",
    "criado": 1797012703310,
    "ativo": true,
-   "preco_ref": 561.03
+   "preco_ref": 561.03,
+   "preco_sem_cupom": 599.0
   },
   {
    "id": "ml11",
    "slug": "bicicleta-aro-26-vikingx-tuff-x-25-freeride",
    "link": "https://meli.la/22gmJQ7",
    "titulo": "Bicicleta aro 26 Vikingx Tuff X-25 freeride",
-   "preco": 1405,
+   "preco": 1201.0,
    "antigo": 1699,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_779814-MLA99476074292_112025-E.webp",
@@ -248,14 +259,15 @@
    "data": "11/12/2026",
    "criado": 1797012703309,
    "ativo": true,
-   "preco_ref": 1405
+   "preco_ref": 1405,
+   "preco_sem_cupom": 1201.0
   },
   {
    "id": "ml12",
    "slug": "lanterna-traseira-inteligente-rockbros-q3-com-luz-de-freio",
    "link": "https://meli.la/2eY27a4",
    "titulo": "Lanterna traseira inteligente Rockbros Q3 com luz de freio",
-   "preco": 89,
+   "preco": 74.9,
    "antigo": 199,
    "cat": "Ciclocomputador, GPS e luzes",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_781381-MLA99935845641_112025-E.webp",
@@ -267,7 +279,8 @@
    "data": "11/12/2026",
    "criado": 1797012703308,
    "ativo": true,
-   "preco_ref": 89
+   "preco_ref": 89,
+   "preco_sem_cupom": 74.9
   },
   {
    "id": "ml13",
@@ -286,7 +299,8 @@
    "data": "11/12/2026",
    "criado": 1797012703307,
    "ativo": true,
-   "preco_ref": 92.05
+   "preco_ref": 92.05,
+   "preco_sem_cupom": 92.05
   },
   {
    "id": "ml14",
@@ -305,7 +319,8 @@
    "data": "11/12/2026",
    "criado": 1797012703306,
    "ativo": true,
-   "preco_ref": 2378
+   "preco_ref": 2378,
+   "preco_sem_cupom": 2398.0
   },
   {
    "id": "ml15",
@@ -324,7 +339,8 @@
    "data": "11/12/2026",
    "criado": 1797012703305,
    "ativo": true,
-   "preco_ref": 39.78
+   "preco_ref": 39.78,
+   "preco_sem_cupom": 39.78
   },
   {
    "id": "ml17",
@@ -343,7 +359,8 @@
    "data": "11/12/2026",
    "criado": 1797012703304,
    "ativo": true,
-   "preco_ref": 1375
+   "preco_ref": 1375,
+   "preco_sem_cupom": 1395.0
   },
   {
    "id": "ml18",
@@ -362,7 +379,8 @@
    "data": "11/12/2026",
    "criado": 1797012703303,
    "ativo": true,
-   "preco_ref": 19
+   "preco_ref": 19,
+   "preco_sem_cupom": 19.0
   },
   {
    "id": "ml19",
@@ -381,7 +399,8 @@
    "dest": false,
    "data": "11/12/2026",
    "criado": 1797017173651,
-   "ativo": true
+   "ativo": true,
+   "preco_sem_cupom": 499.9
   },
   {
    "id": "ml20",
@@ -400,7 +419,8 @@
    "dest": false,
    "data": "11/12/2026",
    "criado": 1797017173650,
-   "ativo": true
+   "ativo": true,
+   "preco_sem_cupom": 751.24
   },
   {
    "id": "ml21",
@@ -419,7 +439,8 @@
    "dest": false,
    "data": "11/12/2026",
    "criado": 1797017173649,
-   "ativo": true
+   "ativo": true,
+   "preco_sem_cupom": 849.99
   },
   {
    "id": "ml22",
@@ -438,7 +459,8 @@
    "dest": false,
    "data": "11/12/2026",
    "criado": 1797017173648,
-   "ativo": true
+   "ativo": true,
+   "preco_sem_cupom": 3179.0
   },
   {
    "id": "ml23",
@@ -457,7 +479,8 @@
    "dest": false,
    "data": "11/12/2026",
    "criado": 1797017173647,
-   "ativo": true
+   "ativo": true,
+   "preco_sem_cupom": 1389.0
   },
   {
    "id": "ml24",
@@ -476,7 +499,8 @@
    "dest": false,
    "data": "11/12/2026",
    "criado": 1797017173646,
-   "ativo": true
+   "ativo": true,
+   "preco_sem_cupom": 472.28
   }
  ]
 }
