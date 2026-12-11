@@ -1,0 +1,19 @@
+name: Diagnostico ML
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for L in https://meli.la/1QvS7TQ https://meli.la/1XHaUoQ; do
+            echo "== $L"
+            curl -sL -A "$UA" -o /tmp/p.html -w "final=%{url_effective} code=%{http_code}\n" "$L"
+            wc -c /tmp/p.html
+            grep -oE 'MLB-?[0-9]{8,12}' /tmp/p.html | sort | uniq -c | sort -rn | head -5
+            grep -oE '"price":[0-9.]+' /tmp/p.html | head -5
+            grep -oiE '.{60}cupom.{60}' /tmp/p.html | head -5
+            grep -oE 'https://(www|produto)\.mercadolivre\.com\.br/[^"]{0,120}' /tmp/p.html | head -5
+          done
+          echo "== api"
+          curl -s "https://api.mercadolibre.com/items/MLB4090212345" | head -c 300; echo
