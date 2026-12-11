@@ -13,6 +13,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 nome = cfg.get("nome") or "Pedal em Oferta"
 cor = cfg.get("cor") or "#0b6e4f"
 tele = cfg.get("tele", "").strip()
+whats = cfg.get("whats", "").strip()
 insta = cfg.get("insta", "").strip()
 atualizado = max((p.get("data", "") for p in produtos), default="")
 
@@ -42,6 +43,8 @@ for p in produtos:
   </a>""")
 
 links = ""
+if whats:
+    links += f'<a class="social wa" href="{e(whats)}" target="_blank" rel="noopener">Seguir no WhatsApp</a>'
 if tele:
     links += f'<a class="social tg" href="{e(tele)}" target="_blank" rel="noopener">Entrar no canal do Telegram</a>'
 if insta:
