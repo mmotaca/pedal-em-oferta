@@ -36,7 +36,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703320,
    "ativo": true,
    "preco_ref": 411.73,
@@ -56,7 +56,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703319,
    "ativo": true,
    "preco_ref": 460,
@@ -76,19 +76,19 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703318,
    "ativo": true,
    "preco_ref": 35.63,
-   "preco_sem_cupom": 35.84
+   "preco_sem_cupom": 35.99
   },
   {
    "id": "ml3",
    "slug": "selim-ddk-243-para-bmx-dirt-jump-e-freeride",
    "link": "https://meli.la/1t88WSA",
    "titulo": "Selim DDK 243 para BMX, Dirt Jump e Freeride",
-   "preco": 110.0,
-   "antigo": 185,
+   "preco": 109.99,
+   "antigo": 162.38,
    "cat": "Peças e componentes",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_638515-MLA99501243422_112025-E.webp",
    "desc": "Selim para BMX, dirt jump e freeride.",
@@ -96,11 +96,11 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703317,
    "ativo": true,
    "preco_ref": 119.98,
-   "preco_sem_cupom": 119.9
+   "preco_sem_cupom": 109.99
   },
   {
    "id": "ml4",
@@ -116,7 +116,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703316,
    "ativo": true,
    "preco_ref": 68.99,
@@ -156,7 +156,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703314,
    "ativo": true,
    "preco_ref": 115.9,
@@ -176,11 +176,11 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703313,
    "ativo": true,
    "preco_ref": 850,
-   "preco_sem_cupom": 774.25
+   "preco_sem_cupom": 870.0
   },
   {
    "id": "ml8",
@@ -196,7 +196,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703312,
    "ativo": true,
    "preco_ref": 99.9,
@@ -216,7 +216,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703311,
    "ativo": true,
    "preco_ref": 516.15,
@@ -236,7 +236,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703310,
    "ativo": true,
    "preco_ref": 561.03,
@@ -256,7 +256,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703309,
    "ativo": true,
    "preco_ref": 1405,
@@ -276,11 +276,11 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703308,
    "ativo": true,
    "preco_ref": 89,
-   "preco_sem_cupom": 77.48
+   "preco_sem_cupom": 89.0
   },
   {
    "id": "ml13",
@@ -296,7 +296,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703307,
    "ativo": true,
    "preco_ref": 92.05,
@@ -356,11 +356,11 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703304,
    "ativo": true,
    "preco_ref": 1375,
-   "preco_sem_cupom": 1350.0
+   "preco_sem_cupom": 1395.0
   },
   {
    "id": "ml18",
@@ -376,11 +376,11 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797012703303,
    "ativo": true,
    "preco_ref": 19,
-   "preco_sem_cupom": 19.0
+   "preco_sem_cupom": 19.9
   },
   {
    "id": "ml19",
@@ -397,7 +397,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797017173651,
    "ativo": true,
    "preco_sem_cupom": 499.9
@@ -417,7 +417,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797017173650,
    "ativo": true,
    "preco_sem_cupom": 689.4
@@ -457,10 +457,10 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797017173648,
    "ativo": true,
-   "preco_sem_cupom": 3147.0
+   "preco_sem_cupom": 3399.0
   },
   {
    "id": "ml23",
@@ -477,7 +477,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "12/12/2026",
+   "data": "13/12/2026",
    "criado": 1797017173647,
    "ativo": true,
    "preco_sem_cupom": 1799.0
