@@ -14,7 +14,7 @@ OUT = BASE / "vale"
 SITE = "https://valeocupom.com.br"
 NOME = "Vale o Cupom"
 SLOGAN = "Ofertas conferidas, com cupom, em vários nichos"
-NICHOS = ["Esporte e ciclismo", "Casa", "Ferramentas", "Eletrônicos", "Moda", "Beleza", "Bebês e brinquedos"]
+NICHOS = ["Esporte e ciclismo", "Calçados e roupas", "Casa", "Ferramentas", "Eletrônicos", "Beleza", "Bebês e brinquedos"]
 
 db = json.loads((BASE / "ofertas.json").read_text(encoding="utf-8"))
 cfg = db.get("cfg", {})
@@ -32,6 +32,8 @@ TICKET = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><pa
 I_TICKET = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>'
 I_CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 I_ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>'
+I_PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>'
+I_TRUCK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
 I_SEARCH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
 FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
 
@@ -93,6 +95,42 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .canhoto{grid-column:1/-1;border-left:0;border-top:1.5px dashed rgba(31,27,22,.18);flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:12px 16px}
 .canhoto:before,.canhoto:after{display:none}.canhoto .btn{margin:0 0 0 auto}.por{font-size:20px}
 .vitrine{grid-template-columns:1fr}.vitrine .canhoto{border-top:1.5px dashed rgba(31,27,22,.18)}.pc{grid-template-columns:1fr}.review{padding:20px}.review h1{font-size:22px}.logo b{display:none}}
+.hdr-app{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;color:#efe9de;text-decoration:none;font-size:14px;border:1px solid rgba(239,233,222,.14);white-space:nowrap;transition:background-color .15s var(--ease)}.hdr-app:hover{background:#2a2621}
+main.cheia{grid-template-columns:minmax(0,1fr)}
+.titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.canal{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-size:14px;transition:background-color .15s var(--ease)}.canal:hover{background:var(--raised)}.canal .dot{width:8px;height:8px;border-radius:50%;background:#2a8bd6}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 16px;padding:8px;background:var(--raised);border-radius:12px}
+.filtros select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--t1);font:14px var(--sans);padding:0 32px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b7266' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;cursor:pointer;user-select:none}
+.chk input{position:absolute;opacity:0;pointer-events:none}.chk:has(input:checked){border-color:var(--ac);color:var(--ac2);background:#fbeee6}.chk:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.filtros .n{margin-left:auto;font:12px var(--mono);color:var(--t3);padding:0 4px}
+.busca+.hdr-app{margin-left:0}#lista.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.grade .oferta{display:flex;flex-direction:column;grid-template-columns:none}.grade .oferta[hidden]{display:none}
+.grade .foto{border-right:0;border-bottom:1px solid var(--line);padding:16px;aspect-ratio:1/1}.grade .foto img{width:100%;height:100%;max-height:200px}
+.grade .corpo{padding:14px 16px 12px;flex:1}.grade .meta{justify-content:space-between}
+.grade h2{font-size:15px;line-height:21px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+.grade .canhoto{border-left:0;border-top:1.5px dashed rgba(31,27,22,.18);padding:14px 16px 16px;justify-content:flex-start}
+.grade .canhoto:before,.grade .canhoto:after{top:-9px;bottom:auto}.grade .canhoto:before{left:-9px}.grade .canhoto:after{left:auto;right:-9px}
+.grade .de{min-height:18px}.tags{display:flex;flex-wrap:wrap;gap:4px 12px;min-height:20px}
+.frete{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3f7d58;margin-top:2px}
+.grade .btn{width:100%}
+.passos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.so{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}.so.voce{border-color:var(--ac)}
+.so h2{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;margin:0 0 4px}.so .sub{margin:0 0 20px;color:var(--t2);font-size:14px}
+.so .tag{font:12px var(--mono);color:var(--ac2);margin-left:auto}
+.so ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}.so li{display:grid;grid-template-columns:28px 1fr 132px;gap:12px;align-items:center}
+.so .num{width:28px;height:28px;border-radius:50%;background:var(--raised);font:500 13px var(--mono);display:flex;align-items:center;justify-content:center}
+.so li p{margin:0;font-size:14px;line-height:20px;color:var(--t2)}.so li b{font-weight:500;color:var(--t1)}
+.tela{width:132px;height:96px;border-radius:12px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden;font:10px/12px var(--sans);color:var(--t2)}
+.tela .barra{height:20px;background:var(--raised);display:flex;align-items:center;gap:4px;padding:0 6px}.tela .url{flex:1;height:10px;border-radius:5px;background:#fff}
+.tela .alvo{position:absolute;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;background:var(--card);border:1.5px solid var(--ac);color:var(--t1);box-shadow:0 4px 12px rgba(0,0,0,.08);white-space:nowrap}
+.tela .alvo .ic{width:12px;height:12px}.tela .lin{height:6px;border-radius:3px;background:var(--raised);margin:8px 8px 0}
+.tela .icone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}.tela .icone img{border-radius:9px}
+.appinst{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hdr-app span{display:none}.hdr-app{padding:0 10px}#lista.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grade .foto{padding:10px}.grade .corpo{padding:10px 12px 8px}.grade .canhoto{flex-direction:column;align-items:stretch;padding:10px 12px 12px;border-top:1.5px dashed rgba(31,27,22,.18);gap:2px}
+.grade .canhoto .btn{margin:8px 0 0}.grade .meta .conf{display:none}.grade h2{font-size:14px;line-height:19px}.grade .por{font-size:18px}.grade .cupom,.frete{font-size:12px}
+.filtros{gap:6px}.filtros select{flex:1 1 140px}.filtros .n{width:100%;order:9;margin:0}.passos{grid-template-columns:1fr}.so li{grid-template-columns:28px 1fr}.so .tela{grid-column:2;width:100%;max-width:220px}}
 """
 
 
@@ -129,7 +167,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f1b16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
 <style>{CSS}</style></head><body>
-<header><div class="top"><a class="logo" href="/">{TICKET}<b>Vale o Cupom</b></a>{caixa}</div>
+<header><div class="top"><a class="logo" href="/">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
@@ -161,43 +199,66 @@ def canhoto(p, botao):
     return f'<div class="canhoto">{de}<div class="por">{brl(p["preco"])}</div>{cup}{botao}</div>'
 
 
+FAIXAS = [("ate100", "Até R$ 100", 0, 100), ("100a500", "R$ 100 a 500", 100, 500), ("500a1500", "R$ 500 a 1.500", 500, 1500), ("1500", "Acima de R$ 1.500", 1500, 10**9)]
+APPBAR = '<div class="appbar" id="app" hidden><img src="/icon-192.png" alt="" width="40" height="40"><p id="app-txt"><b>Vale o Cupom no celular</b><br>Instale e abra as ofertas como um app</p><button class="btn" id="app-btn" type="button">Instalar</button><button class="x" id="app-x" type="button" aria-label="Fechar">×</button></div>'
+
+
+def faixa(preco):
+    return next(k for k, _, lo, hi in FAIXAS if lo <= preco < hi)
+
+
 def card(p):
     d = desconto(p)
     busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"]).lower())
     url = f"/oferta/{e(p['slug'])}/"
-    botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Pegar oferta{I_ARROW}</a>'
-    return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-t="{p.get('criado', 0)}" data-dest="{1 if p.get('dest') else 0}">
-<a class="foto" href="{url}"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" loading="lazy" width="88" height="88"></a>
-<div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
-<h2><a href="{url}">{e(p['titulo'])}</a></h2><a class="mais" href="{url}">Vale a pena?</a></div>
-{canhoto(p, botao)}</article>"""
+    de = f'<div class="de"><s>{brl(p["antigo"])}</s><span class="off">−{d}%</span></div>' if d else '<div class="de"></div>'
+    cup = f'<span class="cupom">{I_TICKET}{e(cupom_txt(p))}</span>' if p.get("cupom") else ""
+    fre = f'<span class="frete">{I_TRUCK}Frete grátis</span>' if p.get("frete") else ""
+    return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{1 if p.get('dest') else 0}">
+<a class="foto" href="{url}"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" loading="lazy" width="200" height="200"></a>
+<div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
+<h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
+<div class="canhoto">{de}<div class="por">{brl(p["preco"])}</div><div class="tags">{cup}{fre}</div>
+<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Pegar oferta{I_ARROW}</a></div></article>"""
 
 
 def lateral():
     s = ""
-    if cfg.get("whats"):
-        s += f'<a class="social" href="{e(cfg["whats"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#25a35a"></i>WhatsApp</span>{I_ARROW}</a>'
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
-    return f"""<aside><div class="box"><h3>Receba as ofertas</h3><p>As melhores saem também nos nossos canais, várias vezes por dia.</p>{s}</div>
+    return f"""<aside><div class="box"><h3>Receba as ofertas</h3><p>As melhores saem também no nosso canal do Telegram, várias vezes por dia.</p>{s}</div>
 <div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja.</p></div></aside>"""
 
 
 JS = """<script>
-const L=document.getElementById('lista'),q=document.getElementById('busca'),cs=[...L.querySelectorAll('.oferta')];
-function f(){const t=(q.value||'').toLowerCase();let n=0;cs.forEach(c=>{const ok=c.dataset.b.includes(t)&&(!window.soCupom||c.dataset.c=='1');c.style.display=ok?'':'none';if(ok)n++});document.getElementById('vazio').style.display=n?'none':''}
+const L=document.getElementById('lista'),q=document.getElementById('busca'),cs=[...L.querySelectorAll('.oferta')],F={cat:'',x:'',c:0,f:0};
+function f(){const t=(q.value||'').toLowerCase();let n=0;cs.forEach(c=>{const d=c.dataset,ok=d.b.includes(t)&&(!F.cat||d.cat==F.cat)&&(!F.x||d.x==F.x)&&(!F.c||d.c=='1')&&(!F.f||d.f=='1');c.hidden=!ok;if(ok)n++});
+document.getElementById('vazio').hidden=!!n;document.getElementById('n').textContent=n+(n==1?' oferta':' ofertas')}
 q.addEventListener('input',f);
-document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.abas button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');const k=b.dataset.k;window.soCupom=k=='c';
-const ord={dest:(a,b)=>b.dataset.dest-a.dataset.dest,t:(a,b)=>b.dataset.t-a.dataset.t,d:(a,b)=>b.dataset.d-a.dataset.d,c:(a,b)=>b.dataset.d-a.dataset.d}[k];cs.sort(ord).forEach(c=>L.appendChild(c));f()});
+document.querySelectorAll('[data-fil]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset.fil;F[k]=el.type=='checkbox'?(el.checked?1:0):el.value;f()}));
+document.getElementById('ord').addEventListener('change',e=>{const k=e.target.value,o={dest:(a,b)=>b.dataset.dest-a.dataset.dest,t:(a,b)=>b.dataset.t-a.dataset.t,d:(a,b)=>b.dataset.d-a.dataset.d,p:(a,b)=>a.dataset.p-b.dataset.p}[k];cs.sort(o).forEach(c=>L.appendChild(c))});
+f();
 </script>"""
 
 
 def lista(ps, titulo, descricao, url, nicho=""):
     ncup = sum(1 for p in ps if p.get("cupom"))
-    sub = f"{len(ps)} ofertas conferidas em {e(atualizado)}, {ncup} com cupom. O preço final é sempre o da loja"
-    abas = '<div class="abas" role="group" aria-label="Ordenar"><button class="on" aria-pressed="true" data-k="dest">Destaques</button><button aria-pressed="false" data-k="t">Mais recentes</button><button aria-pressed="false" data-k="d">Maior desconto</button><button aria-pressed="false" data-k="c">Só com cupom</button></div>'
-    corpo = f"""<main><section><div class="appbar" id="app" hidden><img src="/icon-192.png" alt="" width="40" height="40"><p id="app-txt"><b>Vale o Cupom no celular</b><br>Instale e abra as ofertas como um app</p><button class="btn" id="app-btn" type="button">Instalar</button><button class="x" id="app-x" type="button" aria-label="Fechar">×</button></div><div class="titulo"><h1>{e(titulo)}</h1><p>{sub}</p></div>{abas}<div id="lista">{''.join(card(p) for p in ps)}</div>
-<p id="vazio" class="vazio" style="display:none">Nenhuma oferta com esse nome</p></section>{lateral()}</main>{JS}"""
+    sub = f"Conferidas em {e(atualizado)}, {ncup} com cupom. O preço final é sempre o da loja"
+    cats = []
+    for p in ps:
+        c = p.get("cat") or p["nicho"]
+        if c not in cats:
+            cats.append(c)
+    opt_cat = '<option value="">Todas as categorias</option>' + "".join(f'<option>{e(c)}</option>' for c in cats)
+    usadas = {faixa(p["preco"]) for p in ps}
+    opt_x = '<option value="">Qualquer preço</option>' + "".join(f'<option value="{k}">{r}</option>' for k, r, _, _ in FAIXAS if k in usadas)
+    frete = f'<label class="chk"><input type="checkbox" data-fil="f">{I_TRUCK}Frete grátis</label>' if any(p.get("frete") for p in ps) else ""
+    filtros = f"""<div class="filtros"><select data-fil="cat" aria-label="Categoria">{opt_cat}</select><select data-fil="x" aria-label="Faixa de preço">{opt_x}</select>
+<label class="chk"><input type="checkbox" data-fil="c">{I_TICKET}Só com cupom</label>{frete}
+<span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
+    faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Receba as melhores no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
+    corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps)}</div>
+<p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p></section></main>{JS}"""
     return pagina(f"{titulo} | {NOME}", descricao, url, corpo, nicho)
 
 
@@ -225,6 +286,38 @@ PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
 
+I_SHARE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>'
+I_PLUS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>'
+I_DOTS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>'
+
+
+def app_page():
+    host = '<span class="host">valeocupom.com.br</span>'
+    def tela(conteudo, url=True):
+        barra = '<div class="barra"><div class="url"></div></div>' if url else ''
+        return f'<div class="tela" aria-hidden="true">{barra}<div class="lin"></div><div class="lin" style="width:60%"></div>{conteudo}</div>'
+    icone = '<div class="icone"><img src="/icon-192.png" width="36" height="36" alt=""><span>Vale o Cupom</span></div>'
+    android = f"""<section class="so" id="android"><h2>Android<span class="tag"></span></h2><p class="sub">No Chrome, Samsung Internet ou Edge</p><ol>
+<li><span class="num">1</span><p>Abra <b>{host}</b> no navegador do celular</p>{tela('')}</li>
+<li><span class="num">2</span><p>Toque em <b>Instalar</b> no aviso do site. Se não aparecer, abra o menu {I_DOTS} e toque em <b>Instalar app</b></p>{tela('<span class="alvo" style="right:6px;top:26px">' + I_PHONE + 'Instalar app</span>')}</li>
+<li><span class="num">3</span><p>Pronto. O ícone do Vale o Cupom aparece na tela inicial e abre como app</p>{tela(icone, False)}</li></ol>
+<div class="appinst"><button class="btn" id="inst" type="button" hidden>Instalar agora</button></div></section>"""
+    ios = f"""<section class="so" id="ios"><h2>iPhone<span class="tag"></span></h2><p class="sub">Pelo Safari</p><ol>
+<li><span class="num">1</span><p>Abra <b>{host}</b> no Safari</p>{tela('')}</li>
+<li><span class="num">2</span><p>Toque no botão <b>Compartilhar</b> {I_SHARE} na barra do Safari</p>{tela('<span class="alvo" style="left:50%;bottom:6px;transform:translateX(-50%)">' + I_SHARE + 'Compartilhar</span>')}</li>
+<li><span class="num">3</span><p>Role a lista, toque em <b>Adicionar à Tela de Início</b> e depois em <b>Adicionar</b></p>{tela('<span class="alvo" style="left:6px;top:30px">' + I_PLUS + 'Tela de Início</span>')}</li></ol></section>"""
+    js = """<script>
+document.querySelectorAll('.host').forEach(h=>h.textContent=location.host);
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),and=/android/i.test(navigator.userAgent),me=ios?'ios':(and?'android':'');
+if(me){const el=document.getElementById(me);el.classList.add('voce');el.querySelector('.tag').textContent='seu celular';el.parentNode.prepend(el)}
+const b=document.getElementById('inst');let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});b.onclick=async()=>{ev.prompt();await ev.userChoice;b.hidden=true};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('ja').hidden=false;
+</script>"""
+    corpo = f"""<main class="cheia"><section><div class="titulo"><div><h1>Instale o Vale o Cupom no celular</h1><p>Leva menos de um minuto, não ocupa espaço e não precisa de loja de aplicativos. O app abre direto nas ofertas do dia</p></div></div>
+<p id="ja" class="vazio" hidden>O app já está instalado neste aparelho</p><div class="passos">{android}{ios}</div></section></main>{js}"""
+    return pagina(f"Instale o app | {NOME}", "Como instalar o Vale o Cupom no Android e no iPhone, em menos de um minuto.", "/app/", corpo, busca=False)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -241,6 +334,9 @@ def main():
         d.mkdir(parents=True)
         (d / "index.html").write_text(review(p), encoding="utf-8")
         urls.append(f"/oferta/{p['slug']}/")
+    (OUT / "app").mkdir()
+    (OUT / "app" / "index.html").write_text(app_page(), encoding="utf-8")
+    urls.append("/app/")
     (OUT / "privacidade").mkdir()
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
