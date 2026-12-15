@@ -14,12 +14,36 @@
    "Ferramentas e manutenção",
    "Hidratação e suplementos",
    "Corrida e academia",
-   "Outros esportes"
+   "Outros esportes",
+   "Tênis",
+   "Roupas",
+   "Sapatos e sandálias",
+   "Bolsas e mochilas"
   ],
   "whats": "https://whatsapp.com/channel/0029VbEuXyR6rsQrJbyXFc3h",
   "tele": "https://t.me/valeocupom",
   "insta": "",
-  "cor": "#0b6e4f"
+  "cor": "#0b6e4f",
+  "nichos": {
+   "Esporte e ciclismo": [
+    "Bicicletas",
+    "Peças e componentes",
+    "Acessórios para bike",
+    "Capacetes e proteção",
+    "Roupas de ciclismo",
+    "Ciclocomputador, GPS e luzes",
+    "Ferramentas e manutenção",
+    "Hidratação e suplementos",
+    "Corrida e academia",
+    "Outros esportes"
+   ],
+   "Calçados e roupas": [
+    "Tênis",
+    "Roupas",
+    "Sapatos e sandálias",
+    "Bolsas e mochilas"
+   ]
+  }
  },
  "produtos": [
   {
@@ -40,7 +64,9 @@
    "criado": 1797012703320,
    "ativo": true,
    "preco_ref": 411.73,
-   "preco_sem_cupom": 519.99
+   "preco_sem_cupom": 519.99,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml1",
@@ -60,7 +86,9 @@
    "criado": 1797012703319,
    "ativo": true,
    "preco_ref": 460,
-   "preco_sem_cupom": 483.98
+   "preco_sem_cupom": 483.98,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml2",
@@ -80,7 +108,9 @@
    "criado": 1797012703318,
    "ativo": true,
    "preco_ref": 35.63,
-   "preco_sem_cupom": 35.99
+   "preco_sem_cupom": 35.99,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml3",
@@ -100,7 +130,9 @@
    "criado": 1797012703317,
    "ativo": true,
    "preco_ref": 119.98,
-   "preco_sem_cupom": 104.13
+   "preco_sem_cupom": 104.13,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml4",
@@ -120,7 +152,9 @@
    "criado": 1797012703316,
    "ativo": true,
    "preco_ref": 68.99,
-   "preco_sem_cupom": 68.99
+   "preco_sem_cupom": 68.99,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml5",
@@ -140,7 +174,9 @@
    "criado": 1797012703315,
    "ativo": true,
    "preco_ref": 519.4,
-   "preco_sem_cupom": 539.4
+   "preco_sem_cupom": 539.4,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml6",
@@ -160,7 +196,9 @@
    "criado": 1797012703314,
    "ativo": true,
    "preco_ref": 115.9,
-   "preco_sem_cupom": 107.99
+   "preco_sem_cupom": 107.99,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml7",
@@ -180,7 +218,9 @@
    "criado": 1797012703313,
    "ativo": true,
    "preco_ref": 850,
-   "preco_sem_cupom": 899.0
+   "preco_sem_cupom": 899.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml8",
@@ -200,7 +240,9 @@
    "criado": 1797012703312,
    "ativo": true,
    "preco_ref": 99.9,
-   "preco_sem_cupom": 99.9
+   "preco_sem_cupom": 99.9,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml9",
@@ -220,7 +262,9 @@
    "criado": 1797012703311,
    "ativo": false,
    "preco_ref": 516.15,
-   "preco_sem_cupom": 599.0
+   "preco_sem_cupom": 599.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml10",
@@ -240,7 +284,9 @@
    "criado": 1797012703310,
    "ativo": true,
    "preco_ref": 561.03,
-   "preco_sem_cupom": 599.0
+   "preco_sem_cupom": 599.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml11",
@@ -260,7 +306,9 @@
    "criado": 1797012703309,
    "ativo": true,
    "preco_ref": 1405,
-   "preco_sem_cupom": 1201.0
+   "preco_sem_cupom": 1201.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml12",
@@ -280,7 +328,9 @@
    "criado": 1797012703308,
    "ativo": true,
    "preco_ref": 89,
-   "preco_sem_cupom": 77.48
+   "preco_sem_cupom": 77.48,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml13",
@@ -300,7 +350,9 @@
    "criado": 1797012703307,
    "ativo": true,
    "preco_ref": 92.05,
-   "preco_sem_cupom": 92.05
+   "preco_sem_cupom": 92.05,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml14",
@@ -320,7 +372,9 @@
    "criado": 1797012703306,
    "ativo": false,
    "preco_ref": 2378,
-   "preco_sem_cupom": 2100.0
+   "preco_sem_cupom": 2100.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml15",
@@ -340,7 +394,9 @@
    "criado": 1797012703305,
    "ativo": true,
    "preco_ref": 39.78,
-   "preco_sem_cupom": 29.64
+   "preco_sem_cupom": 29.64,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml17",
@@ -360,7 +416,9 @@
    "criado": 1797012703304,
    "ativo": false,
    "preco_ref": 1375,
-   "preco_sem_cupom": 1395.0
+   "preco_sem_cupom": 1395.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml18",
@@ -380,7 +438,9 @@
    "criado": 1797012703303,
    "ativo": true,
    "preco_ref": 19,
-   "preco_sem_cupom": 19.9
+   "preco_sem_cupom": 19.9,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml19",
@@ -400,7 +460,9 @@
    "data": "15/12/2026",
    "criado": 1797017173651,
    "ativo": true,
-   "preco_sem_cupom": 499.9
+   "preco_sem_cupom": 499.9,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml20",
@@ -420,7 +482,9 @@
    "data": "15/12/2026",
    "criado": 1797017173650,
    "ativo": true,
-   "preco_sem_cupom": 929.0
+   "preco_sem_cupom": 929.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml21",
@@ -440,7 +504,9 @@
    "data": "15/12/2026",
    "criado": 1797017173649,
    "ativo": true,
-   "preco_sem_cupom": 859.99
+   "preco_sem_cupom": 859.99,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml22",
@@ -460,7 +526,9 @@
    "data": "15/12/2026",
    "criado": 1797017173648,
    "ativo": true,
-   "preco_sem_cupom": 3399.0
+   "preco_sem_cupom": 3399.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml23",
@@ -480,7 +548,9 @@
    "data": "15/12/2026",
    "criado": 1797017173647,
    "ativo": true,
-   "preco_sem_cupom": 1799.0
+   "preco_sem_cupom": 1799.0,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   },
   {
    "id": "ml24",
@@ -500,7 +570,9 @@
    "data": "11/12/2026",
    "criado": 1797017173646,
    "ativo": false,
-   "preco_sem_cupom": 472.28
+   "preco_sem_cupom": 472.28,
+   "nicho": "Esporte e ciclismo",
+   "loja": "Mercado Livre"
   }
  ]
 }

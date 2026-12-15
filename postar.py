@@ -41,7 +41,7 @@ def ordenar(produtos):
 
 def legenda(p):
     t = html.escape(p["titulo"])
-    emoji = "🚴" if p.get("nicho", "Esporte e ciclismo") == "Esporte e ciclismo" else "🏷️"
+    emoji = {"Esporte e ciclismo": "🚴", "Calçados e roupas": "👟"}.get(p.get("nicho", "Esporte e ciclismo"), "🏷️")
     linhas = [f"{emoji} <b>{t}</b>", ""]
     d = desconto(p)
     if d:
@@ -113,8 +113,11 @@ def main():
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"postados": [], "ciclo": 1}
     pendentes = [p for p in produtos if p["id"] not in estado["postados"]]
     if not pendentes:
-        estado = {"postados": [], "ciclo": estado.get("ciclo", 1) + 1}
+        estado = {"postados": [], "ciclo": estado.get("ciclo", 1) + 1, "ultimo_nicho": estado.get("ultimo_nicho", "")}
         pendentes = produtos
+    # alterna os nichos: primeiro as ofertas de um nicho diferente do último postado
+    ult = estado.get("ultimo_nicho", "")
+    pendentes = sorted(pendentes, key=lambda p: 1 if p.get("nicho", "Esporte e ciclismo") == ult else 0)
     if not os.environ.get("TELEGRAM_TOKEN", "").strip() or not os.environ.get("TELEGRAM_CANAL", "").strip():
         print("TELEGRAM_TOKEN ou TELEGRAM_CANAL ainda não configurados: nada postado.")
         return
@@ -131,6 +134,7 @@ def main():
     if escolhido:
         enviar(escolhido)
         estado["postados"].append(escolhido["id"])
+        estado["ultimo_nicho"] = escolhido.get("nicho", "Esporte e ciclismo")
     else:
         print("Nenhuma oferta válida para postar agora.")
     ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
