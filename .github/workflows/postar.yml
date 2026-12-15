@@ -29,8 +29,8 @@ jobs:
       - name: Postar
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL || '@pedalemoferta' }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://mmotaca.github.io/pedal-em-oferta/' }}
+          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL || '-1005613252221' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://valeocupom.pages.dev/' }}
         run: python3 postar.py
       - name: Salvar o que já foi postado
         run: |

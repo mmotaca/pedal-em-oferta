@@ -1,4 +1,4 @@
-"""Robô do canal Pedal em Oferta: posta 1 oferta por execução no Telegram.
+"""Robô do canal Vale o Cupom (antigo Pedal em Oferta): posta 1 oferta por execução no Telegram.
 
 Roda no GitHub Actions nos horários do arquivo .github/workflows/postar.yml.
 Prioridade: ofertas com cupom primeiro, depois maior desconto, depois destaques.
@@ -41,7 +41,8 @@ def ordenar(produtos):
 
 def legenda(p):
     t = html.escape(p["titulo"])
-    linhas = [f"🚴 <b>{t}</b>", ""]
+    emoji = "🚴" if p.get("nicho", "Esporte e ciclismo") == "Esporte e ciclismo" else "🏷️"
+    linhas = [f"{emoji} <b>{t}</b>", ""]
     d = desconto(p)
     if d:
         linhas.append(f"<s>{brl(p['antigo'])}</s> ➜ <b>{brl(p['preco'])}</b> ({d}% OFF)")
@@ -55,7 +56,7 @@ def legenda(p):
             linhas.append(f"🎟️ Cupom: <code>{html.escape(c)}</code>")
     if p.get("desc"):
         linhas += ["", html.escape(p["desc"])]
-    linhas += ["", f"👉 <a href=\"{html.escape(p['link'], quote=True)}\">Ver oferta no Mercado Livre</a>"]
+    linhas += ["", f"👉 <a href=\"{html.escape(p['link'], quote=True)}\">Ver oferta no {html.escape(p.get('loja') or 'Mercado Livre')}</a>"]
     linhas += ["", "<i>Preço e cupom podem mudar a qualquer momento. Link de afiliado: posso ganhar comissão, sem custo extra pra você.</i>"]
     return "\n".join(linhas)
 
