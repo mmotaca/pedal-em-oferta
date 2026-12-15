@@ -4,7 +4,7 @@ Roda no GitHub Actions nos horários do arquivo .github/workflows/postar.yml.
 Prioridade: ofertas com cupom primeiro, depois maior desconto, depois destaques.
 Quando todas já foram postadas, começa um novo ciclo.
 
-Variáveis: TELEGRAM_TOKEN (segredo), TELEGRAM_CANAL (ex.: @pedalemoferta), SITE_URL (opcional).
+Variáveis: TELEGRAM_TOKEN (segredo), TELEGRAM_CANAL (ex.: @valeocupom), SITE_URL (opcional).
 Uso local para conferir o texto sem postar:  python3 postar.py --previa
 """
 import html
