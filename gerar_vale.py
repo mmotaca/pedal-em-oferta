@@ -75,7 +75,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-templ
 .btn2{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px}
 aside{position:sticky;top:120px;display:flex;flex-direction:column;gap:12px}
 aside .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:14px;color:var(--t2)}
-aside h3{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--t1)}aside p{margin:0 0 12px}aside .box p:last-child{margin:0}
+.appbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:24px}.appbar[hidden]{display:none}.appbar img{border-radius:10px;flex:none}.appbar p{margin:0;flex:1;font-size:13px;line-height:18px;color:var(--t2)}.appbar b{font-weight:500;color:var(--t1)}.appbar .btn{margin:0}.appbar .x{border:0;background:none;color:var(--t3);font-size:20px;width:32px;height:32px;border-radius:8px;cursor:pointer}.appbar .x:hover{background:var(--raised)}button.btn{border:0;cursor:pointer;font-family:var(--sans)}aside h3{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--t1)}aside p{margin:0 0 12px}aside .box p:last-child{margin:0}
 .social{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;margin-top:8px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--t1);font-weight:500;transition:background-color .15s var(--ease)}
 .social:hover{background:var(--raised)}.social .dot{width:8px;height:8px;border-radius:50%;margin-right:10px}.social span{display:flex;align-items:center}
 footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;padding:24px;font-size:13px;color:var(--t3)}footer p{margin:0 0 8px}
@@ -96,6 +96,29 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 """
 
 
+PWA_JS = """<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+(function(){const box=document.getElementById('app');if(!box)return;
+const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(inst||localStorage.appx)return;document.getElementById('app-x').onclick=()=>{localStorage.appx=1;box.hidden=true};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),btn=document.getElementById('app-btn'),txt=document.getElementById('app-txt');let ev=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false});
+btn.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;box.hidden=true};
+if(ios){box.hidden=false;btn.remove();txt.innerHTML='<b>Vale o Cupom no iPhone</b><br>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início'}})();
+</script>"""
+
+MANIFEST = {"name": "Vale o Cupom", "short_name": "Vale o Cupom", "description": "Ofertas com cupom, conferidas, em vários nichos",
+            "start_url": "/?app=1", "scope": "/", "display": "standalone", "background_color": "#f7f4ee", "theme_color": "#1f1b16", "lang": "pt-BR",
+            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                      {"src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+
+SW = """const C='vc-v1';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/icon-192.png'])))});
+self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});
+"""
+
+
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados)
@@ -104,13 +127,13 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(descricao)}"><link rel="canonical" href="{SITE}{url}">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONTES}{extra_head}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f1b16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
 <style>{CSS}</style></head><body>
 <header><div class="top"><a class="logo" href="/">{TICKET}<b>Vale o Cupom</b></a>{caixa}</div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/privacidade/">Política de privacidade</a></p></div></footer>
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -173,7 +196,7 @@ def lista(ps, titulo, descricao, url, nicho=""):
     ncup = sum(1 for p in ps if p.get("cupom"))
     sub = f"{len(ps)} ofertas conferidas em {e(atualizado)}, {ncup} com cupom. O preço final é sempre o da loja"
     abas = '<div class="abas" role="group" aria-label="Ordenar"><button class="on" aria-pressed="true" data-k="dest">Destaques</button><button aria-pressed="false" data-k="t">Mais recentes</button><button aria-pressed="false" data-k="d">Maior desconto</button><button aria-pressed="false" data-k="c">Só com cupom</button></div>'
-    corpo = f"""<main><section><div class="titulo"><h1>{e(titulo)}</h1><p>{sub}</p></div>{abas}<div id="lista">{''.join(card(p) for p in ps)}</div>
+    corpo = f"""<main><section><div class="appbar" id="app" hidden><img src="/icon-192.png" alt="" width="40" height="40"><p id="app-txt"><b>Vale o Cupom no celular</b><br>Instale e abra as ofertas como um app</p><button class="btn" id="app-btn" type="button">Instalar</button><button class="x" id="app-x" type="button" aria-label="Fechar">×</button></div><div class="titulo"><h1>{e(titulo)}</h1><p>{sub}</p></div>{abas}<div id="lista">{''.join(card(p) for p in ps)}</div>
 <p id="vazio" class="vazio" style="display:none">Nenhuma oferta com esse nome</p></section>{lateral()}</main>{JS}"""
     return pagina(f"{titulo} | {NOME}", descricao, url, corpo, nicho)
 
@@ -223,6 +246,10 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "favicon.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
+    for f in (BASE / "vale_static").iterdir():
+        shutil.copy(f, OUT / f.name)
+    (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
+    (OUT / "sw.js").write_text(SW, encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "404.html").write_text(pagina(f"Página não encontrada | {NOME}", "", "/404", '<main><section class="vazio"><h1 style="font-weight:500">Essa oferta saiu do ar</h1><p><a class="btn" href="/">Ver ofertas de hoje</a></p></section></main>', busca=False), encoding="utf-8")
     print(f"vale/: {len(produtos)} ofertas, {len(urls)} páginas")
