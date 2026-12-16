@@ -139,7 +139,7 @@
    "criado": 1797012703317,
    "ativo": true,
    "preco_ref": 112,
-   "preco_sem_cupom": 112,
+   "preco_sem_cupom": 112.0,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/selim-ddk-243-para-bmx-dirt-jump-e-freeride-preto/p/MLB27944668"
@@ -162,7 +162,7 @@
    "criado": 1797012703316,
    "ativo": true,
    "preco_ref": 68.99,
-   "preco_sem_cupom": 68.99,
+   "preco_sem_cupom": 78.99,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/capacete-gta-start-pisca-led-sinalizador-ciclismo-mtb-bike/up/MLBU1475755614"
@@ -172,8 +172,8 @@
    "slug": "bicicleta-spinning-profissional-sport-suporta-120-kg",
    "link": "https://meli.la/2c85sRt",
    "titulo": "Bicicleta spinning profissional Sport, suporta 120 kg",
-   "preco": 519.4,
-   "antigo": 1123,
+   "preco": 496.25,
+   "antigo": 1123.0,
    "cat": "Corrida e academia",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_692054-MLA99720253775_112025-E.webp",
    "desc": "Spinning para academia em casa, suporta até 120 kg. Vem com squeeze de brinde.",
@@ -185,7 +185,7 @@
    "criado": 1797012703315,
    "ativo": true,
    "preco_ref": 519.4,
-   "preco_sem_cupom": 539.4,
+   "preco_sem_cupom": 496.25,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-ergometrica-spinning-profissional-fitness-academia-sport-120-kgs-preto-premium-bike-academia-para-cardio-e-musculacao-com-base-brinde-squeezebar/p/MLB53486618"
@@ -286,8 +286,8 @@
    "slug": "bicicleta-bmx-pro-x-serie-1-aro-20-preto-branco",
    "link": "https://meli.la/1MFpFmT",
    "titulo": "Bicicleta BMX Pro-X Série 1 aro 20, preto/branco",
-   "preco": 579,
-   "antigo": 799,
+   "preco": 551.08,
+   "antigo": 799.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_622551-MLA99524077404_122025-E.webp",
    "desc": "BMX aro 20 com quadro em aço carbono.",
@@ -299,7 +299,7 @@
    "criado": 1797012703310,
    "ativo": true,
    "preco_ref": 579,
-   "preco_sem_cupom": 599.0,
+   "preco_sem_cupom": 551.08,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-bmx-pro-x-serie-1-aro-20-quadro-aco-carbono-pretobranco/p/MLB24167726"
@@ -514,8 +514,8 @@
    "slug": "bicicleta-spinning-romantic-crown-roda-de-inercia-13-kg",
    "link": "https://meli.la/1gLjfXJ",
    "titulo": "Bicicleta spinning Romantic Crown, roda de inércia 13 kg",
-   "preco": 749.99,
-   "antigo": 1799,
+   "preco": 708.39,
+   "antigo": 1799.0,
    "preco_ref": 749.99,
    "cat": "Corrida e academia",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_888363-MLA112174121516_062026-E.webp",
@@ -527,7 +527,7 @@
    "data": "16/12/2026",
    "criado": 1797017173649,
    "ativo": true,
-   "preco_sem_cupom": 769.99,
+   "preco_sem_cupom": 708.39,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-spinning-romantic-crown-preto-roda-inercia-13kg/p/MLB62816576"
@@ -550,7 +550,7 @@
    "data": "16/12/2026",
    "criado": 1797017173648,
    "ativo": true,
-   "preco_sem_cupom": 3399,
+   "preco_sem_cupom": 3399.0,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-eletrica-yoo-mobility-y-200-aro-2025-pretovermelho-350w/p/MLB61609265"
@@ -621,7 +621,8 @@
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://www.mercadolivre.com.br/p/MLB75083898"
+   "url_ml": "https://www.mercadolivre.com.br/p/MLB75083898",
+   "preco_sem_cupom": 452.65
   },
   {
    "id": "ml26",
@@ -644,7 +645,8 @@
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-3338152221-bicicleta-aro-29-mtb-ksw-21v-shimano-com-freios-hidraulico-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-3338152221-bicicleta-aro-29-mtb-ksw-21v-shimano-com-freios-hidraulico-_JM",
+   "preco_sem_cupom": 999.9
   },
   {
    "id": "ml27",
@@ -667,7 +669,8 @@
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://www.mercadolivre.com.br/p/MLB53624671"
+   "url_ml": "https://www.mercadolivre.com.br/p/MLB53624671",
+   "preco_sem_cupom": 2388.0
   },
   {
    "id": "ml28",
@@ -690,7 +693,8 @@
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://www.mercadolivre.com.br/up/MLBU4579478697"
+   "url_ml": "https://www.mercadolivre.com.br/up/MLBU4579478697",
+   "preco_sem_cupom": 691.55
   },
   {
    "id": "ml29",
@@ -713,7 +717,8 @@
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-5517871570-oculos-esportivo-de-sol-ciclismo-corrida-beach-tennis-uv400-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-5517871570-oculos-esportivo-de-sol-ciclismo-corrida-beach-tennis-uv400-_JM",
+   "preco_sem_cupom": 39.87
   },
   {
    "id": "ml30",
@@ -736,7 +741,8 @@
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://www.mercadolivre.com.br/p/MLB84302684"
+   "url_ml": "https://www.mercadolivre.com.br/p/MLB84302684",
+   "preco_sem_cupom": 23.99
   },
   {
    "id": "ml31",
@@ -759,7 +765,8 @@
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-4723934287-chinelo-nuvem-ergonmico-unissex-slide-flexivel-conforto-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-4723934287-chinelo-nuvem-ergonmico-unissex-slide-flexivel-conforto-_JM",
+   "preco_sem_cupom": 34.69
   },
   {
    "id": "ml32",
@@ -782,7 +789,8 @@
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-5532075156-tnis-kappa-pulse-rx-unissex-corrida-conforto-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-5532075156-tnis-kappa-pulse-rx-unissex-corrida-conforto-_JM",
+   "preco_sem_cupom": 119.99
   },
   {
    "id": "ml33",
@@ -805,7 +813,8 @@
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-4302264687-conjunto-plus-size-calca-e-blusa-feminino-alfaiataria-duna-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-4302264687-conjunto-plus-size-calca-e-blusa-feminino-alfaiataria-duna-_JM",
+   "preco_sem_cupom": 65.0
   },
   {
    "id": "ml34",
@@ -828,7 +837,8 @@
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-3925474800-shorts-jeans-feminino-cordo-cintura-alta-levanta-bumbum-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-3925474800-shorts-jeans-feminino-cordo-cintura-alta-levanta-bumbum-_JM",
+   "preco_sem_cupom": 50.34
   },
   {
    "id": "ml35",
@@ -851,7 +861,8 @@
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-4392538214-calca-jeans-masculina-tradicional-corte-reto-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-4392538214-calca-jeans-masculina-tradicional-corte-reto-_JM",
+   "preco_sem_cupom": 56.99
   },
   {
    "id": "ml36",
@@ -874,7 +885,8 @@
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
-   "url_ml": "https://produto.mercadolivre.com.br/MLB-4049279695-tnis-kappa-park-20-original-unissex-caminhada-academia-_JM"
+   "url_ml": "https://produto.mercadolivre.com.br/MLB-4049279695-tnis-kappa-park-20-original-unissex-caminhada-academia-_JM",
+   "preco_sem_cupom": 99.9
   }
  ]
 }
