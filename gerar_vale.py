@@ -333,7 +333,9 @@ def review(p):
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}"></div>{canhoto(p, botao)}</div>
 <p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
-    return pagina(f"{p['titulo']}: vale a pena? | {NOME}", (p.get("desc") or p["titulo"])[:155], f"/oferta/{p['slug']}/", corpo,
+    _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
+    _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
+    return pagina(f"{p['titulo']}: vale a pena? | {NOME}", _d[:160], f"/oferta/{p['slug']}/", corpo,
                   p["nicho"], busca=False, extra_head=f'<script type="application/ld+json">{ld}</script>')
 
 
