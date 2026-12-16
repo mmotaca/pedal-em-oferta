@@ -1,0 +1,21 @@
+name: Avisar buscadores (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: [ofertas.json, gerar_vale.py]
+  schedule:
+    - cron: "30 10 * * *"   # 7h30 BRT, depois da conferência diária
+  workflow_dispatch:
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Esperar o Cloudflare publicar
+        if: github.event_name == 'push'
+        run: sleep 180
+      - run: python3 indexnow.py

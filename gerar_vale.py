@@ -89,6 +89,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .vitrine .canhoto{border-left:1.5px dashed rgba(31,27,22,.18)}
 .review p{color:var(--t2);font-size:15px;line-height:24px}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
+.g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .review .nota{font:12px/18px var(--mono);color:var(--t3);margin-top:16px}
 .vazio{padding:48px 20px;text-align:center;color:var(--t2)}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:24px 16px 40px;gap:24px}aside{position:static}.top{padding:0 16px;gap:12px}.nichos{padding:0 16px 12px}
@@ -220,7 +221,7 @@ e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
-        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados)
+        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -232,7 +233,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/guia/">Guias de compra</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -302,7 +303,22 @@ f();
 </script>"""
 
 
-def lista(ps, titulo, descricao, url, nicho=""):
+def jsonld(*objs):
+    return "".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + "</script>" for o in objs)
+
+
+def itemlist(ps):
+    return {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ps),
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/oferta/{p['slug']}/", "name": p["titulo"]} for i, p in enumerate(ps)]}
+
+
+def migalhas(itens):
+    itens = [("Início", "/")] + itens
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(itens)]}
+
+
+def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
     ncup = sum(1 for p in ps if p.get("cupom"))
     sub = f"Conferidas em {e(atualizado)}, {ncup} com cupom. O preço final é sempre o da loja"
     cats = []
@@ -320,14 +336,22 @@ def lista(ps, titulo, descricao, url, nicho=""):
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Receba as melhores no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
     corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps)}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p></section></main>{JS}"""
-    return pagina(f"{titulo} | {NOME}", descricao, url, corpo, nicho)
+    ld = [itemlist(ps)]
+    if url == "/":
+        ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
+               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512.png", "sameAs": [x for x in [cfg.get("tele"), "https://www.instagram.com/valeocupom/"] if x]}]
+    else:
+        ld.append(migalhas([(titulo, url)]))
+    return pagina(f"{titulo} | {NOME}", descricao, url, corpo, nicho, extra_head=extra_head + jsonld(*ld))
 
 
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
-    ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": p["titulo"], "image": p.get("img"),
-                     "description": p.get("desc", ""), "offers": {"@type": "Offer", "price": round(p["preco"], 2),
-                     "priceCurrency": "BRL", "url": p["link"], "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
+    oferta = {"@type": "Offer", "price": round(p["preco"], 2), "priceCurrency": "BRL", "url": p["link"],
+              "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": p["loja"]}}
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": p["titulo"], "image": p.get("img"),
+            "description": p.get("desc", ""), "category": p.get("cat") or p["nicho"], "offers": oferta}
+    ld = jsonld(prod, migalhas([(p["nicho"], f"/{slug(p['nicho'])}/"), (p["titulo"], f"/oferta/{p['slug']}/")])) + f'<meta property="og:image" content="{e(p.get("img"))}">'
     botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ir para {e(p["loja"])}{I_ARROW}</a>'
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
@@ -337,7 +361,7 @@ def review(p):
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
     return pagina(f"{p['titulo']}: vale a pena? | {NOME}", _d[:160], f"/oferta/{p['slug']}/", corpo,
-                  p["nicho"], busca=False, extra_head=f'<script type="application/ld+json">{ld}</script>')
+                  p["nicho"], busca=False, extra_head=ld)
 
 
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
@@ -449,6 +473,83 @@ def links_page():
 <nav class="lk-lista">{principais}</nav><h2>Em destaque agora</h2><nav class="lk-lista">{ofs}</nav></main>"""
     return pagina(f"Links | {NOME}", "Ofertas com cupom de hoje, canal no Telegram e app do Vale o Cupom.", "/links/", corpo, busca=False)
 
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+MES = f"{MESES[date.today().month - 1]} de {date.today().year}"
+INDEXNOW_KEY = "d5d7e1cdd5297c51802ec314560c571c"
+_rs = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
+lc = lambda t: t[:1].lower() + t[1:]
+_pct = lambda p: round(100 - p["preco"] / p["antigo"] * 100) if p.get("antigo") and p["antigo"] > p["preco"] else 0
+
+
+def montar_guias():
+    """Um guia por categoria com 2 ou mais ofertas ativas."""
+    grupos = {}
+    for p in produtos:
+        grupos.setdefault(p.get("cat") or p["nicho"], []).append(p)
+    return [{"cat": c, "nicho": ps[0]["nicho"], "slug": slug(c), "ps": sorted(ps, key=lambda p: (not p.get("cupom"), -_pct(p), p["preco"]))}
+            for c, ps in grupos.items() if len(ps) >= 2]
+
+
+def faq_guia(g):
+    ps, c = g["ps"], lc(g["cat"])
+    barata = min(ps, key=lambda p: p["preco"])
+    maior = max(ps, key=_pct)
+    ncup = sum(1 for p in ps if p.get("cupom"))
+    q = [(f"Qual a oferta mais barata de {c} hoje?",
+          f"{barata['titulo']}, por {_rs(barata['preco'])}" + (" com cupom" if barata.get("cupom") else "") + f", conferida em {barata.get('data', '')}."),
+         (f"Qual oferta de {c} tem o maior desconto?",
+          f"{maior['titulo']}: {_pct(maior)}% abaixo do preço anterior, de {_rs(maior['antigo'])} por {_rs(maior['preco'])}." if _pct(maior) else f"Nenhuma oferta de {c} mostra preço anterior riscado agora."),
+         (f"Quantas ofertas de {c} têm cupom?",
+          f"{ncup} de {len(ps)} ofertas desta lista têm cupom de desconto." if ncup else f"Nenhuma das {len(ps)} ofertas desta lista tem cupom agora; todas têm desconto direto."),
+         ("Como uso o cupom?",
+          "Abra a oferta pelo botão, entre na sua conta da loja e ative o cupom no próprio anúncio antes de finalizar a compra. Alguns cupons têm valor mínimo ou limite de uso."),
+         ("Os preços são garantidos?",
+          "Não. Conferimos cada oferta todos os dias, mas preço, estoque e cupom mudam a qualquer hora. O valor final é sempre o que a loja mostrar.")]
+    return q
+
+
+def guia_page(g):
+    ps, faq = g["ps"], faq_guia(g)
+    url = f"/guia/{g['slug']}/"
+    titulo = f"Melhores ofertas de {lc(g['cat'])} com cupom em {MES}"
+    itens = ""
+    for i, p in enumerate(ps, 1):
+        det = f"{_rs(p['preco'])}" + (f", era {_rs(p['antigo'])} ({_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + (", frete grátis" if p.get("frete") else "")
+        itens += f"""<li><h2><a href="/oferta/{e(p['slug'])}/">{i}. {e(p['titulo'])}</a></h2><p class="g-preco">{e(det)} · {e(p['loja'])} · conferido {e(dm(p.get('data')))}</p>
+<p>{e(p.get('desc'))}</p><p><a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a> <a class="g-rev" href="/oferta/{e(p['slug'])}/">Prós e contras</a></p></li>"""
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    resumo = f"Separamos {len(ps)} ofertas de {lc(g['cat'])} em {g['nicho'].lower()}, conferidas em {atualizado}. A lista começa pelas que têm cupom e maior desconto."
+    corpo = f"""<main><article class="review guia"><div class="meta"><span>{e(g['nicho'])}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
+<h1>{e(titulo)}</h1><p>{e(resumo)}</p><ol class="g-lista">{itens}</ol>
+<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
+<p class="nota">Preços vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
+    ld = jsonld(itemlist(ps), migalhas([("Guias", "/guia/"), (g["cat"], url)]),
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    desc = f"{len(ps)} ofertas de {lc(g['cat'])} conferidas em {atualizado}, a partir de {_rs(min(p['preco'] for p in ps))}. Veja qual tem cupom e o maior desconto."
+    return pagina(f"{titulo} | {NOME}", desc[:160], url, corpo, g["nicho"], busca=False, extra_head=ld)
+
+
+def guias_index(gs):
+    itens = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">Melhores ofertas de {e(lc(g["cat"]))}</a></h2><p class="g-preco">{len(g["ps"])} ofertas · a partir de {_rs(min(p["preco"] for p in g["ps"]))} · {e(g["nicho"])}</p></li>' for g in gs)
+    corpo = f"""<main><article class="review guia"><h1>Guias de compra com cupom</h1><p>Listas por categoria, atualizadas todos os dias com as ofertas conferidas do site.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>"""
+    return pagina(f"Guias de compra | {NOME}", f"Guias de compra por categoria com as ofertas e cupons conferidos em {atualizado}.", "/guia/", corpo, "guia", busca=False,
+                  extra_head=jsonld(migalhas([("Guias", "/guia/")])))
+
+
+def llms_txt(gs):
+    linhas = [f"# {NOME}", "", f"> Site brasileiro de ofertas com cupom de desconto, conferidas todos os dias. Nichos: {', '.join(nichos_usados)}. Cada oferta tem preço, cupom, data da conferência e prós e contras.", "",
+              "Os links de compra são links de afiliado. Preço, estoque e cupom podem mudar; o valor final é sempre o da loja.", "",
+              "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
+    linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
+    linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
+    linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
+    linhas += ["", "## Outros", f"- [Instalar o app]({SITE}/app/)", f"- [Política de privacidade]({SITE}/privacidade/)"]
+    return "\n".join(linhas) + "\n"
+
+
+ROBOS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -468,6 +569,16 @@ def main():
     (OUT / "app").mkdir()
     (OUT / "app" / "index.html").write_text(app_page(), encoding="utf-8")
     urls.append("/app/")
+    gs = montar_guias()
+    (OUT / "guia").mkdir()
+    (OUT / "guia" / "index.html").write_text(guias_index(gs), encoding="utf-8")
+    urls.append("/guia/")
+    for g in gs:
+        (OUT / "guia" / g["slug"]).mkdir()
+        (OUT / "guia" / g["slug"] / "index.html").write_text(guia_page(g), encoding="utf-8")
+        urls.append(f"/guia/{g['slug']}/")
+    (OUT / "llms.txt").write_text(llms_txt(gs), encoding="utf-8")
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
     (OUT / "links" / "index.html").write_text(links_page(), encoding="utf-8")
     (OUT / "privacidade").mkdir()
@@ -479,7 +590,7 @@ def main():
         shutil.copy(f, OUT / f.name)
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
     (OUT / "sw.js").write_text(SW, encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text("".join(f"User-agent: {r}\nAllow: /\n\n" for r in ROBOS_IA) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "404.html").write_text(pagina(f"Página não encontrada | {NOME}", "", "/404", '<main><section class="vazio"><h1 style="font-weight:500">Essa oferta saiu do ar</h1><p><a class="btn" href="/">Ver ofertas de hoje</a></p></section></main>', busca=False), encoding="utf-8")
     print(f"vale/: {len(produtos)} ofertas, {len(urls)} páginas")
 
