@@ -1,4 +1,4 @@
-# Relatório semanal (toda segunda, 8h de Brasília)
+# Relatório semanal (todo domingo, 22h de Brasília)
 
 Objetivo: mostrar ao Marcelo como foi a semana, comparar com os concorrentes, apontar tendências
 e deixar as prioridades da próxima busca prontas em `PRIORIDADES.md`.
