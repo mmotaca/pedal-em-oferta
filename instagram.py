@@ -19,10 +19,12 @@ from postar import brl, desconto, ordenar
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
 ESTADO = BASE / "estado.json"
-# Dois tipos de token: do login do Instagram (graph.instagram.com, renova a cada 60 dias)
-# ou do Facebook/usuário do sistema (graph.facebook.com, com IG_USER_ID; o de usuário do sistema não expira).
-FB = bool(os.environ.get("IG_USER_ID", "").strip())
-API = "https://graph.facebook.com/v21.0" if FB else "https://graph.instagram.com"
+# Dois tipos de token: do login do Instagram (graph.instagram.com) ou do Facebook / usuário do sistema
+# (graph.facebook.com, com IG_USER_ID). O robô testa o primeiro e, se não servir, usa o segundo.
+IG_HOST = "https://graph.instagram.com"
+FB_HOST = "https://graph.facebook.com/v21.0"
+API = IG_HOST
+FB = False
 REPO = os.environ.get("GITHUB_REPOSITORY", "mmotaca/pedal-em-oferta")
 TAGS = {
     "Esporte e ciclismo": "#ciclismo #bike #pedal #mtb #ofertas #cupomdedesconto #promoção",
@@ -55,6 +57,18 @@ def api(metodo, caminho, **params):
     if r.status_code >= 400 or "error" in dados:
         raise RuntimeError(f"Instagram recusou {caminho}: {dados}")
     return dados
+
+
+def escolher_api():
+    global API, FB
+    try:
+        api("GET", "me", fields="user_id,username")
+        API, FB = IG_HOST, False
+    except Exception as e:
+        if not os.environ.get("IG_USER_ID", "").strip():
+            raise
+        print("Token não é do login do Instagram, usando graph.facebook.com:", str(e)[:120])
+        API, FB = FB_HOST, True
 
 
 def renovar_token():
@@ -128,6 +142,7 @@ def main():
     if not os.environ.get("IG_TOKEN", "").strip():
         print("IG_TOKEN ainda não configurado: nada postado.")
         return
+    escolher_api()
     renovar_token()
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
     feitos = estado.get("ig_postados", [])

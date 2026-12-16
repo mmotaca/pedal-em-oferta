@@ -27,7 +27,7 @@ jobs:
       - name: Postar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841480766677512' }}
         run: |
           git config user.name "pedal-bot"
           git config user.email "pedal-bot@users.noreply.github.com"
