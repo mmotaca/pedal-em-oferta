@@ -113,7 +113,7 @@ def main():
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"postados": [], "ciclo": 1}
     pendentes = [p for p in produtos if p["id"] not in estado["postados"]]
     if not pendentes:
-        estado = {"postados": [], "ciclo": estado.get("ciclo", 1) + 1, "ultimo_nicho": estado.get("ultimo_nicho", "")}
+        estado.update({"postados": [], "ciclo": estado.get("ciclo", 1) + 1})
         pendentes = produtos
     # alterna os nichos: primeiro as ofertas de um nicho diferente do último postado
     ult = estado.get("ultimo_nicho", "")
