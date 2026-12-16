@@ -19,7 +19,8 @@ NICHOS = ["Esporte e ciclismo", "Calçados e roupas", "Casa", "Ferramentas", "El
 db = json.loads((BASE / "ofertas.json").read_text(encoding="utf-8"))
 cfg = db.get("cfg", {})
 produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("titulo") and p.get("ativo", True)])
-for p in produtos:
+encerrados = [p for p in db["produtos"] if p.get("link") and p.get("titulo") and p.get("slug") and not p.get("ativo", True)]
+for p in produtos + encerrados:
     p.setdefault("nicho", "Esporte e ciclismo")
     p.setdefault("loja", "Mercado Livre")
 e = lambda s: html.escape(str(s or ""), quote=True)
@@ -701,6 +702,21 @@ def datas_index():
     return pagina(f"Calendário de promoções e datas comemorativas | {NOME}", "Quando é Black Friday, Natal, Dia das Mães, Dia dos Pais e outras datas de promoção, com ofertas e cupons conferidos.", "/datas/", corpo, busca=False, extra_head=jsonld(migalhas([("Datas", "/datas/")])))
 
 
+
+def encerrada_page(p):
+    parecidas = [q for q in produtos if (q.get("cat") or q["nicho"]) == (p.get("cat") or p["nicho"])]
+    parecidas += [q for q in produtos if q["nicho"] == p["nicho"] and q not in parecidas]
+    parecidas = sorted(parecidas[:12], key=lambda q: (not q.get("cupom"), -_pct(q)))[:4]
+    itens = "".join(f"""<li><h3><a href="/oferta/{e(q['slug'])}/">{e(q['titulo'])}</a></h3><p class="g-preco">{_rs(q['preco'])}{f" · {_pct(q)}% OFF" if _pct(q) else ""}{" · com cupom" if q.get("cupom") else ""}</p>
+<p><a class="btn" href="{e(q['link'])}" target="_blank" rel="sponsored noopener">{"Pegar cupom" if q.get("cupom") else "Ver oferta"}{I_ARROW}</a></p></li>""" for q in parecidas)
+    corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span></div>
+<h1>Oferta encerrada: {e(p['titulo'])}</h1><p>Esta oferta acabou: o cupom ou o desconto saiu, ou o anúncio foi encerrado. Veja ofertas parecidas, conferidas em {e(atualizado)}.</p>
+<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" style="opacity:.55"></div><div class="canhoto"><div class="por" style="color:var(--t3)">Encerrada</div><a class="btn" href="/{slug(p['nicho'])}/">Ver ofertas atuais{I_ARROW}</a></div></div>
+<h2 class="g-faq">Ofertas parecidas</h2><ol class="g-lista">{itens}</ol></article>{lateral()}</main>"""
+    return pagina(f"Oferta encerrada: {p['titulo']} | {NOME}", f"A oferta de {p['titulo']} acabou. Veja ofertas parecidas com cupom, conferidas em {atualizado}."[:160],
+                  f"/oferta/{p['slug']}/", corpo, p["nicho"], busca=False, extra_head='<meta name="robots" content="noindex,follow">')
+
+
 ROBOS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
 
 
@@ -720,6 +736,13 @@ def main():
         d.mkdir(parents=True)
         (d / "index.html").write_text(review(p), encoding="utf-8")
         urls.append(f"/oferta/{p['slug']}/")
+    ativos = {p["slug"] for p in produtos}
+    for p in encerrados:
+        if p["slug"] in ativos:
+            continue
+        d = OUT / "oferta" / p["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(encerrada_page(p), encoding="utf-8")
     (OUT / "app").mkdir()
     (OUT / "app" / "index.html").write_text(app_page(), encoding="utf-8")
     urls.append("/app/")

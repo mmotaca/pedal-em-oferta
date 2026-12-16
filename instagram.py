@@ -29,7 +29,9 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "mmotaca/pedal-em-oferta")
 TAGS = {
     "Esporte e ciclismo": "#ciclismo #bike #pedal #mtb #ofertas #cupomdedesconto #promoção",
     "Calçados e roupas": "#tenis #moda #lookdodia #ofertas #cupomdedesconto #promoção #achadinhos",
+    "Beleza": "#beleza #skincare #maquiagem #cabelo #ofertas #cupomdedesconto #achadinhos",
 }
+REPETIR_DIAS = 15  # oferta já postada volta à fila depois disso, se ainda tiver cupom
 
 
 def legenda(p):
@@ -86,13 +88,14 @@ def renovar_token():
         print("Renovação do token não feita agora:", e)
 
 
-def publicar_arte(p):
+def publicar_artes(arquivos):
+    """arquivos: lista de (nome, bytes). Salva em ig/, envia ao GitHub num push só e devolve os links públicos."""
     (BASE / "ig").mkdir(exist_ok=True)
-    caminho = BASE / "ig" / f"{p['id']}.jpg"
-    caminho.write_bytes(arte.gerar(p))
     git = lambda *a: subprocess.run(["git", *a], cwd=BASE, check=True, capture_output=True, text=True).stdout.strip()
-    git("add", str(caminho))
-    git("commit", "-m", f"Arte do Instagram {p['id']} [skip ci]")
+    for nome, dados in arquivos:
+        (BASE / "ig" / nome).write_bytes(dados)
+        git("add", str(BASE / "ig" / nome))
+    git("commit", "-m", f"Arte do Instagram {arquivos[0][0].split('.')[0]} [skip ci]")
     for _ in range(3):
         try:
             git("pull", "--rebase")
@@ -101,16 +104,20 @@ def publicar_arte(p):
         except subprocess.CalledProcessError:
             time.sleep(5)
     sha = git("rev-parse", "HEAD")
-    url = f"https://raw.githubusercontent.com/{REPO}/{sha}/ig/{p['id']}.jpg"
+    urls = [f"https://raw.githubusercontent.com/{REPO}/{sha}/ig/{nome}" for nome, _ in arquivos]
     import requests
-    for _ in range(10):  # espera o arquivo ficar público
-        if requests.head(url, timeout=20).status_code == 200:
-            return url
+    for _ in range(10):  # espera os arquivos ficarem públicos
+        if all(requests.head(u, timeout=20).status_code == 200 for u in urls):
+            break
         time.sleep(6)
-    return url
+    return urls
 
 
-def postar(p):
+def publicar_arte(p):
+    return publicar_artes([(f"{p['id']}.jpg", arte.gerar(p))])[0]
+
+
+def conta_ig():
     if FB:
         conta = os.environ["IG_USER_ID"].strip()
         uid = api("GET", conta, fields="username")
@@ -118,18 +125,76 @@ def postar(p):
         uid = api("GET", "me", fields="user_id,username")
         conta = uid.get("user_id") or uid.get("id")
     print("Conta:", uid.get("username"))
-    url = publicar_arte(p)
-    print("Arte:", url)
-    cont = api("POST", f"{conta}/media", image_url=url, caption=legenda(p))["id"]
+    return conta
+
+
+def esperar(cont):
     for _ in range(10):
         st = api("GET", cont, fields="status_code").get("status_code")
         if st == "FINISHED":
-            break
+            return
         if st in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram não processou a arte: {st}")
-        time.sleep(30)
+        time.sleep(20)
+
+
+def legenda_top(ps):
+    linhas = ["Top 5 ofertas da semana 🏷️", ""]
+    for i, p in enumerate(ps, 1):
+        d = desconto(p)
+        linhas.append(f"{i}. {p['titulo']}: {brl(p['preco'])}" + (f" ({d}% off)" if d else "") + (" com cupom" if p.get("cupom") else ""))
+    linhas += ["", "👉 Link na bio: https://valeocupom.com.br", "",
+               "Preço e cupom podem mudar a qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.",
+               "", "#ofertas #cupomdedesconto #promoção #achadinhos #top5"]
+    return "\n".join(linhas)
+
+
+def top5(produtos):
+    """Melhores da semana: cupom primeiro, depois maior desconto, no máximo 2 por nicho."""
+    ps, por_nicho = [], {}
+    for p in sorted(produtos, key=lambda p: (not p.get("cupom"), -desconto(p))):
+        if por_nicho.get(p.get("nicho"), 0) < 2:
+            ps.append(p)
+            por_nicho[p.get("nicho")] = por_nicho.get(p.get("nicho"), 0) + 1
+        if len(ps) == 5:
+            break
+    resto = [p for p in sorted(produtos, key=lambda p: (not p.get("cupom"), -desconto(p))) if p not in ps]
+    return sorted((ps + resto)[:5], key=lambda p: (not p.get("cupom"), -desconto(p)))
+
+
+def postar_carrossel(ps):
+    conta = conta_ig()
+    from datetime import date
+    hoje = date.today()
+    arquivos = [(f"top5-{hoje.isoformat()}.jpg", arte.capa(ps, f"Conferidas em {hoje.strftime('%d/%m/%Y')}"))]
+    arquivos += [(f"{p['id']}.jpg", arte.gerar(p)) for p in ps]
+    urls = publicar_artes(arquivos)
+    filhos = []
+    for u in urls:
+        c = api("POST", f"{conta}/media", image_url=u, is_carousel_item="true")["id"]
+        esperar(c)
+        filhos.append(c)
+    cont = api("POST", f"{conta}/media", media_type="CAROUSEL", children=",".join(filhos), caption=legenda_top(ps))["id"]
+    esperar(cont)
+    pub = api("POST", f"{conta}/media_publish", creation_id=cont)
+    print("Carrossel Top 5 postado no Instagram:", pub.get("id"))
+
+
+def postar(p):
+    conta = conta_ig()
+    url = publicar_arte(p)
+    print("Arte:", url)
+    cont = api("POST", f"{conta}/media", image_url=url, caption=legenda(p))["id"]
+    esperar(cont)
     pub = api("POST", f"{conta}/media_publish", creation_id=cont)
     print("Postado no Instagram:", p["titulo"], pub.get("id"))
+
+
+def domingo_de_manha():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    return agora.weekday() == 6 and agora.hour < 15
 
 
 def main():
@@ -144,23 +209,38 @@ def main():
         return
     escolher_api()
     renovar_token()
+    from datetime import date
+    hoje = date.today()
+    if "--carrossel" in sys.argv or (domingo_de_manha() and "--um" not in sys.argv):
+        ps = top5(produtos)
+        if len(ps) >= 3:
+            postar_carrossel(ps)
+            return
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
-    feitos = estado.get("ig_postados", [])
-    pendentes = [p for p in produtos if p["id"] not in feitos]
+    feitos = estado.get("ig_postados", {})
+    if isinstance(feitos, list):  # formato antigo: lista de ids
+        feitos = {i: hoje.isoformat() for i in feitos}
+    def dias(i):
+        try:
+            return (hoje - date.fromisoformat(feitos[i])).days
+        except Exception:
+            return 0
+    ineditas = [p for p in produtos if p["id"] not in feitos]
+    repetir = sorted([p for p in produtos if p["id"] in feitos and p.get("cupom") and dias(p["id"]) >= REPETIR_DIAS], key=lambda p: -dias(p["id"]))
+    pendentes = ineditas or repetir
     if not pendentes:
-        feitos, pendentes = [], produtos
-    ult = estado.get("ig_ultimo_nicho", "")
-    pendentes = sorted(pendentes, key=lambda p: 1 if p.get("nicho") == ult else 0)
-    if not pendentes:
-        print("Nenhuma oferta ativa.")
+        print("Nenhuma oferta nova nem para repetir hoje.")
         return
+    ultimos = estado.get("ig_ultimos_nichos", [estado.get("ig_ultimo_nicho", "")])
+    pendentes = sorted(pendentes, key=lambda p: ultimos.index(p.get("nicho")) + 1 if p.get("nicho") in ultimos else 0)
     p = pendentes[0]
     postar(p)
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}  # relê: o push acima pode ter trazido mudanças
-    estado["ig_postados"] = feitos + [p["id"]]
+    feitos[p["id"]] = hoje.isoformat()
+    estado["ig_postados"] = feitos
     estado["ig_ultimo_nicho"] = p.get("nicho", "")
+    estado["ig_ultimos_nichos"] = ([p.get("nicho", "")] + [n for n in ultimos if n != p.get("nicho")])[:2]
     ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
-
 
 if __name__ == "__main__":
     main()

@@ -18,7 +18,12 @@
    "Tênis",
    "Roupas",
    "Sapatos e sandálias",
-   "Bolsas e mochilas"
+   "Bolsas e mochilas",
+   "Cabelo",
+   "Pele e skincare",
+   "Maquiagem",
+   "Perfumes",
+   "Barbear e cuidados masculinos"
   ],
   "whats": "https://whatsapp.com/channel/0029VbEuXyR6rsQrJbyXFc3h",
   "tele": "https://t.me/valeocupom",
@@ -43,7 +48,8 @@
     "Sapatos e sandálias",
     "Bolsas e mochilas"
    ]
-  }
+  },
+  "ultima_revisao": "2026-12-16"
  },
  "produtos": [
   {

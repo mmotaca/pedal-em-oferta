@@ -2,7 +2,7 @@
 
 Objetivo: conferir, logado no Mercado Livre, o preço e o cupom de TODAS as ofertas ativas de `ofertas.json`.
 A conferência das 6h37 no GitHub não vê cupom (não está logada). Esta revisão corrige isso.
-Não busca ofertas novas (isso é o BUSCA.md, dia sim, dia não).
+Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
 
 ## Regras
 - Só use o Chrome do Marcelo (ferramentas Claude in Chrome). Ele já está logado no Mercado Livre lá.
@@ -23,7 +23,7 @@ Não busca ofertas novas (isso é o BUSCA.md, dia sim, dia não).
    - Na página do anúncio, logado, leia: preço atual, preço riscado, se há cupom ("Cupom", "Aplicar cupom")
      e o preço com cupom quando aparecer, e se o anúncio está pausado/esgotado.
 3. Atualize cada produto:
-   - Anúncio encerrado, pausado ou sem estoque: `ativo` = false (não apague; o BUSCA.md apaga depois de 7 dias).
+   - Anúncio encerrado, pausado ou sem estoque: `ativo` = false (não apague; o BUSCA.md apaga depois de 60 dias).
    - Tem cupom: `cupom` = "ative no anúncio", `preco` = preço com cupom (se a página mostrar; senão o preço atual),
      `contras` = "Preço com cupom: ative o cupom na página do anúncio antes de comprar."
    - Cupom acabou: `cupom` = "", `contras` = "", `preco` = preço atual.
@@ -33,5 +33,6 @@ Não busca ofertas novas (isso é o BUSCA.md, dia sim, dia não).
    - Quando algo mudou, `data` = hoje (dd/mm/aaaa).
 4. Não mexa em `dest`, `titulo`, `desc`, `pros`, `img`, `slug`, `id`, `nicho`, `loja`.
 5. Rode `python3 gerar_vale.py` para conferir que não quebrou (não commite a pasta `vale/`).
-6. Se nada mudou, não faça commit. Se mudou: `git pull --rebase`, commit e push em `main` com a mensagem "Revisão de preços dd/mm".
+6. Sempre grave `cfg.ultima_revisao` = hoje (aaaa-mm-dd) em `ofertas.json`, mesmo sem outras mudanças (o vigia das 21h30 confere isso).
+   Depois `git pull --rebase`, commit e push em `main` com a mensagem "Revisão de preços dd/mm".
 7. Termine com um resumo curto: quantas conferidas, quantas mudaram de preço (título: antes → depois), cupons que acabaram ou apareceram, e quantas saíram.

@@ -139,6 +139,31 @@ def gerar(p, foto=None):
     return out.getvalue()
 
 
+def capa(ps, subtitulo):
+    """Capa do carrossel "Top 5 da semana"."""
+    img = Image.new("RGB", (W, H), INK)
+    d = ImageDraw.Draw(img)
+    ticket(d, 56, 64, 96)
+    d.text((176, 94), "Vale o Cupom", font=fonte(500, 44), fill="#f7f4ee", anchor="lm")
+    d.text((56, 250), "Top 5", font=fonte(600, 150), fill="#ffffff")
+    d.text((56, 420), "da semana", font=fonte(500, 84), fill="#e8a07c")
+    d.text((56, 540), subtitulo, font=mono(30), fill="#c9bfb2")
+    y = 640
+    for i, p in enumerate(ps, 1):
+        d.line([56, y, W - 56, y], fill="#3a332b", width=2)
+        d.text((56, y + 46), f"{i}", font=mono(40), fill="#e8a07c", anchor="lm")
+        t = quebrar(d, p["titulo"], fonte(500, 36), 640, 1)[0]
+        d.text((116, y + 46), t, font=fonte(500, 36), fill="#f7f4ee", anchor="lm")
+        dc = desconto(p)
+        d.text((W - 56, y + 46), f"-{dc}%" if dc else brl(p["preco"]), font=mono(36), fill="#e8a07c", anchor="rm")
+        y += 92
+    d.text((56, H - 70), "Arraste para ver", font=fonte(500, 36), fill="#ffffff", anchor="lm")
+    d.text((W - 56, H - 70), "valeocupom.com.br", font=mono(32), fill="#e8a07c", anchor="rm")
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=90, optimize=True)
+    return out.getvalue()
+
+
 if __name__ == "__main__":
     db = json.loads((BASE / "ofertas.json").read_text(encoding="utf-8"))
     alvo = sys.argv[1] if len(sys.argv) > 1 else None

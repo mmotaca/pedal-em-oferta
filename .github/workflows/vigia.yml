@@ -1,0 +1,21 @@
+name: Vigia da revisão logada
+# Às 21h30 de Brasília confere se a revisão logada de preços (pelo Chrome do Marcelo) rodou hoje.
+# Se não rodou, este workflow FALHA e o GitHub manda e-mail de aviso.
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 21h30 BRT
+  workflow_dispatch:
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir data da última revisão
+        run: |
+          hoje=$(TZ=America/Sao_Paulo date +%F)
+          ult=$(python3 -c "import json;print(json.load(open('ofertas.json'))['cfg'].get('ultima_revisao',''))")
+          echo "Hoje: $hoje | última revisão: ${ult:-nunca}"
+          if [ "$ult" != "$hoje" ]; then
+            echo "::error::A revisão logada de hoje não rodou. Confira se o computador ficou ligado, com o Chrome aberto e logado no Mercado Livre."
+            exit 1
+          fi
