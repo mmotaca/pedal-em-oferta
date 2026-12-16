@@ -26,6 +26,7 @@ for p in produtos + encerrados:
 e = lambda s: html.escape(str(s or ""), quote=True)
 hoje = date.today().isoformat()
 atualizado = max((p.get("data", "") for p in produtos), default="")
+INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
 nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos)]
 
 TICKET = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path fill="#c4470f" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/><path stroke="#fdfbf7" stroke-width="2" stroke-dasharray="2 2" d="M21 8v16"/></svg>'
@@ -104,7 +105,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .hdr-app{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;color:#efe9de;text-decoration:none;font-size:14px;border:1px solid rgba(239,233,222,.14);white-space:nowrap;transition:background-color .15s var(--ease)}.hdr-app:hover{background:#2a2621}
 main.cheia{grid-template-columns:minmax(0,1fr)}
 .titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.canal{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-size:14px;transition:background-color .15s var(--ease)}.canal:hover{background:var(--raised)}.canal .dot{width:8px;height:8px;border-radius:50%;background:#2a8bd6}
+.canal{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-size:14px;transition:background-color .15s var(--ease)}.canal:hover{background:var(--raised)}.canais{display:flex;gap:8px;flex-wrap:wrap}.canal .dot{width:8px;height:8px;border-radius:50%;background:#2a8bd6}
 .filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 16px;padding:8px;background:var(--raised);border-radius:12px}
 .filtros select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--t1);font:14px var(--sans);padding:0 32px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b7266' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
 .chk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;cursor:pointer;user-select:none}
@@ -241,7 +242,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -296,7 +297,8 @@ def lateral():
     s = ""
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
-    return f"""<aside><div class="box"><h3>Receba as ofertas</h3><p>As melhores saem também no nosso canal do Telegram, várias vezes por dia.</p>{s}</div>
+    s += f'<a class="social" href="{e(INSTA)}" target="_blank" rel="noopener"><span><i class="dot" style="background:#c13584"></i>Instagram @valeocupom</span>{I_ARROW}</a>'
+    return f"""<aside><div class="box"><h3>Receba as ofertas</h3><p>As melhores saem também no Telegram e no Instagram, todos os dias.</p>{s}</div>
 <div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
 
 
@@ -341,13 +343,14 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
     filtros = f"""<div class="filtros"><select data-fil="cat" aria-label="Categoria">{opt_cat}</select><select data-fil="x" aria-label="Faixa de preço">{opt_x}</select>
 <label class="chk"><input type="checkbox" data-fil="c">{I_TICKET}Só com cupom</label>{frete}
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
-    faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Receba as melhores no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
+    faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
+    faixa_canal = f'<div class="canais">{faixa_canal}<a class="canal" href="{e(INSTA)}" target="_blank" rel="noopener"><i class="dot" style="background:#c13584"></i>Siga no Instagram{I_ARROW}</a></div>'
     corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps)}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p></section></main>{JS}"""
     ld = [itemlist(ps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
-               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512.png", "sameAs": [x for x in [cfg.get("tele"), "https://www.instagram.com/valeocupom/"] if x]}]
+               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
     else:
         ld.append(migalhas([(titulo, url)]))
     tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho else titulo
@@ -476,6 +479,7 @@ def links_page():
     principais = bt("/", "Todas as ofertas de hoje", f"{len(produtos)} ofertas conferidas") + "".join(bt(f"/{slug(n)}/", n, f"{sum(1 for p in produtos if p['nicho'] == n)} ofertas") for n in nichos_usados)
     if cfg.get("tele"):
         principais += bt(cfg["tele"], "Canal no Telegram", "Ofertas novas no celular, 4 vezes por dia", True)
+    principais += bt(INSTA, "Instagram @valeocupom", "2 ofertas por dia e o Top 5 da semana", True)
     principais += bt("/app/", "Instale o app", "Grátis, sem login, menos de 1 MB")
     ofs = "".join(bt(p["link"], p["titulo"], f"{_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" · {pct(p)}% off" if pct(p) else ""), True) for p in top)
     corpo = f"""<main class="links"><div class="lk-topo">{TICKET}<h1>Vale o Cupom</h1><p>Ofertas com cupom, conferidas todo dia</p></div>
