@@ -232,7 +232,7 @@ def main():
         print("Nenhuma oferta nova nem para repetir hoje.")
         return
     ultimos = estado.get("ig_ultimos_nichos", [estado.get("ig_ultimo_nicho", "")])
-    pendentes = sorted(pendentes, key=lambda p: ultimos.index(p.get("nicho")) + 1 if p.get("nicho") in ultimos else 0)
+    pendentes = sorted(pendentes, key=lambda p: len(ultimos) - ultimos.index(p.get("nicho")) if p.get("nicho") in ultimos else 0)
     p = pendentes[0]
     postar(p)
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}  # relê: o push acima pode ter trazido mudanças
