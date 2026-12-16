@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .vitrine .canhoto{border-left:1.5px dashed rgba(31,27,22,.18)}
 .review p{color:var(--t2);font-size:15px;line-height:24px}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
-.g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
+.g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(31,27,22,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
@@ -225,6 +225,10 @@ e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
+    sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
+    if sl_ and (d_ - date.today()).days <= 40:
+        i_ = nav.index("</a>") + 4
+        nav = nav[:i_] + f'<a href="/datas/{sl_}/" class="{"on" if nicho_on == "data-" + sl_ else ""}">{e(nome_)}</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -236,7 +240,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/sobre/">Como conferimos</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -546,6 +550,7 @@ def llms_txt(gs):
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
     linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Como conferimos]({SITE}/sobre/)"]
+    linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord()]
     linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
     linhas += ["", "## Outros", f"- [Instalar o app]({SITE}/app/)", f"- [Política de privacidade]({SITE}/privacidade/)"]
@@ -611,6 +616,91 @@ SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 <h3>Onde nos seguir</h3><p>{redes}</p></article>{lat}</main>"""
 
 
+
+from datetime import timedelta
+
+
+def _nth_weekday(ano, mes, wd, n):
+    d = date(ano, mes, 1)
+    d += timedelta(days=(wd - d.weekday()) % 7)
+    return d + timedelta(weeks=n - 1)
+
+
+DATAS = [  # slug, nome, função(ano)->data, é presente?, para quem
+    ("natal", "Natal", lambda a: date(a, 12, 25), True, "a família e os amigos"),
+    ("dia-do-consumidor", "Dia do Consumidor", lambda a: date(a, 3, 15), False, ""),
+    ("dia-das-maes", "Dia das Mães", lambda a: _nth_weekday(a, 5, 6, 2), True, "a mãe"),
+    ("dia-dos-namorados", "Dia dos Namorados", lambda a: date(a, 6, 12), True, "o namorado ou a namorada"),
+    ("dia-dos-pais", "Dia dos Pais", lambda a: _nth_weekday(a, 8, 6, 2), True, "o pai"),
+    ("dia-das-criancas", "Dia das Crianças", lambda a: date(a, 10, 12), True, "as crianças"),
+    ("11-11", "11.11", lambda a: date(a, 11, 11), False, ""),
+    ("black-friday", "Black Friday", lambda a: _nth_weekday(a, 11, 3, 4) + timedelta(days=1), False, ""),
+    ("12-12", "12.12", lambda a: date(a, 12, 12), False, ""),
+]
+SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+
+
+def proxima(fn):
+    h = date.today()
+    d = fn(h.year)
+    return d if d >= h else fn(h.year + 1)
+
+
+def data_txt(d):
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def datas_ord():
+    return sorted(((sl, nome, proxima(fn), pres, quem) for sl, nome, fn, pres, quem in DATAS), key=lambda x: x[2])
+
+
+def data_page(sl, nome, d, pres, quem):
+    url = f"/datas/{sl}/"
+    faltam = (d - date.today()).days
+    ps = sorted(produtos, key=lambda p: (not p.get("cupom"), -_pct(p)))
+    ncup = sum(1 for p in ps if p.get("cupom"))
+    if pres:
+        h1 = f"Presentes de {nome} {d.year} com cupom"
+        intro = f"{nome} é {'hoje' if faltam == 0 else f'em {data_txt(d)}, daqui a {faltam} dias'}. Separamos presentes para {quem} com cupom ou desconto, conferidos em {atualizado}, por faixa de preço."
+        title = f"Presentes de {nome} {d.year} com cupom: até {max(_pct(p) for p in ps)}% OFF"
+    else:
+        h1 = f"{nome} {d.year}: ofertas e cupons"
+        intro = f"{nome} {d.year} é {'hoje' if faltam == 0 else f'em {data_txt(d)}, daqui a {faltam} dias'}. Enquanto a data não chega, veja as ofertas com cupom já conferidas em {atualizado}. Esta página é atualizada todos os dias."
+        title = f"{nome} {d.year}: cupons e ofertas com até {max(_pct(p) for p in ps)}% OFF"
+    blocos = ""
+    for k, rotulo, lo, hi in FAIXAS:
+        grupo = [p for p in ps if lo <= p["preco"] < hi]
+        if not grupo:
+            continue
+        itens = "".join(f"""<li><h3><a href="/oferta/{e(p['slug'])}/">{e(p['titulo'])}</a></h3><p class="g-preco">{f"<s>{_rs(p['antigo'])}</s> " if _pct(p) else ""}{_rs(p['preco'])}{f" · {_pct(p)}% OFF" if _pct(p) else ""}{" · com cupom" if p.get("cupom") else ""}{" · frete grátis" if p.get("frete") else ""} · conferido {e(dm(p.get('data')))}</p>
+<p><a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">{"Pegar cupom" if p.get("cupom") else "Ver oferta"}{I_ARROW}</a> <a class="g-rev" href="/oferta/{e(p['slug'])}/">Prós e contras</a></p></li>""" for p in grupo)
+        blocos += f'<h2 class="g-faq">{"Presentes" if pres else "Ofertas"} {lc(rotulo)}</h2><ol class="g-lista">{itens}</ol>'
+    faq = [(f"Quando é {nome} {d.year}?", f"{nome} {d.year} é {SEMANA[d.weekday()]}, {data_txt(d)}."),
+           ("Quando devo comprar para chegar a tempo?", "Quanto antes, melhor. O prazo de entrega muda por produto, vendedor e CEP: confira a data prevista no anúncio antes de pagar."),
+           ("Como uso o cupom?", "Abra a oferta pelo botão, entre na sua conta da loja e ative o cupom na página do produto. O desconto aparece no resumo antes de pagar. Alguns cupons têm valor mínimo."),
+           ("Os preços da página são garantidos?", f"Não. Conferimos todos os dias, a última vez em {atualizado}, mas preço, estoque e cupom mudam a qualquer hora. O valor final é o da loja.")]
+    if not pres:
+        faq.insert(1, (f"Vale esperar o {nome} para comprar?", "Depende. Nas datas de promoção as lojas costumam liberar cupons extras, mas também há produtos que sobem de preço antes. Compare com o preço anterior mostrado aqui e com o histórico do anúncio."))
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    outras = "".join(f'<a href="/datas/{s2}/">{e(n2)}</a>' for s2, n2, *_ in datas_ord() if s2 != sl)
+    corpo = f"""<main><article class="review guia"><div class="meta"><span>{e(data_txt(d))}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
+<h1>{e(h1)}</h1><p>{e(intro)}</p>
+<div class="cont"><div><b>{faltam}</b><span>{'dia' if faltam == 1 else 'dias'} para a data</span></div><div><b>{ncup}</b><span>com cupom</span></div><div><b>{max(_pct(p) for p in ps)}%</b><span>maior desconto</span></div><div><b>{e(dm(atualizado))}</b><span>última conferência</span></div></div>
+{blocos}<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
+<h2 class="g-faq">Outras datas</h2><p class="rel">{outras}<a href="/cupom/mercado-livre/">Cupom Mercado Livre</a></p>
+<p class="nota">Preços e cupons vistos em {e(atualizado)}. Podem mudar ou esgotar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
+    ld = jsonld(itemlist(ps), migalhas([("Datas", "/datas/"), (nome, url)]),
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    desc = f"{h1}: {ncup} ofertas com cupom conferidas em {atualizado}, até {max(_pct(p) for p in ps)}% OFF. {nome} é em {data_txt(d)}."
+    return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "data-" + sl, busca=False, extra_head=ld)
+
+
+def datas_index():
+    itens = "".join(f'<li><h2><a href="/datas/{sl}/">{e(nome)} {d.year}</a></h2><p class="g-preco">{SEMANA[d.weekday()]}, {data_txt(d)} · faltam {(d - date.today()).days} dias</p></li>' for sl, nome, d, *_ in datas_ord())
+    corpo = f'<main><article class="review guia"><h1>Calendário de promoções {date.today().year}</h1><p>As principais datas de compras do ano, na ordem em que chegam. Cada página traz ofertas com cupom conferidas todo dia.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>'
+    return pagina(f"Calendário de promoções e datas comemorativas | {NOME}", "Quando é Black Friday, Natal, Dia das Mães, Dia dos Pais e outras datas de promoção, com ofertas e cupons conferidos.", "/datas/", corpo, busca=False, extra_head=jsonld(migalhas([("Datas", "/datas/")])))
+
+
 ROBOS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
 
 
@@ -655,6 +745,13 @@ def main():
     (OUT / "sobre").mkdir()
     (OUT / "sobre" / "index.html").write_text(pagina(f"Como conferimos as ofertas | {NOME}", "Como o Vale o Cupom escolhe e confere cada oferta e cupom, todos os dias.", "/sobre/", SOBRE.format(redes=redes, lat=lateral()), busca=False), encoding="utf-8")
     urls.append("/sobre/")
+    (OUT / "datas").mkdir()
+    (OUT / "datas" / "index.html").write_text(datas_index(), encoding="utf-8")
+    urls.append("/datas/")
+    for sl, nome, d, pres, quem in datas_ord():
+        (OUT / "datas" / sl).mkdir()
+        (OUT / "datas" / sl / "index.html").write_text(data_page(sl, nome, d, pres, quem), encoding="utf-8")
+        urls.append(f"/datas/{sl}/")
     (OUT / "llms.txt").write_text(llms_txt(gs), encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
