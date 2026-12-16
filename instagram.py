@@ -88,13 +88,30 @@ def renovar_token():
         print("Renovação do token não feita agora:", e)
 
 
+def miniatura(dados, destino):
+    """Versão pequena da arte para a vitrine do Instagram no site."""
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(dados)).convert("RGB")
+    im.thumbnail((360, 450))
+    im.save(destino, "JPEG", quality=78, optimize=True, progressive=True)
+
+
+def registrar_feed(nome):
+    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
+    estado["ig_feed"] = (estado.get("ig_feed", []) + [nome])[-12:]
+    ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def publicar_artes(arquivos):
     """arquivos: lista de (nome, bytes). Salva em ig/, envia ao GitHub num push só e devolve os links públicos."""
     (BASE / "ig").mkdir(exist_ok=True)
     git = lambda *a: subprocess.run(["git", *a], cwd=BASE, check=True, capture_output=True, text=True).stdout.strip()
+    (BASE / "ig" / "thumb").mkdir(exist_ok=True)
     for nome, dados in arquivos:
         (BASE / "ig" / nome).write_bytes(dados)
-        git("add", str(BASE / "ig" / nome))
+        miniatura(dados, BASE / "ig" / "thumb" / nome)
+        git("add", str(BASE / "ig" / nome), str(BASE / "ig" / "thumb" / nome))
     git("commit", "-m", f"Arte do Instagram {arquivos[0][0].split('.')[0]} [skip ci]")
     for _ in range(3):
         try:
@@ -178,6 +195,7 @@ def postar_carrossel(ps):
     esperar(cont)
     pub = api("POST", f"{conta}/media_publish", creation_id=cont)
     print("Carrossel Top 5 postado no Instagram:", pub.get("id"))
+    registrar_feed(arquivos[0][0])
 
 
 def postar(p):
@@ -240,6 +258,7 @@ def main():
     estado["ig_postados"] = feitos
     estado["ig_ultimo_nicho"] = p.get("nicho", "")
     estado["ig_ultimos_nichos"] = ([p.get("nicho", "")] + [n for n in ultimos if n != p.get("nicho")])[:2]
+    estado["ig_feed"] = (estado.get("ig_feed", []) + [f"{p['id']}.jpg"])[-12:]
     ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
 
 if __name__ == "__main__":

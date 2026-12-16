@@ -95,6 +95,22 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(31,27,22,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
+.canais{display:flex;gap:16px;align-items:center}.canais a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);text-decoration:none;transition:color .15s var(--ease)}.canais a:hover{color:var(--t1)}
+.redes{margin-top:48px;padding:32px;border-radius:20px;background:var(--ink);color:#efe9de;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:32px;align-items:center}
+.kicker{font:12px var(--mono);color:#e8a07c}.redes h2{font-size:28px;line-height:1.15;font-weight:500;margin:8px 0 12px;letter-spacing:-.01em}.redes-txt p{color:#aaa398;margin:0;font-size:15px;line-height:24px}
+.redes-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rc{background:var(--card);color:var(--t1);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.rc-head{display:flex;align-items:center;gap:12px}.av{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ac)}
+.rc-id{flex:1;min-width:0;display:flex;flex-direction:column}.rc-id b{font-weight:500;font-size:15px}.rc-id span{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--t3)}.rc-id .ic{width:14px;height:14px}
+.rc-btn{height:32px;padding:0 14px;font-size:13px}.rc-bio{font-size:13px!important;line-height:20px!important;color:var(--t2);margin:12px 0!important}
+.ig-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:10px;overflow:hidden}.ig-t{display:block;aspect-ratio:4/5;background:var(--raised)}.ig-t img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .15s var(--ease)}.ig-t:hover img{opacity:.85}
+.rc-mini{margin-bottom:16px}.ig-dest{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.ig-dest .ig-t:first-child{grid-row:1/3}.ig-dest .ig-t:not(:first-child){aspect-ratio:auto}.rc-mini .ig-g{margin-top:12px}
+.chat{margin-top:12px;background:var(--raised);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.chat-dia{align-self:center;font:11px var(--mono);color:var(--t3);background:var(--card);border-radius:10px;padding:2px 10px}
+.bolha{background:var(--card);border-radius:12px 12px 12px 4px;padding:8px;max-width:92%;box-shadow:0 1px 1px rgba(31,27,22,.06);font-size:13px;line-height:19px}.bolha img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:8px;display:block;margin-bottom:6px}
+.bolha p{margin:0 0 4px!important;color:var(--t1)!important;font-size:13px!important;line-height:19px!important}.bolha s{color:var(--t3)}.bolha-btn{display:block;margin-top:6px;text-align:center;border-top:1px solid var(--line);padding-top:6px;color:#2a8bd6;font-weight:500}
+@media(max-width:860px){.redes{grid-template-columns:1fr;padding:24px 16px;gap:20px}.redes h2{font-size:24px}}
+@media(max-width:600px){.redes-cards{grid-template-columns:1fr}}
 .review .nota{font:12px/18px var(--mono);color:var(--t3);margin-top:16px}
 .vazio{padding:48px 20px;text-align:center;color:var(--t2)}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:24px 16px 40px;gap:24px}aside{position:static}.top{padding:0 16px;gap:12px}.nichos{padding:0 16px 12px}
@@ -293,12 +309,72 @@ def card(p):
 <a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Pegar oferta{I_ARROW}</a></div></article>"""
 
 
+I_INSTA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>'
+I_SEND = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.54 21.69a.5.5 0 0 0 .93-.03l6.5-19a.5.5 0 0 0-.63-.63l-19 6.5a.5.5 0 0 0-.03.93l7.93 3.18a2 2 0 0 1 1.12 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></svg>'
+ESTADO = json.loads((BASE / "estado.json").read_text(encoding="utf-8")) if (BASE / "estado.json").exists() else {}
+
+
+def feed_ig(n=6):
+    """Últimas artes postadas no Instagram (mais recente primeiro), só as que têm miniatura."""
+    nomes = ESTADO.get("ig_feed") or [f"{i}.jpg" for i in ESTADO.get("ig_postados", [])]
+    vistos, out = set(), []
+    for nome in reversed(nomes):
+        if nome not in vistos and (BASE / "ig" / "thumb" / nome).exists():
+            vistos.add(nome)
+            out.append(nome)
+    return out[:n]
+
+
+def ultima_tele():
+    ids = ESTADO.get("postados", [])
+    por_id = {p["id"]: p for p in produtos}
+    return next((por_id[i] for i in reversed(ids) if i in por_id), produtos[0] if produtos else None)
+
+
+AVATAR = '<span class="av" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path fill="#c4470f" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/><path stroke="#fdfbf7" stroke-width="2" stroke-dasharray="2 2" d="M21 8v16"/></svg></span>'
+
+
+def card_ig(n=6, compacto=False):
+    fotos = feed_ig(3)
+    grade = "".join(f'<a href="{e(INSTA)}" target="_blank" rel="noopener" class="ig-t"><img src="/ig/{e(x)}" alt="Post do Instagram @valeocupom" loading="lazy" width="180" height="225"></a>' for x in fotos)
+    return f"""<div class="rc rc-ig{' rc-mini' if compacto else ''}"><div class="rc-head">{AVATAR}<div class="rc-id"><b>valeocupom</b><span>{I_INSTA}Instagram</span></div>
+<a class="btn rc-btn" href="{e(INSTA)}" target="_blank" rel="noopener">Seguir</a></div>
+{'' if compacto else '<p class="rc-bio">Ofertas com cupom, conferidas todo dia. Novas às 10h e 19h, Top 5 aos domingos</p>'}
+{f'<div class="ig-g{"" if compacto else " ig-dest"}">{grade}</div>' if len(fotos) >= 3 else ''}</div>"""
+
+
+def card_tele():
+    p = ultima_tele()
+    if not cfg.get("tele") or not p:
+        return ""
+    d = _pct(p)
+    preco = (f"<s>{_rs(p['antigo'])}</s> <b>{_rs(p['preco'])}</b> ({d}% OFF)" if d else f"<b>{_rs(p['preco'])}</b>")
+    return f"""<div class="rc rc-tg"><div class="rc-head">{AVATAR}<div class="rc-id"><b>Vale o Cupom</b><span>{I_SEND}Canal no Telegram</span></div>
+<a class="btn rc-btn" href="{e(cfg['tele'])}" target="_blank" rel="noopener">Entrar</a></div>
+<div class="chat"><span class="chat-dia">Última oferta no canal</span><div class="bolha"><img src="{e(p.get('img'))}" alt="" loading="lazy"><p><b>{e(p['titulo'])}</b></p><p>{preco}</p>
+{'<p>Tem cupom: ative no anúncio antes de comprar</p>' if p.get('cupom') else ''}<span class="bolha-btn">Ver oferta</span></div></div>
+<p class="rc-bio">Quatro ofertas por dia, às 8h, 12h, 18h e 21h. Sem grupo, sem spam: só o canal</p></div>"""
+
+
+def card_tele_mini():
+    if not cfg.get("tele"):
+        return ""
+    return f"""<div class="rc rc-mini"><div class="rc-head">{AVATAR}<div class="rc-id"><b>Vale o Cupom</b><span>{I_SEND}Telegram</span></div>
+<a class="btn rc-btn" href="{e(cfg['tele'])}" target="_blank" rel="noopener">Entrar</a></div><p class="rc-bio" style="margin-bottom:0!important">Quatro ofertas por dia, às 8h, 12h, 18h e 21h</p></div>"""
+
+
+def redes():
+    return f"""<section class="redes"><div class="redes-txt"><span class="kicker">Siga o Vale o Cupom</span><h2>As ofertas chegam até você</h2>
+<p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p></div>
+<div class="redes-cards">{card_ig()}{card_tele()}</div></section>"""
+
+
+
 def lateral():
     s = ""
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
-    s += f'<a class="social" href="{e(INSTA)}" target="_blank" rel="noopener"><span><i class="dot" style="background:#c13584"></i>Instagram @valeocupom</span>{I_ARROW}</a>'
-    return f"""<aside><div class="box"><h3>Receba as ofertas</h3><p>As melhores saem também no Telegram e no Instagram, todos os dias.</p>{s}</div>
+    return f"""<aside>{card_ig(3, True)}{card_tele_mini()}
 <div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
 
 
@@ -344,9 +420,9 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
 <label class="chk"><input type="checkbox" data-fil="c">{I_TICKET}Só com cupom</label>{frete}
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
-    faixa_canal = f'<div class="canais">{faixa_canal}<a class="canal" href="{e(INSTA)}" target="_blank" rel="noopener"><i class="dot" style="background:#c13584"></i>Siga no Instagram{I_ARROW}</a></div>'
+    faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{I_INSTA}Instagram</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{I_SEND}Telegram</a></div>'
     corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps)}</div>
-<p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p></section></main>{JS}"""
+<p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}</section></main>{JS}"""
     ld = [itemlist(ps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
@@ -788,6 +864,10 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "favicon.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
+    if (BASE / "ig" / "thumb").exists():
+        (OUT / "ig").mkdir(exist_ok=True)
+        for f in feed_ig(12):
+            shutil.copy(BASE / "ig" / "thumb" / f, OUT / "ig" / f)
     for f in (BASE / "vale_static").iterdir():
         shutil.copy(f, OUT / f.name)
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
