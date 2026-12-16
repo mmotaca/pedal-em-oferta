@@ -155,6 +155,42 @@ main.cheia{grid-template-columns:minmax(0,1fr)}
 @media(max-width:860px){.app .hero{grid-template-columns:1fr;gap:32px;padding:0 0 32px}.app h1{font-size:34px}.lead{font-size:16px;line-height:24px}
 .cel{width:240px}.cel-tela{height:400px}.benef{grid-template-columns:1fr 1fr}.benef li{padding:16px}.cta .btn,.cta .btn2{flex:1 1 auto;justify-content:center}}
 @media(max-width:420px){.benef{grid-template-columns:1fr}}
+
+.so h2 .logo-so{width:36px;height:36px;border-radius:10px;background:var(--raised);display:inline-flex;align-items:center;justify-content:center}
+.passos{grid-template-columns:1fr}.so ol.fones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.so ol.fones li{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pt{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;width:100%;max-width:200px}.pt p{margin:3px 0 0;font-size:14px;line-height:20px;color:var(--t2)}.pt b{font-weight:500;color:var(--t1)}
+.fone{width:168px;height:340px;border-radius:30px;background:#1f1b16;padding:7px;box-shadow:0 12px 28px rgba(31,27,22,.14)}
+.fone-tela{position:relative;height:100%;border-radius:24px;overflow:hidden;background:#fff;font:9px/12px var(--sans);color:#1f1b16}
+.st{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 3px;font-weight:600;font-size:9px}.st-i{display:flex;gap:2px}.st-i i{width:9px;height:6px;border-radius:1px;background:#1f1b16}
+.ios .st{padding-top:9px}
+.ch-bar{display:flex;align-items:center;gap:4px;padding:4px 6px 6px}.ch-url{flex:1;display:flex;align-items:center;gap:4px;background:#f1f3f4;border-radius:12px;padding:5px 8px;font-size:9px}
+.fone .ic{width:11px;height:11px}.ch-url .ic{width:9px;height:9px;color:#5f6368}
+.alvo-c{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:20px;height:20px;box-shadow:0 0 0 2px var(--ac);background:#fbeee6;color:var(--ac2)}
+.pg{background:var(--bg);height:100%}.pg-top{display:flex;align-items:center;gap:4px;background:#1f1b16;color:#efe9de;padding:7px 8px;font-weight:500}.pg-top i{width:9px;height:7px;border-radius:2px;background:#c4470f}
+.pg-c{display:grid;grid-template-columns:30px 1fr;grid-template-rows:7px 7px;gap:4px 6px;margin:7px 8px 0;background:#fdfbf7;border:1px solid rgba(31,27,22,.08);border-radius:7px;padding:5px}
+.pg-c i{grid-row:1/3;width:30px;height:30px;border-radius:4px;background:#ebe5da}.pg-c b{border-radius:3px;background:#ebe5da}.pg-c b+b{width:55%;background:#e9c6b3}
+.menu{position:absolute;right:6px;top:44px;width:104px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px 0;display:flex;flex-direction:column}
+.menu span{padding:5px 10px;display:flex;align-items:center;gap:5px}
+.hl{background:#fbeee6;color:var(--ac2);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ac)}
+.dlg{position:absolute;left:12px;right:12px;top:110px;background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.dlg img{border-radius:8px}.dlg b{font-size:11px}.dlg small{font-size:8px;color:#5e554a;line-height:11px}.dlg-b{display:flex;gap:6px;margin-top:6px}.dlg-b span{padding:4px 9px;border-radius:12px}
+.fone.and .dlg-b .hl{background:#1a73e8;color:#fff;box-shadow:0 0 0 2px var(--ac)}
+.home-a .fone-tela,.home-a{}.fone.home-a .fone-tela{background:linear-gradient(#e8ddcf,#d9c9b6)}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;padding:16px 8px}.home i{width:100%;max-width:28px;aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.55);justify-self:center}
+.home .meu{display:flex;flex-direction:column;align-items:center;gap:3px;justify-self:center;border-radius:10px;padding:3px;box-shadow:0 0 0 2px var(--ac);background:rgba(255,255,255,.4)}.home .meu img{border-radius:8px}.home small{font-size:6.5px;line-height:1.1;text-align:center}.home .meu{padding:2px;min-width:0;max-width:100%}.home .meu img{width:100%;max-width:28px;height:auto}
+.sf-bar{position:absolute;left:0;right:0;bottom:30px;padding:6px 8px;background:rgba(248,248,248,.96);border-top:1px solid rgba(0,0,0,.08)}.sf-url{display:flex;align-items:center;justify-content:center;gap:4px;background:#e9e9eb;border-radius:9px;padding:5px;font-size:9px}
+.sf-url .ic{width:8px;height:8px}
+.sf-tool{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(248,248,248,.96);display:flex;justify-content:space-around;align-items:center;color:#0a7aff;font-size:14px}
+.sf-tool .alvo-c{color:var(--ac2)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:12px 12px 0 0;padding:8px 8px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+.sheet>span{background:#fff;border-radius:7px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center}
+.sh-h{display:flex;gap:6px;align-items:center;padding:4px 2px 6px}.sh-h img{border-radius:5px}.sh-h small{color:#8a847a;font-size:7.5px}
+.add{background:#f2f2f7;height:100%}.add-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 6px;color:#0a7aff;font-size:8px}.add-h b{color:#1f1b16;font-size:9px;white-space:nowrap}
+.hl-t{color:var(--ac2);font-weight:600;padding:2px 5px;border-radius:5px;box-shadow:0 0 0 1.5px var(--ac);background:#fbeee6}
+.add-c{display:flex;gap:8px;align-items:center;background:#fff;border-radius:9px;margin:6px 8px;padding:8px}.add-c img{border-radius:9px}.add-c span{display:flex;flex-direction:column;gap:2px}.add-c small{color:#8a847a}
+@media(max-width:1000px){.so ol.fones{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+@media(max-width:420px){.fone{width:150px;height:304px}}
 """
 
 
@@ -322,28 +358,50 @@ I_CHECKSHIELD = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d=
 I_REFRESH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'
 I_GIFT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>'
 I_ZAP = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>'
+I_BOOK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>'
+I_TABS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>'
 I_X = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
 
 
 def app_page():
     host = '<span class="host">valeocupom.com.br</span>'
-    def tela(conteudo, url=True):
-        barra = '<div class="barra"><div class="url"></div></div>' if url else ''
-        return f'<div class="tela" aria-hidden="true">{barra}<div class="lin"></div><div class="lin" style="width:60%"></div>{conteudo}</div>'
-    icone = '<div class="icone"><img src="/icon-192.png" width="36" height="36" alt=""><span>Vale o Cupom</span></div>'
-    android = f"""<section class="so" id="android"><h2>Android<span class="tag"></span></h2><p class="sub">No Chrome, Samsung Internet ou Edge</p><ol>
-<li><span class="num">1</span><p>Abra <b>{host}</b> no navegador do celular</p>{tela('')}</li>
-<li><span class="num">2</span><p>Toque em <b>Instalar</b> no aviso do site. Se não aparecer, abra o menu {I_DOTS} e toque em <b>Instalar app</b></p>{tela('<span class="alvo" style="right:6px;top:26px">' + I_PHONE + 'Instalar app</span>')}</li>
-<li><span class="num">3</span><p>Pronto. O ícone do Vale o Cupom aparece na tela inicial e abre como app</p>{tela(icone, False)}</li></ol>
-<div class="appinst"><button class="btn" id="inst" type="button" hidden>Instalar agora</button></div></section>"""
-    ios = f"""<section class="so" id="ios"><h2>iPhone<span class="tag"></span></h2><p class="sub">Pelo Safari</p><ol>
-<li><span class="num">1</span><p>Abra <b>{host}</b> no Safari</p>{tela('')}</li>
-<li><span class="num">2</span><p>Toque no botão <b>Compartilhar</b> {I_SHARE} na barra do Safari</p>{tela('<span class="alvo" style="left:50%;bottom:6px;transform:translateX(-50%)">' + I_SHARE + 'Compartilhar</span>')}</li>
-<li><span class="num">3</span><p>Role a lista, toque em <b>Adicionar à Tela de Início</b> e depois em <b>Adicionar</b></p>{tela('<span class="alvo" style="left:6px;top:30px">' + I_PLUS + 'Tela de Início</span>')}</li></ol></section>"""
+    LOGO_AND = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#3ddc84" d="M4.5 15.5a7.5 7.5 0 0 1 15 0z"/><path stroke="#3ddc84" stroke-width="1.4" stroke-linecap="round" d="M7.6 9.6 6 7.2M16.4 9.6 18 7.2"/><circle cx="9" cy="12.8" r=".9" fill="#fff"/><circle cx="15" cy="12.8" r=".9" fill="#fff"/></svg>'
+    LOGO_MACA = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#1f1b16" d="M12 7.6c-1.1-.9-2.4-1.3-3.7-1.1C5.6 6.9 4 9.4 4 12.6c0 4 2.6 8.4 5.1 8.4.9 0 1.6-.5 2.9-.5s2 .5 2.9.5C17.4 21 20 16.6 20 12.6c0-3.2-1.6-5.7-4.3-6.1-1.3-.2-2.6.2-3.7 1.1z"/><path fill="#5a8f3c" d="M12.3 6.9c.1-2 1.4-3.6 3.5-3.9-.1 2-1.5 3.6-3.5 3.9z"/><path stroke="#1f1b16" stroke-width="1.2" stroke-linecap="round" d="M11.9 7.4c-.1-1.2-.5-2.2-1.2-3"/></svg>'
+    url_txt = "valeocupom.com.br"
+    pagina_mini = '<div class="pg"><div class="pg-top"><i></i>Vale o Cupom</div><div class="pg-c"><i></i><b></b><b></b></div><div class="pg-c"><i></i><b></b><b></b></div><div class="pg-c"><i></i><b></b><b></b></div></div>'
+    status = '<div class="st"><span>9:41</span><span class="st-i"><i></i><i></i><i></i></span></div>'
+    def fone(tela, so):
+        return f'<div class="fone {so}" aria-hidden="true"><div class="fone-tela">{status}{tela}</div></div>'
+    # Android
+    a1 = fone(f'<div class="ch-bar"><span class="ch-url">{I_LOCK}{url_txt}</span>{I_DOTS}</div>{pagina_mini}', "and")
+    a2 = fone(f'<div class="ch-bar"><span class="ch-url">{I_LOCK}{url_txt}</span><span class="alvo-c">{I_DOTS}</span></div>{pagina_mini}<div class="menu"><span>Nova guia</span><span>Favoritos</span><span>Histórico</span><span class="hl">{I_PHONE}Instalar app</span><span>Compartilhar</span></div>', "and")
+    a3 = fone(f'{pagina_mini}<div class="dlg"><img src="/icon-192.png" alt="" width="36" height="36"><b>Instalar app?</b><small>Vale o Cupom<br>{url_txt}</small><div class="dlg-b"><span>Cancelar</span><span class="hl">Instalar</span></div></div>', "and")
+    icones = "".join('<i></i>' for _ in range(11))
+    a4 = fone(f'<div class="home">{icones}<span class="meu"><img src="/icon-192.png" alt="" width="28" height="28"><small>Vale o<br>Cupom</small></span></div>', "and home-a")
+    # iPhone
+    sf_bar = f'<div class="sf-bar"><span class="sf-url">{I_LOCK}{url_txt}</span></div>'
+    sf_tool = lambda hl: f'<div class="sf-tool"><span>‹</span><span>›</span><span class="{"alvo-c" if hl else ""}">{I_SHARE}</span><span>{I_BOOK}</span><span>{I_TABS}</span></div>'
+    i1 = fone(f'{pagina_mini}{sf_bar}{sf_tool(False)}', "ios")
+    i2 = fone(f'{pagina_mini}{sf_bar}{sf_tool(True)}', "ios")
+    i3 = fone(f'{pagina_mini}<div class="sheet"><div class="sh-h"><img src="/icon-192.png" alt="" width="24" height="24"><span>Vale o Cupom<br><small>{url_txt}</small></span></div><span>Copiar</span><span>Adicionar aos Favoritos</span><span class="hl">Adicionar à Tela de Início{I_PLUS}</span><span>Buscar na Página</span></div>', "ios")
+    i4 = fone(f'<div class="add"><div class="add-h"><span>Cancelar</span><b>Tela de Início</b><span class="hl-t">Adicionar</span></div><div class="add-c"><img src="/icon-192.png" alt="" width="44" height="44"><span><b>Vale o Cupom</b><small>{url_txt}</small></span></div></div>', "ios")
+    def passo(n, fn, txt):
+        return f'<li>{fn}<div class="pt"><span class="num">{n}</span><p>{txt}</p></div></li>'
+    android = f"""<section class="so" id="android"><h2><span class="logo-so">{LOGO_AND}</span>Android<span class="tag"></span></h2><p class="sub">No Chrome, Samsung Internet ou Edge</p><ol class="fones">
+{passo(1, a1, f'Abra <b>{url_txt}</b> no navegador')}
+{passo(2, a2, 'Toque no menu ⋮ e em <b>Instalar app</b>. Ou use o botão <b>Instalar</b> do aviso do site')}
+{passo(3, a3, 'Confirme em <b>Instalar</b>')}
+{passo(4, a4, 'Pronto. O ícone aparece na tela inicial')}</ol>
+<div class="appinst"><button class="btn" id="inst2" type="button" hidden>Instalar agora</button></div></section>"""
+    ios = f"""<section class="so" id="ios"><h2><span class="logo-so">{LOGO_MACA}</span>iPhone<span class="tag"></span></h2><p class="sub">Pelo Safari</p><ol class="fones">
+{passo(1, i1, f'Abra <b>{url_txt}</b> no Safari')}
+{passo(2, i2, 'Toque em <b>Compartilhar</b>, o quadrado com a seta')}
+{passo(3, i3, 'Role e toque em <b>Adicionar à Tela de Início</b>')}
+{passo(4, i4, 'Toque em <b>Adicionar</b>. O ícone aparece na tela de início')}</ol></section>"""
     js = """<script>
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),and=/android/i.test(navigator.userAgent),me=ios?'ios':(and?'android':'');
 if(me){const el=document.getElementById(me);el.classList.add('voce');el.querySelector('.tag').textContent='seu celular';el.parentNode.prepend(el)}
-const b=document.getElementById('inst');let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false;document.getElementById('ver').hidden=true});b.onclick=async()=>{ev.prompt();await ev.userChoice;b.hidden=true};
+const b=document.getElementById('inst');let ev;const b2=document.getElementById('inst2');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false;b2.hidden=false;document.getElementById('ver').hidden=true});b.onclick=b2.onclick=async()=>{ev.prompt();await ev.userChoice;b.hidden=b2.hidden=true};
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('ja').hidden=false;
 </script>"""
     amostra = produtos[:3]
@@ -369,7 +427,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)docume
 <p id="ja" class="ja" hidden>{I_CHECK}O app já está instalado neste aparelho</p></div>{celular}</div>
 <h2 class="sec">Por que instalar</h2><ul class="benef">{lista_b}</ul>
 <h2 class="sec" id="passos">Como instalar</h2><div class="passos">{android}{ios}</div>
-<p class="nota-app">O Vale o Cupom é um site que você pode instalar como app (os técnicos chamam de PWA). Os links das ofertas levam para a loja oficial, como o Mercado Livre, e lá valem as regras de privacidade da própria loja</p>
+<p class="nota-app">O robô do Android é reproduzido a partir de trabalho criado e compartilhado pelo Google (licença CC BY 3.0). iPhone e Safari são marcas da Apple; o Vale o Cupom não tem ligação com Google ou Apple. O Vale o Cupom é um site que você pode instalar como app (os técnicos chamam de PWA). Os links das ofertas levam para a loja oficial, como o Mercado Livre, e lá valem as regras de privacidade da própria loja</p>
 </section></main>{js}"""
     return pagina(f"Instale o app | {NOME}", "Como instalar o Vale o Cupom no Android e no iPhone, em menos de um minuto.", "/app/", corpo, busca=False)
 
