@@ -72,6 +72,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-templ
 .off{color:var(--ac2);font-weight:500}
 .por{font:500 24px/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cupom{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ac2);margin-top:2px}
+.links{max-width:480px;margin:0 auto;padding:32px 16px 48px}.lk-topo{text-align:center;margin-bottom:24px}.lk-topo svg{width:44px;height:44px}.lk-topo h1{font-size:24px;font-weight:500;margin:8px 0 4px}.lk-topo p{color:var(--t2);margin:0}.links h2{font-size:15px;font-weight:500;color:var(--t2);margin:28px 0 10px}.lk-lista{display:flex;flex-direction:column;gap:8px}.lk{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--t1);text-decoration:none;transition:background-color .15s var(--ease)}.lk:hover{background:var(--raised)}.lk span{display:flex;flex-direction:column;gap:2px;min-width:0}.lk b{font-weight:500;font-size:15px}.lk small{color:var(--ac2);font-family:var(--mono);font-size:12px}.lk-lista:first-of-type .lk small{color:var(--t3);font-family:var(--sans)}.lk-nota{color:var(--t3);font-size:12px;line-height:18px;margin-top:24px;text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:500;font-size:14px;border-radius:8px;height:36px;padding:0 14px;transition:background-color .15s var(--ease),transform .12s var(--ease)}
 .btn:hover{background:var(--ac2)}.btn:active{transform:scale(.98)}
 .btn2{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px}
@@ -434,6 +435,20 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)docume
     return pagina(f"Instale o app | {NOME}", "Como instalar o Vale o Cupom no Android e no iPhone, em menos de um minuto.", "/app/", corpo, busca=False)
 
 
+def links_page():
+    _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
+    pct = lambda p: round(100 - p["preco"] / p["antigo"] * 100) if p.get("antigo") and p["antigo"] > p["preco"] else 0
+    top = sorted(produtos, key=lambda p: (not p.get("cupom"), -pct(p)))[:6]
+    bt = lambda href, txt, sub="", ext=False: f'<a class="lk" href="{e(href)}"' + (' target="_blank" rel="sponsored noopener"' if ext else '') + f'><span><b>{e(txt)}</b>' + (f'<small>{e(sub)}</small>' if sub else '') + f'</span>{I_ARROW}</a>'
+    principais = bt("/", "Todas as ofertas de hoje", f"{len(produtos)} ofertas conferidas") + "".join(bt(f"/{slug(n)}/", n, f"{sum(1 for p in produtos if p['nicho'] == n)} ofertas") for n in nichos_usados)
+    if cfg.get("tele"):
+        principais += bt(cfg["tele"], "Canal no Telegram", "Ofertas novas no celular, 4 vezes por dia", True)
+    principais += bt("/app/", "Instale o app", "Grátis, sem login, menos de 1 MB")
+    ofs = "".join(bt(p["link"], p["titulo"], f"{_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" · {pct(p)}% off" if pct(p) else ""), True) for p in top)
+    corpo = f"""<main class="links"><div class="lk-topo">{TICKET}<h1>Vale o Cupom</h1><p>Ofertas com cupom, conferidas todo dia</p></div>
+<nav class="lk-lista">{principais}</nav><h2>Em destaque agora</h2><nav class="lk-lista">{ofs}</nav></main>"""
+    return pagina(f"Links | {NOME}", "Ofertas com cupom de hoje, canal no Telegram e app do Vale o Cupom.", "/links/", corpo, busca=False)
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -453,6 +468,8 @@ def main():
     (OUT / "app").mkdir()
     (OUT / "app" / "index.html").write_text(app_page(), encoding="utf-8")
     urls.append("/app/")
+    (OUT / "links").mkdir()
+    (OUT / "links" / "index.html").write_text(links_page(), encoding="utf-8")
     (OUT / "privacidade").mkdir()
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
