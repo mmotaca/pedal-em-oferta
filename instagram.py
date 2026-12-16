@@ -19,7 +19,10 @@ from postar import brl, desconto, ordenar
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
 ESTADO = BASE / "estado.json"
-API = "https://graph.instagram.com"
+# Dois tipos de token: do login do Instagram (graph.instagram.com, renova a cada 60 dias)
+# ou do Facebook/usuário do sistema (graph.facebook.com, com IG_USER_ID; o de usuário do sistema não expira).
+FB = bool(os.environ.get("IG_USER_ID", "").strip())
+API = "https://graph.facebook.com/v21.0" if FB else "https://graph.instagram.com"
 REPO = os.environ.get("GITHUB_REPOSITORY", "mmotaca/pedal-em-oferta")
 TAGS = {
     "Esporte e ciclismo": "#ciclismo #bike #pedal #mtb #ofertas #cupomdedesconto #promoção",
@@ -55,6 +58,8 @@ def api(metodo, caminho, **params):
 
 
 def renovar_token():
+    if FB:
+        return
     """O token dura 60 dias; renovar com frequência mantém ele válido. Se vier um token novo, grava para o workflow salvar."""
     try:
         novo = api("GET", "refresh_access_token", grant_type="ig_refresh_token").get("access_token")
@@ -92,8 +97,12 @@ def publicar_arte(p):
 
 
 def postar(p):
-    uid = api("GET", "me", fields="user_id,username")
-    conta = uid.get("user_id") or uid.get("id")
+    if FB:
+        conta = os.environ["IG_USER_ID"].strip()
+        uid = api("GET", conta, fields="username")
+    else:
+        uid = api("GET", "me", fields="user_id,username")
+        conta = uid.get("user_id") or uid.get("id")
     print("Conta:", uid.get("username"))
     url = publicar_arte(p)
     print("Arte:", url)
