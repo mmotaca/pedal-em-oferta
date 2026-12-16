@@ -90,6 +90,9 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .review p{color:var(--t2);font-size:15px;line-height:24px}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
+.cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
+.cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(31,27,22,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
+@media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
 .review .nota{font:12px/18px var(--mono);color:var(--t3);margin-top:16px}
 .vazio{padding:48px 20px;text-align:center;color:var(--t2)}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:24px 16px 40px;gap:24px}aside{position:static}.top{padding:0 16px;gap:12px}.nichos{padding:0 16px 12px}
@@ -221,7 +224,7 @@ e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
-        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
+        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -233,7 +236,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/guia/">Guias de compra</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/sobre/">Como conferimos</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -289,7 +292,7 @@ def lateral():
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
     return f"""<aside><div class="box"><h3>Receba as ofertas</h3><p>As melhores saem também no nosso canal do Telegram, várias vezes por dia.</p>{s}</div>
-<div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja.</p></div></aside>"""
+<div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
 
 
 JS = """<script>
@@ -342,7 +345,8 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
                {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512.png", "sameAs": [x for x in [cfg.get("tele"), "https://www.instagram.com/valeocupom/"] if x]}]
     else:
         ld.append(migalhas([(titulo, url)]))
-    return pagina(f"{titulo} | {NOME}", descricao, url, corpo, nicho, extra_head=extra_head + jsonld(*ld))
+    tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho else titulo
+    return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, nicho, extra_head=extra_head + jsonld(*ld))
 
 
 def review(p):
@@ -541,10 +545,70 @@ def llms_txt(gs):
               "Os links de compra são links de afiliado. Preço, estoque e cupom podem mudar; o valor final é sempre o da loja.", "",
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
+    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Como conferimos]({SITE}/sobre/)"]
     linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
     linhas += ["", "## Outros", f"- [Instalar o app]({SITE}/app/)", f"- [Política de privacidade]({SITE}/privacidade/)"]
     return "\n".join(linhas) + "\n"
+
+
+
+def loja_page(loja, ps):
+    sl = slug(loja)
+    url = f"/cupom/{sl}/"
+    cup = [p for p in ps if p.get("cupom")]
+    outras = [p for p in ps if not p.get("cupom")]
+    maior = max((_pct(p) for p in ps), default=0)
+    Mes = MES[:1].upper() + MES[1:]
+    titulo_h1 = f"Cupons {loja} de {Mes}"
+    def item(p):
+        d = _pct(p)
+        selo = f'<span class="cp-val">{d}% OFF</span>' if d else '<span class="cp-val">Oferta</span>'
+        regra = ("Preço já com o cupom. Ative o cupom no anúncio antes de pagar." if "à parte" not in (p.get("contras") or "") else "Cupom à parte: ative no anúncio antes de pagar. Pode ter valor mínimo.") if p.get("cupom") else "Desconto direto, sem precisar de cupom."
+        de = f"<s>{_rs(p['antigo'])}</s> " if d else ""
+        return f"""<li class="cp"><div class="cp-esq">{selo}<span class="cp-tipo">{'CUPOM' if p.get('cupom') else 'DESCONTO'}</span></div>
+<div class="cp-meio"><h3><a href="/oferta/{e(p['slug'])}/">{e(p['titulo'])}</a></h3><p class="g-preco">{de}{_rs(p['preco'])} · {e(p['nicho'])} · conferido {e(dm(p.get('data')))}</p><p class="cp-regra">{e(regra)}</p></div>
+<a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">{'Pegar cupom' if p.get('cupom') else 'Ver oferta'}{I_ARROW}</a></li>"""
+    faq = [(f"Como usar cupom no {loja}?", f"Clique em Pegar cupom, entre na sua conta do {loja} e toque em ativar cupom na página do produto. O desconto aparece no resumo da compra, antes de pagar."),
+           (f"Por que o cupom do {loja} não funcionou?", "Os motivos mais comuns são: o cupom esgotou, a compra não atingiu o valor mínimo, o produto é de outro vendedor ou o cupom é só para a primeira compra. Confira as regras no anúncio."),
+           ("Posso usar mais de um cupom na mesma compra?", f"Em geral o {loja} aceita um cupom por compra. Escolha o que dá mais desconto no total."),
+           (f"Os cupons do {loja} são de verdade?", f"Sim. Todos os cupons desta página aparecem no próprio anúncio do {loja}. Conferimos cada oferta logados na loja todos os dias e tiramos do ar a que perdeu o cupom ou o desconto."),
+           ("Com que frequência a página é atualizada?", f"Todo dia. A última conferência foi em {atualizado}."),
+           ("Quanto custa usar os cupons?", f"Nada. Somos afiliados: quando você compra pelo link, o {loja} pode nos pagar uma comissão, sem custo extra para você.")]
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    passos = f"<ol class='passos'><li>Escolha a oferta e toque em <b>Pegar cupom</b></li><li>Entre na sua conta do {e(loja)}</li><li>Na página do produto, toque em <b>ativar cupom</b></li><li>Confira o desconto no resumo antes de pagar</li></ol>"
+    gs = montar_guias()
+    rel = "".join(f'<a href="/guia/{g["slug"]}/">Cupom de {e(lc(g["cat"]))}</a>' for g in gs) + "".join(f'<a href="/{slug(n)}/">Ofertas de {e(lc(n))}</a>' for n in nichos_usados)
+    corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">{e(loja)}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
+<h1>{e(titulo_h1)}</h1><p>{e(f"Ofertas do {loja} com cupom ou desconto, conferidas logados na loja em {atualizado}. O preço mostrado já considera o cupom quando ele vem aplicado.")}</p>
+<div class="cont"><div><b>{len(cup)}</b><span>com cupom</span></div><div><b>{len(ps)}</b><span>ofertas ativas</span></div><div><b>{maior}%</b><span>maior desconto</span></div><div><b>{e(dm(atualizado))}</b><span>última conferência</span></div></div>
+<h2 class="g-faq">Cupons ativos</h2><ul class="cps">{''.join(item(p) for p in cup)}</ul>
+{f'<h2 class="g-faq">Ofertas com desconto direto</h2><ul class="cps">{"".join(item(p) for p in outras)}</ul>' if outras else ''}
+<h2 class="g-faq">Como usar o cupom do {e(loja)}</h2>{passos}
+<h2 class="g-faq">Como conferimos</h2><p>Cada oferta é aberta todos os dias numa conta logada do {e(loja)}, porque o cupom só aparece para quem está logado. Se o cupom some, o preço sobe demais ou o anúncio sai do ar, a oferta é retirada do site. <a href="/sobre/">Saiba mais</a></p>
+<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
+<h2 class="g-faq">Veja também</h2><p class="rel">{rel}</p>
+<p class="nota">Preços e cupons vistos em {e(atualizado)}. Podem mudar ou esgotar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
+    ld = jsonld(itemlist(cup + outras), migalhas([("Cupons", "/cupom/"), (loja, url)]),
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    title = f"Cupom {loja} {Mes.replace(' de ', ' ')}: {len(cup)} ofertas com cupom e até {maior}% OFF"
+    desc = f"{len(cup)} ofertas do {loja} com cupom e até {maior}% de desconto, conferidas em {atualizado}. Veja como ativar o cupom e as regras."
+    return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "cupom", busca=False, extra_head=ld)
+
+
+def cupom_index(lojas):
+    itens = "".join(f'<li><h2><a href="/cupom/{slug(l)}/">Cupom {e(l)}</a></h2><p class="g-preco">{sum(1 for p in ps if p.get("cupom"))} com cupom · {len(ps)} ofertas</p></li>' for l, ps in lojas.items())
+    corpo = f'<main><article class="review guia"><h1>Cupons por loja</h1><p>Cupons e ofertas conferidos todos os dias, separados por loja.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>'
+    return pagina(f"Cupons por loja | {NOME}", f"Cupons de desconto por loja, conferidos em {atualizado}.", "/cupom/", corpo, "cupom", busca=False, extra_head=jsonld(migalhas([("Cupons", "/cupom/")])))
+
+
+SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
+<p>O Vale o Cupom reúne ofertas com cupom ou desconto de verdade. Não inventamos código e não publicamos oferta que não abrimos.</p>
+<h3>Antes de publicar</h3><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
+<h3>Todo dia</h3><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
+<h3>Prós e contras</h3><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
+<h3>Como ganhamos dinheiro</h3><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
+<h3>Onde nos seguir</h3><p>{redes}</p></article>{lat}</main>"""
 
 
 ROBOS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
@@ -555,11 +619,11 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     urls = ["/", "/privacidade/"]
-    (OUT / "index.html").write_text(lista(produtos, "Ofertas com cupom de hoje", SLOGAN + ". Preço conferido e review de cada oferta.", "/"), encoding="utf-8")
+    (OUT / "index.html").write_text(lista(produtos, "Ofertas com cupom de hoje", f"Cupons e ofertas conferidos hoje ({MES}): {sum(1 for p in produtos if p.get('cupom'))} com cupom, até {max(_pct(p) for p in produtos)}% OFF. Ciclismo, esporte, calçados e roupas.", "/"), encoding="utf-8")
     for n in nichos_usados:
         ps = [p for p in produtos if p["nicho"] == n]
         (OUT / slug(n)).mkdir()
-        (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupons e ofertas de {n} conferidos.", f"/{slug(n)}/", n), encoding="utf-8")
+        (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupom de desconto em {lc(n)}: {len(ps)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in ps)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
         urls.append(f"/{slug(n)}/")
     for p in produtos:
         d = OUT / "oferta" / p["slug"]
@@ -577,6 +641,20 @@ def main():
         (OUT / "guia" / g["slug"]).mkdir()
         (OUT / "guia" / g["slug"] / "index.html").write_text(guia_page(g), encoding="utf-8")
         urls.append(f"/guia/{g['slug']}/")
+    lojas = {}
+    for p in produtos:
+        lojas.setdefault(p["loja"], []).append(p)
+    (OUT / "cupom").mkdir()
+    (OUT / "cupom" / "index.html").write_text(cupom_index(lojas), encoding="utf-8")
+    urls.append("/cupom/")
+    for l, ps in lojas.items():
+        (OUT / "cupom" / slug(l)).mkdir()
+        (OUT / "cupom" / slug(l) / "index.html").write_text(loja_page(l, ps), encoding="utf-8")
+        urls.append(f"/cupom/{slug(l)}/")
+    redes = " · ".join(x for x in [f'<a href="{e(cfg["tele"])}">Telegram</a>' if cfg.get("tele") else "", '<a href="https://www.instagram.com/valeocupom/">Instagram @valeocupom</a>'] if x)
+    (OUT / "sobre").mkdir()
+    (OUT / "sobre" / "index.html").write_text(pagina(f"Como conferimos as ofertas | {NOME}", "Como o Vale o Cupom escolhe e confere cada oferta e cupom, todos os dias.", "/sobre/", SOBRE.format(redes=redes, lat=lateral()), busca=False), encoding="utf-8")
+    urls.append("/sobre/")
     (OUT / "llms.txt").write_text(llms_txt(gs), encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
