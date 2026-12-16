@@ -43,7 +43,7 @@ def legenda(p):
         linhas.append("🎟️ Tem cupom: ative no anúncio antes de comprar")
     if p.get("desc"):
         linhas += ["", p["desc"]]
-    linhas += ["", "👉 Link na bio: valeocupom.com.br/links", "",
+    linhas += ["", "👉 Link na bio: https://valeocupom.com.br", "",
                "Preço e cupom podem mudar a qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.",
                "", TAGS.get(p.get("nicho", ""), "#ofertas #cupomdedesconto #promoção")]
     return "\n".join(linhas)

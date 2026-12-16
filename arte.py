@@ -133,7 +133,7 @@ def gerar(p, foto=None):
     # rodapé
     d.rectangle([0, H - 110, W, H], fill=INK)
     d.text((56, H - 55), "Link na bio", font=fonte(600, 38), fill="#ffffff", anchor="lm")
-    d.text((W - 56, H - 55), "valeocupom.com.br/links", font=mono(32), fill="#e8a07c", anchor="rm")
+    d.text((W - 56, H - 55), "valeocupom.com.br", font=mono(32), fill="#e8a07c", anchor="rm")
     out = io.BytesIO()
     img.save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()
