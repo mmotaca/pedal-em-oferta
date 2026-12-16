@@ -18,6 +18,7 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
    - a mesma com `_Desde_49`, `_Desde_97`, `_Desde_145` no fim (páginas 2 a 4)
    - Calçados e roupas: https://lista.mercadolivre.com.br/calcados-roupas-bolsas/_Discount_25-100_NoIndex_True (+ `_Desde_49`, `_Desde_97`, `_Desde_145` antes de `_Discount`)
    - Beleza: https://lista.mercadolivre.com.br/beleza-cuidado-pessoal/_Discount_25-100_NoIndex_True (+ `_Desde_49`, `_Desde_97`, `_Desde_145` antes de `_Discount`)
+   - Prioridades: leia `PRIORIDADES.md` (feito pelo relatório de segunda) e busque primeiro esses termos.
    - Tendências: abra https://tendencias.mercadolivre.com.br/ (e a página da categoria de cada nicho lá) e anote os termos em alta que combinam com os nichos.
      Para cada termo que combinar, busque também https://lista.mercadolivre.com.br/<termo-com-hifens>_Discount_10-100_NoIndex_True.
      Só use tendência com ligação real ao nicho; ignore o resto.
