@@ -102,13 +102,13 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .canais{display:flex;gap:16px;align-items:center}.canais a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);text-decoration:none;transition:color .15s var(--ease)}.canais a:hover{color:var(--t1)}
 .redes{margin-top:48px;padding:32px;border-radius:20px;background:var(--ink);color:#efe9de;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:32px;align-items:center}
 .kicker{font:12px var(--mono);color:#e8a07c}.redes h2{font-size:28px;line-height:1.15;font-weight:500;margin:8px 0 12px;letter-spacing:-.01em}.redes-txt p{color:#aaa398;margin:0;font-size:15px;line-height:24px}
-.redes-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.redes-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.redes-cards .rc{display:flex;flex-direction:column}.redes-cards .ig-g{flex:1;min-height:0}.redes-cards .chat{flex:1}.redes-cards .ig-dest .ig-t{aspect-ratio:auto}.redes-cards .ig-dest .ig-t img{object-fit:contain}.redes-cards .ig-g{background:#ebe4d8;gap:6px;padding:6px}.redes-cards .ig-t{background:none}
 .rc{background:var(--card);color:var(--t1);border-radius:16px;padding:16px;border:1px solid var(--line)}
 .rc-head{display:flex;align-items:center;gap:12px}.av{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ac)}
 .rc-id{flex:1;min-width:0;display:flex;flex-direction:column}.rc-id b{font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-id span{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--t3)}.rc-id .ic{width:14px;height:14px}
 .rc-btn{height:32px;padding:0 14px;font-size:13px}.rc-bio{font-size:13px!important;line-height:20px!important;color:var(--t2);margin:12px 0!important}
 .ig-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:10px;overflow:hidden}.ig-t{display:block;aspect-ratio:4/5;background:var(--raised)}.ig-t img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .15s var(--ease)}.ig-t:hover img{opacity:.85}
-.rc-mini{margin-bottom:16px}.ig-dest{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.ig-dest .ig-t:first-child{grid-row:1/3}.ig-dest .ig-t:not(:first-child){aspect-ratio:auto}.rc-mini .ig-g{margin-top:12px}
+.rc-mini{margin-bottom:16px}.ig-dest{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.ig-dest .ig-t:first-child{grid-row:1/3}.ig-dest .ig-t:not(:first-child){aspect-ratio:auto}.rc-mini .ig-g{margin-top:12px}.redes-cards .ig-g{margin-top:12px}.redes-cards .rc-bio{margin-bottom:0!important}
 .chat{margin-top:12px;background:var(--raised);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .chat-dia{align-self:center;font:11px var(--mono);color:var(--t3);background:var(--card);border-radius:10px;padding:2px 10px}
 .bolha{background:var(--card);border-radius:12px 12px 12px 4px;padding:8px;max-width:92%;box-shadow:0 1px 1px rgba(31,27,22,.06);font-size:13px;line-height:19px}.bolha img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:8px;display:block;margin-bottom:6px}
@@ -337,7 +337,10 @@ def logo_tg(px=16):
 
 def feed_ig(n=6):
     """Últimas artes postadas no Instagram (mais recente primeiro), só as que têm miniatura."""
-    nomes = ESTADO.get("ig_feed") or [f"{i}.jpg" for i in ESTADO.get("ig_postados", [])]
+    pt = ESTADO.get("ig_postados", [])
+    nomes = [f"{i}.jpg" for i in pt] + [x for x in ESTADO.get("ig_feed", []) if x.startswith("top5")]
+    nomes += [x for x in ESTADO.get("ig_feed", []) if x not in nomes]
+    nomes = [x for x in nomes if x not in ESTADO.get("ig_feed", [])] + ESTADO.get("ig_feed", [])
     vistos, out = set(), []
     for nome in reversed(nomes):
         if nome not in vistos and (BASE / "ig" / "thumb" / nome).exists():
@@ -360,8 +363,8 @@ def card_ig(n=6, compacto=False):
     grade = "".join(f'<a href="{e(INSTA)}" target="_blank" rel="noopener" class="ig-t"><img src="/ig/{e(x)}" alt="Post do Instagram @valeocupom" loading="lazy" width="180" height="225"></a>' for x in fotos)
     return f"""<div class="rc rc-ig{' rc-mini' if compacto else ''}"><div class="rc-head"><span class="ring ring-ig">{AVATAR}</span><div class="rc-id"><b>valeocupom</b><span>{logo_ig(14)}Instagram</span></div>
 <a class="btn rc-btn btn-ig" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(16)}Seguir</a></div>
-{'' if compacto else '<p class="rc-bio">Ofertas com cupom, conferidas todo dia. Novas às 10h e 19h, Top 5 aos domingos</p>'}
-{f'<div class="ig-g{"" if compacto else " ig-dest"}">{grade}</div>' if len(fotos) >= 3 else ''}</div>"""
+{f'<div class="ig-g{"" if compacto else " ig-dest"}">{grade}</div>' if len(fotos) >= 3 else ''}
+{'' if compacto else '<p class="rc-bio">Duas ofertas por dia, às 10h e 19h, e o Top 5 da semana aos domingos</p>'}</div>"""
 
 
 def card_tele():
