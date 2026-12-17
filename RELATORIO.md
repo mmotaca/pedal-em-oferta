@@ -38,6 +38,6 @@ Escreva em português simples, frases curtas, sem jargão. Nunca invente número
    Resumo (3 linhas), Números da semana (tabela com semana atual e anterior quando houver),
    Concorrentes (o que fazem e nós não), Tendências, O que muda na próxima semana,
    Suas tarefas (só o que o Marcelo precisa fazer: 2 ofertas prontas para postar no Pelando com título e link meli.la,
-   1 texto curto para o canal de WhatsApp, e qualquer login que expirou).
+   e qualquer login que expirou. Canal de WhatsApp: fora do ar até o Marcelo ter um número novo).
 7. `git pull --rebase`, commit e push de `PRIORIDADES.md` com a mensagem "Prioridades da semana dd/mm".
 8. Responda com o resumo do relatório em até 10 linhas e o caminho do arquivo.
