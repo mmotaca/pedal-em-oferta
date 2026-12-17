@@ -37,6 +37,16 @@ I_ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h
 I_PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>'
 I_TRUCK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
 I_SEARCH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+# Travelpayouts Drive (afiliado de viagens do Marcelo, instalação manual pedida por ele em 17/12/2026)
+TRAVELPAYOUTS = '''<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://emrldtp.cc/NjE5Mjc3.js?t=619277';
+      document.head.appendChild(script);
+  })();
+</script>'''
 FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
 
 CSS = """
@@ -253,7 +263,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
         nav = nav[:i_] + f'<a href="/datas/{sl_}/" class="{"on" if nicho_on == "data-" + sl_ else ""}">{e(nome_)}</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return f"""<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}"><link rel="canonical" href="{SITE}{url}">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f1b16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
@@ -489,7 +499,7 @@ PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre) por links de afiliado. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
-<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no WhatsApp ou Telegram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
+<h3>Parceiro de viagens</h3><p>O site carrega um script do Travelpayouts, programa de afiliados de viagens. Ele pode transformar links de passagens, hotéis e passeios em links de afiliado e gravar cookies para registrar a origem da visita, conforme a política de privacidade dele. Ele não nos dá acesso a dados pessoais seus.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no WhatsApp ou Telegram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
 <p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
