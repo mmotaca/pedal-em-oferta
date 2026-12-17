@@ -35,14 +35,16 @@
   "ml32": "2026-12-17",
   "ml15": "2026-12-17",
   "ml33": "2026-12-17",
-  "ml0": "2026-12-17"
+  "ml0": "2026-12-17",
+  "ml34": "2026-12-17"
  },
- "ig_ultimo_nicho": "Esporte e ciclismo",
+ "ig_ultimo_nicho": "Calçados e roupas",
  "ig_ultimos_nichos": [
-  "Esporte e ciclismo",
-  "Calçados e roupas"
+  "Calçados e roupas",
+  "Esporte e ciclismo"
  ],
  "ig_feed": [
-  "ml0.jpg"
+  "ml0.jpg",
+  "ml34.jpg"
  ]
 }
