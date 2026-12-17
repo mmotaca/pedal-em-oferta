@@ -24,6 +24,12 @@ def brl(v):
     return "R$ " + s
 
 
+def na_loja(loja):
+    """'no Mercado Livre', 'na Shopee'."""
+    loja = loja or "Mercado Livre"
+    return ("na " if loja in ("Shopee", "Amazon", "Magalu") else "no ") + html.escape(loja)
+
+
 def desconto(p):
     try:
         a, n = float(p.get("antigo") or 0), float(p.get("preco") or 0)
@@ -41,7 +47,7 @@ def ordenar(produtos):
 
 def legenda(p):
     t = html.escape(p["titulo"])
-    emoji = {"Esporte e ciclismo": "🚴", "Calçados e roupas": "👟"}.get(p.get("nicho", "Esporte e ciclismo"), "🏷️")
+    emoji = {"Esporte e ciclismo": "🚴", "Calçados e roupas": "👟", "Beleza": "💄"}.get(p.get("nicho", "Esporte e ciclismo"), "🏷️")
     linhas = [f"{emoji} <b>{t}</b>", ""]
     d = desconto(p)
     if d:
@@ -56,7 +62,7 @@ def legenda(p):
             linhas.append(f"🎟️ Cupom: <code>{html.escape(c)}</code>")
     if p.get("desc"):
         linhas += ["", html.escape(p["desc"])]
-    linhas += ["", f"👉 <a href=\"{html.escape(p['link'], quote=True)}\">Ver oferta no {html.escape(p.get('loja') or 'Mercado Livre')}</a>"]
+    linhas += ["", f"👉 <a href=\"{html.escape(p['link'], quote=True)}\">Ver oferta {na_loja(p.get('loja'))}</a>"]
     linhas += ["", "<i>Preço e cupom podem mudar a qualquer momento. Link de afiliado: posso ganhar comissão, sem custo extra pra você.</i>"]
     return "\n".join(linhas)
 
@@ -125,7 +131,11 @@ def main():
 
     escolhido = None
     for p in pendentes[:6]:  # confere o preço na hora; se a oferta caiu, pula para a próxima
-        print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
+        if p.get("loja") == "Shopee":
+            from shopee import conferir
+            print("Conferindo:", p["titulo"], "->", conferir(p))
+        else:
+            print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
         if p.get("ativo", True):
             escolhido = p
             break

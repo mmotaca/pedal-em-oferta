@@ -10,3 +10,11 @@ Configuração no GitHub (Settings > Secrets and variables > Actions):
 - Secret `TELEGRAM_TOKEN`: token do robô (BotFather).
 - Variable `TELEGRAM_CANAL`: @usuario_do_canal.
 - Variable `SITE_URL`: endereço do site (opcional, cria o botão "Todas as ofertas").
+
+Shopee (comissão extra):
+- `shopee.py` + `.github/workflows/shopee.yml` (6h52 e 15h52 de Brasília): confere as ofertas da Shopee pela API oficial de afiliados
+  (sai se acabou o período da comissão extra, a comissão extra zerou, o preço subiu mais de 30% ou o desconto acabou)
+  e completa até `cfg.shopee.meta` (padrão 12) com itens novos de comissão extra, nota 4,6+, 15%+ de desconto e 100+ vendas.
+- Ajustes opcionais em `ofertas.json` > `cfg.shopee` (meta, novas_por_dia, nota_min, desconto_min, vendas_min, comissao_extra_min, termos por nicho).
+- Secrets `SHOPEE_APP_ID` e `SHOPEE_SECRET`: gerados em https://affiliate.shopee.com.br/open_api. Sem eles, o robô só avisa e não mexe em nada.
+- Teste rápido: `SHOPEE_APP_ID=... SHOPEE_SECRET=... python3 shopee.py --teste "tenis"`.

@@ -672,6 +672,37 @@ def llms_txt(gs):
 
 
 
+def loja_sem_cupom_page(loja, ps):
+    """Loja cujas ofertas são conferidas por API e não têm cupom (ex.: Shopee): página de ofertas, sem falar em cupom."""
+    sl = slug(loja)
+    url = f"/cupom/{sl}/"
+    maior = max((_pct(p) for p in ps), default=0)
+    Mes = MES[:1].upper() + MES[1:]
+    na = ("na " if loja in ("Shopee", "Amazon", "Magalu") else "no ") + loja
+    def item(p):
+        d = _pct(p)
+        selo = f'<span class="cp-val">{d}% OFF</span>' if d else '<span class="cp-val">Oferta</span>'
+        de = f"<s>{_rs(p['antigo'])}</s> " if d else ""
+        return f"""<li class="cp"><div class="cp-esq">{selo}<span class="cp-tipo">DESCONTO</span></div>
+<div class="cp-meio"><h3><a href="/oferta/{e(p['slug'])}/">{e(p['titulo'])}</a></h3><p class="g-preco">{de}{_rs(p['preco'])} · {e(p['nicho'])} · conferido {e(dm(p.get('data')))}</p><p class="cp-regra">Desconto direto no anúncio. O preço pode variar por cor ou tamanho.</p></div>
+<a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a></li>"""
+    faq = [(f"Como são escolhidas as ofertas {na}?", f"Só entram produtos com desconto, nota alta e muitas vendas {na}. Conferimos todos os dias pelo sistema oficial de afiliados da loja e tiramos do ar a oferta que encerrou, perdeu o desconto ou subiu de preço."),
+           ("Com que frequência a página é atualizada?", f"Todo dia. A última conferência foi em {atualizado}."),
+           ("Quanto custa comprar pelo link?", f"Nada. Somos afiliados: quando você compra pelo link, a loja pode nos pagar uma comissão, sem custo extra para você.")]
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">{e(loja)}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
+<h1>{e(f"Ofertas {na} de {Mes}")}</h1><p>{e(f"Ofertas com desconto {na}, conferidas todos os dias. O preço final é sempre o da loja.")}</p>
+<div class="cont"><div><b>{len(ps)}</b><span>ofertas ativas</span></div><div><b>{maior}%</b><span>maior desconto</span></div><div><b>{e(dm(atualizado))}</b><span>última conferência</span></div></div>
+<h2 class="g-faq">Ofertas com desconto</h2><ul class="cps">{''.join(item(p) for p in ps)}</ul>
+<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
+<p class="nota">Preços vistos em {e(atualizado)}. Podem mudar ou esgotar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
+    ld = jsonld(itemlist(ps), migalhas([("Cupons", "/cupom/"), (loja, url)]),
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    title = f"Ofertas {loja} {Mes.replace(' de ', ' ')}: {len(ps)} ofertas com até {maior}% OFF"
+    desc = f"{len(ps)} ofertas {na} com até {maior}% de desconto, conferidas em {atualizado}."
+    return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "cupom", busca=False, extra_head=ld)
+
+
 def loja_page(loja, ps):
     sl = slug(loja)
     url = f"/cupom/{sl}/"
@@ -679,6 +710,8 @@ def loja_page(loja, ps):
     outras = [p for p in ps if not p.get("cupom")]
     maior = max((_pct(p) for p in ps), default=0)
     Mes = MES[:1].upper() + MES[1:]
+    if not cup:
+        return loja_sem_cupom_page(loja, ps)
     titulo_h1 = f"Cupons {loja} de {Mes}"
     def item(p):
         d = _pct(p)
@@ -716,14 +749,14 @@ def loja_page(loja, ps):
 
 
 def cupom_index(lojas):
-    itens = "".join(f'<li><h2><a href="/cupom/{slug(l)}/">Cupom {e(l)}</a></h2><p class="g-preco">{sum(1 for p in ps if p.get("cupom"))} com cupom · {len(ps)} ofertas</p></li>' for l, ps in lojas.items())
+    itens = "".join(f'<li><h2><a href="/cupom/{slug(l)}/">{"Cupom" if any(p.get("cupom") for p in ps) else "Ofertas"} {e(l)}</a></h2><p class="g-preco">{sum(1 for p in ps if p.get("cupom"))} com cupom · {len(ps)} ofertas</p></li>' for l, ps in lojas.items())
     corpo = f'<main><article class="review guia"><h1>Cupons por loja</h1><p>Cupons e ofertas conferidos todos os dias, separados por loja.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>'
     return pagina(f"Cupons por loja | {NOME}", f"Cupons de desconto por loja, conferidos em {atualizado}.", "/cupom/", corpo, "cupom", busca=False, extra_head=jsonld(migalhas([("Cupons", "/cupom/")])))
 
 
 SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 <p>O Vale o Cupom reúne ofertas com cupom ou desconto de verdade. Não inventamos código e não publicamos oferta que não abrimos.</p>
-<h3>Antes de publicar</h3><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
+<h3>Antes de publicar</h3><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado. Na Shopee, conferimos preço, desconto e validade da oferta todos os dias pelo sistema oficial de afiliados da loja, e só entram produtos com nota alta e muitas vendas.</p>
 <h3>Todo dia</h3><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
 <h3>Prós e contras</h3><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
 <h3>Como ganhamos dinheiro</h3><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
