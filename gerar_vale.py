@@ -254,7 +254,7 @@ e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.
 """
 
 
-def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""):
+def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
@@ -264,7 +264,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}"><link rel="canonical" href="{SITE}{url}">
+<title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f1b16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
 <style>{CSS}</style></head><body>
@@ -916,7 +916,7 @@ def main():
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
     (OUT / "sw.js").write_text(SW, encoding="utf-8")
     (OUT / "robots.txt").write_text("".join(f"User-agent: {r}\nAllow: /\n\n" for r in ROBOS_IA) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    (OUT / "404.html").write_text(pagina(f"Página não encontrada | {NOME}", "", "/404", '<main><section class="vazio"><h1 style="font-weight:500">Essa oferta saiu do ar</h1><p><a class="btn" href="/">Ver ofertas de hoje</a></p></section></main>', busca=False), encoding="utf-8")
+    (OUT / "404.html").write_text(pagina(f"Página não encontrada | {NOME}", "", "/404", '<main><section class="vazio"><h1 style="font-weight:500">Essa oferta saiu do ar</h1><p><a class="btn" href="/">Ver ofertas de hoje</a></p></section></main>', busca=False, extra_head='<meta name="robots" content="noindex">', canonico=False), encoding="utf-8")
     print(f"vale/: {len(produtos)} ofertas, {len(urls)} páginas")
 
 
