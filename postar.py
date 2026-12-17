@@ -39,12 +39,22 @@ def ordenar(produtos):
     )
 
 
+def link(p):
+    """Amazon: garante a tag de afiliado no link (encurtador de terceiros é proibido pela Amazon)."""
+    u = p["link"]
+    if p.get("loja") == "Amazon" and "tag=" not in u:
+        u += ("&" if "?" in u else "?") + "tag=valeocupom-20"
+    return u
+
+
 def legenda(p):
     t = html.escape(p["titulo"])
     emoji = {"Esporte e ciclismo": "🚴", "Calçados e roupas": "👟"}.get(p.get("nicho", "Esporte e ciclismo"), "🏷️")
     linhas = [f"{emoji} <b>{t}</b>", ""]
     d = desconto(p)
-    if d:
+    if not p.get("preco"):  # Amazon sem API: a regra do Associados não deixa mostrar preço
+        linhas.append("💰 Veja o preço atualizado na página da loja")
+    elif d:
         linhas.append(f"<s>{brl(p['antigo'])}</s> ➜ <b>{brl(p['preco'])}</b> ({d}% OFF)")
     else:
         linhas.append(f"<b>{brl(p['preco'])}</b>")
@@ -56,13 +66,16 @@ def legenda(p):
             linhas.append(f"🎟️ Cupom: <code>{html.escape(c)}</code>")
     if p.get("desc"):
         linhas += ["", html.escape(p["desc"])]
-    linhas += ["", f"👉 <a href=\"{html.escape(p['link'], quote=True)}\">Ver oferta no {html.escape(p.get('loja') or 'Mercado Livre')}</a>"]
-    linhas += ["", "<i>Preço e cupom podem mudar a qualquer momento. Link de afiliado: posso ganhar comissão, sem custo extra pra você.</i>"]
+    linhas += ["", f"👉 <a href=\"{html.escape(link(p), quote=True)}\">Ver oferta {'na' if p.get('loja') == 'Amazon' else 'no'} {html.escape(p.get('loja') or 'Mercado Livre')}</a>"]
+    if p.get("loja") == "Amazon":
+        linhas += ["", "<i>Como associado da Amazon, ganho com compras qualificadas, sem custo extra pra você.</i>"]
+    else:
+        linhas += ["", "<i>Preço e cupom podem mudar a qualquer momento. Link de afiliado: posso ganhar comissão, sem custo extra pra você.</i>"]
     return "\n".join(linhas)
 
 
 def botoes(p):
-    linhas = [[{"text": "🛒 Ver oferta", "url": p["link"]}]]
+    linhas = [[{"text": "🛒 Ver oferta", "url": link(p)}]]
     site = os.environ.get("SITE_URL", "").strip()
     if site:
         linhas.append([{"text": "📋 Todas as ofertas", "url": site}])
@@ -91,6 +104,8 @@ def enviar(p):
     api = f"https://api.telegram.org/bot{token}"
     dados = {"chat_id": canal, "caption": legenda(p), "parse_mode": "HTML", "reply_markup": botoes(p)}
     try:
+        if not p.get("img"):
+            raise ValueError("oferta sem foto")
         foto = baixar_foto(p["img"])
         r = requests.post(f"{api}/sendPhoto", data=dados, files={"photo": ("oferta.jpg", foto, "image/jpeg")}, timeout=60)
     except Exception as e:  # foto falhou: manda só o texto
@@ -125,6 +140,9 @@ def main():
 
     escolhido = None
     for p in pendentes[:6]:  # confere o preço na hora; se a oferta caiu, pula para a próxima
+        if p.get("loja") == "Amazon":  # servidor não abre a Amazon; a revisão logada confere
+            escolhido = p
+            break
         print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
         if p.get("ativo", True):
             escolhido = p

@@ -23,11 +23,22 @@ encerrados = [p for p in db["produtos"] if p.get("link") and p.get("titulo") and
 for p in produtos + encerrados:
     p.setdefault("nicho", "Esporte e ciclismo")
     p.setdefault("loja", "Mercado Livre")
+# Amazon: a regra do Associados só deixa mostrar preço e foto vindos da API (Creators API, liberada com
+# 10 vendas em 30 dias). Até lá as ofertas da Amazon entram SEM preço e SEM foto (campo "preco" vazio).
+# Elas ficam fora de "produtos" para não entrar em contas de preço/desconto/guias.
+sem_preco = [p for p in produtos if not p.get("preco")]
+produtos = [p for p in produtos if p.get("preco")]
+encerrados = [p for p in encerrados if p.get("preco")]
+AMAZON_TAG = "valeocupom-20"
+AMAZON_VITRINES = [("Ofertas do Dia da Amazon", "Descontos relâmpago e ofertas do dia", "https://www.amazon.com.br/deals"),
+                   ("Mais vendidos em Esportes", "Ranking da Amazon, atualizado a cada hora", "https://www.amazon.com.br/gp/bestsellers/sports"),
+                   ("Mais vendidos em Beleza", "Ranking da Amazon, atualizado a cada hora", "https://www.amazon.com.br/gp/bestsellers/beauty"),
+                   ("Mais vendidos em Moda", "Tênis, roupas e acessórios", "https://www.amazon.com.br/gp/bestsellers/fashion")]
 e = lambda s: html.escape(str(s or ""), quote=True)
 hoje = date.today().isoformat()
 atualizado = max((p.get("data", "") for p in produtos), default="")
 INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
-nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos)]
+nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos + sem_preco)]
 
 TICKET = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path fill="#c4470f" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/><path stroke="#fdfbf7" stroke-width="2" stroke-dasharray="2 2" d="M21 8v16"/></svg>'
 # Ícones lucide (16px, traço 1.5)
@@ -82,6 +93,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-templ
 .canhoto:before{top:-9px}.canhoto:after{bottom:-9px}
 .de{font:13px var(--mono);color:var(--t3);display:flex;gap:8px;align-items:baseline}.de s{text-decoration-thickness:1px}
 .off{color:var(--ac2);font-weight:500}
+.sem-foto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:88px;color:var(--t3);text-align:center}.sem-foto small{font-size:11px;line-height:14px;text-decoration:none}.foto:has(.sem-foto){text-decoration:none}.sp-por{font:500 15px/1.3 var(--sans)!important;color:var(--t2)}
 .por{font:500 24px/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cupom{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ac2);margin-top:2px}
 .links{max-width:480px;margin:0 auto;padding:32px 16px 48px}.lk-topo{text-align:center;margin-bottom:24px}.lk-topo svg{width:44px;height:44px}.lk-topo h1{font-size:24px;font-weight:500;margin:8px 0 4px}.lk-topo p{color:var(--t2);margin:0}.links h2{font-size:15px;font-weight:500;color:var(--t2);margin:28px 0 10px}.lk-lista{display:flex;flex-direction:column;gap:8px}.lk{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--t1);text-decoration:none;transition:background-color .15s var(--ease)}.lk:hover{background:var(--raised)}.lk span{display:flex;flex-direction:column;gap:2px;min-width:0}.lk b{font-weight:500;font-size:15px}.lk small{color:var(--ac2);font-family:var(--mono);font-size:12px}.lk-lista:first-of-type .lk small{color:var(--t3);font-family:var(--sans)}.lk-nota{color:var(--t3);font-size:12px;line-height:18px;margin-top:24px;text-align:center}
@@ -272,7 +284,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -308,7 +320,31 @@ def faixa(preco):
     return next(k for k, _, lo, hi in FAIXAS if lo <= preco < hi)
 
 
+def amz_link(url):
+    """Link de afiliado Amazon: sempre amazon.com.br com a tag (encurtador de terceiros é proibido)."""
+    if "tag=" in url:
+        return url
+    return url + ("&" if "?" in url else "?") + "tag=" + AMAZON_TAG
+
+
+SEM_FOTO = '<span class="sem-foto">' + TICKET + '<small>Foto e preço na loja</small></span>'
+
+
+def card_sp(p):
+    busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"] + " " + p["loja"]).lower())
+    url = f"/oferta/{e(p['slug'])}/"
+    fre = f'<span class="frete">{I_TRUCK}Frete grátis com Prime</span>' if p.get("frete") else ""
+    return f"""<article class="oferta sp" data-b="{busca}" data-d="0" data-c="0" data-f="{1 if p.get('frete') else 0}" data-p="999999" data-x="" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{1 if p.get('dest') else 0}">
+<a class="foto" href="{url}">{SEM_FOTO}</a>
+<div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
+<h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
+<div class="canhoto"><div class="de"></div><div class="por sp-por">Ver preço na {e(p['loja'])}</div><div class="tags">{fre}</div>
+<a class="btn" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener">Ver na {e(p['loja'])}{I_ARROW}</a></div></article>"""
+
+
 def card(p):
+    if not p.get("preco"):
+        return card_sp(p)
     d = desconto(p)
     busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"]).lower())
     url = f"/oferta/{e(p['slug'])}/"
@@ -439,6 +475,7 @@ def migalhas(itens):
 
 
 def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
+    sps = [p for p in sem_preco if not nicho or p["nicho"] == nicho]
     ncup = sum(1 for p in ps if p.get("cupom"))
     sub = f"Conferidas em {e(atualizado)}, {ncup} com cupom. O preço final é sempre o da loja"
     cats = []
@@ -455,9 +492,9 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
     faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
-    corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps)}</div>
+    corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps + sps)}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}</section></main>{JS}"""
-    ld = [itemlist(ps)]
+    ld = [itemlist(ps + sps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
                {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
@@ -465,6 +502,31 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
         ld.append(migalhas([(titulo, url)]))
     tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho else titulo
     return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, nicho, extra_head=extra_head + jsonld(*ld))
+
+
+def review_sp(p):
+    li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
+    botao = f'<a class="btn" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener">Ver preço na {e(p["loja"])}{I_ARROW}</a>'
+    ld = jsonld(migalhas([(p["nicho"], f"/{slug(p['nicho'])}/"), (p["titulo"], f"/oferta/{p['slug']}/")]))
+    corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}escolhido {e(dm(p.get('data')))}</span></div>
+<h1>{e(p['titulo'])}: vale a pena?</h1>
+<div class="vitrine"><div class="img">{SEM_FOTO}</div><div class="canhoto"><div class="por sp-por">Preço, fotos e estoque na página da {e(p['loja'])}</div>{botao}</div></div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
+<p class="nota">Como associado da Amazon, ganho com compras qualificadas. O preço e o estoque são os da página da {e(p['loja'])} no momento da compra</p></article>{lateral()}</main>"""
+    return pagina(f"{p['titulo']}: vale a pena? | {NOME}", f"{p['titulo']}: por que escolhemos, pontos fortes e o que observar antes de comprar na {p['loja']}."[:160],
+                  f"/oferta/{p['slug']}/", corpo, p["nicho"], busca=False, extra_head=ld)
+
+
+def amazon_page():
+    vit = "".join(f'<li><h2><a href="{e(amz_link(u))}" target="_blank" rel="sponsored noopener">{e(t)}</a></h2><p class="g-preco">{e(s)}</p></li>' for t, s, u in AMAZON_VITRINES)
+    itens = "".join(f'<li><h2><a href="/oferta/{e(p["slug"])}/">{e(p["titulo"])}</a></h2><p class="g-preco">{e(p.get("cat") or p["nicho"])} · escolhido {e(dm(p.get("data")))}</p><p>{e(p.get("desc"))}</p></li>' for p in sem_preco if p["loja"] == "Amazon")
+    escolhas = f'<h2 class="g-faq">Escolhidos na Amazon</h2><ol class="g-lista">{itens}</ol>' if itens else ""
+    corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">Amazon</span></div>
+<h1>Ofertas Amazon de {MES}</h1><p>Atalhos para as vitrines de ofertas da Amazon e os produtos que escolhemos lá. O preço, o estoque e os cupons aparecem na própria página da Amazon.</p>
+<h2 class="g-faq">Vitrines de ofertas</h2><ol class="g-lista">{vit}</ol>{escolhas}
+<p class="nota">Como associado da Amazon, ganho com compras qualificadas. Você não paga nada a mais por isso</p></article>{lateral()}</main>"""
+    return pagina(f"Ofertas Amazon de {MES} | {NOME}", f"Ofertas do Dia, mais vendidos e produtos escolhidos na Amazon em {MES}.", "/cupom/amazon/", corpo, "cupom", busca=False,
+                  extra_head=jsonld(migalhas([("Cupons", "/cupom/"), ("Amazon", "/cupom/amazon/")])))
 
 
 def review(p):
@@ -497,7 +559,7 @@ def review(p):
 
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
-<h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre) por links de afiliado. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
+<h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre e a Amazon) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Parceiro de viagens</h3><p>O site carrega um script do Travelpayouts, programa de afiliados de viagens. Ele pode transformar links de passagens, hotéis e passeios em links de afiliado e gravar cookies para registrar a origem da visita, conforme a política de privacidade dele. Ele não nos dá acesso a dados pessoais seus.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram ou Instagram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
@@ -677,6 +739,9 @@ def llms_txt(gs):
     linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord()]
     linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
+    linhas += [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): preço na {p['loja']}, {p['nicho']}" for p in sem_preco]
+    if sem_preco or cfg.get("amazon"):
+        linhas += [f"- [Ofertas Amazon]({SITE}/cupom/amazon/): vitrines de ofertas e produtos escolhidos na Amazon"]
     linhas += ["", "## Outros", f"- [Instalar o app]({SITE}/app/)", f"- [Política de privacidade]({SITE}/privacidade/)"]
     return "\n".join(linhas) + "\n"
 
@@ -727,6 +792,8 @@ def loja_page(loja, ps):
 
 def cupom_index(lojas):
     itens = "".join(f'<li><h2><a href="/cupom/{slug(l)}/">Cupom {e(l)}</a></h2><p class="g-preco">{sum(1 for p in ps if p.get("cupom"))} com cupom · {len(ps)} ofertas</p></li>' for l, ps in lojas.items())
+    if sem_preco or cfg.get("amazon"):
+        itens += f'<li><h2><a href="/cupom/amazon/">Ofertas Amazon</a></h2><p class="g-preco">Ofertas do Dia, mais vendidos e {sum(1 for p in sem_preco if p["loja"] == "Amazon")} escolhidos</p></li>'
     corpo = f'<main><article class="review guia"><h1>Cupons por loja</h1><p>Cupons e ofertas conferidos todos os dias, separados por loja.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>'
     return pagina(f"Cupons por loja | {NOME}", f"Cupons de desconto por loja, conferidos em {atualizado}.", "/cupom/", corpo, "cupom", busca=False, extra_head=jsonld(migalhas([("Cupons", "/cupom/")])))
 
@@ -851,15 +918,21 @@ def main():
     (OUT / "index.html").write_text(lista(produtos, "Ofertas com cupom de hoje", f"Cupons e ofertas conferidos hoje ({MES}): {sum(1 for p in produtos if p.get('cupom'))} com cupom, até {max(_pct(p) for p in produtos)}% OFF. Ciclismo, esporte, calçados e roupas.", "/"), encoding="utf-8")
     for n in nichos_usados:
         ps = [p for p in produtos if p["nicho"] == n]
+        nsp = sum(1 for p in sem_preco if p["nicho"] == n)
         (OUT / slug(n)).mkdir()
-        (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupom de desconto em {lc(n)}: {len(ps)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in ps)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
+        (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupom de desconto em {lc(n)}: {len(ps) + nsp} ofertas conferidas em {atualizado}, até {max((_pct(p) for p in ps), default=0)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
         urls.append(f"/{slug(n)}/")
     for p in produtos:
         d = OUT / "oferta" / p["slug"]
         d.mkdir(parents=True)
         (d / "index.html").write_text(review(p), encoding="utf-8")
         urls.append(f"/oferta/{p['slug']}/")
-    ativos = {p["slug"] for p in produtos}
+    for p in sem_preco:
+        d = OUT / "oferta" / p["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(review_sp(p), encoding="utf-8")
+        urls.append(f"/oferta/{p['slug']}/")
+    ativos = {p["slug"] for p in produtos + sem_preco}
     for p in encerrados:
         if p["slug"] in ativos:
             continue
@@ -882,6 +955,10 @@ def main():
         lojas.setdefault(p["loja"], []).append(p)
     (OUT / "cupom").mkdir()
     (OUT / "cupom" / "index.html").write_text(cupom_index(lojas), encoding="utf-8")
+    if sem_preco or cfg.get("amazon"):
+        (OUT / "cupom" / "amazon").mkdir()
+        (OUT / "cupom" / "amazon" / "index.html").write_text(amazon_page(), encoding="utf-8")
+        urls.append("/cupom/amazon/")
     urls.append("/cupom/")
     for l, ps in lojas.items():
         (OUT / "cupom" / slug(l)).mkdir()
