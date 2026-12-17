@@ -46,3 +46,19 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
 8. `git pull --rebase` e depois commit + push em `main` com a mensagem "Ofertas novas dd/mm".
    Antes, acrescente em `cfg.cats` as categorias novas de Beleza se precisar (ex.: "Cabelo", "Pele", "Maquiagem", "Perfumes").
 9. Termine com um resumo curto: quantas entraram (título, preço e origem), as tendências usadas e quantas saíram.
+
+## Amazon (loja "Amazon", tag valeocupom-20)
+Faça junto com a busca do ML, pelo mesmo Chrome (a Amazon não abre pelo servidor nem pelo navegador do app). Não precisa estar logado.
+- Até 2 por dia (máximo 12 ativas da Amazon), nos nichos do site. Fontes, nesta ordem:
+  https://www.amazon.com.br/deals (Ofertas do Dia), https://www.amazon.com.br/gp/bestsellers/sports ,
+  https://www.amazon.com.br/gp/bestsellers/beauty e https://www.amazon.com.br/gp/bestsellers/fashion .
+- Critério: nota 4,3+ com 500+ avaliações, vendido ou entregue pela Amazon (ou Prime), sem "Patrocinado", sem produto de personagem.
+- REGRA DA AMAZON: sem API, o site não pode mostrar preço nem foto da Amazon. Então:
+  `preco` = null, `antigo` = null, `img` = "", `cupom` = "", e nada de preço ou % no `titulo`, `desc`, `pros` ou `contras`.
+- Campos: `id` (az + próximo número livre), `slug`, `titulo` (curto, em português), `link` = `https://www.amazon.com.br/dp/<ASIN>?tag=valeocupom-20`
+  (sempre esse formato; nunca amzn.to nem outro encurtador), `asin`, `cat` (uma de `cfg.cats`), `nicho`, `loja` "Amazon",
+  `desc` (1 frase, por que vale), `pros` (2-3 linhas: nota, nº de avaliações, "Mais vendido em X" se for), `contras`
+  ("Confira o preço e o vendedor na página da Amazon antes de comprar."), `frete` true se for Prime, `dest` false, `data`, `criado`, `ativo` true,
+  `origem` ("amazon: ofertas do dia" ou "amazon: mais vendidos <categoria>").
+- Quando `cfg.amazon_api` existir (API liberada com 10 vendas em 30 dias), esta seção muda: preço e foto passam a vir da API.
+
