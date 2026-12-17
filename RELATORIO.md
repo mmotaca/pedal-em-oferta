@@ -15,7 +15,7 @@ Escreva em português simples, frases curtas, sem jargão. Nunca invente número
 2. Números da semana (últimos 7 dias):
    - Site: Cloudflare > Web Analytics > valeocupom.com.br: visitas, páginas vistas, páginas mais vistas, de onde vieram (referências).
    - Google: Search Console (sc-domain:valeocupom.com.br) > Desempenho: cliques, impressões, posição média, 10 principais buscas e páginas. Em Páginas/Indexação: quantas indexadas e erros.
-   - Bing Webmaster (valeocupom.com.br): cliques e impressões.
+   - Bing Webmaster (valeocupom.com.br): cliques e impressões. Abra também o relatório "AI Performance" e anote quantas vezes o Copilot/Bing IA citou o site e em quais páginas (se ainda não houver dados, diga isso).
    - Mercado Livre Afiliados (https://www.mercadolivre.com.br/afiliados/hub e relatórios): cliques, vendas e comissão da semana.
    - Telegram: número de inscritos em https://t.me/s/valeocupom (WebFetch).
    - Instagram @valeocupom: seguidores (se o navegador do app estiver logado no Instagram).
