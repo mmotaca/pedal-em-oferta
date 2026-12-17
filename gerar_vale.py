@@ -459,10 +459,19 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
 
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
-    oferta = {"@type": "Offer", "price": round(p["preco"], 2), "priceCurrency": "BRL", "url": p["link"],
-              "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": p["loja"]}}
-    prod = {"@context": "https://schema.org", "@type": "Product", "name": p["titulo"], "image": p.get("img"),
-            "description": p.get("desc", ""), "category": p.get("cat") or p["nicho"], "offers": oferta}
+    # O site é afiliado (não vende) e não tem avaliações próprias: marcamos a página como análise editorial
+    # (Article) e não como Product/Offer, que o Google trata como loja e cobra devolução, frete, GTIN e notas.
+    try:
+        dd, mm, aa = (p.get("data") or "").split("/")
+        iso = f"{aa}-{mm}-{dd}"
+    except ValueError:
+        iso = hoje
+    prod = {"@context": "https://schema.org", "@type": "Article", "headline": f"{p['titulo']}: vale a pena?",
+            "description": p.get("desc", ""), "image": [p.get("img")] if p.get("img") else [], "inLanguage": "pt-BR",
+            "datePublished": iso, "dateModified": iso, "about": {"@type": "Thing", "name": p["titulo"]},
+            "author": {"@type": "Organization", "name": NOME, "url": SITE + "/"},
+            "publisher": {"@type": "Organization", "name": NOME, "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
+            "mainEntityOfPage": f"{SITE}/oferta/{p['slug']}/"}
     ld = jsonld(prod, migalhas([(p["nicho"], f"/{slug(p['nicho'])}/"), (p["titulo"], f"/oferta/{p['slug']}/")])) + f'<meta property="og:image" content="{e(p.get("img"))}">'
     botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ir para {e(p["loja"])}{I_ARROW}</a>'
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
