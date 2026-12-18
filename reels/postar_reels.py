@@ -1,6 +1,6 @@
-"""Posta no Instagram (Reels + feed) um vídeo já aprovado pelo Marcelo.
+"""Posta no Instagram (Reels + feed) o vídeo de reels/pedido.json (tema escolhido pelo Marcelo).
 
-Lê reels/postar.json: {"video": "reels/saida/....mp4", "ids": [...], "titulo": "..."}.
+Vídeo: reels/saida/<data>.mp4. Registro em reels/historico.json (categoria de cada dia, para alternar).
 Antes de postar, confere no Mercado Livre o preço de cada oferta do vídeo.
 Se algum preço mudou, o anúncio sumiu ou a página não carregou, NÃO posta.
 """
@@ -8,7 +8,6 @@ import json
 import os
 import sys
 import time
-from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -17,8 +16,8 @@ import instagram as ig  # noqa: E402
 import verificar  # noqa: E402
 from postar import brl, desconto  # noqa: E402
 
-PEDIDO = RAIZ / "reels" / "postar.json"
-FEITO = RAIZ / "reels" / "postado.json"
+PEDIDO = RAIZ / "reels" / "pedido.json"
+HIST = RAIZ / "reels" / "historico.json"
 
 
 def conferir(ps):
@@ -37,22 +36,27 @@ def conferir(ps):
     return problemas
 
 
-def legenda(titulo, ps):
+def legenda(titulo, ps, tags):
     linhas = [titulo, ""]
     for p in ps:
         d = desconto(p)
         linhas.append(f"• {p['titulo']}: {brl(p['preco'])}" + (f" ({d}% off)" if d else ""))
     linhas += ["", "👉 Link na bio: https://valeocupom.com.br", "",
                f"Preços conferidos em {verificar.hoje()}. Podem mudar a qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.",
-               "", "#suplementos #creatina #whey #academia #treino #ofertas #achadinhos #mercadolivre"]
+               "", tags]
     return "\n".join(linhas)
 
 
 def main():
     pedido = json.loads(PEDIDO.read_text(encoding="utf-8"))
-    if FEITO.exists() and json.loads(FEITO.read_text()).get("video") == pedido["video"]:
-        print("Esse vídeo já foi postado.")
+    hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []
+    if any(h["data"] == pedido["data"] for h in hist):
+        print("O vídeo deste dia já foi postado.")
         return
+    if not pedido.get("postar", True):
+        print("Pedido marcado para não postar.")
+        return
+    video = f"reels/saida/{pedido['data']}.mp4"
     db = {p["id"]: p for p in json.loads((RAIZ / "ofertas.json").read_text(encoding="utf-8"))["produtos"]}
     ps = [db[i] for i in pedido["ids"]]
     problemas = conferir(ps)
@@ -62,11 +66,16 @@ def main():
         sys.exit(1)
     ig.escolher_api()
     conta = ig.conta_ig()
-    sha = os.environ.get("GITHUB_SHA") or "HEAD"
-    url = f"https://raw.githubusercontent.com/{ig.REPO}/{sha}/{pedido['video']}"
+    sha = os.environ["VIDEO_SHA"]
+    url = f"https://raw.githubusercontent.com/{ig.REPO}/{sha}/{video}"
+    import requests
+    for _ in range(10):
+        if requests.head(url, timeout=20).status_code == 200:
+            break
+        time.sleep(6)
     print("Vídeo:", url)
     cont = ig.api("POST", f"{conta}/media", media_type="REELS", video_url=url,
-                  caption=legenda(pedido["titulo"], ps), share_to_feed="true")["id"]
+                  caption=legenda(pedido["legenda"], ps, pedido.get("tags", "#ofertas #achadinhos #mercadolivre")), share_to_feed="true")["id"]
     for _ in range(40):
         st = ig.api("GET", cont, fields="status_code,status").get("status_code")
         print("status:", st)
@@ -78,8 +87,8 @@ def main():
     pub = ig.api("POST", f"{conta}/media_publish", creation_id=cont)
     link = ig.api("GET", pub["id"], fields="permalink").get("permalink")
     print("Reels postado:", pub["id"], link)
-    FEITO.write_text(json.dumps({"video": pedido["video"], "media_id": pub["id"], "link": link,
-                                 "data": date.today().isoformat()}, indent=1), encoding="utf-8")
+    hist.append({"data": pedido["data"], "categoria": pedido["categoria"], "ids": pedido["ids"], "link": link})
+    HIST.write_text(json.dumps(hist, indent=1, ensure_ascii=False), encoding="utf-8")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(f"Reels postado: {link}", encoding="utf-8")
 

@@ -1,5 +1,5 @@
 """Monta o Reels 1080x1920 de ofertas: capa, uma cena por oferta, final.
-Uso: reels.py repo_dir audio_dir saida.mp4 id1 id2 ...
+Uso: reels.py repo_dir audio_dir saida.mp4 "linha 1 da capa" "linha 2 da capa" id1 id2 ...
 Narração: audio_dir/t0.wav (capa), t1..tN (ofertas), t{N+1} (final). Fotos baixadas do anúncio.
 """
 import json, subprocess, sys, wave
@@ -7,7 +7,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 REPO, AUD, OUT = map(Path, sys.argv[1:4])
-IDS = sys.argv[4:]
+CAPA1, CAPA2 = sys.argv[4:6]
+IDS = sys.argv[6:]
 W, H, FPS = 1080, 1920, 30
 BG, CARD, INK, T2, T3, AC, AC2, LINE = "#f7f4ee", "#fdfbf7", "#1f1b16", "#5e554a", "#7b7266", "#c4470f", "#a83c0c", "#e4ddd2"
 
@@ -89,8 +90,14 @@ def cena_capa(ps):
     ticket(d, 90, 250, 110)
     d.text((230, 284), "Vale o Cupom", font=fonte(500, 52), fill="#f7f4ee", anchor="lm")
     a = camada(); d = ImageDraw.Draw(a)
-    d.text((90, 560), f"{len(ps)} suplementos", font=fonte(600, 132), fill="#ffffff")
-    d.text((90, 730), "até " + brl(-(-int(max(float(p["preco"]) for p in ps)) // 10) * 10), font=fonte(600, 170), fill="#e8a07c")
+    f1 = fonte(600, 132)
+    while d.textlength(CAPA1, font=f1) > W - 180:
+        f1 = fonte(600, f1.size - 6)
+    d.text((90, 560), CAPA1, font=f1, fill="#ffffff")
+    f2 = fonte(600, 170)
+    while d.textlength(CAPA2, font=f2) > W - 180:
+        f2 = fonte(600, f2.size - 6)
+    d.text((90, 730), CAPA2, font=f2, fill="#e8a07c")
     b = camada(); d = ImageDraw.Draw(b)
     maxdc = max(desconto(p) for p in ps)
     txt = f"até {maxdc}% OFF"
