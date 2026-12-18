@@ -29,10 +29,11 @@
   "ml26",
   "ml37",
   "ml41",
-  "ml39"
+  "ml39",
+  "ml28"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Esporte e ciclismo",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -54,5 +55,6 @@
   "ml34.jpg",
   "ml37.jpg",
   "ml1.jpg"
- ]
+ ],
+ "ultima_cat": "Bicicletas"
 }
