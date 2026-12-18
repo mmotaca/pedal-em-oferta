@@ -2,6 +2,7 @@
 
 Roda no GitHub Actions nos horários do arquivo .github/workflows/postar.yml.
 Prioridade: ofertas com cupom primeiro, depois maior desconto, depois destaques.
+Variedade: não repete o nicho nem a categoria da oferta anterior quando há outra opção.
 Quando todas já foram postadas, começa um novo ciclo.
 
 Variáveis: TELEGRAM_TOKEN (segredo), TELEGRAM_CANAL (ex.: @valeocupom), SITE_URL (opcional).
@@ -130,9 +131,15 @@ def main():
     if not pendentes:
         estado.update({"postados": [], "ciclo": estado.get("ciclo", 1) + 1})
         pendentes = produtos
-    # alterna os nichos: primeiro as ofertas de um nicho diferente do último postado
+    # variedade: primeiro outro nicho; dentro do mesmo nicho, outra categoria (nunca 2 iguais seguidas se houver opção)
     ult = estado.get("ultimo_nicho", "")
-    pendentes = sorted(pendentes, key=lambda p: 1 if p.get("nicho", "Esporte e ciclismo") == ult else 0)
+    ult_cat = estado.get("ultima_cat")
+    if ult_cat is None and estado["postados"]:  # estado antigo: descobre a categoria da última postada
+        ult_cat = next((p.get("cat", "") for p in db["produtos"] if p["id"] == estado["postados"][-1]), "")
+    pendentes = sorted(
+        pendentes,
+        key=lambda p: (1 if p.get("nicho", "Esporte e ciclismo") == ult else 0, 1 if p.get("cat", "") == ult_cat else 0),
+    )
     if not os.environ.get("TELEGRAM_TOKEN", "").strip() or not os.environ.get("TELEGRAM_CANAL", "").strip():
         print("TELEGRAM_TOKEN ou TELEGRAM_CANAL ainda não configurados: nada postado.")
         return
@@ -153,6 +160,7 @@ def main():
         enviar(escolhido)
         estado["postados"].append(escolhido["id"])
         estado["ultimo_nicho"] = escolhido.get("nicho", "Esporte e ciclismo")
+        estado["ultima_cat"] = escolhido.get("cat", "")
     else:
         print("Nenhuma oferta válida para postar agora.")
     ESTADO.write_text(json.dumps(estado, indent=1, ensure_ascii=False), encoding="utf-8")
