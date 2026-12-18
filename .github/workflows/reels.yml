@@ -1,0 +1,23 @@
+name: Reels (teste)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-sz227u]
+    paths: ["reels/**", ".github/workflows/reels.yml"]
+permissions:
+  contents: write
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install pillow numpy requests
+      - run: bash reels/montar.sh
+      - name: Salva o vídeo no branch (não posta nada)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add reels/saida/reels-suplementos.mp4
+          git commit -m "Reels de teste gerado [skip ci]" || exit 0
+          git push
