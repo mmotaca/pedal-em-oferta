@@ -1000,7 +1000,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "17/12/2026",
+   "data": "18/12/2026",
    "criado": 1797536499976,
    "ativo": true,
    "preco_ref": 399.0,
@@ -1008,7 +1008,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4992873530-bicicleta-infantil-masculina-aro-16-menino-com-rodinha-husky-_JM",
-   "origem": "busca: presente de Natal (prioridade da semana)"
+   "origem": "busca: presente de Natal (prioridade da semana)",
+   "preco_sem_cupom": 419.0
   },
   {
    "id": "ml42",
