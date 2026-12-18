@@ -29,6 +29,36 @@ for p in produtos + encerrados:
 sem_preco = [p for p in produtos if not p.get("preco")]
 produtos = [p for p in produtos if p.get("preco")]
 encerrados = [p for p in encerrados if p.get("preco")]
+
+# Vitrine (pedido do Marcelo em 18/12): abrir o site com itens baratos (até R$ 400), de marca famosa
+# ou com "ganhos extras" (suplementos, beleza...), sem várias ofertas da mesma categoria em sequência.
+MARCAS = ("nike", "adidas", "puma", "olympikus", "mizuno", "asics", "lego", "mattel", "hasbro", "hot wheels", "principia",
+          "kérastase", "kerastase", "armani", "ralph lauren", "boticário", "natura", "epidrat", "la roche", "cerave", "loreal",
+          "l'oréal", "wella", "soldiers", "black skull", "growth", "max titanium", "integralmedica", "ftw", "bodybuilders",
+          "arno", "mondial", "britânia", "philco", "electrolux", "brastemp", "consul", "samsung", "lg", "bestway", "intex",
+          "shimano", "caloi", "oggi", "specialized", "garmin", "xiaomi", "jbl", "stanley")
+
+
+def _vitrine_chave(p):
+    t = p["titulo"].lower()
+    forte = (p.get("origem") or "").startswith(("ganhos extras", "marca")) or any(m in t for m in MARCAS)
+    preco = p.get("preco") or 0
+    faixa_ = 0 if preco <= 150 else 1 if preco <= 400 else 2 if preco <= 1000 else 3
+    return (faixa_ >= 2, 0 if forte else 1 if p.get("cupom") else 2, faixa_, -desconto(p))
+
+
+def vitrine(ps):
+    fila, out = sorted(ps, key=_vitrine_chave), []
+    while fila:
+        ult = [q.get("cat") or q["nicho"] for q in out[-3:]]
+        i = next((k for k, q in enumerate(fila[:8]) if (q.get("cat") or q["nicho"]) not in ult), 0)
+        out.append(fila.pop(i))
+    for n, q in enumerate(out):
+        q["_ordem"] = len(out) - n
+    return out
+
+
+produtos = vitrine(produtos)
 AMAZON_TAG = "valeocupom-20"
 AMAZON_VITRINES = [("Ofertas do Dia da Amazon", "Descontos relâmpago e ofertas do dia", "https://www.amazon.com.br/deals"),
                    ("Mais vendidos em Esportes", "Ranking da Amazon, atualizado a cada hora", "https://www.amazon.com.br/gp/bestsellers/sports"),
@@ -334,7 +364,7 @@ def card_sp(p):
     busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"] + " " + p["loja"]).lower())
     url = f"/oferta/{e(p['slug'])}/"
     fre = f'<span class="frete">{I_TRUCK}Frete grátis com Prime</span>' if p.get("frete") else ""
-    return f"""<article class="oferta sp" data-b="{busca}" data-d="0" data-c="0" data-f="{1 if p.get('frete') else 0}" data-p="999999" data-x="" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{1 if p.get('dest') else 0}">
+    return f"""<article class="oferta sp" data-b="{busca}" data-d="0" data-c="0" data-f="{1 if p.get('frete') else 0}" data-p="999999" data-x="" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
 <a class="foto" href="{url}">{SEM_FOTO}</a>
 <div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
 <h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
@@ -351,7 +381,7 @@ def card(p):
     de = f'<div class="de"><s>{brl(p["antigo"])}</s><span class="off">−{d}%</span></div>' if d else '<div class="de"></div>'
     cup = f'<span class="cupom">{I_TICKET}{e(cupom_txt(p))}</span>' if p.get("cupom") else ""
     fre = f'<span class="frete">{I_TRUCK}Frete grátis</span>' if p.get("frete") else ""
-    return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{1 if p.get('dest') else 0}">
+    return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
 <a class="foto" href="{url}"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" loading="lazy" width="200" height="200"></a>
 <div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
 <h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
