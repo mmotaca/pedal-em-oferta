@@ -911,7 +911,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/perfume-natura-aura-alba-eau-de-parfum-feminino-75ml/p/MLB47213156",
-   "origem": "busca: perfume (prioridade da semana, Natal)"
+   "origem": "busca: perfume (prioridade da semana, Natal)",
+   "preco_sem_cupom": 225.99
   },
   {
    "id": "ml38",
