@@ -18,6 +18,14 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
    - a mesma com `_Desde_49`, `_Desde_97`, `_Desde_145` no fim (páginas 2 a 4)
    - Calçados e roupas: https://lista.mercadolivre.com.br/calcados-roupas-bolsas/_Discount_25-100_NoIndex_True (+ `_Desde_49`, `_Desde_97`, `_Desde_145` antes de `_Discount`)
    - Beleza: https://lista.mercadolivre.com.br/beleza-cuidado-pessoal/_Discount_25-100_NoIndex_True (+ `_Desde_49`, `_Desde_97`, `_Desde_145` antes de `_Discount`)
+   - GANHOS EXTRAS PRIMEIRO (pedido do Marcelo em 18/12: "tudo que tiver a tag de ganhos extras"): abra https://www.mercadolivre.com.br/afiliados/hub ,
+     clique no filtro "Ganhos extras" (botão fica aria-pressed=true) e use a caixa "Busque produtos" (digite e Enter) com termos dos nichos:
+     creatina, whey, pré-treino (cat "Hidratação e suplementos"); perfume, kerastase, skincare, protetor solar (Beleza); tênis, nike (Calçados e roupas);
+     bicicleta, ciclismo; geladeira, fogão, air fryer, lava e seca, ventilador (nicho "Casa", cat "Eletrodomésticos");
+     e no verão (dez a mar) piscina, cadeira de praia, cooler, guarda-sol (nicho "Casa", cat "Verão e piscina").
+     O card mostra "GANHOS EXTRAS NN%" (comissão total; viu 9% a 37%). Mesmas regras de nota/vendidos; prefira marca conhecida.
+     Metade ou mais das novas do dia deve vir daqui. `origem` = "ganhos extras" (ou "ganhos extras: verão").
+     Eletrodoméstico grande (geladeira, fogão, lava e seca) vale mesmo sem ganhos extras quando for marca forte (Consul, Brastemp, Electrolux, Samsung, LG) com desconto real.
    - Marcas conhecidas com grande desconto (pedido do Marcelo em 18/12): busque só em lojas oficiais (`_Loja_all`), que evita réplica e "preço de" inflado:
      - Nike: https://lista.mercadolivre.com.br/nike_Loja_all_Discount_50-100_NoIndex_True (nicho "Calçados e roupas"; bola e acessório de esporte vão em "Esporte e ciclismo")
      - Principia: https://lista.mercadolivre.com.br/principia_Discount_25-100_NoIndex_True (nicho "Beleza"; só vendedor PRINCIPIA ou "PRINCIPIA por ...")
@@ -46,8 +54,8 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
    `img` (URL da foto do card, mlstatic), `desc` (1 frase), `pros` (2-3 linhas separadas por \n),
    `contras` ("Preço com cupom: ative o cupom na página do anúncio antes de comprar." se tiver cupom, senão ""),
    `cupom` ("ative no anúncio" se tiver cupom, senão ""), `dest` false, `data` (dd/mm/aaaa de hoje),
-   `criado` (timestamp ms), `ativo` true, `nicho` ("Esporte e ciclismo", "Calçados e roupas", "Beleza" ou "Bebês e brinquedos"), `loja` "Mercado Livre",
-   `frete` true se o card diz frete grátis, `url_ml` (URL do anúncio), `origem` ("tendência: <termo>", "concorrente: <site>", "marca: <Marca>" ou "busca").
+   `criado` (timestamp ms), `ativo` true, `nicho` ("Esporte e ciclismo", "Calçados e roupas", "Beleza", "Casa" ou "Bebês e brinquedos"), `loja` "Mercado Livre",
+   `frete` true se o card diz frete grátis, `url_ml` (URL do anúncio), `origem` ("tendência: <termo>", "concorrente: <site>", "marca: <Marca>", "ganhos extras" ou "busca").
    Se o cupom é "R$ X OFF" à parte, `contras` = "Cupom de desconto à parte: ative no anúncio antes de comprar (pode ter valor mínimo)."
 6. Apague de `produtos` os que estão com `"ativo": false` há mais de 60 dias (campo `data`). Até lá a página da oferta fica no ar como "Oferta encerrada" (bom para o Google).
 7. Rode `python3 gerar_vale.py` e `python3 gerar_site.py` para conferir que não quebrou (não commite `vale/` nem `site/`).

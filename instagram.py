@@ -30,6 +30,7 @@ TAGS = {
     "Esporte e ciclismo": "#ciclismo #bike #pedal #mtb #ofertas #cupomdedesconto #promoção",
     "Calçados e roupas": "#tenis #moda #lookdodia #ofertas #cupomdedesconto #promoção #achadinhos",
     "Beleza": "#beleza #skincare #maquiagem #cabelo #ofertas #cupomdedesconto #achadinhos",
+    "Casa": "#casa #eletrodomesticos #verao #ofertas #cupomdedesconto #achadinhos",
     "Bebês e brinquedos": "#brinquedos #lego #presente #natal #ofertas #cupomdedesconto #achadinhos",
 }
 REPETIR_DIAS = 15  # oferta já postada volta à fila depois disso, se ainda tiver cupom

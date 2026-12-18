@@ -50,7 +50,7 @@ def link(p):
 
 def legenda(p):
     t = html.escape(p["titulo"])
-    emoji = {"Esporte e ciclismo": "🚴", "Calçados e roupas": "👟", "Beleza": "💄", "Bebês e brinquedos": "🧸"}.get(p.get("nicho", "Esporte e ciclismo"), "🏷️")
+    emoji = {"Esporte e ciclismo": "🚴", "Calçados e roupas": "👟", "Beleza": "💄", "Bebês e brinquedos": "🧸", "Casa": "🏠"}.get(p.get("nicho", "Esporte e ciclismo"), "🏷️")
     linhas = [f"{emoji} <b>{t}</b>", ""]
     d = desconto(p)
     if not p.get("preco"):  # Amazon sem API: a regra do Associados não deixa mostrar preço
