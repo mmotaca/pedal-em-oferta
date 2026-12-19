@@ -1606,7 +1606,8 @@
    "loja": "Mercado Livre",
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/tenis-olympikus-corre-max-corrida-esportivo-amortecedor/up/MLBU3832796680",
-   "origem": "ganhos extras"
+   "origem": "ganhos extras",
+   "preco_sem_cupom": 407.33
   },
   {
    "id": "ml66",
