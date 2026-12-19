@@ -1719,7 +1719,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "18/12/2026",
+   "data": "19/12/2026",
    "criado": 1797635667497,
    "ativo": true,
    "preco_ref": 199,
@@ -1727,7 +1727,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/patins-infantil-quad-ajustavel-4-rodas-com-kit-protecao-e-capacete-preto-e-amarelo/p/MLB57001621",
-   "origem": "tendência: patins infantil"
+   "origem": "tendência: patins infantil",
+   "preco_sem_cupom": 216.3
   }
  ]
 }
