@@ -3,6 +3,7 @@ O Cloudflare Pages roda: python3 gerar_vale.py  (pasta de saída: vale)
 Cada oferta pode ter "nicho" e "loja"; sem isso, entra em "Esporte e ciclismo" / "Mercado Livre"."""
 import html
 import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -88,10 +89,18 @@ TRAVELPAYOUTS = '''<script nowprocket data-noptimize="1" data-cfasync="false" da
       document.head.appendChild(script);
   })();
 </script>'''
-FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
+# Fontes servidas pelo próprio site (arquivos em vale_static/, subconjunto latin do Google Fonts): o CSS do Google
+# bloqueava a renderização (~0,7 s no PageSpeed). Se trocar um arquivo de fonte, mude o nome (o cache é de 1 ano).
+# preconnect ao http2.mlstatic.com: as fotos das ofertas vêm de lá.
+FONTES = ('<link rel="preload" href="/font-sans.woff2" as="font" type="font/woff2" crossorigin>'
+          '<link rel="preconnect" href="https://http2.mlstatic.com">')
+_LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+FONT_FACE = (f"@font-face{{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/font-sans.woff2) format('woff2');unicode-range:{_LATIN}}}"
+             f"@font-face{{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/font-mono-400.woff2) format('woff2');unicode-range:{_LATIN}}}"
+             f"@font-face{{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/font-mono-500.woff2) format('woff2');unicode-range:{_LATIN}}}")
 
 CSS = """
-:root{--bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;--line:rgba(31,27,22,.09);--t1:#1f1b16;--t2:#5e554a;--t3:#7b7266;
+:root{--bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;--line:rgba(31,27,22,.09);--t1:#1f1b16;--t2:#5e554a;--t3:#6b6256;
 --ac:#c4470f;--ac2:#a83c0c;--ink:#1f1b16;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}body{margin:0;font:15px/22px var(--sans);background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
 a{color:inherit}.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -132,7 +141,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-templ
 .btn2{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px}
 aside{position:sticky;top:120px;display:flex;flex-direction:column;gap:12px}
 aside .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:14px;color:var(--t2)}
-.appbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:24px}.appbar[hidden]{display:none}.appbar img{border-radius:10px;flex:none}.appbar p{margin:0;flex:1;font-size:13px;line-height:18px;color:var(--t2)}.appbar b{font-weight:500;color:var(--t1)}.appbar .btn{margin:0}.appbar .x{border:0;background:none;color:var(--t3);font-size:20px;width:32px;height:32px;border-radius:8px;cursor:pointer}.appbar .x:hover{background:var(--raised)}button.btn{border:0;cursor:pointer;font-family:var(--sans)}aside h3{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--t1)}aside p{margin:0 0 12px}aside .box p:last-child{margin:0}
+.appbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:24px}.appbar[hidden]{display:none}.appbar img{border-radius:10px;flex:none}.appbar p{margin:0;flex:1;font-size:13px;line-height:18px;color:var(--t2)}.appbar b{font-weight:500;color:var(--t1)}.appbar .btn{margin:0}.appbar .x{border:0;background:none;color:var(--t3);font-size:20px;width:32px;height:32px;border-radius:8px;cursor:pointer}.appbar .x:hover{background:var(--raised)}button.btn{border:0;cursor:pointer;font-family:var(--sans)}aside h3,aside .box-t{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--t1)}aside p{margin:0 0 12px}aside .box p:last-child{margin:0}
 .social{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;margin-top:8px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--t1);font-weight:500;transition:background-color .15s var(--ease)}
 .social:hover{background:var(--raised)}.social .dot{width:8px;height:8px;border-radius:50%;margin-right:10px}.social span{display:flex;align-items:center}
 footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;padding:24px;font-size:13px;color:var(--t3)}footer p{margin:0 0 8px}
@@ -142,15 +151,15 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .vitrine .img{background:#fff;padding:24px;display:flex;align-items:center;justify-content:center}.vitrine img{max-width:100%;height:260px;object-fit:contain}
 .vitrine .canhoto{border-left:1.5px dashed rgba(31,27,22,.18)}
 .review p{color:var(--t2);font-size:15px;line-height:24px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}h2.h3{font-size:1.17em;margin:1em 0}.pc h3,.pc h2{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(31,27,22,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
 .ring{border-radius:50%;padding:2.5px;flex:none;display:grid}.ring .av{box-shadow:0 0 0 2px var(--card)}.ring-ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 58%,#962FBF 80%,#4F5BD5)}.ring-tg{background:#26A5E4}
-.btn-ig,.btn-tg{gap:6px;color:#fff;transition:filter .15s var(--ease)}.btn-ig{background:#0095F6}.btn-tg{background:#2AABEE}.btn-ig:hover{background:#0080d6}.btn-tg:hover{background:#1f96d4}.rc-btn{margin-top:0}.btn-ig .lg{border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}.btn-tg .lg circle{fill:#fff}.btn-tg .lg path{fill:#2AABEE}
+.btn-ig,.btn-tg{gap:6px;color:#fff;transition:filter .15s var(--ease)}.btn-ig{background:#0074cc}.btn-tg{background:#1d75b0}.btn-ig:hover{background:#0062ad}.btn-tg:hover{background:#17679c}.rc-btn{margin-top:0}.btn-ig .lg{border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}.btn-tg .lg circle{fill:#fff}.btn-tg .lg path{fill:#1d75b0}
 .lg{flex:none;display:block}.kicker{display:flex;align-items:center;gap:10px}.kl{display:inline-flex;gap:6px}.kl .lg{width:24px;height:24px}
-.bolha-btn{color:#2AABEE!important}.rc-tg .chat{background:#dfe9d3}.rc-tg .chat-dia{background:rgba(255,255,255,.7)}
+.bolha-btn{color:#1d75b0!important}.rc-tg .chat{background:#dfe9d3}.rc-tg .chat-dia{background:rgba(255,255,255,.7)}
 .canais{display:flex;gap:16px;align-items:center}.canais a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);text-decoration:none;transition:color .15s var(--ease)}.canais a:hover{color:var(--t1)}
 .redes{margin-top:48px;padding:32px;border-radius:20px;background:var(--ink);color:#efe9de;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:32px;align-items:center}
 .kicker{font:12px var(--mono);color:#e8a07c}.redes h2{font-size:28px;line-height:1.15;font-weight:500;margin:8px 0 12px;letter-spacing:-.01em}.redes-txt p{color:#aaa398;margin:0;font-size:15px;line-height:24px}
@@ -260,14 +269,14 @@ main.cheia{grid-template-columns:minmax(0,1fr)}
 .home .meu{display:flex;flex-direction:column;align-items:center;gap:3px;justify-self:center;border-radius:10px;padding:3px;box-shadow:0 0 0 2px var(--ac);background:rgba(255,255,255,.4)}.home .meu img{border-radius:8px}.home small{font-size:6.5px;line-height:1.1;text-align:center}.home .meu{padding:2px;min-width:0;max-width:100%}.home .meu img{width:100%;max-width:28px;height:auto}
 .sf-bar{position:absolute;left:0;right:0;bottom:30px;padding:6px 8px;background:rgba(248,248,248,.96);border-top:1px solid rgba(0,0,0,.08)}.sf-url{display:flex;align-items:center;justify-content:center;gap:4px;background:#e9e9eb;border-radius:9px;padding:5px;font-size:9px}
 .sf-url .ic{width:8px;height:8px}
-.sf-tool{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(248,248,248,.96);display:flex;justify-content:space-around;align-items:center;color:#0a7aff;font-size:14px}
+.sf-tool{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(248,248,248,.96);display:flex;justify-content:space-around;align-items:center;color:#0062cc;font-size:14px}
 .sf-tool .alvo-c{color:var(--ac2)}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:12px 12px 0 0;padding:8px 8px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
 .sheet>span{background:#fff;border-radius:7px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center}
-.sh-h{display:flex;gap:6px;align-items:center;padding:4px 2px 6px}.sh-h img{border-radius:5px}.sh-h small{color:#8a847a;font-size:7.5px}
-.add{background:#f2f2f7;height:100%}.add-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 6px;color:#0a7aff;font-size:8px}.add-h b{color:#1f1b16;font-size:9px;white-space:nowrap}
+.sh-h{display:flex;gap:6px;align-items:center;padding:4px 2px 6px}.sh-h img{border-radius:5px}.sh-h small{color:#6b6256;font-size:7.5px}
+.add{background:#f2f2f7;height:100%}.add-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 6px;color:#0062cc;font-size:8px}.add-h b{color:#1f1b16;font-size:9px;white-space:nowrap}
 .hl-t{color:var(--ac2);font-weight:600;padding:2px 5px;border-radius:5px;box-shadow:0 0 0 1.5px var(--ac);background:#fbeee6}
-.add-c{display:flex;gap:8px;align-items:center;background:#fff;border-radius:9px;margin:6px 8px;padding:8px}.add-c img{border-radius:9px}.add-c span{display:flex;flex-direction:column;gap:2px}.add-c small{color:#8a847a}
+.add-c{display:flex;gap:8px;align-items:center;background:#fff;border-radius:9px;margin:6px 8px;padding:8px}.add-c img{border-radius:9px}.add-c span{display:flex;flex-direction:column;gap:2px}.add-c small{color:#6b6256}
 @media(max-width:1000px){.so ol.fones{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
 @media(max-width:420px){.fone{width:150px;height:304px}}
 """
@@ -309,8 +318,8 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f1b16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
-<style>{CSS}</style></head><body>
-<header><div class="top"><a class="logo" href="/">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/">{I_PHONE}<span>Instalar app</span></a></div>
+<style>{FONT_FACE}{CSS}</style></head><body>
+<header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
@@ -357,6 +366,23 @@ def amz_link(url):
     return url + ("&" if "?" in url else "?") + "tag=" + AMAZON_TAG
 
 
+def img_ml(url):
+    """Versão menor da foto do Mercado Livre para cards (o "2X" tem 448 a 560 px; o card mostra ~165 px).
+    Devolve (src, fallback): se a versão menor falhar, o onerror volta para a original."""
+    url = url or ""
+    menor = re.sub(r"/D_(N?Q)_NP_2X_", r"/D_\1_NP_", url)
+    return menor, url
+
+
+def foto_card(p, alt, pos=99, w=200, h=200):
+    """<img> de card. As 4 primeiras da página carregam já (sem lazy) e as 2 primeiras com prioridade alta:
+    uma delas é o maior elemento da tela no celular (LCP)."""
+    src, orig = img_ml(p.get("img"))
+    onerr = f' onerror="this.onerror=null;this.src=\'{e(orig)}\'"' if src != orig else ""
+    carga = ' fetchpriority="high"' if pos < 2 else "" if pos < 4 else ' loading="lazy"'
+    return f'<img src="{e(src)}" alt="{e(alt)}"{carga} decoding="async" width="{w}" height="{h}"{onerr}>'
+
+
 SEM_FOTO = '<span class="sem-foto">' + TICKET + '<small>Foto e preço na loja</small></span>'
 
 
@@ -372,7 +398,7 @@ def card_sp(p):
 <a class="btn" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener">Ver na {e(p['loja'])}{I_ARROW}</a></div></article>"""
 
 
-def card(p):
+def card(p, pos=99):
     if not p.get("preco"):
         return card_sp(p)
     d = desconto(p)
@@ -382,7 +408,7 @@ def card(p):
     cup = f'<span class="cupom">{I_TICKET}{e(cupom_txt(p))}</span>' if p.get("cupom") else ""
     fre = f'<span class="frete">{I_TRUCK}Frete grátis</span>' if p.get("frete") else ""
     return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
-<a class="foto" href="{url}"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" loading="lazy" width="200" height="200"></a>
+<a class="foto" href="{url}">{foto_card(p, p['titulo'], pos)}</a>
 <div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
 <h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
 <div class="canhoto">{de}<div class="por">{brl(p["preco"])}</div><div class="tags">{cup}{fre}</div>
@@ -451,7 +477,7 @@ def card_tele():
     preco = (f"<s>{_rs(p['antigo'])}</s> <b>{_rs(p['preco'])}</b> ({d}% OFF)" if d else f"<b>{_rs(p['preco'])}</b>")
     return f"""<div class="rc rc-tg"><div class="rc-head"><span class="ring ring-tg">{AVATAR}</span><div class="rc-id"><b>Vale o Cupom</b><span>{logo_tg(14)}Canal no Telegram</span></div>
 <a class="btn rc-btn btn-tg" href="{e(cfg['tele'])}" target="_blank" rel="noopener">{logo_tg(16)}Entrar</a></div>
-<div class="chat"><span class="chat-dia">Última oferta no canal</span><div class="bolha"><img src="{e(p.get('img'))}" alt="" loading="lazy"><p><b>{e(p['titulo'])}</b></p><p>{preco}</p>
+<div class="chat"><span class="chat-dia">Última oferta no canal</span><div class="bolha">{foto_card(p, "")}<p><b>{e(p['titulo'])}</b></p><p>{preco}</p>
 {'<p>Tem cupom: ative no anúncio antes de comprar</p>' if p.get('cupom') else ''}<span class="bolha-btn">Ver oferta</span></div></div>
 <p class="rc-bio">Quatro ofertas por dia, às 8h, 12h, 18h e 21h. Sem grupo, sem spam: só o canal</p></div>"""
 
@@ -475,7 +501,7 @@ def lateral():
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
     return f"""<aside>{card_ig(3, True)}{card_tele_mini()}
-<div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
+<div class="box"><h2 class="box-t">Como escolhemos</h2><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
 
 
 JS = """<script>
@@ -522,7 +548,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
     faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
-    corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps + sps)}</div>
+    corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}</section></main>{JS}"""
     ld = [itemlist(ps + sps)]
     if url == "/":
@@ -541,7 +567,7 @@ def review_sp(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}escolhido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img">{SEM_FOTO}</div><div class="canhoto"><div class="por sp-por">Preço, fotos e estoque na página da {e(p['loja'])}</div>{botao}</div></div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>
 <p class="nota">Como associado da Amazon, ganho com compras qualificadas. O preço e o estoque são os da página da {e(p['loja'])} no momento da compra</p></article>{lateral()}</main>"""
     return pagina(f"{p['titulo']}: vale a pena? | {NOME}", f"{p['titulo']}: por que escolhemos, pontos fortes e o que observar antes de comprar na {p['loja']}."[:160],
                   f"/oferta/{p['slug']}/", corpo, p["nicho"], busca=False, extra_head=ld)
@@ -578,8 +604,8 @@ def review(p):
     botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ir para {e(p["loja"])}{I_ARROW}</a>'
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
-<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
+<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
@@ -655,7 +681,7 @@ const b=document.getElementById('inst');let ev;const b2=document.getElementById(
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('ja').hidden=false;
 </script>"""
     amostra = produtos[:3]
-    mini = "".join(f"""<div class="mini"><img src="{e(p.get('img'))}" alt=""><div><span class="mt">{e(p['titulo'])}</span><span class="mp">{brl(p['preco'])}{f' <i>−{desconto(p)}%</i>' if desconto(p) else ''}</span></div></div>""" for p in amostra)
+    mini = "".join(f"""<div class="mini">{foto_card(p, "")}<div><span class="mt">{e(p['titulo'])}</span><span class="mp">{brl(p['preco'])}{f' <i>−{desconto(p)}%</i>' if desconto(p) else ''}</span></div></div>""" for p in amostra)
     celular = f"""<div class="cel" aria-hidden="true"><div class="cel-tela"><div class="cel-top">{TICKET}<b>Vale o Cupom</b></div><div class="cel-tit">Ofertas com cupom de hoje</div>{mini}
 <div class="cel-cupom">{I_TICKET}Cupom no anúncio</div></div></div>"""
     benef = [
@@ -830,11 +856,11 @@ def cupom_index(lojas):
 
 SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 <p>O Vale o Cupom reúne ofertas com cupom ou desconto de verdade. Não inventamos código e não publicamos oferta que não abrimos.</p>
-<h3>Antes de publicar</h3><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
-<h3>Todo dia</h3><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
-<h3>Prós e contras</h3><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
-<h3>Como ganhamos dinheiro</h3><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
-<h3>Onde nos seguir</h3><p>{redes}</p></article>{lat}</main>"""
+<h2 class="h3">Antes de publicar</h2><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
+<h2 class="h3">Todo dia</h2><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
+<h2 class="h3">Prós e contras</h2><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
+<h2 class="h3">Como ganhamos dinheiro</h2><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
+<h2 class="h3">Onde nos seguir</h2><p>{redes}</p></article>{lat}</main>"""
 
 
 
@@ -1020,6 +1046,12 @@ def main():
             shutil.copy(BASE / "ig" / "thumb" / f, OUT / "ig" / f)
     for f in (BASE / "vale_static").iterdir():
         shutil.copy(f, OUT / f.name)
+    # Cache longo para arquivos que quase não mudam (o Cloudflare Pages lê o _headers). HTML segue sem cache.
+    (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                                  "/icon-*\n  Cache-Control: public, max-age=604800\n"
+                                  "/apple-touch-icon.png\n  Cache-Control: public, max-age=604800\n"
+                                  "/favicon.svg\n  Cache-Control: public, max-age=604800\n"
+                                  "/ig/*\n  Cache-Control: public, max-age=604800\n", encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
     (OUT / "sw.js").write_text(SW, encoding="utf-8")
     (OUT / "robots.txt").write_text("".join(f"User-agent: {r}\nAllow: /\n\n" for r in ROBOS_IA) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
