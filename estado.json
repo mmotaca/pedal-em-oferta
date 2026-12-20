@@ -50,12 +50,13 @@
   "ml37": "2026-12-18",
   "ml1": "2026-12-18",
   "ml65": "2026-12-19",
-  "ml61": "2026-12-19"
+  "ml61": "2026-12-19",
+  "ml21": "2026-12-20"
  },
- "ig_ultimo_nicho": "Casa",
+ "ig_ultimo_nicho": "Esporte e ciclismo",
  "ig_ultimos_nichos": [
-  "Casa",
-  "Calçados e roupas"
+  "Esporte e ciclismo",
+  "Casa"
  ],
  "ig_feed": [
   "ml0.jpg",
@@ -63,7 +64,8 @@
   "ml37.jpg",
   "ml1.jpg",
   "ml65.jpg",
-  "ml61.jpg"
+  "ml61.jpg",
+  "ml21.jpg"
  ],
  "ultima_cat": "Bolsas e mochilas"
 }
