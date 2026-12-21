@@ -40,10 +40,11 @@
   "ml46",
   "ml52",
   "ml45",
-  "ml51"
+  "ml51",
+  "ml34"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Esporte e ciclismo",
+ "ultimo_nicho": "Calçados e roupas",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -73,5 +74,5 @@
   "ml21.jpg",
   "top5-2026-12-20.jpg"
  ],
- "ultima_cat": "Hidratação e suplementos"
+ "ultima_cat": "Roupas"
 }
