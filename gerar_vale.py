@@ -142,7 +142,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .vitrine .img{background:#fff;padding:24px;display:flex;align-items:center;justify-content:center}.vitrine img{max-width:100%;height:260px;object-fit:contain}
 .vitrine .canhoto{border-left:1.5px dashed rgba(31,27,22,.18)}
 .review p{color:var(--t2);font-size:15px;line-height:24px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
+.ficha{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}.ficha th{text-align:left;font-weight:500;color:var(--t2);padding:6px 12px 6px 0;width:40%}.ficha td{padding:6px 0}.ficha tr{border-top:1px solid var(--line)}.parecidas{padding-left:18px;margin:8px 0 16px;color:var(--t2)}.parecidas li{margin-bottom:6px}.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(31,27,22,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
@@ -559,15 +559,43 @@ def amazon_page():
                   extra_head=jsonld(migalhas([("Cupons", "/cupom/"), ("Amazon", "/cupom/amazon/")])))
 
 
+def iso_data(p):
+    try:
+        dd, mm, aa = (p.get("data") or "").split("/")
+        return f"{aa}-{mm}-{dd}"
+    except ValueError:
+        return hoje
+
+
+def parecidas(p, n=4):
+    """Ofertas da mesma categoria (depois do mesmo nicho): conteúdo próprio da página e links internos."""
+    outras = [q for q in produtos if q["slug"] != p["slug"]]
+    mesma = [q for q in outras if (q.get("cat") or q["nicho"]) == (p.get("cat") or p["nicho"])]
+    resto = [q for q in outras if q not in mesma and q["nicho"] == p["nicho"]]
+    sel = (mesma + resto)[:n]
+    if not sel:
+        return ""
+    itens = "".join(f'<li><a href="/oferta/{e(q["slug"])}/">{e(q["titulo"])}</a> · {_rs(q["preco"])}{f" · {_pct(q)}% OFF" if _pct(q) else ""}{" · com cupom" if q.get("cupom") else ""}</li>' for q in sel)
+    return f'<h2 class="g-faq">Ofertas parecidas</h2><ul class="parecidas">{itens}</ul>'
+
+
+def ficha(p):
+    """Resumo com os dados conferidos da oferta (só o que temos de fato, nada inventado)."""
+    linhas = [("Preço conferido", _rs(p["preco"]) + (" com cupom" if p.get("cupom") else ""))]
+    if p.get("antigo") and p["antigo"] > p["preco"]:
+        linhas += [("Preço anterior", _rs(p["antigo"])), ("Economia", f"{_rs(p['antigo'] - p['preco'])} ({_pct(p)}%)")]
+    if p.get("cupom"):
+        linhas.append(("Cupom", cupom_txt(p)))
+    linhas += [("Frete", "grátis" if p.get("frete") else "ver no anúncio"), ("Loja", p["loja"]),
+               ("Categoria", p.get("cat") or p["nicho"]), ("Conferido em", p.get("data") or atualizado)]
+    return '<h2 class="g-faq">Resumo da oferta</h2><table class="ficha">' + "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in linhas) + "</table>"
+
+
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
     # O site é afiliado (não vende) e não tem avaliações próprias: marcamos a página como análise editorial
     # (Article) e não como Product/Offer, que o Google trata como loja e cobra devolução, frete, GTIN e notas.
-    try:
-        dd, mm, aa = (p.get("data") or "").split("/")
-        iso = f"{aa}-{mm}-{dd}"
-    except ValueError:
-        iso = hoje
+    iso = iso_data(p)
     prod = {"@context": "https://schema.org", "@type": "Article", "headline": f"{p['titulo']}: vale a pena?",
             "description": p.get("desc", ""), "image": [p.get("img")] if p.get("img") else [], "inLanguage": "pt-BR",
             "datePublished": iso, "dateModified": iso, "about": {"@type": "Thing", "name": p["titulo"]},
@@ -580,6 +608,7 @@ def review(p):
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}"></div>{canhoto(p, botao)}</div>
 <p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
+{ficha(p)}{parecidas(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
@@ -871,6 +900,15 @@ def data_txt(d):
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+# Páginas de datas mostram a mesma lista de ofertas; longe da data elas são quase cópias umas das outras e o
+# Google as deixa em "Rastreada, mas não indexada". Só pedimos indexação quando a data está a até 60 dias.
+DATA_INDEXA_DIAS = 60
+
+
+def data_indexavel(d):
+    return (d - date.today()).days <= DATA_INDEXA_DIAS
+
+
 def datas_ord():
     return sorted(((sl, nome, proxima(fn), pres, quem) for sl, nome, fn, pres, quem in DATAS), key=lambda x: x[2])
 
@@ -913,6 +951,8 @@ def data_page(sl, nome, d, pres, quem):
     ld = jsonld(itemlist(ps), migalhas([("Datas", "/datas/"), (nome, url)]),
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
     desc = f"{h1}: {ncup} ofertas com cupom conferidas em {atualizado}, até {max(_pct(p) for p in ps)}% OFF. {nome} é em {data_txt(d)}."
+    if not data_indexavel(d):
+        ld += '<meta name="robots" content="noindex,follow">'
     return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "data-" + sl, busca=False, extra_head=ld)
 
 
@@ -962,6 +1002,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(review_sp(p), encoding="utf-8")
         urls.append(f"/oferta/{p['slug']}/")
+    # lastmod de cada oferta = dia em que foi conferida (antes era sempre "hoje", e o Google passa a ignorar o campo)
+    mods = {f"/oferta/{p['slug']}/": iso_data(p) for p in produtos + sem_preco}
     ativos = {p["slug"] for p in produtos + sem_preco}
     for p in encerrados:
         if p["slug"] in ativos:
@@ -1004,7 +1046,8 @@ def main():
     for sl, nome, d, pres, quem in datas_ord():
         (OUT / "datas" / sl).mkdir()
         (OUT / "datas" / sl / "index.html").write_text(data_page(sl, nome, d, pres, quem), encoding="utf-8")
-        urls.append(f"/datas/{sl}/")
+        if data_indexavel(d):
+            urls.append(f"/datas/{sl}/")
     (OUT / "llms.txt").write_text(llms_txt(gs), encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
@@ -1012,7 +1055,7 @@ def main():
     (OUT / "privacidade").mkdir()
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                     + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
+                                     + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{mods.get(u, hoje)}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "favicon.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
     if (BASE / "ig" / "thumb").exists():
         (OUT / "ig").mkdir(exist_ok=True)
