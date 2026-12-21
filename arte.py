@@ -1,7 +1,7 @@
 """Gera a arte 1080x1350 (JPEG) de uma oferta para o Instagram.
 
 Uso local:  python3 arte.py ml25   (salva em ig/ml25.jpg)
-Fontes: Instrument Sans e IBM Plex Mono (licença OFL), na pasta fontes/.
+Fonte: Archivo (licença OFL), na pasta fontes/. Logo: fontes/logo-mark.png (cupom recortado, o mesmo do site).
 """
 import io
 import json
@@ -12,20 +12,22 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path(__file__).resolve().parent
 W, H = 1080, 1350
-BG, CARD, INK, T2, T3, AC, AC2, LINE = "#f7f4ee", "#fdfbf7", "#1f1b16", "#5e554a", "#7b7266", "#c4470f", "#a83c0c", "#e4ddd2"
+BG, CARD, INK, T2, T3, AC, AC2, LINE = "#f3f3f1", "#ffffff", "#141414", "#4f4f4f", "#6b6b6b", "#c2410c", "#a8380a", "#e2e2de"
+CLARO, OK = "#ff9a62", "#1f7a4d"
 
 
-def fonte(peso, tam):
-    f = ImageFont.truetype(str(BASE / "fontes" / "InstrumentSans.ttf"), tam)
+def fonte(peso, tam, largura=100):
+    """Archivo variável: peso 400 a 700, largura 62 a 125 (72 = estreita, para preços)."""
+    f = ImageFont.truetype(str(BASE / "fontes" / "Archivo.ttf"), tam)
     try:
-        f.set_variation_by_axes([100, peso])
+        f.set_variation_by_axes([peso, largura])
     except Exception:
         pass
     return f
 
 
 def mono(tam):
-    return ImageFont.truetype(str(BASE / "fontes" / "IBMPlexMono-Medium.ttf"), tam)
+    return fonte(500, tam)
 
 
 def brl(v):
@@ -56,15 +58,10 @@ def quebrar(d, texto, f, larg, max_linhas):
     return linhas
 
 
-def ticket(d, x, y, s):
-    """Logo do Vale o Cupom: ticket laranja com picote."""
-    d.rounded_rectangle([x, y, x + s, y + s * 0.62], radius=s * 0.1, fill=AC)
-    r = s * 0.12
-    for cx in (x, x + s):
-        d.ellipse([cx - r, y + s * 0.31 - r, cx + r, y + s * 0.31 + r], fill=INK)
-    for i in range(5):
-        yy = y + s * 0.08 + i * s * 0.1
-        d.line([x + s * 0.66, yy, x + s * 0.66, yy + s * 0.05], fill=CARD, width=max(2, int(s * 0.05)))
+def ticket(img, x, y, s):
+    """Logo do Vale o Cupom: cupom recortado inclinado (fontes/logo-mark.png, fundo transparente)."""
+    m = Image.open(BASE / "fontes" / "logo-mark.png").convert("RGBA").resize((int(s), int(s)), Image.LANCZOS)
+    img.paste(m, (int(x), int(y)), m)
 
 
 def foto_produto(p):
@@ -83,14 +80,14 @@ def gerar(p, foto=None):
     d = ImageDraw.Draw(img)
     # topo
     d.rectangle([0, 0, W, 120], fill=INK)
-    ticket(d, 56, 38, 72)
-    d.text((148, 60), "Vale o Cupom", font=fonte(500, 40), fill="#f7f4ee", anchor="lm")
+    ticket(img, 44, 16, 88)
+    d.text((144, 60), "Vale o Cupom", font=fonte(600, 42, 88), fill="#ffffff", anchor="lm")
     nicho = p.get("nicho") or ""
     if nicho:
-        d.text((W - 56, 60), nicho, font=fonte(400, 30), fill="#c9bfb2", anchor="rm")
+        d.text((W - 56, 60), nicho, font=fonte(400, 30), fill="#b5b5b5", anchor="rm")
     # foto
     caixa = (56, 160, W - 56, 760)
-    d.rounded_rectangle(caixa, radius=28, fill="#ffffff", outline=LINE, width=2)
+    d.rounded_rectangle(caixa, radius=28, fill="#ffffff")
     foto = foto if foto is not None else foto_produto(p)
     if foto is not None:
         bw, bh = caixa[2] - caixa[0] - 80, caixa[3] - caixa[1] - 80
@@ -98,10 +95,10 @@ def gerar(p, foto=None):
         img.paste(foto, (caixa[0] + 40 + (bw - foto.width) // 2, caixa[1] + 40 + (bh - foto.height) // 2))
     dc = desconto(p)
     if dc:
-        f = fonte(600, 40)
-        t = f"-{dc}%"
-        lw = d.textlength(t, font=f) + 44
-        d.rounded_rectangle([caixa[0] + 28, caixa[1] + 28, caixa[0] + 28 + lw, caixa[1] + 96], radius=34, fill=AC)
+        f = fonte(700, 44, 80)
+        t = f"−{dc}%"
+        lw = d.textlength(t, font=f) + 40
+        d.rounded_rectangle([caixa[0] + 28, caixa[1] + 28, caixa[0] + 28 + lw, caixa[1] + 96], radius=14, fill=INK)
         d.text((caixa[0] + 28 + lw / 2, caixa[1] + 62), t, font=f, fill="#ffffff", anchor="mm")
     # título
     y = 810
@@ -111,10 +108,16 @@ def gerar(p, foto=None):
         y += 62
     # preço
     y += 22
-    fp = fonte(600, 104)
-    preco = brl(p["preco"])
-    d.text((56, y), preco, font=fp, fill=AC2)
-    x = 56 + d.textlength(preco, font=fp) + 28
+    # preço de encarte: "R$" e centavos menores, número grande e estreito
+    reais, cent = brl(p["preco"])[3:].split(",")
+    fr, fn, fc_ = fonte(600, 46, 80), fonte(700, 124, 72), fonte(700, 62, 72)
+    base = y + 112
+    d.text((56, base), "R$", font=fr, fill=INK, anchor="ls")
+    x = 56 + d.textlength("R$", font=fr) + 10
+    d.text((x, base), reais, font=fn, fill=INK, anchor="ls")
+    x += d.textlength(reais, font=fn)
+    d.text((x, base), "," + cent, font=fc_, fill=INK, anchor="ls")
+    x += d.textlength("," + cent, font=fc_) + 28
     if dc:
         fa = fonte(400, 40)
         antigo = brl(p["antigo"])
@@ -124,16 +127,16 @@ def gerar(p, foto=None):
     y += 150
     # cupom
     if p.get("cupom"):
-        fc = mono(34)
-        txt = "TEM CUPOM · ative no anúncio"
+        fc = fonte(600, 36)
+        txt = "Tem cupom · ative no anúncio"
         tw = d.textlength(txt, font=fc)
         box = [56, int(y), int(56 + tw + 64), int(y + 72)]
-        d.rounded_rectangle(box, radius=14, fill="#fbeee6", outline=AC, width=3)
-        d.text((box[0] + 32, y + 36), txt, font=fc, fill=AC2, anchor="lm")
+        d.rounded_rectangle(box, radius=14, fill=AC)
+        d.text((box[0] + 32, y + 36), txt, font=fc, fill="#ffffff", anchor="lm")
     # rodapé
     d.rectangle([0, H - 110, W, H], fill=INK)
     d.text((56, H - 55), "Link na bio", font=fonte(600, 38), fill="#ffffff", anchor="lm")
-    d.text((W - 56, H - 55), "valeocupom.com.br", font=mono(32), fill="#e8a07c", anchor="rm")
+    d.text((W - 56, H - 55), "valeocupom.com.br", font=mono(32), fill=CLARO, anchor="rm")
     out = io.BytesIO()
     img.save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()
@@ -143,22 +146,22 @@ def capa(ps, subtitulo):
     """Capa do carrossel "Top 5 da semana"."""
     img = Image.new("RGB", (W, H), INK)
     d = ImageDraw.Draw(img)
-    ticket(d, 56, 64, 96)
-    d.text((176, 94), "Vale o Cupom", font=fonte(500, 44), fill="#f7f4ee", anchor="lm")
-    d.text((56, 250), "Top 5", font=fonte(600, 150), fill="#ffffff")
-    d.text((56, 420), "da semana", font=fonte(500, 84), fill="#e8a07c")
-    d.text((56, 540), subtitulo, font=mono(30), fill="#c9bfb2")
+    ticket(img, 44, 40, 112)
+    d.text((172, 96), "Vale o Cupom", font=fonte(600, 46, 88), fill="#ffffff", anchor="lm")
+    d.text((56, 250), "Top 5", font=fonte(700, 170, 80), fill="#ffffff")
+    d.text((56, 430), "da semana", font=fonte(600, 84, 88), fill=CLARO)
+    d.text((56, 540), subtitulo, font=mono(30), fill="#b5b5b5")
     y = 640
     for i, p in enumerate(ps, 1):
-        d.line([56, y, W - 56, y], fill="#3a332b", width=2)
-        d.text((56, y + 46), f"{i}", font=mono(40), fill="#e8a07c", anchor="lm")
+        d.line([56, y, W - 56, y], fill="#333333", width=2)
+        d.text((56, y + 46), f"{i}", font=fonte(700, 44, 72), fill=CLARO, anchor="lm")
         t = quebrar(d, p["titulo"], fonte(500, 36), 640, 1)[0]
-        d.text((116, y + 46), t, font=fonte(500, 36), fill="#f7f4ee", anchor="lm")
+        d.text((116, y + 46), t, font=fonte(500, 36), fill="#ffffff", anchor="lm")
         dc = desconto(p)
-        d.text((W - 56, y + 46), f"-{dc}%" if dc else brl(p["preco"]), font=mono(36), fill="#e8a07c", anchor="rm")
+        d.text((W - 56, y + 46), f"-{dc}%" if dc else brl(p["preco"]), font=fonte(700, 40, 72), fill=CLARO, anchor="rm")
         y += 92
     d.text((56, H - 70), "Arraste para ver", font=fonte(500, 36), fill="#ffffff", anchor="lm")
-    d.text((W - 56, H - 70), "valeocupom.com.br", font=mono(32), fill="#e8a07c", anchor="rm")
+    d.text((W - 56, H - 70), "valeocupom.com.br", font=mono(32), fill=CLARO, anchor="rm")
     out = io.BytesIO()
     img.save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()

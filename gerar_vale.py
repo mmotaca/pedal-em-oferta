@@ -3,6 +3,7 @@ O Cloudflare Pages roda: python3 gerar_vale.py  (pasta de saída: vale)
 Cada oferta pode ter "nicho" e "loja"; sem isso, entra em "Esporte e ciclismo" / "Mercado Livre"."""
 import html
 import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -70,7 +71,10 @@ atualizado = max((p.get("data", "") for p in produtos), default="")
 INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
 nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos + sem_preco)]
 
-TICKET = '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path fill="#c4470f" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/><path stroke="#fdfbf7" stroke-width="2" stroke-dasharray="2 2" d="M21 8v16"/></svg>'
+TICKET = ('<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><g transform="rotate(-12 16 16)">'
+          '<path fill="#e8590c" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/>'
+          '<path stroke="#141414" stroke-width="1.6" stroke-dasharray="1.8 1.8" d="M21.6 7.5v17"/><circle cx="11.2" cy="11.8" r="2.2" fill="#141414"/>'
+          '<circle cx="16.8" cy="20" r="2.2" fill="#141414"/><path d="M17.4 10.6 10.6 21.2" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/></g></svg>')
 # Ícones lucide (16px, traço 1.5)
 I_TICKET = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>'
 I_CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
@@ -88,22 +92,30 @@ TRAVELPAYOUTS = '''<script nowprocket data-noptimize="1" data-cfasync="false" da
       document.head.appendChild(script);
   })();
 </script>'''
-FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
+# Fonte servida pelo próprio site (vale_static/): Archivo (Omnibus-Type, licença OFL), variável em peso (400 a 700) e
+# largura (70 a 100), subconjunto latin. A largura estreita é a dos preços, com cara de etiqueta de encarte.
+# Um arquivo só (~48 KB) no lugar das 3 fontes antigas (~60 KB). Se trocar o arquivo, mude o nome (o cache é de 1 ano).
+# preconnect ao http2.mlstatic.com: as fotos das ofertas vêm de lá.
+FONTES = ('<link rel="preload" href="/font-archivo-v1.woff2" as="font" type="font/woff2" crossorigin>'
+          '<link rel="preconnect" href="https://http2.mlstatic.com">')
+_LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+FONT_FACE = (f"@font-face{{font-family:'Archivo';font-style:normal;font-weight:400 700;font-stretch:70% 100%;font-display:swap;"
+             f"src:url(/font-archivo-v1.woff2) format('woff2');unicode-range:{_LATIN}}}")
 
 CSS = """
-:root{--bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;--line:rgba(31,27,22,.09);--t1:#1f1b16;--t2:#5e554a;--t3:#7b7266;
---ac:#c4470f;--ac2:#a83c0c;--ink:#1f1b16;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--bg:#f3f3f1;--card:#fff;--raised:#ebebe8;--line:rgba(20,20,20,.08);--t1:#141414;--t2:#4f4f4f;--t3:#6b6b6b;
+--ac:#c2410c;--ac2:#a8380a;--ink:#141414;--ok:#1f7a4d;--sans:'Archivo',system-ui,sans-serif;--mono:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}body{margin:0;font:15px/22px var(--sans);background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
 a{color:inherit}.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header{background:var(--ink);color:#efe9de;position:sticky;top:0;z-index:5}
+header{background:var(--ink);color:#f2f2f0;position:sticky;top:0;z-index:5}
 .top{max-width:1120px;margin:auto;display:flex;gap:24px;align-items:center;padding:0 24px;height:60px}
 .logo{display:flex;gap:8px;align-items:center;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
-.busca{flex:1;max-width:440px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#2a2621;border-radius:8px;padding:0 12px;height:36px;color:#aaa398}
-#busca{flex:1;min-width:0;background:none;border:0;color:#efe9de;font:14px var(--sans);outline:none}#busca::placeholder{color:#8a847a}
-.busca:focus-within{box-shadow:0 0 0 2px #c4470f}
+.busca{flex:1;max-width:440px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#262626;border-radius:8px;padding:0 12px;height:36px;color:#a8a8a8}
+#busca{flex:1;min-width:0;background:none;border:0;color:#f2f2f0;font:14px var(--sans);outline:none}#busca::placeholder{color:#8a8a8a}
+.busca:focus-within{box-shadow:0 0 0 2px #c2410c}
 .nichos{max-width:1120px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 24px 12px;scrollbar-width:none}
-.nichos a{flex:none;border-radius:6px;padding:4px 10px;font-size:14px;text-decoration:none;color:#aaa398;transition:color .15s var(--ease),background-color .15s var(--ease)}
-.nichos a:hover{color:#efe9de}.nichos a.on{background:#2a2621;color:#efe9de}
+.nichos a{flex:none;border-radius:6px;padding:4px 10px;font-size:14px;text-decoration:none;color:#a8a8a8;transition:color .15s var(--ease),background-color .15s var(--ease)}
+.nichos a:hover{color:#f2f2f0}.nichos a.on{background:#262626;color:#f2f2f0}
 main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:32px;align-items:start}
 .titulo h1{font-size:28px;line-height:1.15;font-weight:500;margin:0 0 4px;letter-spacing:-.01em}.titulo p{margin:0;color:var(--t2);font-size:14px}
 .abas{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;background:var(--raised);padding:3px;border-radius:9px;margin:20px 0 16px}
@@ -115,10 +127,10 @@ main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-templ
 .foto{display:flex;align-items:center;justify-content:center;padding:12px;background:#fff;border-right:1px solid var(--line)}.foto img{width:88px;height:88px;object-fit:contain;display:block;margin:auto}
 .corpo{padding:16px 20px;min-width:0}
 .meta{font:12px/16px var(--mono);color:var(--t3);display:flex;gap:12px;flex-wrap:wrap}.loja{color:var(--t2)}
-.conf{display:inline-flex;align-items:center;gap:4px;color:#3f7d58}.conf .ic{width:12px;height:12px;stroke-width:2}
+.conf{display:inline-flex;align-items:center;gap:4px;color:#1f7a4d}.conf .ic{width:12px;height:12px;stroke-width:2}
 .oferta h2{font-size:16px;line-height:22px;font-weight:500;margin:8px 0 0}.oferta h2 a{text-decoration:none}.oferta h2 a:hover{color:var(--ac2)}
 .mais{display:inline-block;margin-top:8px;font-size:13px;color:var(--t2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.mais:hover{color:var(--t1)}
-.canhoto{position:relative;border-left:1.5px dashed rgba(31,27,22,.18);padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--card)}
+.canhoto{position:relative;border-left:1.5px dashed rgba(20,20,20,.18);padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--card)}
 .canhoto:before,.canhoto:after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
 .canhoto:before{top:-9px}.canhoto:after{bottom:-9px}
 .de{font:13px var(--mono);color:var(--t3);display:flex;gap:8px;align-items:baseline}.de s{text-decoration-thickness:1px}
@@ -132,7 +144,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px 48px;display:grid;grid-templ
 .btn2{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px}
 aside{position:sticky;top:120px;display:flex;flex-direction:column;gap:12px}
 aside .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:14px;color:var(--t2)}
-.appbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:24px}.appbar[hidden]{display:none}.appbar img{border-radius:10px;flex:none}.appbar p{margin:0;flex:1;font-size:13px;line-height:18px;color:var(--t2)}.appbar b{font-weight:500;color:var(--t1)}.appbar .btn{margin:0}.appbar .x{border:0;background:none;color:var(--t3);font-size:20px;width:32px;height:32px;border-radius:8px;cursor:pointer}.appbar .x:hover{background:var(--raised)}button.btn{border:0;cursor:pointer;font-family:var(--sans)}aside h3{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--t1)}aside p{margin:0 0 12px}aside .box p:last-child{margin:0}
+.appbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:24px}.appbar[hidden]{display:none}.appbar img{border-radius:10px;flex:none}.appbar p{margin:0;flex:1;font-size:13px;line-height:18px;color:var(--t2)}.appbar b{font-weight:500;color:var(--t1)}.appbar .btn{margin:0}.appbar .x{border:0;background:none;color:var(--t3);font-size:20px;width:32px;height:32px;border-radius:8px;cursor:pointer}.appbar .x:hover{background:var(--raised)}button.btn{border:0;cursor:pointer;font-family:var(--sans)}aside h3,aside .box-t{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--t1)}aside p{margin:0 0 12px}aside .box p:last-child{margin:0}
 .social{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;margin-top:8px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--t1);font-weight:500;transition:background-color .15s var(--ease)}
 .social:hover{background:var(--raised)}.social .dot{width:8px;height:8px;border-radius:50%;margin-right:10px}.social span{display:flex;align-items:center}
 footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;padding:24px;font-size:13px;color:var(--t3)}footer p{margin:0 0 8px}
@@ -140,21 +152,21 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .review h1{font-size:28px;line-height:1.2;font-weight:500;margin:12px 0 24px;letter-spacing:-.01em}
 .vitrine{display:grid;grid-template-columns:1fr 240px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:24px}
 .vitrine .img{background:#fff;padding:24px;display:flex;align-items:center;justify-content:center}.vitrine img{max-width:100%;height:260px;object-fit:contain}
-.vitrine .canhoto{border-left:1.5px dashed rgba(31,27,22,.18)}
+.vitrine .canhoto{border-left:1.5px dashed rgba(20,20,20,.18)}
 .review p{color:var(--t2);font-size:15px;line-height:24px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.pc h3{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}h2.h3{font-size:1.17em;margin:1em 0}.pc h3,.pc h2{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
-.cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(31,27,22,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
+.cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
 .ring{border-radius:50%;padding:2.5px;flex:none;display:grid}.ring .av{box-shadow:0 0 0 2px var(--card)}.ring-ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 58%,#962FBF 80%,#4F5BD5)}.ring-tg{background:#26A5E4}
-.btn-ig,.btn-tg{gap:6px;color:#fff;transition:filter .15s var(--ease)}.btn-ig{background:#0095F6}.btn-tg{background:#2AABEE}.btn-ig:hover{background:#0080d6}.btn-tg:hover{background:#1f96d4}.rc-btn{margin-top:0}.btn-ig .lg{border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}.btn-tg .lg circle{fill:#fff}.btn-tg .lg path{fill:#2AABEE}
+.btn-ig,.btn-tg{gap:6px;color:#fff;transition:filter .15s var(--ease)}.btn-ig{background:#0074cc}.btn-tg{background:#1d75b0}.btn-ig:hover{background:#0062ad}.btn-tg:hover{background:#17679c}.rc-btn{margin-top:0}.btn-ig .lg{border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}.btn-tg .lg circle{fill:#fff}.btn-tg .lg path{fill:#1d75b0}
 .lg{flex:none;display:block}.kicker{display:flex;align-items:center;gap:10px}.kl{display:inline-flex;gap:6px}.kl .lg{width:24px;height:24px}
-.bolha-btn{color:#2AABEE!important}.rc-tg .chat{background:#dfe9d3}.rc-tg .chat-dia{background:rgba(255,255,255,.7)}
+.bolha-btn{color:#1d75b0!important}.rc-tg .chat{background:#dfe9d3}.rc-tg .chat-dia{background:rgba(255,255,255,.7)}
 .canais{display:flex;gap:16px;align-items:center}.canais a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);text-decoration:none;transition:color .15s var(--ease)}.canais a:hover{color:var(--t1)}
-.redes{margin-top:48px;padding:32px;border-radius:20px;background:var(--ink);color:#efe9de;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:32px;align-items:center}
-.kicker{font:12px var(--mono);color:#e8a07c}.redes h2{font-size:28px;line-height:1.15;font-weight:500;margin:8px 0 12px;letter-spacing:-.01em}.redes-txt p{color:#aaa398;margin:0;font-size:15px;line-height:24px}
-.redes-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.redes-cards .rc{display:flex;flex-direction:column}.redes-cards .ig-g{flex:1;min-height:0}.redes-cards .chat{flex:1}.redes-cards .ig-dest .ig-t{aspect-ratio:auto}.redes-cards .ig-dest .ig-t img{object-fit:contain}.redes-cards .ig-g{background:#ebe4d8;gap:6px;padding:6px}.redes-cards .ig-t{background:none}
+.redes{margin-top:48px;padding:32px;border-radius:20px;background:var(--ink);color:#f2f2f0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:32px;align-items:center}
+.kicker{font:12px var(--mono);color:#ffb38a}.redes h2{font-size:28px;line-height:1.15;font-weight:500;margin:8px 0 12px;letter-spacing:-.01em}.redes-txt p{color:#a8a8a8;margin:0;font-size:15px;line-height:24px}
+.redes-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.redes-cards .rc{display:flex;flex-direction:column}.redes-cards .ig-g{flex:1;min-height:0}.redes-cards .chat{flex:1}.redes-cards .ig-dest .ig-t{aspect-ratio:auto}.redes-cards .ig-dest .ig-t img{object-fit:contain}.redes-cards .ig-g{background:#e9e9e6;gap:6px;padding:6px}.redes-cards .ig-t{background:none}
 .rc{background:var(--card);color:var(--t1);border-radius:16px;padding:16px;border:1px solid var(--line)}
 .rc-head{display:flex;align-items:center;gap:12px}.av{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ac)}
 .rc-id{flex:1;min-width:0;display:flex;flex-direction:column}.rc-id b{font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-id span{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--t3)}.rc-id .ic{width:14px;height:14px}
@@ -163,7 +175,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .rc-mini{margin-bottom:16px}.ig-dest{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.ig-dest .ig-t:first-child{grid-row:1/3}.ig-dest .ig-t:not(:first-child){aspect-ratio:auto}.rc-mini .ig-g{margin-top:12px}.redes-cards .ig-g{margin-top:12px}.redes-cards .rc-bio{margin-bottom:0!important}
 .chat{margin-top:12px;background:var(--raised);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .chat-dia{align-self:center;font:11px var(--mono);color:var(--t3);background:var(--card);border-radius:10px;padding:2px 10px}
-.bolha{background:var(--card);border-radius:12px 12px 12px 4px;padding:8px;max-width:92%;box-shadow:0 1px 1px rgba(31,27,22,.06);font-size:13px;line-height:19px}.bolha img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:8px;display:block;margin-bottom:6px}
+.bolha{background:var(--card);border-radius:12px 12px 12px 4px;padding:8px;max-width:92%;box-shadow:0 1px 1px rgba(20,20,20,.06);font-size:13px;line-height:19px}.bolha img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:8px;display:block;margin-bottom:6px}
 .bolha p{margin:0 0 4px!important;color:var(--t1)!important;font-size:13px!important;line-height:19px!important}.bolha s{color:var(--t3)}.bolha-btn{display:block;margin-top:6px;text-align:center;border-top:1px solid var(--line);padding-top:6px;color:#2a8bd6;font-weight:500}
 @media(max-width:860px){.redes{grid-template-columns:1fr;padding:24px 16px;gap:20px}.redes h2{font-size:24px}}
 @media(max-width:600px){.redes-cards{grid-template-columns:1fr}}
@@ -171,27 +183,27 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .vazio{padding:48px 20px;text-align:center;color:var(--t2)}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:24px 16px 40px;gap:24px}aside{position:static}.top{padding:0 16px;gap:12px}.nichos{padding:0 16px 12px}
 .oferta{grid-template-columns:96px 1fr}.corpo .meta span:nth-child(2){display:none}.foto img{width:72px;height:72px}.corpo{padding:12px 16px}
-.canhoto{grid-column:1/-1;border-left:0;border-top:1.5px dashed rgba(31,27,22,.18);flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:12px 16px}
+.canhoto{grid-column:1/-1;border-left:0;border-top:1.5px dashed rgba(20,20,20,.18);flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:12px 16px}
 .canhoto:before,.canhoto:after{display:none}.canhoto .btn{margin:0 0 0 auto}.por{font-size:20px}
-.vitrine{grid-template-columns:1fr}.vitrine .canhoto{border-top:1.5px dashed rgba(31,27,22,.18)}.pc{grid-template-columns:1fr}.review{padding:20px}.review h1{font-size:22px}.logo b{display:none}}
-.hdr-app{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;color:#efe9de;text-decoration:none;font-size:14px;border:1px solid rgba(239,233,222,.14);white-space:nowrap;transition:background-color .15s var(--ease)}.hdr-app:hover{background:#2a2621}
+.vitrine{grid-template-columns:1fr}.vitrine .canhoto{border-top:1.5px dashed rgba(20,20,20,.18)}.pc{grid-template-columns:1fr}.review{padding:20px}.review h1{font-size:22px}.logo b{display:none}}
+.hdr-app{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;color:#f2f2f0;text-decoration:none;font-size:14px;border:1px solid rgba(239,233,222,.14);white-space:nowrap;transition:background-color .15s var(--ease)}.hdr-app:hover{background:#262626}
 main.cheia{grid-template-columns:minmax(0,1fr)}
 .titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .canal{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-size:14px;transition:background-color .15s var(--ease)}.canal:hover{background:var(--raised)}.canais{display:flex;gap:8px;flex-wrap:wrap}.canal .dot{width:8px;height:8px;border-radius:50%;background:#2a8bd6}
 .filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 16px;padding:8px;background:var(--raised);border-radius:12px}
-.filtros select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--t1);font:14px var(--sans);padding:0 32px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b7266' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.filtros select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--t1);font:14px var(--sans);padding:0 32px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236b6b6b' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
 .chk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;cursor:pointer;user-select:none}
-.chk input{position:absolute;opacity:0;pointer-events:none}.chk:has(input:checked){border-color:var(--ac);color:var(--ac2);background:#fbeee6}.chk:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.chk input{position:absolute;opacity:0;pointer-events:none}.chk:has(input:checked){border-color:var(--ac);color:var(--ac2);background:#fbece4}.chk:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
 .filtros .n{margin-left:auto;font:12px var(--mono);color:var(--t3);padding:0 4px}
 .busca+.hdr-app{margin-left:0}#lista.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
 .grade .oferta{display:flex;flex-direction:column;grid-template-columns:none}.grade .oferta[hidden]{display:none}
 .grade .foto{border-right:0;border-bottom:1px solid var(--line);padding:16px;aspect-ratio:1/1}.grade .foto img{width:100%;height:100%;max-height:200px}
 .grade .corpo{padding:14px 16px 12px;flex:1}.grade .meta{justify-content:space-between}
 .grade h2{font-size:15px;line-height:21px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
-.grade .canhoto{border-left:0;border-top:1.5px dashed rgba(31,27,22,.18);padding:14px 16px 16px;justify-content:flex-start}
+.grade .canhoto{border-left:0;border-top:1.5px dashed rgba(20,20,20,.18);padding:14px 16px 16px;justify-content:flex-start}
 .grade .canhoto:before,.grade .canhoto:after{top:-9px;bottom:auto}.grade .canhoto:before{left:-9px}.grade .canhoto:after{left:auto;right:-9px}
 .grade .de{min-height:18px}.tags{display:flex;flex-wrap:wrap;gap:4px 12px;min-height:20px}
-.frete{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3f7d58;margin-top:2px}
+.frete{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1f7a4d;margin-top:2px}
 .grade .btn{width:100%}
 .passos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
 .so{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}.so.voce{border-color:var(--ac)}
@@ -207,19 +219,19 @@ main.cheia{grid-template-columns:minmax(0,1fr)}
 .tela .icone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}.tela .icone img{border-radius:9px}
 .appinst{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.hdr-app span{display:none}.hdr-app{padding:0 10px}#lista.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grade .foto{padding:10px}.grade .corpo{padding:10px 12px 8px}.grade .canhoto{flex-direction:column;align-items:stretch;padding:10px 12px 12px;border-top:1.5px dashed rgba(31,27,22,.18);gap:2px}
+.grade .foto{padding:10px}.grade .corpo{padding:10px 12px 8px}.grade .canhoto{flex-direction:column;align-items:stretch;padding:10px 12px 12px;border-top:1.5px dashed rgba(20,20,20,.18);gap:2px}
 .grade .canhoto .btn{margin:8px 0 0}.grade .meta .conf{display:none}.grade h2{font-size:14px;line-height:19px}.grade .por{font-size:18px}.grade .cupom,.frete{font-size:12px}
 .filtros{gap:6px}.filtros select{flex:1 1 140px}.filtros .n{width:100%;order:9;margin:0}.passos{grid-template-columns:1fr}.so li{grid-template-columns:28px 1fr}.so .tela{grid-column:2;width:100%;max-width:220px}}
 
 .app .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;padding:16px 0 48px}
-.selo{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--ac2);background:#fbeee6;border-radius:6px;padding:4px 8px}
+.selo{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--ac2);background:#fbece4;border-radius:6px;padding:4px 8px}
 .app h1{font-size:44px;line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:16px 0 16px;max-width:15ch}
 .lead{font-size:18px;line-height:28px;color:var(--t2);max-width:34rem;margin:0}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.grande,.btn2.grande{height:48px;padding:0 20px;font-size:15px;margin:0}.btn[hidden]{display:none}
-.ja[hidden]{display:none}.ja{display:inline-flex;align-items:center;gap:6px;color:#3f7d58;font-size:14px;margin-top:16px}
-.cel{justify-self:center;width:280px;border-radius:40px;background:#1f1b16;padding:10px;box-shadow:0 24px 48px rgba(31,27,22,.18),0 2px 4px rgba(31,27,22,.12)}
+.ja[hidden]{display:none}.ja{display:inline-flex;align-items:center;gap:6px;color:#1f7a4d;font-size:14px;margin-top:16px}
+.cel{justify-self:center;width:280px;border-radius:40px;background:#141414;padding:10px;box-shadow:0 24px 48px rgba(20,20,20,.18),0 2px 4px rgba(20,20,20,.12)}
 .cel-tela{border-radius:31px;background:var(--bg);overflow:hidden;height:470px;padding-bottom:16px}
-.cel-top{display:flex;align-items:center;gap:6px;background:#1f1b16;color:#efe9de;padding:28px 16px 12px;font-size:14px}.cel-top svg{width:18px;height:18px}
+.cel-top{display:flex;align-items:center;gap:6px;background:#141414;color:#f2f2f0;padding:28px 16px 12px;font-size:14px}.cel-top svg{width:18px;height:18px}
 .cel-tit{font-weight:500;font-size:16px;padding:16px 16px 10px}
 .mini{display:grid;grid-template-columns:64px 1fr;gap:10px;margin:0 12px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;align-items:center}
 .mini img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px}.mini div{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -239,37 +251,143 @@ main.cheia{grid-template-columns:minmax(0,1fr)}
 .passos{grid-template-columns:1fr}.so ol.fones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .so ol.fones li{display:flex;flex-direction:column;align-items:center;gap:14px}
 .pt{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;width:100%;max-width:200px}.pt p{margin:3px 0 0;font-size:14px;line-height:20px;color:var(--t2)}.pt b{font-weight:500;color:var(--t1)}
-.fone{width:168px;height:340px;border-radius:30px;background:#1f1b16;padding:7px;box-shadow:0 12px 28px rgba(31,27,22,.14)}
-.fone-tela{position:relative;height:100%;border-radius:24px;overflow:hidden;background:#fff;font:9px/12px var(--sans);color:#1f1b16}
-.st{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 3px;font-weight:600;font-size:9px}.st-i{display:flex;gap:2px}.st-i i{width:9px;height:6px;border-radius:1px;background:#1f1b16}
+.fone{width:168px;height:340px;border-radius:30px;background:#141414;padding:7px;box-shadow:0 12px 28px rgba(20,20,20,.14)}
+.fone-tela{position:relative;height:100%;border-radius:24px;overflow:hidden;background:#fff;font:9px/12px var(--sans);color:#141414}
+.st{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 3px;font-weight:600;font-size:9px}.st-i{display:flex;gap:2px}.st-i i{width:9px;height:6px;border-radius:1px;background:#141414}
 .ios .st{padding-top:9px}
 .ch-bar{display:flex;align-items:center;gap:4px;padding:4px 6px 6px}.ch-url{flex:1;display:flex;align-items:center;gap:4px;background:#f1f3f4;border-radius:12px;padding:5px 8px;font-size:9px}
 .fone .ic{width:11px;height:11px}.ch-url .ic{width:9px;height:9px;color:#5f6368}
-.alvo-c{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:20px;height:20px;box-shadow:0 0 0 2px var(--ac);background:#fbeee6;color:var(--ac2)}
-.pg{background:var(--bg);height:100%}.pg-top{display:flex;align-items:center;gap:4px;background:#1f1b16;color:#efe9de;padding:7px 8px;font-weight:500}.pg-top i{width:9px;height:7px;border-radius:2px;background:#c4470f}
-.pg-c{display:grid;grid-template-columns:30px 1fr;grid-template-rows:7px 7px;gap:4px 6px;margin:7px 8px 0;background:#fdfbf7;border:1px solid rgba(31,27,22,.08);border-radius:7px;padding:5px}
-.pg-c i{grid-row:1/3;width:30px;height:30px;border-radius:4px;background:#ebe5da}.pg-c b{border-radius:3px;background:#ebe5da}.pg-c b+b{width:55%;background:#e9c6b3}
+.alvo-c{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:20px;height:20px;box-shadow:0 0 0 2px var(--ac);background:#fbece4;color:var(--ac2)}
+.pg{background:var(--bg);height:100%}.pg-top{display:flex;align-items:center;gap:4px;background:#141414;color:#f2f2f0;padding:7px 8px;font-weight:500}.pg-top i{width:9px;height:7px;border-radius:2px;background:#c2410c}
+.pg-c{display:grid;grid-template-columns:30px 1fr;grid-template-rows:7px 7px;gap:4px 6px;margin:7px 8px 0;background:#fff;border:1px solid rgba(20,20,20,.08);border-radius:7px;padding:5px}
+.pg-c i{grid-row:1/3;width:30px;height:30px;border-radius:4px;background:#ebebe8}.pg-c b{border-radius:3px;background:#ebebe8}.pg-c b+b{width:55%;background:#e9c6b3}
 .menu{position:absolute;right:6px;top:44px;width:104px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px 0;display:flex;flex-direction:column}
 .menu span{padding:5px 10px;display:flex;align-items:center;gap:5px}
-.hl{background:#fbeee6;color:var(--ac2);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ac)}
+.hl{background:#fbece4;color:var(--ac2);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ac)}
 .dlg{position:absolute;left:12px;right:12px;top:110px;background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.dlg img{border-radius:8px}.dlg b{font-size:11px}.dlg small{font-size:8px;color:#5e554a;line-height:11px}.dlg-b{display:flex;gap:6px;margin-top:6px}.dlg-b span{padding:4px 9px;border-radius:12px}
+.dlg img{border-radius:8px}.dlg b{font-size:11px}.dlg small{font-size:8px;color:#4f4f4f;line-height:11px}.dlg-b{display:flex;gap:6px;margin-top:6px}.dlg-b span{padding:4px 9px;border-radius:12px}
 .fone.and .dlg-b .hl{background:#1a73e8;color:#fff;box-shadow:0 0 0 2px var(--ac)}
-.home-a .fone-tela,.home-a{}.fone.home-a .fone-tela{background:linear-gradient(#e8ddcf,#d9c9b6)}
+.home-a .fone-tela,.home-a{}.fone.home-a .fone-tela{background:linear-gradient(#e6e6e2,#d6d6d0)}
 .home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;padding:16px 8px}.home i{width:100%;max-width:28px;aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.55);justify-self:center}
 .home .meu{display:flex;flex-direction:column;align-items:center;gap:3px;justify-self:center;border-radius:10px;padding:3px;box-shadow:0 0 0 2px var(--ac);background:rgba(255,255,255,.4)}.home .meu img{border-radius:8px}.home small{font-size:6.5px;line-height:1.1;text-align:center}.home .meu{padding:2px;min-width:0;max-width:100%}.home .meu img{width:100%;max-width:28px;height:auto}
 .sf-bar{position:absolute;left:0;right:0;bottom:30px;padding:6px 8px;background:rgba(248,248,248,.96);border-top:1px solid rgba(0,0,0,.08)}.sf-url{display:flex;align-items:center;justify-content:center;gap:4px;background:#e9e9eb;border-radius:9px;padding:5px;font-size:9px}
 .sf-url .ic{width:8px;height:8px}
-.sf-tool{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(248,248,248,.96);display:flex;justify-content:space-around;align-items:center;color:#0a7aff;font-size:14px}
+.sf-tool{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(248,248,248,.96);display:flex;justify-content:space-around;align-items:center;color:#0062cc;font-size:14px}
 .sf-tool .alvo-c{color:var(--ac2)}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:12px 12px 0 0;padding:8px 8px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
 .sheet>span{background:#fff;border-radius:7px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center}
-.sh-h{display:flex;gap:6px;align-items:center;padding:4px 2px 6px}.sh-h img{border-radius:5px}.sh-h small{color:#8a847a;font-size:7.5px}
-.add{background:#f2f2f7;height:100%}.add-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 6px;color:#0a7aff;font-size:8px}.add-h b{color:#1f1b16;font-size:9px;white-space:nowrap}
-.hl-t{color:var(--ac2);font-weight:600;padding:2px 5px;border-radius:5px;box-shadow:0 0 0 1.5px var(--ac);background:#fbeee6}
-.add-c{display:flex;gap:8px;align-items:center;background:#fff;border-radius:9px;margin:6px 8px;padding:8px}.add-c img{border-radius:9px}.add-c span{display:flex;flex-direction:column;gap:2px}.add-c small{color:#8a847a}
+.sh-h{display:flex;gap:6px;align-items:center;padding:4px 2px 6px}.sh-h img{border-radius:5px}.sh-h small{color:#6b6b6b;font-size:7.5px}
+.add{background:#f2f2f7;height:100%}.add-h{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 6px;color:#0062cc;font-size:8px}.add-h b{color:#141414;font-size:9px;white-space:nowrap}
+.hl-t{color:var(--ac2);font-weight:600;padding:2px 5px;border-radius:5px;box-shadow:0 0 0 1.5px var(--ac);background:#fbece4}
+.add-c{display:flex;gap:8px;align-items:center;background:#fff;border-radius:9px;margin:6px 8px;padding:8px}.add-c img{border-radius:9px}.add-c span{display:flex;flex-direction:column;gap:2px}.add-c small{color:#6b6b6b}
 @media(max-width:1000px){.so ol.fones{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
 @media(max-width:420px){.fone{width:150px;height:304px}}
+/* ===== Visual novo (dez/2026): fundo neutro, Archivo, preço de encarte, logo do cupom recortado ===== */
+body{font-size:15px;line-height:22px}
+.logo{gap:10px;font-size:18px}.logo b{font-weight:600;font-stretch:88%}.logo svg{width:30px;height:30px}
+.top{height:64px}.busca{height:40px}.hdr-app{height:40px;border-color:#3a3a3a}.hdr-app:hover{border-color:#555}
+.nichos a{border-radius:8px;padding:6px 12px}
+.titulo h1,.review h1,.app h1,.sec,.redes2 h2,.achado h2,.baratas h2,.g-faq{font-weight:600;font-stretch:88%;letter-spacing:-.01em}
+.titulo h1{font-size:28px;line-height:32px}
+.meta,.rc-id span,.chat-dia,.filtros .n,.kicker,.selo,.cp-tipo,.so .tag{font-family:var(--sans);letter-spacing:0}
+.btn{background:var(--ink);border-radius:10px}.btn:hover{background:#333}
+.btn.grande{height:48px;padding:0 20px;font-size:16px}
+/* filtros em pílulas */
+.filtros{background:none;padding:0;gap:8px}
+.filtros select,.chk{height:36px;border-radius:18px;background-color:var(--card);border:1px solid var(--line);color:var(--t2)}
+.chk:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.filtros .n{font-size:14px}
+/* card da grade */
+#lista.grade{gap:16px}
+.grade .oferta{border:0;border-radius:14px;transition:box-shadow .2s var(--ease)}
+.grade .oferta:hover{box-shadow:0 0 0 1px rgba(20,20,20,.12),0 8px 20px rgba(20,20,20,.06)}
+.grade .foto{position:relative;border-bottom:0;padding:12px}.grade .foto img{max-height:none}
+.off-b{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font-weight:600;font-stretch:80%;font-size:14px;line-height:20px;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.grade .corpo{padding:4px 16px 0}
+.cat{display:block;font-size:13px;line-height:18px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grade h2{font-size:15px;line-height:20px;margin:2px 0 0;min-height:40px}
+.grade .canhoto{border-top:0;padding:12px 16px 16px;gap:0;justify-content:flex-end}
+.grade .canhoto:before,.grade .canhoto:after{display:none}
+.pr{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.pv{min-width:0}.pv s{display:block;font-size:13px;line-height:18px;color:var(--t3);font-variant-numeric:tabular-nums}
+.por{font:700 32px/34px var(--sans);font-stretch:72%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.por .cifra{font-size:15px;font-weight:600;margin-right:3px;letter-spacing:0}.por .cent{font-size:18px}
+.por.sp-por{font:500 15px/20px var(--sans)!important;color:var(--t2)}
+.go{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg);color:var(--t1);display:grid;place-items:center;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.oferta:hover .go,.go:hover{background:var(--ink);color:#fff}.go:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.eco{font-size:13px;line-height:18px;color:var(--ok);margin-top:4px;font-variant-numeric:tabular-nums}
+.tags{gap:6px;margin-top:12px;min-height:0}
+.stub,.frete{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;padding:3px 10px 3px 8px;border-radius:6px;margin:0}
+.stub{font-weight:500;color:#fff;background:var(--ac)}.frete{color:var(--t2);background:var(--bg)}
+.stub .ic,.frete .ic{width:14px;height:14px}
+/* canhoto das páginas de oferta */
+.vitrine{border:0;background:var(--card)}.vitrine .canhoto{border-left:1.5px dashed rgba(20,20,20,.16)}
+.vitrine .por{font-size:40px;line-height:42px}.vitrine .por .cifra{font-size:18px}.vitrine .por .cent{font-size:22px}
+.review,aside .box,.rc,.so,.benef li,.mini{border-color:transparent}
+/* Achado do dia */
+.achado{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:8px 0 40px}
+.kick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2)}
+.kick b{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--ac)}
+.kick .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(31,122,77,.15)}
+.achado h2{font-size:40px;line-height:44px;margin:16px 0 12px}.achado h2.longo{font-size:32px;line-height:36px}.achado h2 a{text-decoration:none}.achado h2 a:hover{color:var(--ac2)}
+.why{font-size:17px;line-height:26px;color:var(--t2);margin:0 0 12px;max-width:520px}
+.pros{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:6px}.pros li{font-size:14px;line-height:20px;background:var(--card);border-radius:6px;padding:4px 10px}
+.ach-b{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ach-b .btn{margin:0}
+.lnk{font-size:15px;color:var(--t2);text-underline-offset:3px;text-decoration-color:rgba(20,20,20,.25)}
+.facts{display:flex;gap:28px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--t2)}
+.facts b{display:block;font-size:22px;line-height:26px;font-weight:700;font-stretch:75%;color:var(--t1);font-variant-numeric:tabular-nums}
+.ach-f{position:relative;display:grid;place-items:center;background:#fff;border-radius:16px;aspect-ratio:5/4;overflow:hidden}
+.ach-f img{width:76%;height:auto;aspect-ratio:1;object-fit:contain}
+.etq{position:absolute;right:20px;bottom:20px;display:flex;color:#fff;filter:drop-shadow(0 6px 14px rgba(0,0,0,.14))}
+.etq-l,.etq-r{background:var(--ac);display:flex;flex-direction:column;justify-content:center}
+.etq-l{padding:12px 18px 12px 22px;border-radius:12px 0 0 12px;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000);mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000)}
+.etq-r{padding:12px 18px 12px 16px;border-radius:0 12px 12px 0;border-left:2px dashed rgba(255,255,255,.55);font-size:13px;line-height:16px;-webkit-mask:radial-gradient(circle 9px at 100% 50%,#0000 98%,#000);mask:radial-gradient(circle 9px at 100% 50%,#0000 98%,#000)}
+.etq-r b{font-size:22px;line-height:24px;font-weight:700;font-stretch:75%}
+.etq-l s{font-size:13px;line-height:16px;opacity:.85}
+.etq-v{font-weight:700;font-stretch:70%;font-size:44px;line-height:44px;font-variant-numeric:tabular-nums}.etq-v .cifra{font-size:20px;margin-right:4px;font-weight:600}.etq-v .cent{font-size:24px}
+/* Até R$ 70 */
+.baratas{background:var(--raised);border-radius:20px;padding:24px;margin-bottom:32px}
+.b-h{margin-bottom:16px}.baratas h2{font-size:26px;line-height:30px;margin:0}.b-h p{margin:4px 0 0;color:var(--t2);font-size:14px}
+.b-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.b-g .oferta{display:flex;flex-direction:column;border:0;border-radius:14px}
+.b-g .foto{position:relative;border:0;padding:12px;aspect-ratio:1/1}.b-g .foto img{width:100%;height:100%}
+.b-g .corpo{padding:4px 16px 0;flex:1}.b-g h2{font-size:15px;line-height:20px;font-weight:500;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-g .canhoto{border:0;padding:12px 16px 16px}.b-g .canhoto:before,.b-g .canhoto:after{display:none}.b-g .por{font-size:26px;line-height:28px}
+/* Redes */
+.redes2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;background:var(--ink);color:#f2f2f0;border-radius:20px;padding:40px;margin:48px 0 0}
+.redes2 h2{font-size:32px;line-height:36px;margin:0 0 12px}.r2-t p{margin:0 0 24px;color:#b5b5b5;font-size:16px;line-height:24px}
+.r2-b{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.rbtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:10px;background:#fff;color:var(--t1);font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}.rbtn:hover{background:#e9e9e6}
+.fone-r{background:#fff;color:var(--t1);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fr-h{display:flex;gap:10px;align-items:center;margin-bottom:12px}.fr-h b{display:block;font-size:15px;line-height:18px;font-weight:600}.fr-h span{font-size:12px;line-height:16px;color:var(--t3)}
+.fone-r .av{width:38px;height:38px;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #e8590c}
+.fr-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;overflow:hidden}.fr-feed img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.fr-chat{background:#dfe8d6;border-radius:10px;padding:12px}
+.fr-msg{background:#fff;border-radius:10px;padding:8px;font-size:13px;line-height:18px;display:flex;flex-direction:column;gap:2px}
+.fr-msg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px;margin-bottom:6px}
+.fr-msg s{color:var(--t3)}.fr-cup{color:var(--ac)}
+.fr-msg a{color:#1d75b0;text-align:center;border-top:1px solid var(--line);padding-top:6px;margin-top:6px;text-decoration:none;font-weight:500}
+/* Como conferimos */
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:40px 0 8px}
+.como .n{display:block;font-weight:700;font-stretch:72%;font-size:28px;line-height:32px;color:var(--ac);margin-bottom:8px}
+.como h2{font-size:16px;line-height:22px;font-weight:600;margin:0 0 6px}.como p{margin:0;color:var(--t2);font-size:14px;line-height:21px}
+/* movimento leve: só transform (placa de vídeo), sem efeito no carregamento */
+.btn-ig{background:#0074cc}.btn-tg{background:#1d75b0}.btn-ig:hover{background:#0062ad}.btn-tg:hover{background:#17679c}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
+@keyframes vibra{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}92%{transform:rotate(-8deg)}94%{transform:rotate(6deg)}96%{transform:rotate(0)}}
+.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}
+.hdr-app .ic{animation:vibra 5s ease-in-out 1.5s infinite;transform-origin:50% 60%}
+@media(prefers-reduced-motion:reduce){.fl-a,.fl-b,.hdr-app .ic{animation:none}}
+@media(max-width:1000px){.redes2{grid-template-columns:1fr 1fr}.r2-t{grid-column:1/-1}.b-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.achado{grid-template-columns:1fr;gap:20px;padding:0 0 28px}.ach-f{order:-1;aspect-ratio:16/11;display:flex;align-items:center;justify-content:flex-start;padding-left:12px}.ach-f img{width:auto;height:92%}
+.achado h2,.achado h2.longo{font-size:26px;line-height:30px;margin-top:12px}.why{font-size:16px;line-height:24px}.facts{gap:20px}.facts b{font-size:19px}
+.etq{right:12px;bottom:12px}.etq-l{padding:8px 12px 8px 16px}.etq-r{padding:8px 12px}.etq-v{font-size:30px;line-height:32px}.etq-r b{font-size:18px}
+.grade .corpo,.b-g .corpo{padding:2px 12px 0}.grade .canhoto,.b-g .canhoto{padding:10px 12px 12px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.eco{font-size:12px;line-height:16px}
+.por{font-size:24px;line-height:26px}.por .cifra{font-size:13px}.por .cent{font-size:15px}.go{width:36px;height:36px}
+.grade h2{font-size:14px;line-height:19px;min-height:38px}.stub,.frete{font-size:12px;padding:2px 8px 2px 6px}
+.baratas{padding:16px;border-radius:16px;margin:0 -4px 24px}.b-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.b-g .oferta{flex:0 0 46%;scroll-snap-align:start}
+.redes2{grid-template-columns:1fr;padding:24px;border-radius:16px}.redes2 h2{font-size:26px;line-height:30px}.fl-a,.fl-b{--r:0deg}
+.como{grid-template-columns:1fr;gap:20px}}
 """
 
 
@@ -284,7 +402,7 @@ if(ios){box.hidden=false;btn.remove();txt.innerHTML='<b>Vale o Cupom no iPhone</
 </script>"""
 
 MANIFEST = {"name": "Vale o Cupom", "short_name": "Vale o Cupom", "description": "Ofertas com cupom, conferidas, em vários nichos",
-            "start_url": "/?app=1", "scope": "/", "display": "standalone", "background_color": "#f7f4ee", "theme_color": "#1f1b16", "lang": "pt-BR",
+            "start_url": "/?app=1", "scope": "/", "display": "standalone", "background_color": "#f3f3f1", "theme_color": "#141414", "lang": "pt-BR",
             "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
                       {"src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 
@@ -308,9 +426,9 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f1b16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
-<style>{CSS}</style></head><body>
-<header><div class="top"><a class="logo" href="/">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/">{I_PHONE}<span>Instalar app</span></a></div>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#141414"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
+<style>{FONT_FACE}{CSS}</style></head><body>
+<header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
@@ -335,11 +453,21 @@ def dm(data):
     return (data or "")[:5]
 
 
+def preco_html(v):
+    """Preço como etiqueta de encarte: "R$" e centavos menores, número grande e estreito."""
+    reais, cent = brl(v)[3:].split(",")
+    return f'<span class="cifra">R$</span>{reais}<span class="cent">,{cent}</span>'
+
+
+def economia(p):
+    return f'<div class="eco">Economia de {brl(p["antigo"] - p["preco"])}</div>' if desconto(p) else ""
+
+
 def canhoto(p, botao):
     d = desconto(p)
     de = f'<div class="de"><s>{brl(p["antigo"])}</s><span class="off">−{d}%</span></div>' if d else ""
     cup = f'<span class="cupom">{I_TICKET}{e(cupom_txt(p))}</span>' if p.get("cupom") else ""
-    return f'<div class="canhoto">{de}<div class="por">{brl(p["preco"])}</div>{cup}{botao}</div>'
+    return f'<div class="canhoto">{de}<div class="por">{preco_html(p["preco"])}</div>{economia(p)}{cup}{botao}</div>'
 
 
 FAIXAS = [("ate100", "Até R$ 100", 0, 100), ("100a500", "R$ 100 a 500", 100, 500), ("500a1500", "R$ 500 a 1.500", 500, 1500), ("1500", "Acima de R$ 1.500", 1500, 10**9)]
@@ -357,7 +485,30 @@ def amz_link(url):
     return url + ("&" if "?" in url else "?") + "tag=" + AMAZON_TAG
 
 
+def img_ml(url):
+    """Versão menor da foto do Mercado Livre para cards (o "2X" tem 448 a 560 px; o card mostra ~165 px).
+    Devolve (src, fallback): se a versão menor falhar, o onerror volta para a original."""
+    url = url or ""
+    menor = re.sub(r"/D_(N?Q)_NP_2X_", r"/D_\1_NP_", url)
+    return menor, url
+
+
+def foto_card(p, alt, pos=99, w=200, h=200):
+    """<img> de card. As 4 primeiras da página carregam já (sem lazy) e as 2 primeiras com prioridade alta:
+    uma delas é o maior elemento da tela no celular (LCP)."""
+    src, orig = img_ml(p.get("img"))
+    onerr = f' onerror="this.onerror=null;this.src=\'{e(orig)}\'"' if src != orig else ""
+    carga = ' fetchpriority="high"' if pos < 2 else "" if pos < 4 else ' loading="lazy"'
+    return f'<img src="{e(src)}" alt="{e(alt)}"{carga} decoding="async" width="{w}" height="{h}"{onerr}>'
+
+
 SEM_FOTO = '<span class="sem-foto">' + TICKET + '<small>Foto e preço na loja</small></span>'
+
+
+def _cat_card(p):
+    """Linha pequena acima do título: categoria, e a loja só quando não é o Mercado Livre."""
+    cat = e(p.get("cat") or p["nicho"])
+    return f'{e(p["loja"])} · {cat}' if p["loja"] != "Mercado Livre" else cat
 
 
 def card_sp(p):
@@ -366,27 +517,27 @@ def card_sp(p):
     fre = f'<span class="frete">{I_TRUCK}Frete grátis com Prime</span>' if p.get("frete") else ""
     return f"""<article class="oferta sp" data-b="{busca}" data-d="0" data-c="0" data-f="{1 if p.get('frete') else 0}" data-p="999999" data-x="" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
 <a class="foto" href="{url}">{SEM_FOTO}</a>
-<div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
-<h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
-<div class="canhoto"><div class="de"></div><div class="por sp-por">Ver preço na {e(p['loja'])}</div><div class="tags">{fre}</div>
-<a class="btn" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener">Ver na {e(p['loja'])}{I_ARROW}</a></div></article>"""
+<div class="corpo"><span class="cat">{_cat_card(p)}</span><h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
+<div class="canhoto"><div class="pr"><div class="pv"><div class="por sp-por">Preço na {e(p['loja'])}</div></div>
+<a class="go" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener" aria-label="Ver na {e(p['loja'])}: {e(p['titulo'])}">{I_ARROW}</a></div><div class="tags">{fre}</div></div></article>"""
 
 
-def card(p):
+def card(p, pos=99):
     if not p.get("preco"):
         return card_sp(p)
     d = desconto(p)
     busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"]).lower())
     url = f"/oferta/{e(p['slug'])}/"
-    de = f'<div class="de"><s>{brl(p["antigo"])}</s><span class="off">−{d}%</span></div>' if d else '<div class="de"></div>'
-    cup = f'<span class="cupom">{I_TICKET}{e(cupom_txt(p))}</span>' if p.get("cupom") else ""
+    off = f'<span class="off-b">−{d}%</span>' if d else ""
+    de = f'<s>{brl(p["antigo"])}</s>' if d else ""
+    cup = f'<span class="stub">{I_TICKET}Tem cupom</span>' if p.get("cupom") else ""
     fre = f'<span class="frete">{I_TRUCK}Frete grátis</span>' if p.get("frete") else ""
+    tags = f'<div class="tags">{cup}{fre}</div>' if cup or fre else ""
     return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
-<a class="foto" href="{url}"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" loading="lazy" width="200" height="200"></a>
-<div class="corpo"><div class="meta"><span class="loja">{e(p['loja'])}</span><span class="conf">{I_CHECK}{e(dm(p.get('data')))}</span></div>
-<h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
-<div class="canhoto">{de}<div class="por">{brl(p["preco"])}</div><div class="tags">{cup}{fre}</div>
-<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Pegar oferta{I_ARROW}</a></div></article>"""
+<a class="foto" href="{url}">{foto_card(p, p['titulo'], pos)}{off}</a>
+<div class="corpo"><span class="cat">{_cat_card(p)}</span><h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
+<div class="canhoto"><div class="pr"><div class="pv">{de}<div class="por">{preco_html(p["preco"])}</div></div>
+<a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(p['titulo'])}">{I_ARROW}</a></div>{economia(p)}{tags}</div></article>"""
 
 
 I_INSTA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>'
@@ -431,7 +582,7 @@ def ultima_tele():
     return next((por_id[i] for i in reversed(ids) if i in por_id), produtos[0] if produtos else None)
 
 
-AVATAR = '<span class="av" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path fill="#c4470f" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/><path stroke="#fdfbf7" stroke-width="2" stroke-dasharray="2 2" d="M21 8v16"/></svg></span>'
+AVATAR = '<span class="av" aria-hidden="true">' + TICKET.replace('width="28" height="28"', 'width="24" height="24"') + '</span>'
 
 
 def card_ig(n=6, compacto=False):
@@ -451,7 +602,7 @@ def card_tele():
     preco = (f"<s>{_rs(p['antigo'])}</s> <b>{_rs(p['preco'])}</b> ({d}% OFF)" if d else f"<b>{_rs(p['preco'])}</b>")
     return f"""<div class="rc rc-tg"><div class="rc-head"><span class="ring ring-tg">{AVATAR}</span><div class="rc-id"><b>Vale o Cupom</b><span>{logo_tg(14)}Canal no Telegram</span></div>
 <a class="btn rc-btn btn-tg" href="{e(cfg['tele'])}" target="_blank" rel="noopener">{logo_tg(16)}Entrar</a></div>
-<div class="chat"><span class="chat-dia">Última oferta no canal</span><div class="bolha"><img src="{e(p.get('img'))}" alt="" loading="lazy"><p><b>{e(p['titulo'])}</b></p><p>{preco}</p>
+<div class="chat"><span class="chat-dia">Última oferta no canal</span><div class="bolha">{foto_card(p, "")}<p><b>{e(p['titulo'])}</b></p><p>{preco}</p>
 {'<p>Tem cupom: ative no anúncio antes de comprar</p>' if p.get('cupom') else ''}<span class="bolha-btn">Ver oferta</span></div></div>
 <p class="rc-bio">Quatro ofertas por dia, às 8h, 12h, 18h e 21h. Sem grupo, sem spam: só o canal</p></div>"""
 
@@ -464,10 +615,58 @@ def card_tele_mini():
 
 
 def redes():
-    return f"""<section class="redes"><div class="redes-txt"><span class="kicker"><span class="kl">{logo_ig(20)}{logo_tg(20)}</span>Siga o Vale o Cupom</span><h2>As ofertas chegam até você</h2>
-<p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p></div>
-<div class="redes-cards">{card_ig()}{card_tele()}</div></section>"""
+    fotos = feed_ig(3)
+    feed = "".join(f'<a href="{e(INSTA)}" target="_blank" rel="noopener"><img src="/ig/{e(x)}" alt="Post do Instagram @valeocupom" loading="lazy" width="180" height="225"></a>' for x in fotos)
+    ig = f"""<div class="fone-r fl-a"><div class="fr-h">{AVATAR}<div><b>valeocupom</b><span>Instagram · 2 posts por dia, Top 5 aos domingos</span></div></div>
+<div class="fr-feed">{feed}</div></div>""" if len(fotos) >= 3 else ""
+    p = ultima_tele()
+    tg = ""
+    if cfg.get("tele") and p:
+        d = _pct(p)
+        preco = f"<s>{_rs(p['antigo'])}</s> {_rs(p['preco'])} ({d}% OFF)" if d else _rs(p["preco"])
+        tg = f"""<div class="fone-r fl-b"><div class="fr-h">{AVATAR}<div><b>Vale o Cupom</b><span>Canal no Telegram · 4 ofertas por dia</span></div></div>
+<div class="fr-chat"><div class="fr-msg">{foto_card(p, "")}<b>{e(p['titulo'])}</b><span>{preco}</span>{'<span class="fr-cup">Tem cupom: ative no anúncio</span>' if p.get('cupom') else ''}<a href="{e(cfg['tele'])}" target="_blank" rel="noopener">Ver no canal</a></div></div></div>"""
+    bt = f'<a class="rbtn" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Seguir no Instagram</a>'
+    if cfg.get("tele"):
+        bt += f'<a class="rbtn" href="{e(cfg["tele"])}" target="_blank" rel="noopener">{logo_tg(18)}Entrar no canal do Telegram</a>'
+    return f"""<section class="redes2"><div class="r2-t"><h2>Receba as ofertas no celular</h2>
+<p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p><div class="r2-b">{bt}</div></div>{ig}{tg}</section>"""
 
+
+def achado(ps):
+    """Achado do dia (só na home): a oferta com cupom e maior desconto até R$ 1.500, com o motivo de comprar."""
+    cand = [p for p in ps if p.get("cupom") and desconto(p) and p["preco"] <= 1500 and p.get("img")] or [p for p in ps if desconto(p) and p.get("img")]
+    if not cand:
+        return None, ""
+    p = max(cand, key=desconto)
+    d = desconto(p)
+    motivo = (p.get("desc") or "").strip().rstrip(".")
+    pros = [x.strip() for x in (p.get("pros") or "").split("\n") if x.strip()][:3]
+    pros_html = "".join(f"<li>{e(x)}</li>" for x in pros)
+    url = f"/oferta/{e(p['slug'])}/"
+    ncup = sum(1 for q in ps if q.get("cupom"))
+    return p, f"""<section class="achado"><div class="ach-t">
+<div class="kick"><span class="dot"></span>Conferido em {e(dm(p.get('data')))} · <b>{I_TICKET}Achado do dia</b></div>
+<h2{' class="longo"' if len(p['titulo']) > 44 else ''}><a href="{url}">{e(p['titulo'])}</a> por {_rs(p['preco']).replace(' ', '&nbsp;')}{' com cupom' if p.get('cupom') else ''}</h2>
+<p class="why">Custava {brl(p['antigo'])}. {e(motivo)}</p>{f'<ul class="pros">{pros_html}</ul>' if pros else ''}
+<div class="ach-b"><a class="btn grande" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver no {e(p['loja'])}{I_ARROW}</a><a class="lnk" href="{url}">Prós e contras</a></div>
+<div class="facts"><div><b>{len(ps)}</b>ofertas no ar</div><div><b>{ncup}</b>com cupom</div><div><b>{e(dm(atualizado))}</b>última conferência</div></div></div>
+<a class="ach-f" href="{url}"><img src="{e(p['img'])}" alt="{e(p['titulo'])}" fetchpriority="high" width="400" height="400">
+<span class="etq"><span class="etq-l"><s>{brl(p['antigo'])}</s><span class="etq-v">{preco_html(p['preco'])}</span></span><span class="etq-r"><b>−{d}%</b>{'com cupom' if p.get('cupom') else 'de desconto'}</span></span></a></section>"""
+
+
+def baratas(ps, sem):
+    """Faixa "Até R$ 70" (só na home): até 4 ofertas baratas com maior desconto."""
+    bs = sorted([p for p in ps if p["preco"] <= 70 and p is not sem], key=lambda p: -desconto(p))[:4]
+    if len(bs) < 3:
+        return ""
+    return f"""<section class="baratas"><div class="b-h"><h2>Até R$ 70</h2><p>Para presente de última hora ou para completar o frete grátis</p></div>
+<div class="b-g">{''.join(card(p) for p in bs)}</div></section>"""
+
+
+COMO = f"""<section class="como"><div><span class="n">1</span><h2>Achamos a oferta</h2><p>Todo dia procuramos cupons e descontos de verdade nos nichos do site, começando pelo que está em alta no Mercado Livre</p></div>
+<div><span class="n">2</span><h2>Conferimos logados</h2><p>Abrimos cada anúncio com login na loja, porque o cupom e o preço com cupom só aparecem assim</p></div>
+<div><span class="n">3</span><h2>Tiramos o que acabou</h2><p>Se a oferta perde o cupom, o desconto ou o estoque, ela sai do site. <a href="/sobre/">Como conferimos</a></p></div></section>"""
 
 
 def lateral():
@@ -475,7 +674,7 @@ def lateral():
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
     return f"""<aside>{card_ig(3, True)}{card_tele_mini()}
-<div class="box"><h3>Como escolhemos</h3><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
+<div class="box"><h2 class="box-t">Como escolhemos</h2><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
 
 
 JS = """<script>
@@ -522,8 +721,13 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
     faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
-    corpo = f"""<main class="cheia"><section>{APPBAR}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p) for p in ps + sps)}</div>
-<p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}</section></main>{JS}"""
+    topo, depois = "", ""
+    if url == "/":
+        p_ach, topo = achado(ps)
+        topo += baratas(ps, p_ach)
+        depois = COMO
+    corpo = f"""<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
+<p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
     ld = [itemlist(ps + sps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
@@ -541,7 +745,7 @@ def review_sp(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}escolhido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img">{SEM_FOTO}</div><div class="canhoto"><div class="por sp-por">Preço, fotos e estoque na página da {e(p['loja'])}</div>{botao}</div></div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>
 <p class="nota">Como associado da Amazon, ganho com compras qualificadas. O preço e o estoque são os da página da {e(p['loja'])} no momento da compra</p></article>{lateral()}</main>"""
     return pagina(f"{p['titulo']}: vale a pena? | {NOME}", f"{p['titulo']}: por que escolhemos, pontos fortes e o que observar antes de comprar na {p['loja']}."[:160],
                   f"/oferta/{p['slug']}/", corpo, p["nicho"], busca=False, extra_head=ld)
@@ -578,8 +782,8 @@ def review(p):
     botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ir para {e(p["loja"])}{I_ARROW}</a>'
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
-<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h3>Pontos fortes</h3><ul>{li(p.get('pros'))}</ul></div><div><h3>Atenção</h3><ul>{li(p.get('contras'))}</ul></div></div>
+<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
@@ -655,7 +859,7 @@ const b=document.getElementById('inst');let ev;const b2=document.getElementById(
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('ja').hidden=false;
 </script>"""
     amostra = produtos[:3]
-    mini = "".join(f"""<div class="mini"><img src="{e(p.get('img'))}" alt=""><div><span class="mt">{e(p['titulo'])}</span><span class="mp">{brl(p['preco'])}{f' <i>−{desconto(p)}%</i>' if desconto(p) else ''}</span></div></div>""" for p in amostra)
+    mini = "".join(f"""<div class="mini">{foto_card(p, "")}<div><span class="mt">{e(p['titulo'])}</span><span class="mp">{brl(p['preco'])}{f' <i>−{desconto(p)}%</i>' if desconto(p) else ''}</span></div></div>""" for p in amostra)
     celular = f"""<div class="cel" aria-hidden="true"><div class="cel-tela"><div class="cel-top">{TICKET}<b>Vale o Cupom</b></div><div class="cel-tit">Ofertas com cupom de hoje</div>{mini}
 <div class="cel-cupom">{I_TICKET}Cupom no anúncio</div></div></div>"""
     benef = [
@@ -830,11 +1034,11 @@ def cupom_index(lojas):
 
 SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 <p>O Vale o Cupom reúne ofertas com cupom ou desconto de verdade. Não inventamos código e não publicamos oferta que não abrimos.</p>
-<h3>Antes de publicar</h3><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
-<h3>Todo dia</h3><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
-<h3>Prós e contras</h3><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
-<h3>Como ganhamos dinheiro</h3><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
-<h3>Onde nos seguir</h3><p>{redes}</p></article>{lat}</main>"""
+<h2 class="h3">Antes de publicar</h2><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
+<h2 class="h3">Todo dia</h2><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
+<h2 class="h3">Prós e contras</h2><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
+<h2 class="h3">Como ganhamos dinheiro</h2><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
+<h2 class="h3">Onde nos seguir</h2><p>{redes}</p></article>{lat}</main>"""
 
 
 
@@ -1020,6 +1224,12 @@ def main():
             shutil.copy(BASE / "ig" / "thumb" / f, OUT / "ig" / f)
     for f in (BASE / "vale_static").iterdir():
         shutil.copy(f, OUT / f.name)
+    # Cache longo para arquivos que quase não mudam (o Cloudflare Pages lê o _headers). HTML segue sem cache.
+    (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                                  "/icon-*\n  Cache-Control: public, max-age=604800\n"
+                                  "/apple-touch-icon.png\n  Cache-Control: public, max-age=604800\n"
+                                  "/favicon.svg\n  Cache-Control: public, max-age=604800\n"
+                                  "/ig/*\n  Cache-Control: public, max-age=604800\n", encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
     (OUT / "sw.js").write_text(SW, encoding="utf-8")
     (OUT / "robots.txt").write_text("".join(f"User-agent: {r}\nAllow: /\n\n" for r in ROBOS_IA) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
