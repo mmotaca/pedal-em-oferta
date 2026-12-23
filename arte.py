@@ -1,7 +1,7 @@
 """Gera a arte 1080x1350 (JPEG) de uma oferta para o Instagram.
 
 Uso local:  python3 arte.py ml25   (salva em ig/ml25.jpg)
-Fonte: Archivo (licença OFL), na pasta fontes/. Logo: fontes/logo-mark.png (cupom recortado, o mesmo do site).
+Fonte: Archivo (licença OFL), na pasta fontes/. Logo: fontes/logo-mark.png (recibo com %, o mesmo do site).
 """
 import io
 import json
@@ -59,7 +59,7 @@ def quebrar(d, texto, f, larg, max_linhas):
 
 
 def ticket(img, x, y, s):
-    """Logo do Vale o Cupom: cupom recortado inclinado (fontes/logo-mark.png, fundo transparente)."""
+    """Logo do Vale o Cupom: recibo com % (fontes/logo-mark.png, fundo transparente)."""
     m = Image.open(BASE / "fontes" / "logo-mark.png").convert("RGBA").resize((int(s), int(s)), Image.LANCZOS)
     img.paste(m, (int(x), int(y)), m)
 
