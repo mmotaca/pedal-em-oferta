@@ -1,9 +1,17 @@
 {
- "data": "2026-12-18",
- "categoria": "Hidratação e suplementos",
- "capa": ["5 suplementos", "até R$ 80"],
- "ids": ["ml50", "ml54", "ml51", "ml55", "ml52"],
- "legenda": "5 suplementos até R$ 80 no Mercado Livre 💪",
- "tags": "#suplementos #creatina #whey #academia #treino #ofertas #achadinhos #mercadolivre",
+ "data": "2026-12-23-nike",
+ "categoria": "Nike em oferta",
+ "capa": [
+  "4 ofertas",
+  "da Nike"
+ ],
+ "ids": [
+  "ml49",
+  "ml46",
+  "ml48",
+  "ml45"
+ ],
+ "legenda": "4 ofertas da Nike com até 61% off no Mercado Livre 👟",
+ "tags": "#nike #tenisnike #mochila #academia #ofertas #achadinhos #mercadolivre",
  "postar": true
 }
