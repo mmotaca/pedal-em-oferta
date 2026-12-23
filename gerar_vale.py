@@ -71,10 +71,12 @@ atualizado = max((p.get("data", "") for p in produtos), default="")
 INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
 nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos + sem_preco)]
 
-TICKET = ('<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><g transform="rotate(-12 16 16)">'
-          '<path fill="#e8590c" d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3a4 4 0 0 0 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3a4 4 0 0 0 0-8z"/>'
-          '<path stroke="#141414" stroke-width="1.6" stroke-dasharray="1.8 1.8" d="M21.6 7.5v17"/><circle cx="11.2" cy="11.8" r="2.2" fill="#141414"/>'
-          '<circle cx="16.8" cy="20" r="2.2" fill="#141414"/><path d="M17.4 10.6 10.6 21.2" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/></g></svg>')
+# Logo (23/12/2026, escolha do Marcelo): recibo saindo da impressora com o % impresso e o risco vermelho.
+TICKET = ('<svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><g transform="rotate(-6 32 32)">'
+          '<path d="M15 10H49V50l-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4-3 4-2-2.7Z" fill="#fffdf6" stroke="#111" stroke-width="3.6" stroke-linejoin="round"/>'
+          '<rect x="9" y="6.5" width="46" height="7" rx="3.5" fill="#111"/><path d="M21 20.5h22" stroke="#111" stroke-width="2.6" stroke-dasharray="3 2.2"/>'
+          '<circle cx="25.5" cy="30" r="3.6" fill="#111"/><circle cx="38.5" cy="42" r="3.6" fill="#111"/>'
+          '<path d="M40 26.5 24 45.5" stroke="#d7261e" stroke-width="4.6" stroke-linecap="round"/></g></svg>')
 # Ícones lucide (16px, traço 1.5)
 I_TICKET = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>'
 I_CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
@@ -395,7 +397,6 @@ body{font-size:15px;line-height:22px}
 body{background:var(--bg);overflow-x:clip}html{overflow-x:clip}
 header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .top{height:72px}.logo b{font-weight:700;font-stretch:80%;font-size:23px}.logo svg{width:36px;height:36px}
-header .logo svg path[fill]{fill:var(--ink)}header .logo svg circle{fill:var(--y)}header .logo svg path[stroke]{stroke:var(--y)}
 .busca{background:var(--card);border:2px solid var(--ink);color:var(--t2)}#busca{color:var(--t1)}#busca::placeholder{color:#666}.busca:focus-within{box-shadow:0 0 0 3px rgba(17,17,17,.25)}
 .hdr-app{color:var(--t1);border:2px solid var(--ink)}.hdr-app:hover{background:rgba(17,17,17,.06);border-color:var(--ink)}
 .nichos a{color:var(--t1);font-weight:500;border-radius:999px;border:2px solid transparent}.nichos a:hover{color:var(--t1);border-color:var(--ink)}.nichos a.on{background:var(--ink);color:var(--y)}
@@ -460,7 +461,7 @@ header .logo svg path[fill]{fill:var(--ink)}header .logo svg circle{fill:var(--y
 .como .n{color:var(--ac)}.como{border-top:4px solid var(--ink);margin-top:48px}
 /* páginas internas */
 .review,aside .box,.rc,.so,.benef li,.mini{background:var(--card);border-color:transparent}
-.av{background:var(--ink)}
+.av{background:var(--y)}
 footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{color:#d0d0d0}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:0}.lead{font-size:17px;line-height:26px}.stats b{font-size:34px;line-height:34px}
  .rec{transform:rotate(1deg);max-width:94%}.slot{left:-8px;right:-8px}.titulo h1{font-size:38px;line-height:38px}
@@ -483,11 +484,11 @@ if(ios){box.hidden=false;btn.remove();txt.innerHTML='<b>Vale o Cupom no iPhone</
 
 MANIFEST = {"name": "Vale o Cupom", "short_name": "Vale o Cupom", "description": "Ofertas com cupom, conferidas, em vários nichos",
             "start_url": "/?app=1", "scope": "/", "display": "standalone", "background_color": "#ffd21f", "theme_color": "#ffd21f", "lang": "pt-BR",
-            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
-                      {"src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+            "icons": [{"src": "/icon-192-v2.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512-v2.png", "sizes": "512x512", "type": "image/png"},
+                      {"src": "/icon-maskable-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 
-SW = """const C='vc-v1';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/icon-192.png'])))});
+SW = """const C='vc-v2';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/icon-192-v2.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
 e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});
@@ -506,7 +507,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffd21f"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
+<link rel="icon" href="/favicon-v2.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffd21f"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
 <style>{FONT_FACE}{CSS}</style></head><body>
 <header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
@@ -551,7 +552,7 @@ def canhoto(p, botao):
 
 
 FAIXAS = [("ate100", "Até R$ 100", 0, 100), ("100a500", "R$ 100 a 500", 100, 500), ("500a1500", "R$ 500 a 1.500", 500, 1500), ("1500", "Acima de R$ 1.500", 1500, 10**9)]
-APPBAR = '<div class="appbar" id="app" hidden><img src="/icon-192.png" alt="" width="40" height="40"><p id="app-txt"><b>Vale o Cupom no celular</b><br>Instale e abra as ofertas como um app</p><button class="btn" id="app-btn" type="button">Instalar</button><button class="x" id="app-x" type="button" aria-label="Fechar">×</button></div>'
+APPBAR = '<div class="appbar" id="app" hidden><img src="/icon-192-v2.png" alt="" width="40" height="40"><p id="app-txt"><b>Vale o Cupom no celular</b><br>Instale e abra as ofertas como um app</p><button class="btn" id="app-btn" type="button">Instalar</button><button class="x" id="app-x" type="button" aria-label="Fechar">×</button></div>'
 
 
 def faixa(preco):
@@ -853,7 +854,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
     ld = [itemlist(ps + sps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
-               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
+               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
     else:
         ld.append(migalhas([(titulo, url)]))
     tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho else titulo
@@ -898,7 +899,7 @@ def review(p):
             "description": p.get("desc", ""), "image": [p.get("img")] if p.get("img") else [], "inLanguage": "pt-BR",
             "datePublished": iso, "dateModified": iso, "about": {"@type": "Thing", "name": p["titulo"]},
             "author": {"@type": "Organization", "name": NOME, "url": SITE + "/"},
-            "publisher": {"@type": "Organization", "name": NOME, "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
+            "publisher": {"@type": "Organization", "name": NOME, "logo": {"@type": "ImageObject", "url": SITE + "/icon-512-v2.png"}},
             "mainEntityOfPage": f"{SITE}/oferta/{p['slug']}/"}
     ld = jsonld(prod, migalhas([(p["nicho"], f"/{slug(p['nicho'])}/"), (p["titulo"], f"/oferta/{p['slug']}/")])) + f'<meta property="og:image" content="{e(p.get("img"))}">'
     botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ir para {e(p["loja"])}{I_ARROW}</a>'
@@ -951,16 +952,16 @@ def app_page():
     # Android
     a1 = fone(f'<div class="ch-bar"><span class="ch-url">{I_LOCK}{url_txt}</span>{I_DOTS}</div>{pagina_mini}', "and")
     a2 = fone(f'<div class="ch-bar"><span class="ch-url">{I_LOCK}{url_txt}</span><span class="alvo-c">{I_DOTS}</span></div>{pagina_mini}<div class="menu"><span>Nova guia</span><span>Favoritos</span><span>Histórico</span><span class="hl">{I_PHONE}Instalar app</span><span>Compartilhar</span></div>', "and")
-    a3 = fone(f'{pagina_mini}<div class="dlg"><img src="/icon-192.png" alt="" width="36" height="36"><b>Instalar app?</b><small>Vale o Cupom<br>{url_txt}</small><div class="dlg-b"><span>Cancelar</span><span class="hl">Instalar</span></div></div>', "and")
+    a3 = fone(f'{pagina_mini}<div class="dlg"><img src="/icon-192-v2.png" alt="" width="36" height="36"><b>Instalar app?</b><small>Vale o Cupom<br>{url_txt}</small><div class="dlg-b"><span>Cancelar</span><span class="hl">Instalar</span></div></div>', "and")
     icones = "".join('<i></i>' for _ in range(11))
-    a4 = fone(f'<div class="home">{icones}<span class="meu"><img src="/icon-192.png" alt="" width="28" height="28"><small>Vale o<br>Cupom</small></span></div>', "and home-a")
+    a4 = fone(f'<div class="home">{icones}<span class="meu"><img src="/icon-192-v2.png" alt="" width="28" height="28"><small>Vale o<br>Cupom</small></span></div>', "and home-a")
     # iPhone
     sf_bar = f'<div class="sf-bar"><span class="sf-url">{I_LOCK}{url_txt}</span></div>'
     sf_tool = lambda hl: f'<div class="sf-tool"><span>‹</span><span>›</span><span class="{"alvo-c" if hl else ""}">{I_SHARE}</span><span>{I_BOOK}</span><span>{I_TABS}</span></div>'
     i1 = fone(f'{pagina_mini}{sf_bar}{sf_tool(False)}', "ios")
     i2 = fone(f'{pagina_mini}{sf_bar}{sf_tool(True)}', "ios")
-    i3 = fone(f'{pagina_mini}<div class="sheet"><div class="sh-h"><img src="/icon-192.png" alt="" width="24" height="24"><span>Vale o Cupom<br><small>{url_txt}</small></span></div><span>Copiar</span><span>Adicionar aos Favoritos</span><span class="hl">Adicionar à Tela de Início{I_PLUS}</span><span>Buscar na Página</span></div>', "ios")
-    i4 = fone(f'<div class="add"><div class="add-h"><span>Cancelar</span><b>Tela de Início</b><span class="hl-t">Adicionar</span></div><div class="add-c"><img src="/icon-192.png" alt="" width="44" height="44"><span><b>Vale o Cupom</b><small>{url_txt}</small></span></div></div>', "ios")
+    i3 = fone(f'{pagina_mini}<div class="sheet"><div class="sh-h"><img src="/icon-192-v2.png" alt="" width="24" height="24"><span>Vale o Cupom<br><small>{url_txt}</small></span></div><span>Copiar</span><span>Adicionar aos Favoritos</span><span class="hl">Adicionar à Tela de Início{I_PLUS}</span><span>Buscar na Página</span></div>', "ios")
+    i4 = fone(f'<div class="add"><div class="add-h"><span>Cancelar</span><b>Tela de Início</b><span class="hl-t">Adicionar</span></div><div class="add-c"><img src="/icon-192-v2.png" alt="" width="44" height="44"><span><b>Vale o Cupom</b><small>{url_txt}</small></span></div></div>', "ios")
     def passo(n, fn, txt):
         return f'<li>{fn}<div class="pt"><span class="num">{n}</span><p>{txt}</p></div></li>'
     android = f"""<section class="so" id="android"><h2><span class="logo-so">{LOGO_AND}</span>Android<span class="tag"></span></h2><p class="sub">No Chrome, Samsung Internet ou Edge</p><ol class="fones">
@@ -1339,7 +1340,7 @@ def main():
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (OUT / "favicon.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
+    (OUT / "favicon-v2.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
     if (BASE / "ig" / "thumb").exists():
         (OUT / "ig").mkdir(exist_ok=True)
         for f in feed_ig(12):
@@ -1349,8 +1350,8 @@ def main():
     # Cache longo para arquivos que quase não mudam (o Cloudflare Pages lê o _headers). HTML segue sem cache.
     (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
                                   "/icon-*\n  Cache-Control: public, max-age=604800\n"
-                                  "/apple-touch-icon.png\n  Cache-Control: public, max-age=604800\n"
-                                  "/favicon.svg\n  Cache-Control: public, max-age=604800\n"
+                                  "/apple-touch-icon-v2.png\n  Cache-Control: public, max-age=604800\n"
+                                  "/favicon-v2.svg\n  Cache-Control: public, max-age=604800\n"
                                   "/ig/*\n  Cache-Control: public, max-age=604800\n", encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False), encoding="utf-8")
     (OUT / "sw.js").write_text(SW, encoding="utf-8")
