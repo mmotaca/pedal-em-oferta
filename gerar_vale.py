@@ -100,7 +100,9 @@ FONTES = ('<link rel="preload" href="/font-archivo-v1.woff2" as="font" type="fon
           '<link rel="preconnect" href="https://http2.mlstatic.com">')
 _LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
 FONT_FACE = (f"@font-face{{font-family:'Archivo';font-style:normal;font-weight:400 700;font-stretch:70% 100%;font-display:swap;"
-             f"src:url(/font-archivo-v1.woff2) format('woff2');unicode-range:{_LATIN}}}")
+             f"src:url(/font-archivo-v1.woff2) format('woff2');unicode-range:{_LATIN}}}"
+             # IBM Plex Mono (OFL), só para as linhas de "nota fiscal" (~14 KB)
+             f"@font-face{{font-family:'Nota';font-style:normal;font-weight:500;font-display:swap;src:url(/font-mono-v1.woff2) format('woff2');unicode-range:{_LATIN}}}")
 
 CSS = """
 :root{--bg:#f3f3f1;--card:#fff;--raised:#ebebe8;--line:rgba(20,20,20,.08);--t1:#141414;--t2:#4f4f4f;--t3:#6b6b6b;
@@ -388,6 +390,84 @@ body{font-size:15px;line-height:22px}
 .baratas{padding:16px;border-radius:16px;margin:0 -4px 24px}.b-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.b-g .oferta{flex:0 0 46%;scroll-snap-align:start}
 .redes2{grid-template-columns:1fr;padding:24px;border-radius:16px}.redes2 h2{font-size:26px;line-height:30px}.fl-a,.fl-b{--r:0deg}
 .como{grid-template-columns:1fr;gap:20px}}
+/* ===== Visual "cupom fiscal" (23/12/2026): amarelo de encarte, ofertas em tirinhas de papel térmico ===== */
+:root{--bg:#ffd21f;--card:#fffdf6;--raised:rgba(17,17,17,.07);--line:rgba(17,17,17,.14);--t1:#111;--t2:#3d3d3d;--t3:#555;--ac:#d7261e;--ac2:#b81f18;--ink:#111;--y:#ffd21f;--nota:'Nota',ui-monospace,monospace}
+body{background:var(--bg);overflow-x:clip}html{overflow-x:clip}
+header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
+.top{height:72px}.logo b{font-weight:700;font-stretch:80%;font-size:23px}.logo svg{width:36px;height:36px}
+header .logo svg path[fill]{fill:var(--ink)}header .logo svg circle{fill:var(--y)}header .logo svg path[stroke]{stroke:var(--y)}
+.busca{background:var(--card);border:2px solid var(--ink);color:var(--t2)}#busca{color:var(--t1)}#busca::placeholder{color:#666}.busca:focus-within{box-shadow:0 0 0 3px rgba(17,17,17,.25)}
+.hdr-app{color:var(--t1);border:2px solid var(--ink)}.hdr-app:hover{background:rgba(17,17,17,.06);border-color:var(--ink)}
+.nichos a{color:var(--t1);font-weight:500;border-radius:999px;border:2px solid transparent}.nichos a:hover{color:var(--t1);border-color:var(--ink)}.nichos a.on{background:var(--ink);color:var(--y)}
+.btn{background:var(--ink);color:var(--y)}.btn:hover{background:#2a2a2a}
+.btn2{background:none;border:2px solid var(--ink);color:var(--t1);font-weight:600}.btn2:hover{background:rgba(17,17,17,.06)}
+.btn.grande,.btn2.grande{height:56px;padding:0 24px;font-size:17px;border-radius:12px;font-weight:600}
+.tick{background:var(--ink);color:var(--y);overflow:hidden;white-space:nowrap;font:500 13px/34px var(--nota)}
+.tick div{display:inline-block;padding-left:100%;animation:corre 70s linear infinite}
+@keyframes corre{to{transform:translateX(-100%)}}
+/* topo da home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start;padding:8px 0 64px}
+.h-t{font-weight:700;font-stretch:70%;font-size:clamp(56px,8.4vw,120px);line-height:.88;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+.h-t span{display:block;color:var(--ac)}
+.lead{font-size:19px;line-height:28px;max-width:520px;margin:28px 0}.lead b{font-weight:600}
+.acts{display:flex;gap:12px;flex-wrap:wrap}.acts .btn,.acts .btn2{margin:0}
+.stats{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}.stats b{display:block;font-weight:700;font-stretch:70%;font-size:44px;line-height:44px}.stats span{font-size:14px}
+.rec{position:relative;justify-self:center;width:100%;max-width:400px;transform:rotate(2deg);filter:drop-shadow(0 18px 28px rgba(0,0,0,.22));margin-top:16px}
+.paper{background:var(--card);padding:28px 26px 36px;font:500 14px/22px var(--nota);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;animation:imprime 2.4s steps(24) .3s both}
+.paper a{text-decoration:none}
+@keyframes imprime{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.slot{position:absolute;top:-10px;left:-14px;right:-14px;height:18px;border-radius:9px;background:var(--ink);z-index:2}
+.p-c{text-align:center}.p-c b{font-size:16px}.hr{border-top:2px dashed var(--ink);margin:14px 0}
+.row{display:flex;gap:8px}.row i{flex:1;border-bottom:2px dotted rgba(0,0,0,.35);transform:translateY(-6px)}.row.red{color:var(--ac)}
+.p-ph{background:#fff;border:2px solid var(--ink);margin:12px 0;display:grid;place-items:center;aspect-ratio:4/3}.p-ph img{width:70%;height:90%;object-fit:contain}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.tot .v{font:700 52px/52px var(--sans);font-stretch:70%}.tot .v .cifra{font-size:22px;margin-right:4px}.tot .v .cent{font-size:28px}
+.eco{background:var(--ink);color:var(--y);text-align:center;padding:10px;margin:14px 0;font-size:15px}
+.bar{height:56px;margin:18px 8px 6px;background:repeating-linear-gradient(90deg,#111 0 2px,#0000 2px 4px,#111 4px 7px,#0000 7px 9px,#111 9px 10px,#0000 10px 13px)}
+.go-big{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;background:var(--ac);color:#fff;font:600 16px/48px var(--sans);border-radius:8px}
+/* lista */
+.titulo{border-top:4px solid var(--ink);padding-top:20px}
+.titulo h1{font-weight:700;font-stretch:70%;font-size:52px;line-height:52px;text-transform:uppercase;letter-spacing:-.01em}
+.filtros select,.chk{border:2px solid var(--ink);background-color:transparent;color:var(--t1);font-weight:500}
+.filtros select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.chk:has(input:checked){background:var(--ink);color:var(--y);border-color:var(--ink)}
+.filtros .n{color:var(--t1);font-family:var(--nota);font-size:13px}
+#lista.grade{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:28px 20px;padding-top:8px}
+.slip,.grade .slip,.b-g .slip{display:flex;flex-direction:column;background:var(--card);border:0;border-radius:0;padding:16px 16px 26px;transform:rotate(var(--tilt,0deg));transition:transform .2s var(--ease);box-shadow:none;overflow:visible;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.slip:hover,.grade .slip:hover{transform:rotate(0) translateY(-4px);box-shadow:none}
+.sl-h{display:flex;justify-content:space-between;gap:8px;font:500 11px/16px var(--nota);color:var(--t2);border-bottom:2px dashed var(--line);padding-bottom:8px}.sl-h span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip .foto,.grade .slip .foto,.b-g .slip .foto{position:relative;aspect-ratio:1/1;display:grid;place-items:center;margin:10px 0;padding:0;background:#fff;border:0}
+.slip .foto img{width:100%;height:100%;max-height:none;object-fit:contain}
+.stamp{position:absolute;right:-2px;top:6px;transform:rotate(-14deg);border:3px solid var(--ac);color:var(--ac);font:700 15px/16px var(--sans);font-stretch:75%;padding:6px 8px;border-radius:6px;text-align:center;background:rgba(255,253,246,.75)}
+.slip h2,.grade .slip h2,.b-g .slip h2{font-size:15px;line-height:20px;font-weight:500;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.slip h2 a{text-decoration:none}
+.ln{display:flex;gap:6px;font:500 12px/18px var(--nota);color:var(--t2)}.ln i{flex:1;border-bottom:2px dotted rgba(0,0,0,.25);transform:translateY(-5px)}.ln s{text-decoration-thickness:1px}
+.ln.off{color:var(--ac)}.ln.fg{margin-top:6px}
+.sl-p{display:flex;align-items:flex-end;gap:8px;margin-top:auto;border-top:2px dashed var(--line);padding-top:10px}
+.pl{font:500 12px/18px var(--nota);color:var(--t2);padding-bottom:6px}
+.slip .por{flex:1;font:700 36px/36px var(--sans);font-stretch:70%}.slip .por .cifra{font-size:16px;margin-right:3px}.slip .por .cent{font-size:20px}
+.slip .go{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--y)}.slip:hover .go{background:var(--ac);color:#fff}
+.oferta.sp{background:var(--card)}
+.baratas{background:rgba(17,17,17,.06);border-radius:0;border-top:4px solid var(--ink);padding:20px 0 28px;background:none}
+.baratas h2{font-weight:700;font-stretch:70%;font-size:40px;line-height:40px;text-transform:uppercase}.b-g{gap:20px}
+/* redes */
+.redes2{border-radius:0;margin:56px -24px 0;padding:56px 48px}
+.redes2 h2{color:var(--y);font-weight:700;font-stretch:70%;font-size:60px;line-height:56px;text-transform:uppercase}
+.rbtn{background:var(--y);color:var(--ink);font-weight:600}.rbtn:hover{background:#ffe066}
+.fone-r .av{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--y)}
+.como .n{color:var(--ac)}.como{border-top:4px solid var(--ink);margin-top:48px}
+/* páginas internas */
+.review,aside .box,.rc,.so,.benef li,.mini{background:var(--card);border-color:transparent}
+.av{background:var(--ink)}
+footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{color:#d0d0d0}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:0}.lead{font-size:17px;line-height:26px}.stats b{font-size:34px;line-height:34px}
+ .rec{transform:rotate(1deg);max-width:94%}.slot{left:-8px;right:-8px}.titulo h1{font-size:38px;line-height:38px}
+ #lista.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.slip,.grade .slip,.b-g .slip{padding:12px 12px 22px}.slip .por{font-size:28px;line-height:28px}.slip .go{display:none}
+ .sl-h span:last-child,.ln.off{display:none}.redes2{margin:40px -16px 0;padding:32px 20px}.redes2 h2{font-size:42px;line-height:40px}.b-g .slip{flex:0 0 46%}}
+.b-g .slip h2{text-transform:none;font-stretch:100%;font-weight:500;letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.tick div,.paper{animation:none}}
 """
 
 
@@ -402,7 +482,7 @@ if(ios){box.hidden=false;btn.remove();txt.innerHTML='<b>Vale o Cupom no iPhone</
 </script>"""
 
 MANIFEST = {"name": "Vale o Cupom", "short_name": "Vale o Cupom", "description": "Ofertas com cupom, conferidas, em vários nichos",
-            "start_url": "/?app=1", "scope": "/", "display": "standalone", "background_color": "#f3f3f1", "theme_color": "#141414", "lang": "pt-BR",
+            "start_url": "/?app=1", "scope": "/", "display": "standalone", "background_color": "#ffd21f", "theme_color": "#ffd21f", "lang": "pt-BR",
             "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
                       {"src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 
@@ -426,7 +506,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#141414"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffd21f"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
 <style>{FONT_FACE}{CSS}</style></head><body>
 <header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
@@ -522,22 +602,27 @@ def card_sp(p):
 <a class="go" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener" aria-label="Ver na {e(p['loja'])}: {e(p['titulo'])}">{I_ARROW}</a></div><div class="tags">{fre}</div></div></article>"""
 
 
+TILT = [-1.2, .8, -.4, 1.1, -.9, .5]
+
+
 def card(p, pos=99):
+    """Oferta como tirinha de cupom fiscal: linhas De / Desconto / Por e carimbo TEM CUPOM."""
     if not p.get("preco"):
         return card_sp(p)
     d = desconto(p)
     busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"]).lower())
     url = f"/oferta/{e(p['slug'])}/"
-    off = f'<span class="off-b">−{d}%</span>' if d else ""
-    de = f'<s>{brl(p["antigo"])}</s>' if d else ""
-    cup = f'<span class="stub">{I_TICKET}Tem cupom</span>' if p.get("cupom") else ""
-    fre = f'<span class="frete">{I_TRUCK}Frete grátis</span>' if p.get("frete") else ""
-    tags = f'<div class="tags">{cup}{fre}</div>' if cup or fre else ""
-    return f"""<article class="oferta" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
-<a class="foto" href="{url}">{foto_card(p, p['titulo'], pos)}{off}</a>
-<div class="corpo"><span class="cat">{_cat_card(p)}</span><h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
-<div class="canhoto"><div class="pr"><div class="pv">{de}<div class="por">{preco_html(p["preco"])}</div></div>
-<a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(p['titulo'])}">{I_ARROW}</a></div>{economia(p)}{tags}</div></article>"""
+    num = f"ITEM {pos + 1:03d}" if pos < 99 else "OFERTA"
+    stamp = '<span class="stamp">TEM<br>CUPOM</span>' if p.get("cupom") else ""
+    de = (f'<div class="ln"><span>De</span><i></i><s>{brl(p["antigo"])}</s></div>'
+          f'<div class="ln off"><span>Desconto {d}%</span><i></i><span>−{brl(p["antigo"] - p["preco"])}</span></div>') if d else ""
+    fre = '<div class="ln fg"><span>Frete</span><i></i><span>GRÁTIS</span></div>' if p.get("frete") else ""
+    return f"""<article class="oferta slip" style="--tilt:{TILT[pos % 6] if pos < 99 else 0}deg" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
+<div class="sl-h"><span>{num}</span><span>{e((p.get('cat') or p['nicho']).upper())}</span></div>
+<a class="foto" href="{url}">{foto_card(p, p['titulo'], pos)}{stamp}</a>
+<h2><a href="{url}">{e(p['titulo'])}</a></h2>{de}
+<div class="sl-p"><span class="pl">Por</span><span class="por">{preco_html(p["preco"])}</span>
+<a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(p['titulo'])}">{I_ARROW}</a></div>{fre}</article>"""
 
 
 I_INSTA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>'
@@ -629,7 +714,7 @@ def redes():
     bt = f'<a class="rbtn" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Seguir no Instagram</a>'
     if cfg.get("tele"):
         bt += f'<a class="rbtn" href="{e(cfg["tele"])}" target="_blank" rel="noopener">{logo_tg(18)}Entrar no canal do Telegram</a>'
-    return f"""<section class="redes2"><div class="r2-t"><h2>Receba as ofertas no celular</h2>
+    return f"""<section class="redes2"><div class="r2-t"><h2>A nota chega no seu celular</h2>
 <p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p><div class="r2-b">{bt}</div></div>{ig}{tg}</section>"""
 
 
@@ -651,7 +736,8 @@ def _destaque_ok(p):
 
 
 def achado(ps):
-    """Achado do dia (só na home): marca de vitrine ou cosmético com bom desconto, com o motivo de comprar."""
+    """Topo da home: título + Achado do dia como cupom fiscal que se imprime.
+    Achado = marca de vitrine ou cosmético com bom desconto."""
     # Pedido do Marcelo (23/12): o destaque é de marca conhecida (Nike, Adidas...) ou cosmético, nunca bicicleta
     # ergométrica/spinning. Sem marca com desconto, cai para qualquer oferta que não seja ergométrica.
     # Gira entre as 3 de maior desconto, um por dia, para o destaque não repetir.
@@ -662,19 +748,33 @@ def achado(ps):
     top = sorted(cand, key=desconto, reverse=True)[:3]
     p = top[date.today().toordinal() % len(top)]
     d = desconto(p)
-    motivo = (p.get("desc") or "").strip().rstrip(".")
-    pros = [x.strip() for x in (p.get("pros") or "").split("\n") if x.strip()][:3]
-    pros_html = "".join(f"<li>{e(x)}</li>" for x in pros)
     url = f"/oferta/{e(p['slug'])}/"
     ncup = sum(1 for q in ps if q.get("cupom"))
-    return p, f"""<section class="achado"><div class="ach-t">
-<div class="kick"><span class="dot"></span>Conferido em {e(dm(p.get('data')))} · <b>{I_TICKET}Achado do dia</b></div>
-<h2{' class="longo"' if len(p['titulo']) > 44 else ''}><a href="{url}">{e(p['titulo'])}</a> por {_rs(p['preco']).replace(' ', '&nbsp;')}{' com cupom' if p.get('cupom') else ''}</h2>
-<p class="why">Custava {brl(p['antigo'])}. {e(motivo)}</p>{f'<ul class="pros">{pros_html}</ul>' if pros else ''}
-<div class="ach-b"><a class="btn grande" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver no {e(p['loja'])}{I_ARROW}</a><a class="lnk" href="{url}">Prós e contras</a></div>
-<div class="facts"><div><b>{len(ps)}</b>ofertas no ar</div><div><b>{ncup}</b>com cupom</div><div><b>{e(dm(atualizado))}</b>última conferência</div></div></div>
-<a class="ach-f" href="{url}"><img src="{e(p['img'])}" alt="{e(p['titulo'])}" fetchpriority="high" width="400" height="400">
-<span class="etq"><span class="etq-l"><s>{brl(p['antigo'])}</s><span class="etq-v">{preco_html(p['preco'])}</span></span><span class="etq-r"><b>−{d}%</b>{'com cupom' if p.get('cupom') else 'de desconto'}</span></span></a></section>"""
+    eco = sum(q["antigo"] - q["preco"] for q in ps if desconto(q))
+    pros = [x.strip() for x in (p.get("pros") or "").split("\n") if x.strip()][:2]
+    extra = f'<div class="row">{e(" · ".join(pros).upper())}</div>' if pros else ""
+    rot = "CUPOM NO ANÚNCIO" if p.get("cupom") else "DESCONTO"
+    return p, f"""<section class="hero"><div>
+<p class="h-t" aria-hidden="true">O cupom<span>tá na nota</span></p>
+<p class="lead">Cada oferta aqui foi aberta com login na loja, porque o cupom só aparece assim. Somando as {len(ps)} ofertas do site, a economia passa de <b>{brl(eco)}</b></p>
+<div class="acts"><a class="btn grande" href="#lista">Ver as ofertas{I_ARROW}</a><a class="btn2 grande" href="/sobre/">Como conferimos</a></div>
+<div class="stats"><div><b>{len(ps)}</b><span>ofertas no ar</span></div><div><b>{ncup}</b><span>com cupom</span></div><div><b>{e(dm(atualizado))}</b><span>última conferência</span></div></div></div>
+<div class="rec"><div class="slot"></div><div class="paper">
+<div class="p-c"><b>VALE O CUPOM</b><br>ACHADO DO DIA<br>conferido {e(dm(p.get('data')))}</div><div class="hr"></div>
+<a href="{url}">001 {e(p['titulo'].upper())}</a>
+<a class="p-ph" href="{url}"><img src="{e(p['img'])}" alt="{e(p['titulo'])}" fetchpriority="high" width="400" height="300"></a>
+<div class="row"><span>PREÇO ANTERIOR</span><i></i><span>{brl(p['antigo'])[3:]}</span></div>
+<div class="row red"><span>{rot}</span><i></i><span>−{brl(p['antigo'] - p['preco'])[3:]}</span></div>{extra}
+<div class="hr"></div><div class="tot"><span>TOTAL</span><span class="v">{preco_html(p['preco'])}</span></div>
+<div class="eco">VOCÊ ECONOMIZA {d}%</div>
+<a class="go-big" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver no {e(p['loja'])}{I_ARROW}</a>
+<div class="bar" aria-hidden="true"></div><div class="p-c">valeocupom.com.br</div></div></div></section>"""
+
+
+def faixa_corre(ps):
+    """Faixa preta que corre no alto da home com os descontos do dia (só transform)."""
+    itens = " · ".join(f"{e(p['titulo'].split(',')[0])} −{desconto(p)}%" for p in ps[:14] if desconto(p))
+    return f'<div class="tick" aria-hidden="true"><div>CUPONS CONFERIDOS HOJE · {itens} · CUPONS CONFERIDOS HOJE · {itens}</div></div>'
 
 
 def baratas(ps, sem):
@@ -748,7 +848,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
         p_ach, topo = achado(ps)
         topo += baratas(ps, p_ach)
         depois = COMO
-    corpo = f"""<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
+    corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
     ld = [itemlist(ps + sps)]
     if url == "/":
