@@ -633,12 +633,34 @@ def redes():
 <p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p><div class="r2-b">{bt}</div></div>{ig}{tg}</section>"""
 
 
+def _ergometrica(p):
+    t = p["titulo"].lower()
+    return "ergométrica" in t or "ergometrica" in t or "spinning" in t
+
+
+# Marcas de vitrine para o destaque (pedido do Marcelo em 23/12): moda/esporte famosos e cosméticos.
+DESTAQUE_MARCAS = ("nike", "adidas", "puma", "mizuno", "asics", "olympikus", "fila", "under armour", "new balance",
+                   "havaianas", "lacoste", "armani", "ralph lauren", "boticário", "natura", "kérastase", "kerastase",
+                   "la roche", "cerave", "loreal", "l'oréal", "wella", "principia", "epidrat", "eudora", "vult")
+
+
+def _destaque_ok(p):
+    """Serve de destaque: cosmético/perfume (Beleza) ou marca de vitrine, nunca bicicleta ergométrica."""
+    t = p["titulo"].lower()
+    return not _ergometrica(p) and (p["nicho"] == "Beleza" or any(m in t for m in DESTAQUE_MARCAS))
+
+
 def achado(ps):
-    """Achado do dia (só na home): a oferta com cupom e maior desconto até R$ 1.500, com o motivo de comprar."""
-    cand = [p for p in ps if p.get("cupom") and desconto(p) and p["preco"] <= 1500 and p.get("img")] or [p for p in ps if desconto(p) and p.get("img")]
+    """Achado do dia (só na home): marca de vitrine ou cosmético com bom desconto, com o motivo de comprar."""
+    # Pedido do Marcelo (23/12): o destaque é de marca conhecida (Nike, Adidas...) ou cosmético, nunca bicicleta
+    # ergométrica/spinning. Sem marca com desconto, cai para qualquer oferta que não seja ergométrica.
+    # Gira entre as 3 de maior desconto, um por dia, para o destaque não repetir.
+    cand = ([p for p in ps if _destaque_ok(p) and desconto(p) >= 15 and p.get("img")]
+            or [p for p in ps if desconto(p) and p.get("img") and not _ergometrica(p)])
     if not cand:
         return None, ""
-    p = max(cand, key=desconto)
+    top = sorted(cand, key=desconto, reverse=True)[:3]
+    p = top[date.today().toordinal() % len(top)]
     d = desconto(p)
     motivo = (p.get("desc") or "").strip().rstrip(".")
     pros = [x.strip() for x in (p.get("pros") or "").split("\n") if x.strip()][:3]
