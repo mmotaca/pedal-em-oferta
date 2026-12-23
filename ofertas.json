@@ -236,8 +236,8 @@
    "slug": "bicicleta-aro-29-gts-dexter-24-marchas-freio-a-disco",
    "link": "https://meli.la/1RuyKZc",
    "titulo": "Bicicleta aro 29 GTS Dexter, 24 marchas, freio a disco",
-   "preco": 815.95,
-   "antigo": 1699.0,
+   "preco": 732.92,
+   "antigo": 1413.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_861212-MLA99932433553_112025-E.webp",
    "desc": "MTB aro 29 com 24 marchas e freio a disco, quadro tamanho 21.",
@@ -249,7 +249,7 @@
    "criado": 1797012703313,
    "ativo": true,
    "preco_ref": 879,
-   "preco_sem_cupom": 815.95,
+   "preco_sem_cupom": 732.92,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-gts-dexter-24-marchas-freio-a-disco-cor-grafite-com-preto-tamanho-do-quadro-21/p/MLB37800447"
@@ -474,7 +474,7 @@
    "dest": false,
    "data": "23/12/2026",
    "criado": 1797012703303,
-   "ativo": true,
+   "ativo": false,
    "preco_ref": 18,
    "preco_sem_cupom": 19.9,
    "nicho": "Esporte e ciclismo",
@@ -880,7 +880,7 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4392538214-calca-jeans-masculina-tradicional-corte-reto-_JM",
-   "preco_sem_cupom": 62.99
+   "preco_sem_cupom": 59.99
   },
   {
    "id": "ml36",
@@ -929,7 +929,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/perfume-natura-aura-alba-eau-de-parfum-feminino-75ml/p/MLB47213156",
    "origem": "busca: perfume (prioridade da semana, Natal)",
-   "preco_sem_cupom": 225.99
+   "preco_sem_cupom": 213.65
   },
   {
    "id": "ml38",
@@ -1122,14 +1122,14 @@
    "dest": false,
    "data": "23/12/2026",
    "criado": 1797619004325,
-   "ativo": true,
+   "ativo": false,
    "preco_ref": 368.41,
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4248505905-tnis-nike-court-vision-low-masculino-_JM",
    "origem": "marca: Nike",
-   "preco_sem_cupom": 368.41
+   "preco_sem_cupom": 578.94
   },
   {
    "id": "ml46",
