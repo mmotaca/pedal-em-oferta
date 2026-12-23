@@ -1,0 +1,38 @@
+name: Stories dos destaques
+
+# Publica os stories novos de stories/destaques/ quando as imagens mudam neste branch.
+on:
+  push:
+    branches: ["claude/project-thread-oxer7p"]
+    paths: ["stories/destaques/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stories
+  cancel-in-progress: false
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow requests
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841480766677512' }}
+        run: python3 stories/postar_stories.py
+      - name: Salvar histórico
+        if: always()
+        run: |
+          git config user.name "pedal-bot"
+          git config user.email "pedal-bot@users.noreply.github.com"
+          [ -f stories/historico.json ] && git add stories/historico.json
+          git diff --cached --quiet || git commit -m "Stories publicados [skip ci]"
+          git pull --rebase && git push
