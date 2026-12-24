@@ -15,7 +15,7 @@ Escreva em português simples, frases curtas, sem jargão. Nunca invente número
 2. Números da semana (últimos 7 dias):
    - Site: Cloudflare > Web Analytics > valeocupom.com.br: visitas, páginas vistas, páginas mais vistas, de onde vieram (referências).
    - Google: Search Console (sc-domain:valeocupom.com.br) > Desempenho: cliques, impressões, posição média, 10 principais buscas e páginas. Em Páginas/Indexação: quantas indexadas e erros.
-   - Bing Webmaster (valeocupom.com.br): cliques e impressões.
+   - Bing Webmaster (valeocupom.com.br): cliques e impressões. Abra também o relatório "AI Performance" e anote quantas vezes o Copilot/Bing IA citou o site e em quais páginas (se ainda não houver dados, diga isso).
    - Mercado Livre Afiliados (https://www.mercadolivre.com.br/afiliados/hub e relatórios): cliques, vendas e comissão da semana.
    - Telegram: número de inscritos em https://t.me/s/valeocupom (WebFetch).
    - Instagram @valeocupom: seguidores (se o navegador do app estiver logado no Instagram).
@@ -38,6 +38,6 @@ Escreva em português simples, frases curtas, sem jargão. Nunca invente número
    Resumo (3 linhas), Números da semana (tabela com semana atual e anterior quando houver),
    Concorrentes (o que fazem e nós não), Tendências, O que muda na próxima semana,
    Suas tarefas (só o que o Marcelo precisa fazer: 2 ofertas prontas para postar no Pelando com título e link meli.la,
-   1 texto curto para o canal de WhatsApp, e qualquer login que expirou).
+   e qualquer login que expirou. Canal de WhatsApp: fora do ar até o Marcelo ter um número novo).
 7. `git pull --rebase`, commit e push de `PRIORIDADES.md` com a mensagem "Prioridades da semana dd/mm".
 8. Responda com o resumo do relatório em até 10 linhas e o caminho do arquivo.

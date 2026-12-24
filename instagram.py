@@ -30,6 +30,8 @@ TAGS = {
     "Esporte e ciclismo": "#ciclismo #bike #pedal #mtb #ofertas #cupomdedesconto #promoção",
     "Calçados e roupas": "#tenis #moda #lookdodia #ofertas #cupomdedesconto #promoção #achadinhos",
     "Beleza": "#beleza #skincare #maquiagem #cabelo #ofertas #cupomdedesconto #achadinhos",
+    "Casa": "#casa #eletrodomesticos #verao #ofertas #cupomdedesconto #achadinhos",
+    "Bebês e brinquedos": "#brinquedos #lego #presente #natal #ofertas #cupomdedesconto #achadinhos",
 }
 REPETIR_DIAS = 15  # oferta já postada volta à fila depois disso, se ainda tiver cupom
 
@@ -112,7 +114,8 @@ def publicar_artes(arquivos):
         (BASE / "ig" / nome).write_bytes(dados)
         miniatura(dados, BASE / "ig" / "thumb" / nome)
         git("add", str(BASE / "ig" / nome), str(BASE / "ig" / "thumb" / nome))
-    git("commit", "-m", f"Arte do Instagram {arquivos[0][0].split('.')[0]} [skip ci]")
+    if git("diff", "--cached", "--name-only"):  # numa nova tentativa a arte pode já estar salva
+        git("commit", "-m", f"Arte do Instagram {arquivos[0][0].split('.')[0]} [skip ci]")
     for _ in range(3):
         try:
             git("pull", "--rebase")

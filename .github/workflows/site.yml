@@ -1,9 +1,13 @@
-name: Publicar site
+name: Publicar site antigo (redireciona para valeocupom.com.br)
+
+# O site antigo "Pedal em Oferta" (mmotaca.github.io/pedal-em-oferta) virou o Vale o Cupom.
+# GitHub Pages não faz 301, então cada endereço antigo vira uma página que manda para o domínio
+# novo (meta refresh + canonical + noindex), para o Google não ver dois sites com as mesmas ofertas.
 
 on:
   push:
     branches: [main]
-    paths: ["ofertas.json", "gerar_site.py", "site/**", ".github/workflows/site.yml"]
+    paths: [".github/workflows/site.yml"]
   workflow_dispatch: {}
 
 permissions:
@@ -22,14 +26,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python3 gerar_site.py
+      - name: Página de redirecionamento
+        run: |
+          mkdir -p saida
+          cat > saida/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="pt-BR"><head><meta charset="utf-8">
+          <title>Vale o Cupom</title>
+          <meta name="robots" content="noindex,follow">
+          <link rel="canonical" href="https://valeocupom.com.br/">
+          <meta http-equiv="refresh" content="0; url=https://valeocupom.com.br/">
+          <script>location.replace("https://valeocupom.com.br/")</script>
+          </head><body><p>O Pedal em Oferta agora é <a href="https://valeocupom.com.br/">Vale o Cupom</a>.</p></body></html>
+          HTML
+          cp saida/index.html saida/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: saida
       - id: deploy
         uses: actions/deploy-pages@v4

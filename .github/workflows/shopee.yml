@@ -4,7 +4,12 @@ on:
   schedule:
     - cron: "52 9 * * *"    # 6h52 de Brasília, depois da conferência do Mercado Livre
     - cron: "52 18 * * *"   # 15h52: troca de novo as que venceram durante o dia
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Só testar a API com este termo (não grava nada). Deixe vazio para rodar de verdade."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +32,9 @@ jobs:
         env:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
-        run: python3 shopee.py
+          TESTE: ${{ inputs.teste }}
+        run: |
+          if [ -n "$TESTE" ]; then python3 shopee.py --teste "$TESTE"; else python3 shopee.py; fi
       - name: Salvar (o site se atualiza sozinho)
         run: |
           git config user.name "pedal-bot"

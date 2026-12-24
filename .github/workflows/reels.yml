@@ -1,0 +1,49 @@
+name: Reels do dia
+
+# Roda quando um pedido novo (reels/pedido.json) é enviado: monta o vídeo,
+# confere os preços no Mercado Livre e posta no Instagram (Reels + feed).
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["reels/pedido.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postar
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install pillow numpy requests
+      - name: Montar o vídeo
+        run: bash reels/montar.sh
+      - name: Salvar o vídeo
+        run: |
+          git config user.name "pedal-bot"
+          git config user.email "pedal-bot@users.noreply.github.com"
+          git add reels/saida
+          git diff --cached --quiet || git commit -m "Reels do dia montado [skip ci]"
+          git pull --rebase && git push
+          echo "VIDEO_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Conferir preços e postar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841480766677512' }}
+        run: python3 reels/postar_reels.py
+      - name: Salvar histórico
+        if: always()
+        run: |
+          git add reels/historico.json
+          git diff --cached --quiet || git commit -m "Reels postado [skip ci]"
+          git pull --rebase && git push

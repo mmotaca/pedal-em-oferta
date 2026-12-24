@@ -1,5 +1,5 @@
 name: Vigia da revisão logada
-# Às 21h30 de Brasília confere se a revisão logada de preços (pelo Chrome do Marcelo) rodou hoje.
+# Às 21h30 de Brasília confere se a revisão logada de preços (pelo Chrome do Marcelo) rodou no dia.
 # Se não rodou, este workflow FALHA e o GitHub manda e-mail de aviso.
 on:
   schedule:
@@ -12,10 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Conferir data da última revisão
         run: |
-          hoje=$(TZ=America/Sao_Paulo date +%F)
+          # O GitHub costuma atrasar o cron e rodar só de madrugada. Por isso a data esperada
+          # é a de 20 horas atrás: antes das 20h ainda vale a revisão do dia anterior.
+          esperada=$(TZ=America/Sao_Paulo date -d '20 hours ago' +%F)
           ult=$(python3 -c "import json;print(json.load(open('ofertas.json'))['cfg'].get('ultima_revisao',''))")
-          echo "Hoje: $hoje | última revisão: ${ult:-nunca}"
-          if [ "$ult" != "$hoje" ]; then
-            echo "::error::A revisão logada de hoje não rodou. Confira se o computador ficou ligado, com o Chrome aberto e logado no Mercado Livre."
+          echo "Revisão esperada: $esperada | última revisão: ${ult:-nunca}"
+          if [[ "$ult" < "$esperada" ]]; then
+            echo "::error::A revisão logada de $esperada não rodou. Confira se o computador ficou ligado, com o Chrome aberto e logado no Mercado Livre."
             exit 1
           fi
