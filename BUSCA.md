@@ -57,6 +57,7 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
    `cupom` ("ative no anúncio" se tiver cupom, senão ""), `dest` false, `data` (dd/mm/aaaa de hoje),
    `criado` (timestamp ms), `ativo` true, `nicho` ("Esporte e ciclismo", "Calçados e roupas", "Beleza", "Casa" ou "Bebês e brinquedos"), `loja` "Mercado Livre",
    `frete` true se o card diz frete grátis, `url_ml` (URL do anúncio), `origem` ("tendência: <termo>", "concorrente: <site>", "marca: <Marca>", "ganhos extras" ou "busca").
+   Acessórios de bike (subseção /esporte-e-ciclismo/acessorios/): use as `cat` "Bombas e compressores", "Faróis de bike", "Lanternas traseiras", "Acessórios para bike" ou "Capacetes e proteção".
    Se o cupom é "R$ X OFF" à parte, `contras` = "Cupom de desconto à parte: ative no anúncio antes de comprar (pode ter valor mínimo)."
 6. Apague de `produtos` os que estão com `"ativo": false` há mais de 60 dias (campo `data`). Até lá a página da oferta fica no ar como "Oferta encerrada" (bom para o Google).
 7. Rode `python3 gerar_vale.py` e `python3 gerar_site.py` para conferir que não quebrou (não commite `vale/` nem `site/`).
