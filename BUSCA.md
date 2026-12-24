@@ -21,7 +21,8 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
    - GANHOS EXTRAS PRIMEIRO (pedido do Marcelo em 18/12: "tudo que tiver a tag de ganhos extras"): abra https://www.mercadolivre.com.br/afiliados/hub ,
      clique no filtro "Ganhos extras" (botão fica aria-pressed=true) e use a caixa "Busque produtos" (digite e Enter) com termos dos nichos:
      creatina, whey, pré-treino (cat "Hidratação e suplementos"); perfume, kerastase, skincare, protetor solar (Beleza); tênis, nike (Calçados e roupas);
-     bicicleta, ciclismo; geladeira, fogão, air fryer, lava e seca, ventilador (nicho "Casa", cat "Eletrodomésticos");
+     bicicleta, ciclismo; geladeira, fogão, air fryer, lava e seca (nicho "Casa", cat "Eletrodomésticos");
+     ar-condicionado, ventilador, climatizador (nicho "Casa", cat "Ar e ventilação"; todo dia de dez a mar, pedido do Marcelo em 24/12);
      e no verão (dez a mar) piscina, cadeira de praia, cooler, guarda-sol (nicho "Casa", cat "Verão e piscina").
      O card mostra "GANHOS EXTRAS NN%" (comissão total; viu 9% a 37%). Mesmas regras de nota/vendidos; prefira marca conhecida.
      Metade ou mais das novas do dia deve vir daqui. `origem` = "ganhos extras" (ou "ganhos extras: verão").
