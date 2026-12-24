@@ -75,7 +75,7 @@ def foto_produto(p):
         return None
 
 
-def gerar(p, foto=None):
+def gerar(p, foto=None, rodape="Link na bio"):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     # topo
@@ -109,7 +109,8 @@ def gerar(p, foto=None):
     # preço
     y += 22
     # preço de encarte: "R$" e centavos menores, número grande e estreito
-    reais, cent = brl(p["preco"])[3:].split(",")
+    reais, _, cent = brl(p["preco"])[3:].partition(",")
+    cent = cent or "00"  # brl() tira o ",00" dos preços redondos
     fr, fn, fc_ = fonte(600, 46, 80), fonte(700, 124, 72), fonte(700, 62, 72)
     base = y + 112
     d.text((56, base), "R$", font=fr, fill=INK, anchor="ls")
@@ -135,7 +136,7 @@ def gerar(p, foto=None):
         d.text((box[0] + 32, y + 36), txt, font=fc, fill="#ffffff", anchor="lm")
     # rodapé
     d.rectangle([0, H - 110, W, H], fill=INK)
-    d.text((56, H - 55), "Link na bio", font=fonte(600, 38), fill="#ffffff", anchor="lm")
+    d.text((56, H - 55), rodape, font=fonte(600, 38), fill="#ffffff", anchor="lm")
     d.text((W - 56, H - 55), "valeocupom.com.br", font=mono(32), fill=CLARO, anchor="rm")
     out = io.BytesIO()
     img.save(out, "JPEG", quality=90, optimize=True)
