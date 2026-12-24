@@ -854,7 +854,7 @@ def lateral():
     if cfg.get("tele"):
         s += f'<a class="social" href="{e(cfg["tele"])}" target="_blank" rel="noopener"><span><i class="dot" style="background:#2a8bd6"></i>Telegram</span>{I_ARROW}</a>'
     return f"""<aside>{card_ig(3, True)}{card_tele_mini()}
-<div class="box"><h2 class="box-t">Como escolhemos</h2><p>Só entra oferta com cupom ou desconto real. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
+<div class="box"><h2 class="box-t">Como escolhemos</h2><p>Escolhemos ofertas com cupom, desconto real ou bom preço. Conferimos o anúncio antes de publicar e dizemos se vale a pena. O preço final é sempre o da loja. <a href="/sobre/">Saiba mais</a></p></div></aside>"""
 
 
 JS = """<script>
@@ -1234,7 +1234,7 @@ def cupom_index(lojas):
 
 
 SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
-<p>O Vale o Cupom reúne ofertas com cupom ou desconto de verdade. Não inventamos código e não publicamos oferta que não abrimos.</p>
+<p>O Vale o Cupom reúne ofertas com cupom, desconto de verdade ou bom preço. Não inventamos código e não publicamos oferta que não abrimos.</p>
 <h2 class="h3">Antes de publicar</h2><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado.</p>
 <h2 class="h3">Todo dia</h2><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
 <h2 class="h3">Prós e contras</h2><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
