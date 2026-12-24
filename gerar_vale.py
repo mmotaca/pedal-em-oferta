@@ -495,6 +495,17 @@ e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.
 """
 
 
+# Verão (pedido do Marcelo em 24/12): de dezembro a março, aba "Verão", página /verao/ e faixa no alto da home.
+VERAO_CATS = ("Ar e ventilação", "Verão e piscina")
+VERAO_NO_AR = date.today().month in (12, 1, 2, 3)
+
+
+def verao():
+    """Ofertas de verão, alternando ventilação e piscina/praia, das de maior desconto para as de menor."""
+    grupos = [sorted([p for p in produtos if p.get("cat") == c], key=desconto, reverse=True) for c in VERAO_CATS]
+    return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
+
+
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
@@ -502,6 +513,9 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     if sl_ and (d_ - date.today()).days <= 40:
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/datas/{sl_}/" class="{"on" if nicho_on == "data-" + sl_ else ""}">{e(nome_)}</a>' + nav[i_:]
+    if VERAO_NO_AR and verao():
+        i_ = nav.index("</a>") + 4
+        nav = nav[:i_] + f'<a href="/verao/" class="{"on" if nicho_on == "verao" else ""}">Verão</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -787,6 +801,18 @@ def baratas(ps, sem):
 <div class="b-g">{''.join(card(p) for p in bs)}</div></section>"""
 
 
+def faixa_verao(sem):
+    """Faixa "Verão" (só na home): 2 de ventilação com preço de até R$ 400, 1 ar-condicionado e 1 de praia/piscina."""
+    vs = [p for p in verao() if p is not sem]
+    ar = [p for p in vs if p["cat"] == VERAO_CATS[0]]
+    frio = [p for p in ar if p["titulo"].lower().startswith("ar-condicionado")]
+    escolha = frio[:1] + [p for p in ar if p not in frio and p["preco"] <= 400][:2] + [p for p in vs if p["cat"] == VERAO_CATS[1]][:1]
+    if not VERAO_NO_AR or len(escolha) < 3:
+        return ""
+    return f"""<section class="baratas"><div class="b-h"><h2>Verão</h2><p>Ar-condicionado, ventilador, piscina e praia. <a href="/verao/">Ver as {len(vs)} ofertas de verão</a></p></div>
+<div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
+
+
 COMO = f"""<section class="como"><div><span class="n">1</span><h2>Achamos a oferta</h2><p>Todo dia procuramos cupons e descontos de verdade nos nichos do site, começando pelo que está em alta no Mercado Livre</p></div>
 <div><span class="n">2</span><h2>Conferimos logados</h2><p>Abrimos cada anúncio com login na loja, porque o cupom e o preço com cupom só aparecem assim</p></div>
 <div><span class="n">3</span><h2>Tiramos o que acabou</h2><p>Se a oferta perde o cupom, o desconto ou o estoque, ela sai do site. <a href="/sobre/">Como conferimos</a></p></div></section>"""
@@ -826,10 +852,10 @@ def migalhas(itens):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(itens)]}
 
 
-def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
-    sps = [p for p in sem_preco if not nicho or p["nicho"] == nicho]
+def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
+    sps = [p for p in sem_preco if not aba and (not nicho or p["nicho"] == nicho)]
     ncup = sum(1 for p in ps if p.get("cupom"))
-    sub = f"Conferidas em {e(atualizado)}, {ncup} com cupom. O preço final é sempre o da loja"
+    sub = f"Conferidas em {e(atualizado)}{f', {ncup} com cupom' if ncup else ''}. O preço final é sempre o da loja"
     cats = []
     for p in ps:
         c = p.get("cat") or p["nicho"]
@@ -847,7 +873,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += baratas(ps, p_ach)
+        topo += faixa_verao(p_ach) + baratas(ps, p_ach)
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -858,7 +884,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head=""):
     else:
         ld.append(migalhas([(titulo, url)]))
     tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho else titulo
-    return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, nicho, extra_head=extra_head + jsonld(*ld))
+    return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, aba or nicho, extra_head=extra_head + jsonld(*ld))
 
 
 def review_sp(p):
@@ -1279,6 +1305,11 @@ def main():
         (OUT / slug(n)).mkdir()
         (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupom de desconto em {lc(n)}: {len(ps) + nsp} ofertas conferidas em {atualizado}, até {max((_pct(p) for p in ps), default=0)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
         urls.append(f"/{slug(n)}/")
+    vs = verao()
+    if VERAO_NO_AR and vs:
+        (OUT / "verao").mkdir()
+        (OUT / "verao" / "index.html").write_text(lista(vs, "Ofertas de verão", f"Ar-condicionado, ventilador, climatizador, piscina e itens de praia: {len(vs)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in vs)}% OFF.", "/verao/", aba="verao"), encoding="utf-8")
+        urls.append("/verao/")
     for p in produtos:
         d = OUT / "oferta" / p["slug"]
         d.mkdir(parents=True)
