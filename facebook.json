@@ -1,3 +1,9 @@
 {
- "tema": {"nome": "Calor", "cats": ["Ar e ventilação", "Verão e piscina"], "ate": "2027-01-03"}
+ "paginas": [
+  {
+   "chave": "bike",
+   "nome": "Bike - Vale o Cupom",
+   "cats": ["Bicicletas", "Peças e componentes", "Acessórios para bike", "Capacetes e proteção", "Roupas de ciclismo", "Ciclocomputador, GPS e luzes", "Ferramentas e manutenção", "Bombas e compressores", "Faróis de bike", "Lanternas traseiras"]
+  }
+ ]
 }

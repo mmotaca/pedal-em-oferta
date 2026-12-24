@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       teste:
-        description: "Só conferir o token e a página, sem postar"
+        description: "Só conferir o token e as páginas, sem postar"
         type: boolean
         default: true
 
@@ -33,7 +33,6 @@ jobs:
       - name: Postar
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
         run: python3 facebook.py ${{ inputs.teste && '--teste' || '' }}
       - name: Salvar o que já foi postado
         if: always()
