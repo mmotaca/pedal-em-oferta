@@ -1,10 +1,13 @@
-"""Trilha curta sintetizada aqui mesmo (sem direitos de terceiros). Uso: musica.py saida.wav segundos"""
+"""Trilha curta sintetizada aqui mesmo (sem direitos de terceiros). Uso: musica.py saida.wav segundos [semente]
+A semente muda andamento, tom e acordes; sem ela, sai a trilha de sempre."""
 import sys, wave
 import numpy as np
 
 SR = 44100
 dur = float(sys.argv[2])
-bpm = 104
+semente = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+bpm = 104 + [0, 8, -10, 14][semente % 4]
+tom = [0, 2, -3, 4, -1][semente % 5]
 beat = 60 / bpm
 n = int(SR * (dur + 1))
 t = np.arange(n) / SR
@@ -33,6 +36,9 @@ def add(sig, start):
 # C - G - Am - F, um acorde por compasso (4 tempos)
 acordes = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
 baixo = [36, 43, 45, 41]
+ordem = [[0, 1, 2, 3], [2, 3, 0, 1], [0, 2, 3, 1]][semente % 3]
+acordes = [[m + tom for m in acordes[i]] for i in ordem]
+baixo = [baixo[i] + tom for i in ordem]
 compasso = 4 * beat
 k = 0
 while k * compasso < dur + 1:
