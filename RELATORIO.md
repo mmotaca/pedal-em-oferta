@@ -41,3 +41,7 @@ Escreva em português simples, frases curtas, sem jargão. Nunca invente número
    e qualquer login que expirou. Canal de WhatsApp: fora do ar até o Marcelo ter um número novo).
 7. `git pull --rebase`, commit e push de `PRIORIDADES.md` com a mensagem "Prioridades da semana dd/mm".
 8. Responda com o resumo do relatório em até 10 linhas e o caminho do arquivo.
+
+## Tema da semana no Facebook
+
+Atualize `facebook.json` com o tema forte da próxima semana (`nome`, `cats` de ofertas.json e `ate`, no formato AAAA-MM-DD). O robô do Facebook tira 2 de cada 3 posts desse tema. Sem tema válido, ele posta de todos os nichos.
