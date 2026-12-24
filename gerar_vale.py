@@ -780,6 +780,16 @@ def _destaque_ok(p):
     return not _ergometrica(p) and (p["nicho"] == "Beleza" or any(m in t for m in DESTAQUE_MARCAS))
 
 
+def _destaque_fixo(ps):
+    """Destaque escolhido à mão: cfg.destaque em ofertas.json = {"id": oferta, "tipo": começo do título}.
+    Pedido do Marcelo (24/12): ar-condicionado fixo no topo. Se a oferta sair do ar, entra a de maior desconto do
+    mesmo tipo; sem nenhuma, volta o rodízio. Para voltar ao rodízio, apague cfg.destaque."""
+    fixo = cfg.get("destaque") or {}
+    vale = [p for p in ps if p.get("img") and desconto(p)]
+    mesmo_tipo = [p for p in vale if fixo.get("tipo") and p["titulo"].lower().startswith(fixo["tipo"].lower())]
+    return next((p for p in vale if p["id"] == fixo.get("id")), None) or max(mesmo_tipo, key=desconto, default=None)
+
+
 def achado(ps):
     """Topo da home: título + Achado do dia como cupom fiscal que se imprime.
     Achado = marca de vitrine ou cosmético com bom desconto."""
@@ -791,7 +801,7 @@ def achado(ps):
     if not cand:
         return None, ""
     top = sorted(cand, key=desconto, reverse=True)[:3]
-    p = top[date.today().toordinal() % len(top)]
+    p = _destaque_fixo(ps) or top[date.today().toordinal() % len(top)]
     d = desconto(p)
     url = f"/oferta/{e(p['slug'])}/"
     ncup = sum(1 for q in ps if q.get("cupom"))
