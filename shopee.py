@@ -43,7 +43,7 @@ PADRAO = {
     "dias_min_restantes": 2,  # não pega oferta cuja comissão extra acaba em menos de 2 dias
     "sobe_max": 0.3,          # sai se o preço subir mais de 30% sobre o anunciado
     "bloqueio": ["réplica", "replica", "primeira linha", "1ª linha", "inspired", "inspirado", "similar",
-                 "disney", "marvel", "barbie", "stitch", "pokemon", "pokémon", "hello kitty", "+18", "sex"],
+                 "disney", "marvel", "barbie", "stitch", "pokemon", "pokémon", "hello kitty", "sexy", "erótico", "erotico"],
     "termos": {
         "Esporte e ciclismo": {
             "acessorios bicicleta": "Acessórios para bike",
@@ -136,13 +136,21 @@ def offers(**args):
     while True:
         tipos = {"keyword": "String", "itemId": "Int64", "shopId": "Int64", "sortType": "Int",
                  "page": "Int", "limit": "Int", "isAMSOffer": "Boolean"}
-        usados = {k: v for k, v in args.items() if v is not None}
+        usados = {k: v for k, v in args.items() if v is not None and not k.startswith("_")}
         decl = ", ".join(f"${k}: {tipos[k]}" for k in usados)
         uso = ", ".join(f"{k}: ${k}" for k in usados)
         q = f"query({decl}) {{ productOfferV2({uso}) {{ nodes {{ {CAMPOS} }} pageInfo {{ hasNextPage }} }} }}"
         try:
             return gql(q, usados)["productOfferV2"]["nodes"] or []
         except RuntimeError as e:
+            # erro 10000 persistente numa busca: tenta outra ordem/tamanho de página
+            if "10000" in str(e) and "keyword" in args and not args.get("_alt"):
+                for sort, lim in ((1, 20), (5, 20), (2, 10)):
+                    try:
+                        print(f"  erro 10000, tentando sortType={sort} limit={lim}")
+                        return offers(**dict(args, sortType=sort, limit=lim, _alt=True))
+                    except RuntimeError:
+                        continue
             tirar = next((o for o in opcionais if o in args and o in str(e)), None)
             if not tirar:
                 raise
@@ -176,7 +184,7 @@ def motivo_recusa(n, c, ids_usados):
         return "poucas vendas"
     if not n.get("offerLink") or not n.get("imageUrl") or num(n.get("priceMin")) <= 0:
         return "faltam dados"
-    if any(b in nome for b in c["bloqueio"]):
+    if any(re.search(r"(?<!\w)" + re.escape(b) + r"(?!\w)", nome) for b in c["bloqueio"]):
         return "palavra bloqueada"
     return ""
 
@@ -409,7 +417,9 @@ def main():
         print(msg)
         linhas.append(msg)
         db = None
-    if db is not None:
+    if db is not None and "--seco" in sys.argv:
+        print("(--seco: nada gravado)")
+    elif db is not None:
         OFERTAS.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
         ativos = sum(1 for p in db["produtos"] if p.get("loja") == "Shopee" and p.get("ativo", True))
         linhas += ["", f"**Ofertas da Shopee ativas: {ativos}**"]
