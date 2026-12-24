@@ -50,10 +50,11 @@
   "ml57",
   "ml35",
   "ml30",
-  "ml36"
+  "ml36",
+  "ml56"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Beleza",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -85,5 +86,5 @@
   "top5-2026-12-20.jpg",
   "ml39.jpg"
  ],
- "ultima_cat": "Tênis"
+ "ultima_cat": "Cabelo"
 }
