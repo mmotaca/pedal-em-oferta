@@ -3,6 +3,7 @@ name: Postar oferta no Facebook
 on:
   schedule:
     # Horário de Brasília = UTC - 3. Oferta às 9h e 20h, dica do calendário às 12h30 (pode atrasar).
+    # Roda todo dia; o robô pula os dias de folga ("a_cada_dias" no facebook.json).
     - cron: "7 12 * * *"
     - cron: "37 15 * * *"
     - cron: "7 23 * * *"
@@ -30,16 +31,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests pillow
+      - run: pip install requests pillow numpy
+      - name: ffmpeg (para a música; sem ele o post sai só com a foto)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
       - name: Postar
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           ACAO: ${{ inputs.acao || (github.event.schedule == '37 15 * * *' && 'dica') || 'oferta' }}
+          AGENDA: ${{ github.event_name == 'schedule' && '--agenda' || '' }}
         run: |
           case "$ACAO" in
             teste) python3 facebook.py --teste ;;
-            dica) python3 facebook.py --dica ;;
-            *) python3 facebook.py ;;
+            dica) python3 facebook.py --dica $AGENDA ;;
+            *) python3 facebook.py $AGENDA ;;
           esac
       - name: Salvar o que já foi postado
         if: always()

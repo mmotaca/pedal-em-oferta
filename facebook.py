@@ -5,19 +5,26 @@ Roda no GitHub Actions (.github/workflows/facebook.yml).
 - Confere o preço no Mercado Livre na hora. Se subiu ou não deu para conferir, pula para a próxima oferta.
 - Com "calendario" no facebook.json, --dica posta o próximo post do calendário (dica ou pergunta) e as ofertas da
   semana puxam para o tema dela. Acabou o calendário, o horário da dica vira oferta.
+- Cada post sai como vídeo curto: a arte parada com trilha própria (reels/musica.py). Se o vídeo falhar, sai só a foto.
+- "a_cada_dias" no facebook.json: 2 = posta dia sim, dia não, contando do primeiro post. Só vale para o horário
+  automático (--agenda); disparo manual posta na hora.
 - O link vai no primeiro comentário: a Meta testa um limite de posts com link em páginas, e comentário fica fora dele.
 Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement, pages_manage_posts e
 pages_manage_engagement). A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
 Uso:  python3 facebook.py            uma oferta em cada página
       python3 facebook.py --dica     a dica do dia nas páginas com calendário; oferta nas outras
       python3 facebook.py --previa   mostra os próximos textos, sem postar
+      python3 facebook.py --vigia    diz se ontem saiu tudo e quantas dicas faltam no calendário (sai com erro se faltou)
       python3 facebook.py --teste    confere o token e as páginas, sem postar
 """
 import importlib
 import json
 import os
+import subprocess
 import sys
-from datetime import date, datetime
+import tempfile
+import time
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -28,13 +35,27 @@ OFERTAS = BASE / "ofertas.json"
 CONFIG = BASE / "facebook.json"
 ESTADO = BASE / "estado_facebook.json"
 API = "https://graph.facebook.com/v26.0"
+API_VIDEO = "https://graph-video.facebook.com/v26.0"
 SITE = "https://valeocupom.com.br"
 REPETIR_DIAS = 15
+POSTS_POR_DIA = 3  # horários no facebook.yml
+SEGUNDOS = 12  # duração do vídeo
+AVISAR_RESTANDO = 5  # dicas que faltam para avisar e montar o próximo bloco
 TENTATIVAS = 8  # quantas ofertas conferir até achar uma com preço confirmado
 
 
 def hoje():
     return datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+
+
+def dia_de_post():
+    """O dia do horário programado: o GitHub atrasa horas, e o post das 20h pode rodar depois da meia-noite."""
+    return (datetime.now(ZoneInfo("America/Sao_Paulo")) - timedelta(hours=5)).date()
+
+
+def dia_de_folga(cfg, estado, dia):
+    ini = estado.get("inicio")
+    return bool(ini) and (dia - date.fromisoformat(ini)).days % cfg.get("a_cada_dias", 1) != 0
 
 
 def link(p):
@@ -107,11 +128,11 @@ def preco_confirmado(p, c):
     return q
 
 
-def api(metodo, caminho, token, dados=None, files=None):
+def api(metodo, caminho, token, dados=None, files=None, base=API):
     import requests
     # token no cabeçalho: não aparece no endereço nem nas mensagens de erro
-    r = requests.request(metodo, f"{API}/{caminho}", headers={"Authorization": f"Bearer {token}"},
-                         data=dados, files=files, timeout=60)
+    r = requests.request(metodo, f"{base}/{caminho}", headers={"Authorization": f"Bearer {token}"},
+                         data=dados, files=files, timeout=120)
     resp = r.json()
     if r.status_code >= 400 or "error" in resp:
         raise RuntimeError(f"Facebook recusou {caminho}: {resp.get('error', resp)}")
@@ -131,11 +152,49 @@ def achar(cfg, paginas):
     return alvo[0]["id"], alvo[0]["access_token"]
 
 
-def publicar(pid, token, jpg, texto):
-    r = api("POST", f"{pid}/photos", token, {"caption": texto}, {"source": ("post.jpg", jpg, "image/jpeg")})
-    post = r.get("post_id") or r["id"]
+def video(jpg, semente):
+    """MP4 da arte parada com trilha sintetizada por nós (sem direitos de terceiros). A semente muda a trilha."""
+    with tempfile.TemporaryDirectory() as d:
+        foto, som, mp4 = (os.path.join(d, x) for x in ("a.jpg", "a.wav", "a.mp4"))
+        Path(foto).write_bytes(jpg)
+        subprocess.run([sys.executable, str(BASE / "reels" / "musica.py"), som, str(SEGUNDOS), str(semente)], check=True, timeout=60)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", foto, "-i", som, "-t", str(SEGUNDOS),
+                        "-vf", "format=yuv420p", "-c:v", "libx264", "-tune", "stillimage", "-crf", "20",
+                        "-c:a", "aac", "-b:a", "160k", "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100",
+                        "-movflags", "+faststart", mp4], check=True, timeout=120)
+        return Path(mp4).read_bytes()
+
+
+def publicar(pid, token, jpg, texto, estado):
+    """Posta como vídeo com música; se o vídeo não montar ou o Facebook recusar, posta a foto. Anota no estado."""
+    log = estado.setdefault("log", [])
+    try:
+        mp4 = video(jpg, sum(map(ord, texto)))
+        # erro de rede aqui não cai na foto: o vídeo pode ter entrado, e o post sairia duas vezes
+        post, musica = api("POST", f"{pid}/videos", token, {"description": texto}, {"source": ("post.mp4", mp4, "video/mp4")},
+                           base=API_VIDEO)["id"], True
+    except (RuntimeError, OSError, subprocess.SubprocessError) as e:
+        if type(e).__module__.startswith("requests"):
+            raise
+        print("::warning::Sem música neste post, vai só a foto:", e)
+        r = api("POST", f"{pid}/photos", token, {"caption": texto}, {"source": ("post.jpg", jpg, "image/jpeg")})
+        post, musica = r.get("post_id") or r["id"], False
+    estado.setdefault("inicio", dia_de_post().isoformat())
+    log.append({"dia": dia_de_post().isoformat(), "post": post, "musica": musica})
+    del log[:-60]
     print("Postado:", texto.splitlines()[0], f"https://www.facebook.com/{post}")
     return post
+
+
+def comentar(id_post, token, texto):
+    """O vídeo leva um tempo para aceitar comentário depois de enviado."""
+    for i in range(5):
+        try:
+            return api("POST", f"{id_post}/comments", token, {"message": texto})
+        except RuntimeError:
+            if i == 4:
+                raise
+            time.sleep(20)
 
 
 def salvar(estados):
@@ -145,11 +204,12 @@ def salvar(estados):
 def postar_dica(cfg, post, estados, pid, token):
     import arte
 
-    id_post = publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), f"{post['titulo']}\n\n{post['texto']}")
+    id_post = publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), f"{post['titulo']}\n\n{post['texto']}",
+                       estados[cfg["chave"]])
     estados[cfg["chave"]]["dicas"] = estados[cfg["chave"]].get("dicas", 0) + 1
     salvar(estados)
     if post["link"]:
-        api("POST", f"{id_post}/comments", token, {"message": f"👉 Ofertas que a gente conferiu: {post['link']}"})
+        comentar(id_post, token, f"👉 Ofertas que a gente conferiu: {post['link']}")
 
 
 def postar_oferta(cfg, produtos, estados, pid, token):
@@ -164,16 +224,15 @@ def postar_oferta(cfg, produtos, estados, pid, token):
         if escolhida:
             break
     if not escolhida:
-        print("Nenhuma oferta com preço confirmado agora.")
-        return
+        raise RuntimeError("Nenhuma oferta com preço confirmado agora: nada postado.")
     foto = arte.foto_produto(escolhida)
     if foto is None:
         raise RuntimeError("A foto do produto não baixou: nada postado.")
-    id_post = publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no comentário"), legenda(escolhida))
+    id_post = publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no comentário"), legenda(escolhida), estado)
     estado["postados"][escolhida["id"]] = hoje().isoformat()
     estado["ultima_cat"] = escolhida["cat"]
     salvar(estados)
-    api("POST", f"{id_post}/comments", token, {"message": comentario(escolhida)})
+    comentar(id_post, token, comentario(escolhida))
 
 
 def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
@@ -185,6 +244,30 @@ def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
         postar_dica(cfg, posts[n], estados, pid, token)
     else:
         postar_oferta(cfg, produtos, estados, pid, token)
+
+
+def vigia(cfgs, estados):
+    """Confere o último dia de post (até ontem) e o que resta do calendário. Usada pela tarefa diária que avisa o Marcelo."""
+    ontem, ok = hoje() - timedelta(1), True
+    for cfg in cfgs:
+        est = estados.get(cfg["chave"], {})
+        if not est.get("inicio"):
+            print(cfg["nome"], "-> ainda não começou a postar")
+            continue
+        if dia_de_folga(cfg, est, ontem) or ontem < date.fromisoformat(est["inicio"]):
+            print(cfg["nome"], "-> ontem não era dia de post")
+        else:
+            do_dia = [x for x in est["log"] if x["dia"] == ontem.isoformat()]
+            falta = len(do_dia) < POSTS_POR_DIA and ontem.isoformat() != est["inicio"]  # o 1º dia pode começar no meio
+            ok = ok and not falta
+            print(cfg["nome"], f"-> ontem: {len(do_dia)} de {POSTS_POR_DIA} posts,", sum(not x["musica"] for x in do_dia), "sem música",
+                  "| FALTOU POST" if falta else "")
+        total = len(posts_do_calendario(cfg))
+        if total:
+            resta = max(total - est.get("dicas", 0), 0)
+            print("   dicas restantes:", resta, "| MONTAR NOVO BLOCO" if resta <= AVISAR_RESTANDO else "")
+    if not ok:
+        sys.exit(1)
 
 
 def main():
@@ -200,7 +283,11 @@ def main():
             for p in fila(produtos, est, cfg["cats"], hoje(), foco(cfg, est))[:3]:
                 print(legenda(p), "\n[comentário]", comentario(p), "\n" + "-" * 40)
         return
+    if "--vigia" in sys.argv:
+        return vigia(cfgs, estados)
     if not os.environ.get("FB_TOKEN", "").strip():
+        if any(e.get("inicio") for e in estados.values()):
+            sys.exit("FB_TOKEN sumiu: nada postado.")
         print("FB_TOKEN ainda não configurado: nada postado.")
         return
     paginas, falhas = paginas_do_token(), 0
@@ -208,6 +295,8 @@ def main():
         try:
             if "--teste" in sys.argv:
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
+            elif "--agenda" in sys.argv and dia_de_folga(cfg, estados.get(cfg["chave"], {}), dia_de_post()):
+                print(cfg["nome"], "-> hoje não é dia de post")
             else:
                 postar_na_pagina(cfg, produtos, estados, paginas, "--dica" in sys.argv)
         except Exception as e:  # uma página com problema não impede as outras
