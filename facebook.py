@@ -3,12 +3,17 @@
 Roda no GitHub Actions (.github/workflows/facebook.yml).
 - Cada página só posta as categorias dela (facebook.json). Página nova: acrescente um bloco com chave, nome e cats.
 - Confere o preço no Mercado Livre na hora. Se subiu ou não deu para conferir, pula para a próxima oferta.
+- Com "calendario" no facebook.json, --dica posta o próximo post do calendário (dica ou pergunta) e as ofertas da
+  semana puxam para o tema dela. Acabou o calendário, o horário da dica vira oferta.
 - O link vai no primeiro comentário: a Meta testa um limite de posts com link em páginas, e comentário fica fora dele.
 Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement, pages_manage_posts e
 pages_manage_engagement). A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
-Uso:  python3 facebook.py --previa   mostra os próximos textos, sem postar
+Uso:  python3 facebook.py            uma oferta em cada página
+      python3 facebook.py --dica     a dica do dia nas páginas com calendário; oferta nas outras
+      python3 facebook.py --previa   mostra os próximos textos, sem postar
       python3 facebook.py --teste    confere o token e as páginas, sem postar
 """
+import importlib
 import json
 import os
 import sys
@@ -59,7 +64,18 @@ def ergometrica(p):  # pedido do Marcelo (23/12): ergométrica não é destaque
     return "ergom" in t or "spinning" in t
 
 
-def fila(produtos, estado, cats, dia):
+def posts_do_calendario(cfg):
+    return importlib.import_module(cfg["calendario"]).POSTS if cfg.get("calendario") else []
+
+
+def foco(cfg, estado):
+    """Categorias do tema da semana: as do último post do calendário que saiu."""
+    posts = posts_do_calendario(cfg)
+    n = estado.get("dicas", 0)
+    return posts[max(n - 1, 0)]["cats"] if posts and n < len(posts) else []
+
+
+def fila(produtos, estado, cats, dia, foco=()):
     """Ofertas das categorias da página que podem sair agora, na ordem de preferência."""
     feitos = estado.get("postados", {})
 
@@ -70,8 +86,8 @@ def fila(produtos, estado, cats, dia):
           if p.get("cat") in cats and p.get("ativo", True) and p.get("link") and p.get("img") and p.get("slug")
           and p.get("preco") and p.get("loja") != "Amazon" and not ergometrica(p)
           and (dias(p) is None or dias(p) >= REPETIR_DIAS)]
-    # inéditas primeiro, sem repetir a categoria do último post; depois as postadas há mais tempo
-    return sorted(ps, key=lambda p: (p["id"] in feitos, p["cat"] == estado.get("ultima_cat"), -(dias(p) or 0)))
+    # inéditas primeiro, puxando para o tema da semana, sem repetir a categoria do último post; depois as postadas há mais tempo
+    return sorted(ps, key=lambda p: (p["id"] in feitos, p["cat"] not in foco, p["cat"] == estado.get("ultima_cat"), -(dias(p) or 0)))
 
 
 def preco_confirmado(p, c):
@@ -115,15 +131,34 @@ def achar(cfg, paginas):
     return alvo[0]["id"], alvo[0]["access_token"]
 
 
-def postar_na_pagina(cfg, produtos, estados, paginas):
+def publicar(pid, token, jpg, texto):
+    r = api("POST", f"{pid}/photos", token, {"caption": texto}, {"source": ("post.jpg", jpg, "image/jpeg")})
+    post = r.get("post_id") or r["id"]
+    print("Postado:", texto.splitlines()[0], f"https://www.facebook.com/{post}")
+    return post
+
+
+def salvar(estados):
+    ESTADO.write_text(json.dumps(estados, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def postar_dica(cfg, post, estados, pid, token):
+    import arte
+
+    id_post = publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), f"{post['titulo']}\n\n{post['texto']}")
+    estados[cfg["chave"]]["dicas"] = estados[cfg["chave"]].get("dicas", 0) + 1
+    salvar(estados)
+    if post["link"]:
+        api("POST", f"{id_post}/comments", token, {"message": f"👉 Ofertas que a gente conferiu: {post['link']}"})
+
+
+def postar_oferta(cfg, produtos, estados, pid, token):
     import arte
     from verificar import checar
 
-    print("==", cfg["nome"])
-    pid, token = achar(cfg, paginas)
-    estado = estados.setdefault(cfg["chave"], {"postados": {}})
+    estado = estados[cfg["chave"]]
     escolhida = None
-    for p in fila(produtos, estado, cfg["cats"], hoje())[:TENTATIVAS]:
+    for p in fila(produtos, estado, cfg["cats"], hoje(), foco(cfg, estado))[:TENTATIVAS]:
         escolhida = preco_confirmado(p, checar(p["link"]))
         print("Conferindo:", p["titulo"], "->", "ok" if escolhida else "preço não confirmado, pulando")
         if escolhida:
@@ -134,15 +169,22 @@ def postar_na_pagina(cfg, produtos, estados, paginas):
     foto = arte.foto_produto(escolhida)
     if foto is None:
         raise RuntimeError("A foto do produto não baixou: nada postado.")
-    jpg = arte.gerar(escolhida, foto, rodape="Link no comentário")
-    r = api("POST", f"{pid}/photos", token, {"caption": legenda(escolhida)}, {"source": ("oferta.jpg", jpg, "image/jpeg")})
-    post = r.get("post_id") or r["id"]
-    print("Postado:", escolhida["titulo"], f"https://www.facebook.com/{post}")
+    id_post = publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no comentário"), legenda(escolhida))
     estado["postados"][escolhida["id"]] = hoje().isoformat()
     estado["ultima_cat"] = escolhida["cat"]
-    ESTADO.write_text(json.dumps(estados, indent=1, ensure_ascii=False), encoding="utf-8")
-    api("POST", f"{post}/comments", token, {"message": comentario(escolhida)})
-    print("Link comentado.")
+    salvar(estados)
+    api("POST", f"{id_post}/comments", token, {"message": comentario(escolhida)})
+
+
+def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
+    print("==", cfg["nome"])
+    pid, token = achar(cfg, paginas)
+    estado = estados.setdefault(cfg["chave"], {"postados": {}})
+    posts, n = posts_do_calendario(cfg), estado.get("dicas", 0)
+    if dica and n < len(posts):
+        postar_dica(cfg, posts[n], estados, pid, token)
+    else:
+        postar_oferta(cfg, produtos, estados, pid, token)
 
 
 def main():
@@ -152,7 +194,10 @@ def main():
     if "--previa" in sys.argv:
         for cfg in cfgs:
             print("==", cfg["nome"])
-            for p in fila(produtos, estados.get(cfg["chave"], {}), cfg["cats"], hoje())[:3]:
+            est = estados.get(cfg["chave"], {})
+            for x in posts_do_calendario(cfg)[est.get("dicas", 0):][:3]:
+                print(x["titulo"], x["texto"], sep="\n\n", end="\n" + "-" * 40 + "\n")
+            for p in fila(produtos, est, cfg["cats"], hoje(), foco(cfg, est))[:3]:
                 print(legenda(p), "\n[comentário]", comentario(p), "\n" + "-" * 40)
         return
     if not os.environ.get("FB_TOKEN", "").strip():
@@ -164,7 +209,7 @@ def main():
             if "--teste" in sys.argv:
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
             else:
-                postar_na_pagina(cfg, produtos, estados, paginas)
+                postar_na_pagina(cfg, produtos, estados, paginas, "--dica" in sys.argv)
         except Exception as e:  # uma página com problema não impede as outras
             falhas += 1
             print("FALHOU:", cfg["nome"], "->", e)
