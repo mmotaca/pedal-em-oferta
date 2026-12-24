@@ -114,7 +114,8 @@ def publicar_artes(arquivos):
         (BASE / "ig" / nome).write_bytes(dados)
         miniatura(dados, BASE / "ig" / "thumb" / nome)
         git("add", str(BASE / "ig" / nome), str(BASE / "ig" / "thumb" / nome))
-    git("commit", "-m", f"Arte do Instagram {arquivos[0][0].split('.')[0]} [skip ci]")
+    if git("diff", "--cached", "--name-only"):  # numa nova tentativa a arte pode já estar salva
+        git("commit", "-m", f"Arte do Instagram {arquivos[0][0].split('.')[0]} [skip ci]")
     for _ in range(3):
         try:
             git("pull", "--rebase")
