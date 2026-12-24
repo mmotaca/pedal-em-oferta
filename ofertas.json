@@ -3111,7 +3111,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3908254863-camisa-flamengo-zico-retr-comemorativa-licenciada-mengo-_JM",
-   "origem": "perfil: bikeproclub"
+   "origem": "perfil: bikeproclub",
+   "preco_sem_cupom": 98.0
   },
   {
    "id": "ml128",
