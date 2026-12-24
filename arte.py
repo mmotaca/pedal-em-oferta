@@ -143,6 +143,45 @@ def gerar(p, foto=None, rodape="Link na bio"):
     return out.getvalue()
 
 
+def dica(titulo, itens, marca):
+    """Arte de dica ou pergunta (sem produto): recibo sobre o amarelo do site. Usada nas páginas do Facebook."""
+    AM, PAPEL, PRETO, VERM = "#ffd21f", "#fffdf6", "#111111", "#d7261e"
+    img = Image.new("RGB", (W, H), AM)
+    d = ImageDraw.Draw(img)
+    ft = fonte(800, 104, 80)
+    y = 84
+    linhas, larg = quebrar(d, titulo, ft, W - 160, 3), W - 160
+    while len(linhas) > 1 and larg > 400 and len(quebrar(d, titulo, ft, larg - 20, 9)) == len(linhas):
+        larg -= 20  # equilibra as linhas, sem deixar uma palavra sozinha embaixo
+    for linha in quebrar(d, titulo, ft, larg, 3):
+        d.text((80, y), linha, font=ft, fill=PRETO)
+        y += 106
+    # recibo: impressora em cima, papel com serrilha embaixo
+    topo, base, x0, x1 = y + 66, H - 80, 100, W - 100
+    dentes = 22
+    passo = (x1 - x0) / dentes
+    d.polygon([(x0, topo), (x1, topo), (x1, base)] + [(x1 - i * passo, base + (26 if i % 2 else 0)) for i in range(1, dentes)] + [(x0, base)], fill=PAPEL)
+    d.rounded_rectangle([x0 - 30, topo - 30, x1 + 30, topo + 30], radius=30, fill=PRETO)
+    area = (topo + 60, base - 120)
+    passo_y = min(132, (area[1] - area[0]) / len(itens))
+    tam = 54
+    fm = ImageFont.truetype(str(BASE / "fontes" / "IBMPlexMono-Medium.ttf"), tam)
+    while max(d.textlength(t, font=fm) for t in itens) > x1 - x0 - 150:
+        tam -= 1
+        fm = ImageFont.truetype(str(BASE / "fontes" / "IBMPlexMono-Medium.ttf"), tam)
+    yy = area[0] + ((area[1] - area[0]) - passo_y * len(itens)) / 2 + passo_y / 2
+    for t in itens:
+        d.rounded_rectangle([x0 + 50, yy - 9, x0 + 68, yy + 9], radius=3, fill=VERM)
+        d.text((x0 + 100, yy), t, font=fm, fill=PRETO, anchor="lm")
+        yy += passo_y
+    for x in range(x0 + 50, x1 - 50, 20):
+        d.line([x, base - 108, x + 11, base - 108], fill=PRETO, width=4)
+    d.text((x0 + 50, base - 56), marca, font=fonte(800, 40, 88), fill=VERM, anchor="lm")
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=92, optimize=True)
+    return out.getvalue()
+
+
 def capa(ps, subtitulo):
     """Capa do carrossel "Top 5 da semana"."""
     img = Image.new("RGB", (W, H), INK)

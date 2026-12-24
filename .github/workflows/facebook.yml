@@ -2,16 +2,17 @@ name: Postar oferta no Facebook
 
 on:
   schedule:
-    # Horário de Brasília = UTC - 3. Posta às 9h, 12h30 e 20h (pode atrasar).
+    # Horário de Brasília = UTC - 3. Oferta às 9h e 20h, dica do calendário às 12h30 (pode atrasar).
     - cron: "7 12 * * *"
     - cron: "37 15 * * *"
     - cron: "7 23 * * *"
   workflow_dispatch:
     inputs:
-      teste:
-        description: "Só conferir o token e a página, sem postar"
-        type: boolean
-        default: true
+      acao:
+        description: "O que fazer (teste só confere o token e as páginas)"
+        type: choice
+        options: [teste, oferta, dica]
+        default: teste
 
 permissions:
   contents: write
@@ -33,8 +34,13 @@ jobs:
       - name: Postar
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
-        run: python3 facebook.py ${{ inputs.teste && '--teste' || '' }}
+          ACAO: ${{ inputs.acao || (github.event.schedule == '37 15 * * *' && 'dica') || 'oferta' }}
+        run: |
+          case "$ACAO" in
+            teste) python3 facebook.py --teste ;;
+            dica) python3 facebook.py --dica ;;
+            *) python3 facebook.py ;;
+          esac
       - name: Salvar o que já foi postado
         if: always()
         run: |
