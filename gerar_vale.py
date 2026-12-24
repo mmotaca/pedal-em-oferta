@@ -462,6 +462,16 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
  #lista.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.slip,.grade .slip,.b-g .slip{padding:12px 12px 22px}.slip .por{font-size:28px;line-height:28px}.slip .go{display:none}
  .sl-h span:last-child,.ln.off{display:none}.redes2{margin:40px -16px 0;padding:32px 20px}.redes2 h2{font-size:42px;line-height:40px}.b-g .slip{flex:0 0 46%}}
 .b-g .slip h2{text-transform:none;font-stretch:100%;font-weight:500;letter-spacing:0}
+/* viagens */
+.v-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 20px;padding-top:20px}
+.slip.viagem{color:var(--t1);text-decoration:none}.slip.viagem:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.v-ico{display:grid;place-items:center;height:120px;color:var(--ink)}.slip.viagem:hover .v-ico{color:var(--ac)}
+.viagem h3{margin:0 0 6px;font-weight:700;font-stretch:80%;font-size:22px;line-height:24px}
+.v-t{font-size:14px;line-height:20px;color:var(--t2);margin-bottom:14px}
+.v-b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px;font-weight:600;font-size:15px}
+.v-n{font-size:14px;line-height:21px;color:var(--t2);max-width:720px;margin:24px 0 0}
+@media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
+ .viagens .v-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip{flex:0 0 46%;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.tick div,.paper{animation:none}}
 """
 
@@ -500,6 +510,33 @@ def verao():
     return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
 
 
+# Viagens (24/12): Decolar, anunciante 102459 na Awin, conta 3191552. A comissão só conta pelo link da Awin.
+# Sem preço nem desconto no texto: a tarifa muda a toda hora e o site não confere viagem como confere oferta.
+# Regra do programa: nada de anúncio pago levando direto para a Decolar nem com o nome dela como palavra-chave.
+DECOLAR = "https://www.awin1.com/cread.php?awinmid=102459&awinaffid=3191552"
+_ico = lambda d: f'<svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+VIAGENS = [  # nome, texto, botão, caminho na Decolar, código que aparece no relatório da Awin, ícone
+    ("Passagens aéreas", "Compare voos de várias companhias para a mesma data", "Buscar voos", "/passagens-aereas/", "voos",
+     _ico('<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>')),
+    ("Hotéis e pousadas", "Filtre por preço, bairro e nota dos hóspedes", "Buscar hotéis", "/hoteis/", "hoteis",
+     _ico('<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>')),
+    ("Pacotes com voo e hotel", "Passagem e hospedagem na mesma compra", "Ver pacotes", "/pacotes/", "pacotes",
+     _ico('<rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M9 7v14M15 7v14"/>')),
+    ("Aluguel de carro", "Compare locadoras na cidade de destino", "Buscar carros", "/carros/", "carros",
+     _ico('<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2zM5 17v2M19 17v2M7 14h.01M17 14h.01"/>'))]
+VIAGENS_VERAO = ("Viagens de verão", "A seleção da Decolar para as férias de verão", "Ver seleção", "/ofertas-viagens/viagens-verao", "verao",
+                 _ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'))
+
+
+def viagens():
+    return ([VIAGENS_VERAO] if VERAO_NO_AR else []) + VIAGENS
+
+
+def decolar_link(caminho, ref):
+    from urllib.parse import quote
+    return f"{DECOLAR}&clickref={ref}&ued={quote('https://www.decolar.com' + caminho, safe='')}"
+
+
 # Subseções da parte de bike (pedido do Marcelo em 24/12): botões no alto de /esporte-e-ciclismo/ e uma página para cada.
 BIKE = "Esporte e ciclismo"
 ACESSORIOS_CATS = ("Bombas e compressores", "Faróis de bike", "Lanternas traseiras", "Ciclocomputador, GPS e luzes", "Acessórios para bike",
@@ -529,7 +566,7 @@ def sub_nav(url):
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
-        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
+        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/viagens/" class="{"on" if nicho_on == "viagens" else ""}">Viagens</a><a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
     if sl_ and (d_ - date.today()).days <= 40:
         i_ = nav.index("</a>") + 4
@@ -844,6 +881,30 @@ def faixa_verao(sem):
 <div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
 
 
+def cards_viagem(origem):
+    """origem ("home" ou "pagina") entra no código do clique, para a Awin mostrar de onde veio a venda."""
+    return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(decolar_link(c, origem + "-" + ref))}" target="_blank" rel="sponsored noopener">
+<span class="sl-h"><span>DECOLAR</span><span></span></span><span class="v-ico">{ico}</span><h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
+                   for i, (n, t, b, c, ref, ico) in enumerate(viagens()))
+
+
+def faixa_viagens():
+    """Faixa "Viagens" (só na home)."""
+    return f"""<section class="baratas viagens"><div class="b-h"><h2>Viagens</h2><p>Voo, hotel, pacote e carro na Decolar. <a href="/viagens/">Ver a página de viagens</a></p></div>
+<div class="v-g">{cards_viagem("home")}</div></section>"""
+
+
+def viagens_page():
+    corpo = f"""<main class="cheia"><section><div class="titulo"><div><h1>Viagens</h1><p>Voo, hotel, pacote e carro na Decolar. Os preços e a disponibilidade aparecem lá, na hora da busca</p></div></div>
+<div class="v-g">{cards_viagem("pagina")}</div>
+<section class="como"><div><h2>Compare o pacote com a compra separada</h2><p>Some o voo e o hotel comprados à parte, nas mesmas datas, antes de fechar o pacote</p></div>
+<div><h2>Olhe o valor final</h2><p>Confira taxas, bagagem despachada e café da manhã. A tarifa mais baixa pode não incluir esses itens</p></div>
+<div><h2>Leia a regra de cancelamento</h2><p>Ela muda de uma tarifa para outra. Veja a multa e o prazo antes de pagar</p></div></section>
+<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela Decolar.</p>{redes()}</section></main>"""
+    return pagina(f"Viagens: voos, hotéis, pacotes e carros | {NOME}", "Atalhos para buscar passagens aéreas, hotéis, pacotes e aluguel de carro na Decolar, com dicas para comparar o valor final antes de comprar.",
+                  "/viagens/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/")])))
+
+
 COMO = f"""<section class="como"><div><span class="n">1</span><h2>Achamos a oferta</h2><p>Todo dia procuramos cupons e descontos de verdade nos nichos do site, começando pelo que está em alta no Mercado Livre</p></div>
 <div><span class="n">2</span><h2>Conferimos logados</h2><p>Abrimos cada anúncio com login na loja, porque o cupom e o preço com cupom só aparecem assim</p></div>
 <div><span class="n">3</span><h2>Tiramos o que acabou</h2><p>Se a oferta perde o cupom, o desconto ou o estoque, ela sai do site. <a href="/sobre/">Como conferimos</a></p></div></section>"""
@@ -907,7 +968,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_verao(p_ach) + baratas(ps, p_ach)
+        topo += faixa_verao(p_ach) + baratas(ps, p_ach) + faixa_viagens()
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -994,7 +1055,7 @@ def review(p):
 
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
-<h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre e a Amazon) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
+<h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram ou Instagram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
@@ -1170,7 +1231,7 @@ def llms_txt(gs):
               "Os links de compra são links de afiliado. Preço, estoque e cupom podem mudar; o valor final é sempre o da loja.", "",
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
-    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Como conferimos]({SITE}/sobre/)"]
+    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): voos, hotéis, pacotes e carros na Decolar", f"- [Como conferimos]({SITE}/sobre/)"]
     linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord()]
     linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
@@ -1403,6 +1464,9 @@ def main():
         (OUT / "verao").mkdir()
         (OUT / "verao" / "index.html").write_text(lista(vs, "Ofertas de verão", f"Ar-condicionado, ventilador, climatizador, piscina e itens de praia: {len(vs)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in vs)}% OFF.", "/verao/", aba="verao"), encoding="utf-8")
         urls.append("/verao/")
+    (OUT / "viagens").mkdir()
+    (OUT / "viagens" / "index.html").write_text(viagens_page(), encoding="utf-8")
+    urls.append("/viagens/")
     for p in produtos:
         d = OUT / "oferta" / p["slug"]
         d.mkdir(parents=True)
