@@ -434,6 +434,9 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .filtros select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 .chk:has(input:checked){background:var(--ink);color:var(--y);border-color:var(--ink)}
 .filtros .n{color:var(--t1);font-family:var(--nota);font-size:13px}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.subs a,.subs button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid var(--ink);border-radius:20px;background:transparent;color:var(--t1);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
+.subs a:hover,.subs button:hover{background:rgba(0,0,0,.08)}.subs a.on,.subs button[aria-pressed=true]{background:var(--ink);color:var(--y)}.subs a:focus-visible,.subs button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.subs.tipos{margin-top:8px}.subs.tipos button{min-height:36px;padding:0 12px;border-width:1px;font-weight:500;font-size:14px}
 #lista.grade{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:28px 20px;padding-top:8px}
 .slip,.grade .slip,.b-g .slip{display:flex;flex-direction:column;background:var(--card);border:0;border-radius:0;padding:16px 16px 26px;transform:rotate(var(--tilt,0deg));transition:transform .2s var(--ease);box-shadow:none;overflow:visible;
  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
@@ -504,6 +507,33 @@ def verao():
     """Ofertas de verão, alternando ventilação e piscina/praia, das de maior desconto para as de menor."""
     grupos = [sorted([p for p in produtos if p.get("cat") == c], key=desconto, reverse=True) for c in VERAO_CATS]
     return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
+
+
+# Subseções da parte de bike (pedido do Marcelo em 24/12): botões no alto de /esporte-e-ciclismo/ e uma página para cada.
+BIKE = "Esporte e ciclismo"
+ACESSORIOS_CATS = ("Bombas e compressores", "Faróis de bike", "Lanternas traseiras", "Ciclocomputador, GPS e luzes", "Acessórios para bike",
+                   "Capacetes e proteção", "Peças e componentes", "Ferramentas e manutenção")
+SUBSECOES = [("Bicicletas", "bicicletas", ("Bicicletas",)), ("Acessórios de bike", "acessorios", ACESSORIOS_CATS)]
+
+
+def subsecao(cats):
+    """Ofertas de bike dessas categorias, na ordem das categorias e, dentro de cada uma, do maior desconto para o menor."""
+    return [p for c in cats for p in sorted([p for p in produtos if p["nicho"] == BIKE and p.get("cat") == c], key=desconto, reverse=True)]
+
+
+def sub_nav(url):
+    """Botões das subseções; na página de acessórios, também um botão por tipo, que usa o filtro de categoria."""
+    base = f"/{slug(BIKE)}/"
+    if not url.startswith(base):
+        return ""
+    itens = [("Tudo", base)] + [(n, f"{base}{s}/") for n, s, c in SUBSECOES if subsecao(c)]
+    out = '<nav class="subs" aria-label="Subseções">' + "".join(
+        f'<a href="{u}"{" class=on aria-current=page" if u == url else ""}>{e(n)}</a>' for n, u in itens) + "</nav>"
+    if url == f"{base}acessorios/":
+        cs = [c for c in ACESSORIOS_CATS if any(p.get("cat") == c for p in produtos)]
+        out += '<div class="subs tipos" role="group" aria-label="Tipo de acessório">' + "".join(
+            f'<button type="button" data-cat-b="{e(c)}" aria-pressed="false">{e("Óculos e outros" if c == "Acessórios para bike" else c)}</button>' for c in cs) + "</div>"
+    return out
 
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
@@ -832,6 +862,9 @@ function f(){const t=(q.value||'').toLowerCase();let n=0;cs.forEach(c=>{const d=
 document.getElementById('vazio').hidden=!!n;document.getElementById('n').textContent=n+(n==1?' oferta':' ofertas')}
 q.addEventListener('input',f);
 document.querySelectorAll('[data-fil]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset.fil;F[k]=el.type=='checkbox'?(el.checked?1:0):el.value;f()}));
+const sc=document.querySelector('select[data-fil=cat]'),tb=[...document.querySelectorAll('[data-cat-b]')];
+tb.forEach(b=>b.addEventListener('click',()=>{sc.value=b.getAttribute('aria-pressed')=='true'?'':b.dataset.catB;sc.dispatchEvent(new Event('change'))}));
+sc.addEventListener('change',()=>tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.catB==sc.value)));
 document.getElementById('ord').addEventListener('change',e=>{const k=e.target.value,o={dest:(a,b)=>b.dataset.dest-a.dataset.dest,t:(a,b)=>b.dataset.t-a.dataset.t,d:(a,b)=>b.dataset.d-a.dataset.d,p:(a,b)=>a.dataset.p-b.dataset.p}[k];cs.sort(o).forEach(c=>L.appendChild(c))});
 f();
 </script>"""
@@ -875,16 +908,16 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
         p_ach, topo = achado(ps)
         topo += faixa_verao(p_ach) + baratas(ps, p_ach)
         depois = COMO
-    corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
+    corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
     ld = [itemlist(ps + sps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
                {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
     else:
-        ld.append(migalhas([(titulo, url)]))
-    tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho else titulo
-    return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, aba or nicho, extra_head=extra_head + jsonld(*ld))
+        ld.append(migalhas(([(f"Ofertas de {nicho}", f"/{slug(nicho)}/")] if aba == "sub" else []) + [(titulo, url)]))
+    tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho and aba != "sub" else titulo
+    return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, nicho if aba == "sub" else aba or nicho, extra_head=extra_head + jsonld(*ld))
 
 
 def review_sp(p):
@@ -1305,6 +1338,14 @@ def main():
         (OUT / slug(n)).mkdir()
         (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupom de desconto em {lc(n)}: {len(ps) + nsp} ofertas conferidas em {atualizado}, até {max((_pct(p) for p in ps), default=0)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
         urls.append(f"/{slug(n)}/")
+    for n, s, cats in SUBSECOES:
+        ps = subsecao(cats)
+        if ps:
+            d = OUT / slug(BIKE) / s
+            d.mkdir()
+            oque = "Bomba elétrica, farol, luz traseira, capacete e peças" if s == "acessorios" else "Bicicletas aro 29, infantis, BMX e elétricas"
+            (d / "index.html").write_text(lista(ps, f"Ofertas de {lc(n)}", f"{oque}: {len(ps)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in ps)}% OFF.", f"/{slug(BIKE)}/{s}/", BIKE, aba="sub"), encoding="utf-8")
+            urls.append(f"/{slug(BIKE)}/{s}/")
     vs = verao()
     if VERAO_NO_AR and vs:
         (OUT / "verao").mkdir()
@@ -1379,6 +1420,9 @@ def main():
     for f in (BASE / "vale_static").iterdir():
         shutil.copy(f, OUT / f.name)
     # Cache longo para arquivos que quase não mudam (o Cloudflare Pages lê o _headers). HTML segue sem cache.
+    # Categoria dividida em 24/12 (faróis e lanternas): o endereço antigo do guia continua valendo.
+    if not (OUT / "guia" / "ciclocomputador-gps-e-luzes").exists():
+        (OUT / "_redirects").write_text("/guia/ciclocomputador-gps-e-luzes/ /guia/farois-de-bike/ 301\n", encoding="utf-8")
     (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
                                   "/icon-*\n  Cache-Control: public, max-age=604800\n"
                                   "/apple-touch-icon-v2.png\n  Cache-Control: public, max-age=604800\n"
