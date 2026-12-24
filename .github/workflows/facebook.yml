@@ -37,6 +37,8 @@ jobs:
       - name: Postar
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           ACAO: ${{ inputs.acao || (github.event.schedule == '37 15 * * *' && 'dica') || 'oferta' }}
           AGENDA: ${{ github.event_name == 'schedule' && '--agenda' || '' }}
         run: |

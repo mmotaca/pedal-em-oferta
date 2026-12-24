@@ -17,7 +17,7 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
 
 ## Passos
 1. Clone `mmotaca/pedal-em-oferta` (add_repo, acesso push) e leia `ofertas.json`.
-2. No Chrome, numa aba nova, para cada produto com `"ativo": true`:
+2. No Chrome, numa aba nova, para cada produto com `"ativo": true` e `loja` "Mercado Livre" (pule os de `loja` "Shopee": o `shopee.py` confere esses sozinho pela API):
    - Jeito que funciona: navegue para o `link` (meli.la) sozinho numa chamada, e na chamada seguinte leia
      `.rl-card-featured-wrapper` (espere ~2 s). O card logado já mostra preço riscado, preço atual e cupom.
      "XX% OFF com Cupom" ou "com Cupom" logo após o preço = o preço mostrado JÁ é com cupom.

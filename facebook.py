@@ -219,7 +219,12 @@ def postar_oferta(cfg, produtos, estados, pid, token):
     estado = estados[cfg["chave"]]
     escolhida = None
     for p in fila(produtos, estado, cfg["cats"], hoje(), foco(cfg, estado))[:TENTATIVAS]:
-        escolhida = preco_confirmado(p, checar(p["link"]))
+        if p.get("loja") == "Shopee":  # Shopee: confere pela API de afiliados (shopee.py)
+            from shopee import conferir
+            conferir(p)
+            escolhida = dict(p) if p.get("ativo", True) else None
+        else:
+            escolhida = preco_confirmado(p, checar(p["link"]))
         print("Conferindo:", p["titulo"], "->", "ok" if escolhida else "preço não confirmado, pulando")
         if escolhida:
             break

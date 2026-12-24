@@ -45,6 +45,7 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
    ("com Cupom" = preço já com cupom; "R$ X OFF com Cupom" = cupom à parte). Nota em `.poly-component__review-compacted`.
    Filtre cards `.poly-card` que tenham "com Cupom" (prioridade) ou desconto de 25% ou mais.
    Ignore anúncios patrocinados ("Patrocinado", ou link do card que começa com `click1.mercadolivre`), produtos já em `ofertas.json` (compare título e foto) e itens sem avaliação.
+Ofertas da Shopee (`loja` "Shopee", id `sp...`) entram e saem sozinhas pelo `shopee.py` (shopee.yml): não busque nem mexa nelas aqui; conte só as do Mercado Livre na meta de 4 a 6.
 3. Reconfira as ofertas que já estão em `ofertas.json` (a conferência diária do GitHub não enxerga cupom, porque não está logada):
    para cada uma que aparecer nos resultados, atualize `preco`, `antigo` e `cupom` com o que o card mostra logado.
    Se não aparecer, abra a página do produto logado e confira; se o cupom acabou, `cupom` = "" e `preco` = preço atual.

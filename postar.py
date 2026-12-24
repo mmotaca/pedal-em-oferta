@@ -25,6 +25,12 @@ def brl(v):
     return "R$ " + s
 
 
+def na_loja(loja):
+    """'no Mercado Livre', 'na Shopee'."""
+    loja = loja or "Mercado Livre"
+    return ("na " if loja in ("Shopee", "Amazon", "Magalu") else "no ") + html.escape(loja)
+
+
 def desconto(p):
     try:
         a, n = float(p.get("antigo") or 0), float(p.get("preco") or 0)
@@ -67,7 +73,7 @@ def legenda(p):
             linhas.append(f"🎟️ Cupom: <code>{html.escape(c)}</code>")
     if p.get("desc"):
         linhas += ["", html.escape(p["desc"])]
-    linhas += ["", f"👉 <a href=\"{html.escape(link(p), quote=True)}\">Ver oferta {'na' if p.get('loja') == 'Amazon' else 'no'} {html.escape(p.get('loja') or 'Mercado Livre')}</a>"]
+    linhas += ["", f"👉 <a href=\"{html.escape(link(p), quote=True)}\">Ver oferta {na_loja(p.get('loja'))}</a>"]
     if p.get("loja") == "Amazon":
         linhas += ["", "<i>Como associado da Amazon, ganho com compras qualificadas, sem custo extra pra você.</i>"]
     else:
@@ -150,7 +156,11 @@ def main():
         if p.get("loja") == "Amazon":  # servidor não abre a Amazon; a revisão logada confere
             escolhido = p
             break
-        print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
+        if p.get("loja") == "Shopee":
+            from shopee import conferir
+            print("Conferindo:", p["titulo"], "->", conferir(p))
+        else:
+            print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
         if p.get("ativo", True):
             escolhido = p
             break

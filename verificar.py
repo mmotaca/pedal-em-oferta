@@ -92,7 +92,7 @@ def main():
     for p in db["produtos"]:
         if p.get("ativo") is False and "--todas" not in sys.argv:
             continue
-        if p.get("loja") == "Amazon":  # Amazon bloqueia servidor; conferida pelo Chrome na revisão logada
+        if p.get("loja") in ("Amazon", "Shopee"):  # Amazon: revisão logada; Shopee: API (shopee.py)
             continue
         print(p["titulo"])
         res = aplicar(p, checar(p["link"]))
