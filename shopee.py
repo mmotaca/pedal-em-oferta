@@ -339,7 +339,33 @@ def teste(termo):
               f" | {motivo_recusa(n, PADRAO, set()) or 'SERVE'}")
 
 
+def diag(termo):
+    """Descobre quais argumentos e campos a API aceita (cada pergunta isolada)."""
+    def tenta(nome, args, campos):
+        tipos = {"keyword": "String", "sortType": "Int", "page": "Int", "limit": "Int", "isAMSOffer": "Boolean",
+                 "listType": "Int", "isKeySeller": "Boolean"}
+        decl = ", ".join(f"${k}: {tipos[k]}" for k in args)
+        uso = ", ".join(f"{k}: ${k}" for k in args)
+        q = f"query({decl}) {{ productOfferV2({uso}) {{ nodes {{ {campos} }} }} }}"
+        try:
+            ns = gql(q, args)["productOfferV2"]["nodes"] or []
+            print(f"OK   {nome}: {len(ns)} itens", json.dumps(ns[:1], ensure_ascii=False)[:300])
+        except Exception as e:
+            print(f"ERRO {nome}: {str(e)[:200]}")
+        time.sleep(1)
+    base = {"keyword": termo, "limit": 5}
+    tenta("mínimo", base, "itemId productName")
+    tenta("sem variáveis de página", {"keyword": termo}, "itemId productName")
+    for extra in [{"page": 1}, {"sortType": 2}, {"sortType": 5}, {"isAMSOffer": True}, {"listType": 0}]:
+        tenta(f"+{list(extra)[0]}={list(extra.values())[0]}", dict(base, **extra), "itemId productName")
+    for campo in CAMPOS.split():
+        tenta(f"campo {campo}", base, f"itemId {campo}")
+
+
 def main():
+    if "--diag" in sys.argv:
+        diag(sys.argv[sys.argv.index("--diag") + 1])
+        return
     if "--teste" in sys.argv:
         teste(sys.argv[sys.argv.index("--teste") + 1])
         return

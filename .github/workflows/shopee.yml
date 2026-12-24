@@ -36,7 +36,7 @@ jobs:
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           TESTE: ${{ inputs.teste || (github.event_name == 'push' && 'tenis') || '' }}
         run: |
-          if [ -n "$TESTE" ]; then python3 shopee.py --teste "$TESTE"; else python3 shopee.py; fi
+          if [ "${{ github.event_name }}" = "push" ]; then python3 shopee.py --diag "$TESTE"; python3 shopee.py --teste "$TESTE"; elif [ -n "$TESTE" ]; then python3 shopee.py --teste "$TESTE"; else python3 shopee.py; fi
       - name: Salvar (o site se atualiza sozinho)
         if: github.event_name != 'push'
         run: |
