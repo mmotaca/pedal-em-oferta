@@ -44,14 +44,14 @@ PADRAO = {
     "sobe_max": 0.3,          # sai se o preço subir mais de 30% sobre o anunciado
     "bloqueio": ["réplica", "replica", "primeira linha", "1ª linha", "inspired", "inspirado", "similar",
                  "disney", "marvel", "barbie", "stitch", "pokemon", "pokémon", "hello kitty", "sexy", "erótico", "erotico"],
-    "termos": {
+    "termos": {  # a 1ª palavra do termo precisa estar no nome do produto
         "Esporte e ciclismo": {
-            "acessorios bicicleta": "Acessórios para bike",
+            "bicicleta acessorios": "Acessórios para bike",
             "farol bike usb": "Ciclocomputador, GPS e luzes",
             "bermuda ciclismo": "Roupas de ciclismo",
             "garrafa termica academia": "Hidratação e suplementos",
             "luva academia": "Corrida e academia",
-            "kit ferramenta bike": "Ferramentas e manutenção",
+            "ferramenta bike kit": "Ferramentas e manutenção",
         },
         "Calçados e roupas": {
             "tenis masculino": "Tênis",
@@ -61,10 +61,10 @@ PADRAO = {
             "sandalia feminina": "Sapatos e sandálias",
         },
         "Beleza": {
-            "skincare": "Pele e skincare",
+            "serum facial": "Pele e skincare",
             "maquiagem": "Maquiagem",
             "perfume": "Perfumes",
-            "cuidados cabelo": "Cabelo",
+            "cabelo tratamento": "Cabelo",
             "barbeador": "Barbear e cuidados masculinos",
         },
     },
@@ -316,7 +316,10 @@ def buscar_novas(db, c, quantas):
             except Exception as e:
                 print(f"  busca '{termo}' falhou: {e}")
                 continue
+            chave = slugify(termo.split()[0])
             for n in nodes:
+                if chave not in slugify(n.get("productName") or "").split("-"):
+                    continue  # a busca da Shopee traz muito item de outro assunto
                 if not motivo_recusa(n, c, ids_usados):
                     achados.append((n, cat))
             time.sleep(1)
@@ -328,7 +331,10 @@ def buscar_novas(db, c, quantas):
     # entra primeiro o nicho com menos ofertas da Shopee ativas
     while len(novos) < quantas and any(candidatos.values()):
         nicho = min((n for n in candidatos if candidatos[n]), key=lambda n: ativos_por_nicho.get(n, 0))
-        n, cat = candidatos[nicho].pop(0)
+        lista = candidatos[nicho]
+        ja = {p["cat"] for p in novos if p["nicho"] == nicho}
+        i = next((k for k, (_, ct) in enumerate(lista) if ct not in ja), 0)  # varia a categoria
+        n, cat = lista.pop(i)
         if str(n["itemId"]) in ids_usados:
             continue
         p = novo_produto(n, nicho, cat, prox, slugs)
