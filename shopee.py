@@ -33,7 +33,8 @@ API = os.environ.get("SHOPEE_API", "https://open-api.affiliate.shopee.com.br/gra
 BRT = timezone(timedelta(hours=-3))
 
 PADRAO = {
-    "meta": 12,               # quantas ofertas da Shopee manter ativas
+    "meta": 12,
+    "sort": 2,                # 2 = mais vendidos primeiro (5 = maior comissão traz muito item sem venda)               # quantas ofertas da Shopee manter ativas
     "novas_por_dia": 6,       # no máximo quantas entram por execução
     "nota_min": 4.6,
     "desconto_min": 15,       # %
@@ -99,7 +100,18 @@ def slugify(t):
 
 
 # ---------------------------------------------------------------- API
-def gql(query, variables=None):
+def gql(query, variables=None, tentativas=4):
+    """Chama a API. O erro 10000 (System Error) da Shopee é passageiro: tenta de novo com espera."""
+    for i in range(tentativas):
+        try:
+            return _gql(query, variables)
+        except RuntimeError as e:
+            if "10000" not in str(e) or i == tentativas - 1:
+                raise
+            time.sleep(3 * (i + 1))
+
+
+def _gql(query, variables=None):
     import requests
 
     app_id = os.environ.get("SHOPEE_APP_ID", "").strip()
@@ -290,7 +302,7 @@ def buscar_novas(db, c, quantas):
         achados = []
         for termo, cat in lista[:3]:
             try:
-                nodes = offers(keyword=termo, sortType=5, isAMSOffer=True, page=1, limit=50)
+                nodes = offers(keyword=termo, sortType=c["sort"], isAMSOffer=True, page=1, limit=50)
             except SemCredencial:
                 raise
             except Exception as e:
@@ -332,7 +344,7 @@ def garantir_cfg(db, c):
 
 
 def teste(termo):
-    for n in offers(keyword=termo, sortType=5, isAMSOffer=True, page=1, limit=20):
+    for n in offers(keyword=termo, sortType=int(os.environ.get("SORT", "2")), isAMSOffer=True, page=1, limit=50):
         print(f"{n.get('itemId')} | extra {num(n.get('sellerCommissionRate')):.0%} | total {num(n.get('commissionRate')):.0%} | "
               f"R$ {n.get('priceMin')} | -{n.get('priceDiscountRate')}% | nota {n.get('ratingStar')} | {n.get('sales')} vendas | "
               f"fim {datetime.fromtimestamp(int(num(n.get('periodEndTime'))), BRT):%d/%m} | {n.get('productName', '')[:60]}"
