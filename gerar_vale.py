@@ -158,6 +158,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .vitrine .img{background:#fff;padding:24px;display:flex;align-items:center;justify-content:center}.vitrine img{max-width:100%;height:260px;object-fit:contain}
 .vitrine .canhoto{border-left:1.5px dashed rgba(20,20,20,.18)}
 .review p{color:var(--t2);font-size:15px;line-height:24px}
+.video{margin:24px 0}.yt{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;background:#141414;overflow:hidden}.yt img{width:100%;height:100%;object-fit:cover;display:block}.yt .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--y);display:flex;align-items:center;justify-content:center}.yt:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}h2.h3{font-size:1.17em;margin:1em 0}.pc h3,.pc h2{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
@@ -955,6 +956,24 @@ def amazon_page():
                   extra_head=jsonld(migalhas([("Cupons", "/cupom/"), ("Amazon", "/cupom/amazon/")])))
 
 
+# Vídeos de terceiros mostrados na página da oferta (pedido do Marcelo em 24/12). Entram sozinhos em toda oferta da categoria
+# com a marca no título. A nota diz quais modelos o vídeo mostra, para ninguém achar que é o da oferta.
+VIDEOS = [{"marca": "TCL", "cat": "Ar e ventilação", "id": "Yn0fqVNgHDA", "titulo": "Ar-condicionado TCL vale a pena?", "canal": "Gabriel Pardo Mestre",
+           "nota": "O professor de refrigeração Gabriel Pardo, que instala ar-condicionado e usa TCL em casa, fala de ruído, consumo e recursos da marca. "
+                   "Ele mostra as linhas T-Pro 2.0 e FreshIN; confira no anúncio quais recursos este modelo tem."}]
+
+
+def video(p):
+    """O vídeo só carrega do YouTube depois do clique (página leve e sem cookies antes disso)."""
+    v = next((v for v in VIDEOS if v["cat"] == p.get("cat") and re.search(rf"\b{v['marca']}\b", p["titulo"], re.I)), None)
+    if not v:
+        return ""
+    return f"""<section class="video"><h2 class="h3">Vídeo: {e(v['titulo'])}</h2>
+<a class="yt" data-yt="{v['id']}" href="https://www.youtube.com/watch?v={v['id']}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(v['titulo'])}"><img src="https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a>
+<p>{e(v['nota'])}</p><p class="nota">Vídeo do canal {e(v['canal'])}, no YouTube. O canal não tem ligação com o {NOME}</p></section>
+<script>document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);f.focus()}}))</script>"""
+
+
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
     # O site é afiliado (não vende) e não tem avaliações próprias: marcamos a página como análise editorial
@@ -975,7 +994,7 @@ def review(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>{video(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
@@ -987,7 +1006,7 @@ PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre e a Amazon) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
-<h3>Parceiro de viagens</h3><p>O site carrega um script do Travelpayouts, programa de afiliados de viagens. Ele pode transformar links de passagens, hotéis e passeios em links de afiliado e gravar cookies para registrar a origem da visita, conforme a política de privacidade dele. Ele não nos dá acesso a dados pessoais seus.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram ou Instagram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
+<h3>Parceiro de viagens</h3><p>O site carrega um script do Travelpayouts, programa de afiliados de viagens. Ele pode transformar links de passagens, hotéis e passeios em links de afiliado e gravar cookies para registrar a origem da visita, conforme a política de privacidade dele. Ele não nos dá acesso a dados pessoais seus.</p>\n<h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram ou Instagram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
 <p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
