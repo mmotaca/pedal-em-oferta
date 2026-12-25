@@ -586,6 +586,28 @@ def verao():
     return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
 
 
+# Volta às aulas (pedido do Marcelo em 25/12): de dezembro a fevereiro, aba, página /volta-as-aulas/ e faixa na home.
+# Entram as categorias abaixo e o que tiver "aulas": true (tênis infantil ou de escola; false tira, ex.: mochila de viagem).
+AULAS_CATS = ("Bolsas e mochilas", "Tênis", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
+AULAS_SEMPRE = ("Bolsas e mochilas", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
+AULAS_MARCAS = ("nike", "adidas", "puma", "olympikus", "bibi", "molekinho", "faber-castell", "stanley")
+AULAS_NO_AR = date.today().month in (12, 1, 2)
+AULAS_ANO = date.today().year + (date.today().month == 12)
+
+
+def aulas():
+    """Uma oferta de cada tipo por vez. Dentro do tipo, na faixa de R$ 100 a R$ 300 (paga mais por venda) vêm primeiro as de
+    marca conhecida, depois as com ganhos extras; o resto segue pelo maior desconto."""
+    ok = [p for p in produtos if p.get("aulas", p.get("cat") in AULAS_SEMPRE)]
+
+    def chave(p):
+        marca = any(m in p["titulo"].lower() for m in AULAS_MARCAS)
+        extra = (p.get("origem") or "").startswith("ganhos extras")
+        return (0 if marca else 1 if extra else 2) if 100 <= p["preco"] <= 300 else 2, -desconto(p)
+    grupos = [sorted([p for p in ok if p.get("cat") == c], key=chave) for c in AULAS_CATS]
+    return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
+
+
 # Viagens (24/12): Decolar, anunciante 102459 na Awin, conta 3191552. A comissão só conta pelo link da Awin.
 # Os pacotes com preço ficam em viagens.json e são conferidos no Chrome (passos no REVISAO.md). Pacote sem conferência há mais
 # de PACOTE_DIAS dias, ou com ida a menos de 5 dias, some sozinho; com menos de 3 no ar, voltam só os atalhos.
@@ -641,6 +663,10 @@ def subsecao(cats):
 def sub_nav(url):
     """Botões das subseções; na página de acessórios, também um botão por tipo, que usa o filtro de categoria."""
     base = f"/{slug(BIKE)}/"
+    if url == "/volta-as-aulas/":
+        cs = [c for c in AULAS_CATS if any(p.get("cat") == c for p in aulas())]
+        return '<div class="subs tipos" role="group" aria-label="Tipo de produto">' + "".join(
+            f'<button type="button" data-cat-b="{e(c)}" aria-pressed="false">{e({"Bolsas e mochilas": "Mochilas", "Tênis": "Tênis para a escola"}.get(c, c))}</button>' for c in cs) + "</div>"
     if not url.startswith(base):
         return ""
     itens = [("Tudo", base)] + [(n, f"{base}{s}/") for n, s, c in SUBSECOES if subsecao(c)]
@@ -663,6 +689,9 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     if VERAO_NO_AR and verao():
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/verao/" class="{"on" if nicho_on == "verao" else ""}">Verão</a>' + nav[i_:]
+    if AULAS_NO_AR and len(aulas()) >= 4:
+        i_ = nav.index("</a>") + 4
+        nav = nav[:i_] + f'<a href="/volta-as-aulas/" class="{"on" if nicho_on == "aulas" else ""}">Volta às aulas</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return marcar_cliques(f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -986,6 +1015,17 @@ def faixa_verao(sem):
 <div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
 
 
+def faixa_aulas(sem):
+    """Faixa "Volta às aulas" (só na home): a primeira oferta de cada tipo, começando pela mochila."""
+    vs = [p for p in aulas() if p is not sem]
+    escolha = [next((p for p in vs if p["cat"] == c), None) for c in AULAS_CATS]
+    escolha = [p for p in escolha if p][:4]
+    if not AULAS_NO_AR or len(escolha) < 3:
+        return ""
+    return f"""<section class="baratas"><div class="b-h"><h2>Volta às aulas</h2><p>Mochila, tênis, lancheira e material, a partir de {brl(min(p["preco"] for p in vs))}. <a href="/volta-as-aulas/">Ver as {len(vs)} ofertas para a escola</a></p></div>
+<div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
+
+
 def cards_viagem(origem):
     """origem ("home" ou "pagina") entra no código do clique, para a Awin mostrar de onde veio a venda."""
     return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(decolar_link(c, origem + "-" + ref))}" target="_blank" rel="sponsored noopener">
@@ -1121,7 +1161,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_verao(p_ach) + baratas(ps, p_ach) + faixa_viagens()
+        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_viagens()
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -1649,6 +1689,11 @@ def main():
         (OUT / "verao").mkdir()
         (OUT / "verao" / "index.html").write_text(lista(vs, "Ofertas de verão", f"Ar-condicionado, ventilador, climatizador, piscina e itens de praia: {len(vs)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in vs)}% OFF.", "/verao/", aba="verao"), encoding="utf-8")
         urls.append("/verao/")
+    vs = aulas()
+    if AULAS_NO_AR and len(vs) >= 4:
+        (OUT / "volta-as-aulas").mkdir()
+        (OUT / "volta-as-aulas" / "index.html").write_text(lista(vs, f"Volta às aulas {AULAS_ANO}", f"Mochila, tênis escolar, lancheira e material para a volta às aulas {AULAS_ANO}: {len(vs)} ofertas a partir de {_rs(min(p['preco'] for p in vs))}, conferidas em {atualizado}.", "/volta-as-aulas/", aba="aulas"), encoding="utf-8")
+        urls.append("/volta-as-aulas/")
     (OUT / "viagens").mkdir()
     (OUT / "viagens" / "index.html").write_text(viagens_page(), encoding="utf-8")
     urls.append("/viagens/")

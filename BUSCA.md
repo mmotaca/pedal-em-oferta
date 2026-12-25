@@ -24,6 +24,10 @@ O robô do Telegram e o site pegam as novas sozinhos depois do push.
      bicicleta, ciclismo; geladeira, fogão, air fryer, lava e seca (nicho "Casa", cat "Eletrodomésticos");
      ar-condicionado, ventilador, climatizador (nicho "Casa", cat "Ar e ventilação"; todo dia de dez a mar, pedido do Marcelo em 24/12);
      e no verão (dez a mar) piscina, cadeira de praia, cooler, guarda-sol (nicho "Casa", cat "Verão e piscina").
+     volta às aulas (de dezembro a fevereiro, pedido do Marcelo em 25/12): mochila, lancheira, garrafa infantil, caderno, lápis de cor, tênis infantil, escrivaninha.
+     Cats: "Bolsas e mochilas" (nicho "Calçados e roupas") e "Lancheiras e garrafas", "Material escolar", "Mesa de estudo" (nicho "Casa"). Tudo dessas cats entra
+     sozinho em /volta-as-aulas/; tênis infantil ou de escola precisa do campo `"aulas": true`; mochila que não serve para escola, `"aulas": false`.
+     Dê preferência a itens de R$ 100 a R$ 300 com ganhos extras, sem deixar a página sem opção barata.
      O card mostra "GANHOS EXTRAS NN%" (comissão total; viu 9% a 37%). Mesmas regras de nota/vendidos; prefira marca conhecida.
      Metade ou mais das novas do dia deve vir daqui. `origem` = "ganhos extras" (ou "ganhos extras: verão").
      Eletrodoméstico grande (geladeira, fogão, lava e seca) vale mesmo sem ganhos extras quando for marca forte (Consul, Brastemp, Electrolux, Samsung, LG) com desconto real.
