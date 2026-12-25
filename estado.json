@@ -58,10 +58,11 @@
   "ml96",
   "sp10",
   "sp7",
-  "ml119"
+  "ml119",
+  "ml82"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Casa",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -100,5 +101,5 @@
   "ml8.jpg",
   "sp7.jpg"
  ],
- "ultima_cat": "Roupas"
+ "ultima_cat": "Ar e ventilação"
 }
