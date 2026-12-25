@@ -500,10 +500,10 @@ CK_CSS = """
 .ck{display:flex;align-items:center;gap:14px}.ck[hidden]{display:none}.ck p{margin:0;font-size:14px;line-height:20px;flex:1}
 .ck button,.ck-t{height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--y);font:600 15px var(--sans);cursor:pointer}.ck button:hover,.ck-t:hover{background:#2a2a2a}
 .ck button:focus-visible,.ck-t:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-#cookies{scroll-margin-top:140px}
+
 @media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px}}
 """
-CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Usamos cookies para ver quais ofertas fazem mais sucesso e trazer mais delas. <a href="/privacidade/#cookies">Saiba mais</a></p>
+CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Usamos cookies para saber quais ofertas fazem mais sucesso e melhorar o site. <a href="/cookies/">Saiba mais</a></p>
 <button type="button" id="ck-ok">OK</button></section>"""
 GA_JS = """<script>
 (function(){var G='__ID__',K='vc-cookies',b=document.getElementById('ck'),on=0,w=window,d=document;
@@ -675,7 +675,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/privacidade/#cookies">Cookies</a></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/cookies/">Cookies</a></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
 </body></html>""")
 
 
@@ -1219,9 +1219,19 @@ def review(p):
                   p["nicho"], busca=False, extra_head=ld)
 
 
+COOKIES = """<main><article class="review"><h1>Como usamos cookies</h1>
+<p>Cookie é um arquivo pequeno que o site guarda no seu navegador. O nosso serve para uma coisa: saber quais ofertas fazem mais sucesso, para trazer mais ofertas parecidas.</p>
+<h3>O que fica registrado</h3><p>Usamos o Google Analytics, uma ferramenta do Google. Depois do seu OK, ela grava cookies no navegador (os que começam com _ga) e envia ao Google:</p>
+<ul><li>as páginas que você abriu aqui e as ofertas em que clicou</li><li>de onde você veio, como TikTok, Instagram ou busca do Google</li><li>o tipo de aparelho e a cidade aproximada</li></ul>
+<h3>O que não fazemos</h3><p>Não pedimos nem registramos seu nome, e-mail, telefone ou dados de pagamento. Não usamos esses cookies para mostrar anúncios nem para descobrir quem você é.</p>
+<h3>Quem guarda os dados</h3><p>O Google trata os dados, inclusive em servidores fora do Brasil, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p>
+<h3>Prefere ficar de fora?</h3><p>Sem problema. Toque no botão abaixo: a contagem não liga (ou para, se já estava ligada), os cookies _ga são apagados e o site funciona igual.</p>
+<p><button class="ck-t" id="ck-t" type="button">Não quero ser contado</button></p><p id="ck-m" role="status"></p>
+<p>Quando você abre uma oferta, a loja pode usar os cookies dela. Isso está na nossa <a href="/privacidade/">política de privacidade</a>.</p></article>{lat}</main>"""
+
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não pede seu nome, e-mail ou telefone. Só contamos visitas com cookies depois do seu OK.</p>
-<h3 id="cookies">Cookies e Google Analytics</h3><p>Se você tocar em OK no aviso de cookies, o site carrega o Google Analytics, que grava cookies no seu navegador (os que começam com _ga) e envia ao Google dados como páginas vistas, de onde veio a visita, tipo de aparelho, cidade aproximada e em quais ofertas você clicou. Usamos isso só para saber quais ofertas interessam mais e de que canal as pessoas chegam. Não usamos para anúncios nem para descobrir quem você é. O Google trata esses dados, inclusive em servidores fora do Brasil, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p><p>Antes do OK, nada disso é carregado. Se preferir ficar de fora, use o botão abaixo: a contagem não liga (ou para, se já estava ligada), os cookies _ga são apagados e o site funciona igual.</p><p><button class="ck-t" id="ck-t" type="button">Não quero ser contado</button></p><p id="ck-m" role="status"></p>
+<h3>Cookies e Google Analytics</h3><p>Usamos o Google Analytics para saber quais ofertas interessam mais. Ele só é carregado depois do OK no aviso de cookies. Na página <a href="/cookies/">Como usamos cookies</a> você vê o que ele registra e desliga a contagem quando quiser.</p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para ter o total de visitas usamos também o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
@@ -1696,6 +1706,8 @@ def main():
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
     (OUT / "links" / "index.html").write_text(links_page(), encoding="utf-8")
+    (OUT / "cookies").mkdir()
+    (OUT / "cookies" / "index.html").write_text(pagina(f"Como usamos cookies | {NOME}", "O que os cookies do Vale o Cupom registram e como desligar.", "/cookies/", COOKIES.format(lat=lateral()), busca=False, extra_head='<meta name="robots" content="noindex">'), encoding="utf-8")
     (OUT / "privacidade").mkdir()
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
