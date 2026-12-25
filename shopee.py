@@ -365,6 +365,18 @@ def teste(termo):
               f" | {motivo_recusa(n, PADRAO, set()) or 'SERVE'}")
 
 
+def itens(lista):
+    """Mostra os dados crus de itens escolhidos à mão ("loja.item,loja.item"). Não grava nada."""
+    for par in lista.replace(" ", "").split(","):
+        loja, item = par.split(".")
+        try:
+            nodes = offers(itemId=int(item), shopId=int(loja), limit=1)
+            print("ITEM " + (json.dumps(nodes[0], ensure_ascii=False) if nodes else f"{par} sem oferta de afiliado"))
+        except Exception as e:
+            print(f"ITEM {par} erro: {e}")
+        time.sleep(1)
+
+
 def diag(termo):
     """Descobre quais argumentos e campos a API aceita (cada pergunta isolada)."""
     def tenta(nome, args, campos):
@@ -391,6 +403,9 @@ def diag(termo):
 def main():
     if "--diag" in sys.argv:
         diag(sys.argv[sys.argv.index("--diag") + 1])
+        return
+    if "--itens" in sys.argv:
+        itens(sys.argv[sys.argv.index("--itens") + 1])
         return
     if "--teste" in sys.argv:
         teste(sys.argv[sys.argv.index("--teste") + 1])
