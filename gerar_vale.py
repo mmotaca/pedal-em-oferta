@@ -358,7 +358,7 @@ body{font-size:15px;line-height:22px}
 .fr-h{display:flex;gap:12px;align-items:center;margin-bottom:14px;color:var(--t1);text-decoration:none}.fr-h .lg{flex:none}.fr-n{flex:1;min-width:0}.fr-n b{display:block;font-size:22px;line-height:26px;font-weight:700;font-stretch:88%}.fr-n small{display:block;font-size:13px;line-height:18px;color:var(--t3)}
 .fr-go{flex:none;height:36px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;color:#fff;font-size:14px;font-weight:600}.go-ig{background:#c4246c}.go-tt{background:#000}.go-tg{background:#1d75b0}.fr-h:hover .fr-go{filter:brightness(.88)}.fr-h:hover .go-tt{background:#333;filter:none}
 .fr-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;overflow:hidden}.fr-feed img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
-.r2-m{display:grid;gap:20px;min-width:0}.fr-v{display:flex;gap:16px;align-items:center;color:var(--t1);text-decoration:none;font-size:15px;line-height:22px}
+.r2-m{display:grid;gap:28px;min-width:0}.fr-v{display:flex;gap:16px;align-items:center;color:var(--t1);text-decoration:none;font-size:15px;line-height:22px}
 .tt-capa{position:relative;flex:0 0 96px;border-radius:10px;overflow:hidden}.tt-capa img{display:block;width:100%;height:auto}
 .tt-capa i{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.65)}.tt-capa i:after{content:"";position:absolute;left:14px;top:10px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
 .fr-chat{background:#dfe8d6;border-radius:10px;padding:12px}
@@ -374,9 +374,9 @@ body{font-size:15px;line-height:22px}
 .btn-ig{background:#0074cc}.btn-tg{background:#1d75b0}.btn-ig:hover{background:#0062ad}.btn-tg:hover{background:#17679c}
 @keyframes flutua{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
 @keyframes vibra{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}92%{transform:rotate(-8deg)}94%{transform:rotate(6deg)}96%{transform:rotate(0)}}
-.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}
+.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}.fl-c{--r:1.5deg;animation:flutua 6s ease-in-out -1.5s infinite}
 .hdr-app .ic{animation:vibra 5s ease-in-out 1.5s infinite;transform-origin:50% 60%}
-@media(prefers-reduced-motion:reduce){.fl-a,.fl-b,.hdr-app .ic{animation:none}}
+@media(prefers-reduced-motion:reduce){.fl-a,.fl-b,.fl-c,.hdr-app .ic{animation:none}}
 @media(max-width:1000px){.redes2{grid-template-columns:1fr 1fr}.r2-t{grid-column:1/-1}.b-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.achado{grid-template-columns:1fr;gap:20px;padding:0 0 28px}.ach-f{order:-1;aspect-ratio:16/11;display:flex;align-items:center;justify-content:flex-start;padding-left:12px}.ach-f img{width:auto;height:92%}
 .achado h2,.achado h2.longo{font-size:26px;line-height:30px;margin-top:12px}.why{font-size:16px;line-height:24px}.facts{gap:20px}.facts b{font-size:19px}
@@ -385,7 +385,7 @@ body{font-size:15px;line-height:22px}
 .por{font-size:24px;line-height:26px}.por .cifra{font-size:13px}.por .cent{font-size:15px}.go{width:36px;height:36px}
 .grade h2{font-size:14px;line-height:19px;min-height:38px}.stub,.frete{font-size:12px;padding:2px 8px 2px 6px}
 .baratas{padding:16px;border-radius:16px;margin:0 -4px 24px}.b-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.b-g .oferta{flex:0 0 46%;scroll-snap-align:start}
-.redes2{grid-template-columns:1fr;padding:24px;border-radius:16px}.redes2 h2{font-size:26px;line-height:30px}.fl-a,.fl-b{--r:0deg}
+.redes2{grid-template-columns:1fr;padding:24px;border-radius:16px}.redes2 h2{font-size:26px;line-height:30px}.fl-a,.fl-b,.fl-c{--r:0deg}
 .como{grid-template-columns:1fr;gap:20px}}
 /* ===== Visual "cupom fiscal" (23/12/2026): amarelo de encarte, ofertas em tirinhas de papel térmico ===== */
 :root{--bg:#ffd21f;--card:#fffdf6;--raised:rgba(17,17,17,.07);--line:rgba(17,17,17,.14);--t1:#111;--t2:#3d3d3d;--t3:#555;--ac:#d7261e;--ac2:#b81f18;--ink:#111;--y:#ffd21f;--nota:'Nota',ui-monospace,monospace}
@@ -884,7 +884,7 @@ def redes():
         tg = f"""<div class="fone-r fl-b">{cab(cfg["tele"], logo_tg, "Telegram", "4 ofertas por dia", "go-tg", "Entrar")}
 <div class="fr-chat"><div class="fr-msg">{foto_card(p, "")}<b>{e(p['titulo'])}</b><span>{preco}</span>{'<span class="fr-cup">Tem cupom: ative no anúncio</span>' if p.get('cupom') else ''}<a href="{e(cfg['tele'])}" target="_blank" rel="noopener">Ver no canal</a></div></div></div>"""
     # A capa é um quadro de vídeo já publicado, cortado sem preço para não envelhecer
-    tt = f"""<div class="fone-r">{cab(TIKTOK, logo_tt, "TikTok", "@valeocupom", "go-tt", "Assistir")}
+    tt = f"""<div class="fone-r fl-c">{cab(TIKTOK, logo_tt, "TikTok", "@valeocupom", "go-tt", "Assistir")}
 <a class="fr-v" href="{e(TIKTOK)}" target="_blank" rel="noopener"><span class="tt-capa"><img src="/tiktok-capa-v1.jpg" alt="Vídeo do TikTok @valeocupom" loading="lazy" width="300" height="412"><i aria-hidden="true"></i></span>
 <span>Achados em vídeos curtos, para ver o produto antes de clicar</span></a></div>"""
     bt = f'<a class="rbtn" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Seguir no Instagram</a>'
