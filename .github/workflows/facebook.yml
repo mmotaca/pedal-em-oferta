@@ -2,17 +2,18 @@ name: Postar oferta no Facebook
 
 on:
   schedule:
-    # Horário de Brasília = UTC - 3. Oferta às 9h e 20h, dica do calendário às 12h30 (pode atrasar).
-    # Roda todo dia; o robô pula os dias de folga ("a_cada_dias" no facebook.json).
+    # Horário de Brasília = UTC - 3. Oferta às 9h, dica do calendário às 12h30 e a oferta diária às 16h37
+    # (o GitHub costuma atrasar umas 4 horas: sai perto das 20h30).
+    # Roda todo dia; nos dias de folga só sai a oferta diária ("a_cada_dias" no facebook.json).
     - cron: "7 12 * * *"
     - cron: "37 15 * * *"
-    - cron: "7 23 * * *"
+    - cron: "37 19 * * *"
   workflow_dispatch:
     inputs:
       acao:
         description: "O que fazer (teste só confere o token e as páginas)"
         type: choice
-        options: [teste, oferta, dica, video]
+        options: [teste, oferta, dica, diaria, video]
         default: teste
 
 permissions:
@@ -39,12 +40,13 @@ jobs:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
-          ACAO: ${{ inputs.acao || (github.event.schedule == '37 15 * * *' && 'dica') || 'oferta' }}
+          ACAO: ${{ inputs.acao || (github.event.schedule == '37 15 * * *' && 'dica') || (github.event.schedule == '37 19 * * *' && 'diaria') || 'oferta' }}
           AGENDA: ${{ github.event_name == 'schedule' && '--agenda' || '' }}
         run: |
           case "$ACAO" in
             teste) python3 facebook.py --teste ;;
             video) python3 facebook.py --video ;;
+            diaria) python3 facebook.py --diaria $AGENDA ;;
             dica) python3 facebook.py --dica $AGENDA ;;
             *) python3 facebook.py $AGENDA ;;
           esac
