@@ -33,9 +33,9 @@ def foto(url):
 def corte(im, w, h, foco=(0.5, 0.5)):
     k = max(w / im.width, h / im.height)
     cw, ch = w / k, h / k
-    x = min(max(foco[0] * im.width - cw / 2, 0), im.width - cw)
-    y = min(max(foco[1] * im.height - ch / 2, 0), im.height - ch)
-    return im.resize((w, h), Image.LANCZOS, box=(x, y, x + cw, y + ch))
+    x = max(min(foco[0] * im.width - cw / 2, im.width - cw), 0)
+    y = max(min(foco[1] * im.height - ch / 2, im.height - ch), 0)
+    return im.resize((w, h), Image.LANCZOS, box=(x, y, min(x + cw, im.width), min(y + ch, im.height)))
 
 
 def inteira(im, w, h, margem):
