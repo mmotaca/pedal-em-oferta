@@ -43,7 +43,7 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
 7. Viagens (`viagens.json`, pacotes da Decolar). Faça por último, no mesmo commit ou em outro; se a Decolar não abrir, pule e avise.
    - Para cada pacote com `"ativo": true`, abra `https://www.decolar.com` + `caminho` direto (não pelo link da Awin, para não gerar clique falso).
      A página leva de 10 a 20 s e já vem com voo e hotel escolhidos. Se pedir verificação que não passa sozinha, pare: não tente contornar.
-   - Regrave o que a página mostrar: `preco` e `antigo` (por pessoa; sem preço riscado, `antigo` = null), `hotel`, `nota`, `onde`, `cafe`, `voo`
+   - Regrave o que a página mostrar: `preco` e `antigo` (por pessoa; sem preço riscado, `antigo` = null), `hotel`, `nota`, `onde`, `cafe`, `parcelas` (sem juros), `voo`
      (aeroportos e horários) e `conferido` = hoje (aaaa-mm-dd). Nunca regrave `conferido` sem ter aberto o pacote.
    - Não abriu, sem vaga, ou ida a menos de 10 dias: troque as datas (em `ida`, `volta`, `noites` e `caminho`) por outras próximas que abram com
      hotel nota 8 ou mais, ou marque `ativo` = false. Prefira voo direto e o menor preço.

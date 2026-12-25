@@ -923,13 +923,14 @@ def _reais(v):
 
 def card_pacote(p, origem, pos):
     foto = p["foto"]
+    par = f'<br>em até {p["parcelas"]}x sem juros' if p.get("parcelas") else ""
     de = f'<s>R$ {_reais(p["antigo"])}</s>' if p.get("antigo") and p["antigo"] > p["preco"] else ""
     ate = (date.fromisoformat(p["conferido"]) + timedelta(days=PACOTE_DIAS)).isoformat()
     return f'''<a class="slip pk" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(decolar_link(p["caminho"], origem + "-" + slug(p["destino"])))}" target="_blank" rel="sponsored noopener">
 <span class="pk-f"><img src="{e(foto["src"])}" alt="{e(p["destino"])}" width="640" height="400" {"" if pos < 2 and origem != "home" else 'loading="lazy" '}decoding="async"><b>{p["rank"]}º mais buscado</b></span>
 <h3>{e(p["destino"])}</h3><p class="pk-d"><b>{p["noites"]} noites, voo e hotel{" com café" if p.get("cafe") else ""}</b><br>{_periodo(p)}</p>
 <p class="pk-h">{e(p["hotel"])}, nota {str(p["nota"]).replace(".", ",")}<br>{e(p["onde"][0].upper() + p["onde"][1:])}</p><p class="pk-v">{e(p["voo"])}</p>
-<div class="pk-p" data-ate="{ate}"><div>{de}<div class="por"><span class="cifra">R$</span>{_reais(p["preco"])}</div><small>por pessoa, mais taxas</small></div></div><span class="btn pk-b">Ver este pacote{I_ARROW}</span></a>'''
+<div class="pk-p" data-ate="{ate}"><div>{de}<div class="por"><span class="cifra">R$</span>{_reais(p["preco"])}</div><small>por pessoa, mais taxas{par}</small></div></div><span class="btn pk-b">Ver este pacote{I_ARROW}</span></a>'''
 
 
 # Se o site ficar dias sem ser gerado, o preço vencido some no navegador do visitante
