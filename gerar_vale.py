@@ -374,7 +374,8 @@ body{font-size:15px;line-height:22px}
 .btn-ig{background:#0074cc}.btn-tg{background:#1d75b0}.btn-ig:hover{background:#0062ad}.btn-tg:hover{background:#17679c}
 @keyframes flutua{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
 @keyframes vibra{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}92%{transform:rotate(-8deg)}94%{transform:rotate(6deg)}96%{transform:rotate(0)}}
-.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}.fl-c{--r:1.5deg;animation:flutua 6s ease-in-out -1.5s infinite}
+.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}.fl-c{--r:1.5deg;animation:diagonal 6s ease-in-out -1.5s infinite}
+@keyframes diagonal{0%,100%{transform:translate(-7px,2px) rotate(var(--r))}50%{transform:translate(7px,-6px) rotate(var(--r))}}
 .hdr-app .ic{animation:vibra 5s ease-in-out 1.5s infinite;transform-origin:50% 60%}
 @media(prefers-reduced-motion:reduce){.fl-a,.fl-b,.fl-c,.hdr-app .ic{animation:none}}
 @media(max-width:1000px){.redes2{grid-template-columns:1fr 1fr}.r2-t{grid-column:1/-1}.b-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
