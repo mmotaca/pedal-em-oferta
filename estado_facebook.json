@@ -1,14 +1,22 @@
 {
  "bike": {
-  "postados": {},
+  "postados": {
+   "ml135": "2026-12-24"
+  },
   "log": [
    {
     "dia": "2026-12-24",
     "post": "1482881637304800",
     "musica": true
+   },
+   {
+    "dia": "2026-12-24",
+    "post": "2227755658173136",
+    "musica": true
    }
   ],
   "inicio": "2026-12-24",
-  "dicas": 1
+  "dicas": 1,
+  "ultima_cat": "Lanternas traseiras"
  }
 }
