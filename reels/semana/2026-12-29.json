@@ -108,16 +108,23 @@
   }
  ],
  "falas": [
-  "Jeans que não aperta depois do almoço? Olha essa cintura.",
+  "Sabe aquele jeans que não aperta depois do almoço? Olha essa cintura.",
   "Ela tem elástico e cordão, e a cintura é alta.",
-  "A perna é larga e o tecido é leve, cem por cento algodão.",
+  "A perna é larguinha e o tecido é leve, cem por cento algodão.",
   "São quatro lavagens, do trinta e seis ao quarenta e seis.",
-  "E custa menos de oitenta reais.",
-  "Você é time clara ou time escura? Comenta aí."
+  "E olha: custa menos de oitenta reais.",
+  "Você é time clara ou time escura? Me conta aqui."
  ],
- "legenda": "Jeans que não aperta depois do almoço: time clara ou time escura? 👖",
+ "legenda": "Sabe aquele jeans que não aperta depois do almoço? Time clara ou time escura? 👖",
  "texto": "No site, busque por \"wide leg\".",
  "tags": "#calcawideleg #wideleg #jeans #modafeminina #lookdodia #achadinhosshopee",
  "postar": true,
- "busca": "wide leg"
+ "busca": "wide leg",
+ "voz": {
+  "voice_id": "ohZOfA9iwlZ5nOsoY7LB",
+  "model_id": "eleven_v4",
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "seed": 42
+ }
 }

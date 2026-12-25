@@ -72,15 +72,22 @@
   }
  ],
  "falas": [
-  "Já sabe o que vai vestir no Réveillon? Olha essas quatro opções, por menos de cem reais.",
-  "Um: conjunto de pantalona e blusa. Soltinho, bom pro calor.",
+  "Gente, já sabe o que vai vestir no Réveillon? Olha essas quatro opções por menos de cem reais.",
+  "Um: conjunto de pantalona e blusa. Soltinho, ótimo pro calor.",
   "Dois: maiô com pareô combinando, pra quem vai virar o ano na praia.",
-  "Três: macaquinho fresquinho. É só vestir e sair.",
-  "E quatro: conjunto plus size de alfaiataria, calça e blusa.",
-  "Vai passar na praia ou em casa? Comenta o número do seu look."
+  "Três: esse macaquinho fresquinho. É só vestir e sair.",
+  "E quatro: conjunto plus size de alfaiataria, já vem calça e blusa.",
+  "E aí, vai passar na praia ou em casa? Comenta o número do seu look."
  ],
  "legenda": "Look de Réveillon por menos de R$ 100: 1, 2, 3 ou 4? ✨",
  "texto": "Antes de comprar, veja no anúncio se a entrega chega a tempo no seu CEP.",
  "tags": "#reveillon #lookreveillon #modafeminina #lookdodia #achadinhosshopee #plussize",
- "postar": true
+ "postar": true,
+ "voz": {
+  "voice_id": "ohZOfA9iwlZ5nOsoY7LB",
+  "model_id": "eleven_v4",
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "seed": 42
+ }
 }

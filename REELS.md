@@ -27,6 +27,8 @@ Nada sai sem a resposta dele no dia.
 3. Gere o áudio com ElevenLabs (Composio, `ELEVENLABS_TEXT_TO_SPEECH`), um arquivo por cena:
    - voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `seed` 42,
    - `voice_settings`: `{"stability": 0.4, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": true}`.
+   - **Artigo feminino (roupa, moda, beleza feminina): voz feminina**, pedido dele em 25/12/2026. Roberta, brasileira: voz `ohZOfA9iwlZ5nOsoY7LB`, modelo `eleven_v4`, `{"stability": 0.5, "similarity_boost": 0.8}`, `seed` 42.
+     Gere o roteiro inteiro em uma chamada, um parágrafo por cena, e corte nas pausas (tempos por palavra do `ELEVENLABS_TRANSCRIBE_AUDIO`): fica mais fluido.
    - Salve como `reels/narracao/<AAAA-MM-DD>/t0.mp3` (abertura), `t1..tN.mp3` (ofertas, na ordem de `ids`), `t{N+1}.mp3` (final).
    - Corte silêncio e acelere 1,12x antes de salvar (deixe mp3 128k):
      `ffmpeg -i in.mp3 -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.12" -b:a 128k tN.mp3`
