@@ -12,7 +12,7 @@ on:
       acao:
         description: "O que fazer (teste só confere o token e as páginas)"
         type: choice
-        options: [teste, oferta, dica]
+        options: [teste, oferta, dica, video]
         default: teste
 
 permissions:
@@ -44,6 +44,7 @@ jobs:
         run: |
           case "$ACAO" in
             teste) python3 facebook.py --teste ;;
+            video) python3 facebook.py --video ;;
             dica) python3 facebook.py --dica $AGENDA ;;
             *) python3 facebook.py $AGENDA ;;
           esac

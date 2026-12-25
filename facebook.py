@@ -13,6 +13,7 @@ Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engageme
 A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
 Uso:  python3 facebook.py            uma oferta em cada página
       python3 facebook.py --dica     a dica do dia nas páginas com calendário; oferta nas outras
+      python3 facebook.py --video    posta o vídeo pronto de facebook_videos/pedido.json (não repete)
       python3 facebook.py --previa   mostra os próximos textos, sem postar
       python3 facebook.py --vigia    diz se ontem saiu tudo e quantas dicas faltam no calendário (sai com erro se faltou)
       python3 facebook.py --teste    confere o token e as páginas, sem postar
@@ -33,6 +34,7 @@ BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
 CONFIG = BASE / "facebook.json"
 ESTADO = BASE / "estado_facebook.json"
+PEDIDO_VIDEO = BASE / "facebook_videos" / "pedido.json"
 API = "https://graph.facebook.com/v26.0"
 API_VIDEO = "https://graph-video.facebook.com/v26.0"
 SITE = "https://valeocupom.com.br"
@@ -224,6 +226,41 @@ def postar_oferta(cfg, produtos, estados, pid, token):
     salvar(estados)
 
 
+def texto_do_video(ped, p):
+    d = desconto(p)
+    preco = f"{p['titulo']}: " + (f"de {brl(p['antigo'])} por {brl(p['preco'])} ({d}% off)" if d else brl(p["preco"]))
+    return (f"{ped['gancho']}\n\n{preco}\n👉 {link(p)}\n\n{ped['fim']}\n\nPreço conferido em {hoje().strftime('%d/%m')}, pode mudar a "
+            "qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.")
+
+
+def postar_video_pronto(cfg, produtos, estados, paginas):
+    """Vídeo já montado (ex.: do TikTok), pedido em facebook_videos/pedido.json. Só sai se o preço dito no vídeo ainda valer."""
+    from verificar import checar
+
+    ped = json.loads(PEDIDO_VIDEO.read_text(encoding="utf-8"))
+    if ped["pagina"] != cfg["chave"]:
+        return
+    estado = estados.setdefault(cfg["chave"], {"postados": {}})
+    log = estado.setdefault("log", [])
+    if any(x.get("video") == ped["video"] for x in log):
+        print("Este vídeo já foi postado.")
+        return
+    p = next(x for x in produtos if x["id"] == ped["oferta"])
+    if p["cat"] not in cfg["cats"]:
+        raise RuntimeError(f"{p['titulo']} não é das categorias desta página.")
+    c = checar(p["link"])
+    if not c or not c["ativo"] or abs(c["preco"] - float(p["preco"])) > 0.009:
+        raise RuntimeError(f"Preço do vídeo não confirmado ({brl(p['preco'])}; agora: {c}): nada postado.")
+    pid, token = achar(cfg, paginas)
+    post = api("POST", f"{pid}/videos", token, {"description": texto_do_video(ped, p)},
+               {"source": ("post.mp4", (BASE / ped["video"]).read_bytes(), "video/mp4")}, base=API_VIDEO)["id"]
+    # "video" no registro: post extra, não conta como um dos 3 do dia
+    log.append({"dia": dia_de_post().isoformat(), "post": post, "musica": True, "video": ped["video"]})
+    estado["postados"][p["id"]] = hoje().isoformat()
+    salvar(estados)
+    print("Postado:", ped["video"], f"https://www.facebook.com/{post}")
+
+
 def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
     print("==", cfg["nome"])
     pid, token = achar(cfg, paginas)
@@ -246,7 +283,7 @@ def vigia(cfgs, estados):
         if dia_de_folga(cfg, est, ontem) or ontem < date.fromisoformat(est["inicio"]):
             print(cfg["nome"], "-> ontem não era dia de post")
         else:
-            do_dia = [x for x in est["log"] if x["dia"] == ontem.isoformat()]
+            do_dia = [x for x in est["log"] if x["dia"] == ontem.isoformat() and not x.get("video")]
             falta = len(do_dia) < POSTS_POR_DIA and ontem.isoformat() != est["inicio"]  # o 1º dia pode começar no meio
             ok = ok and not falta
             print(cfg["nome"], f"-> ontem: {len(do_dia)} de {POSTS_POR_DIA} posts,", sum(not x["musica"] for x in do_dia), "sem música",
@@ -284,6 +321,8 @@ def main():
         try:
             if "--teste" in sys.argv:
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
+            elif "--video" in sys.argv:
+                postar_video_pronto(cfg, produtos, estados, paginas)
             elif "--agenda" in sys.argv and dia_de_folga(cfg, estados.get(cfg["chave"], {}), dia_de_post()):
                 print(cfg["nome"], "-> hoje não é dia de post")
             else:
