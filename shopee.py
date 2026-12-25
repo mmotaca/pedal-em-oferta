@@ -47,7 +47,7 @@ PADRAO = {
     "termos": {  # a 1ª palavra do termo precisa estar no nome do produto
         "Esporte e ciclismo": {
             "bicicleta acessorios": "Acessórios para bike",
-            "farol bike usb": "Ciclocomputador, GPS e luzes",
+            "farol bike usb": "Faróis de bike",
             "bermuda ciclismo": "Roupas de ciclismo",
             "garrafa termica academia": "Hidratação e suplementos",
             "luva academia": "Corrida e academia",
@@ -136,7 +136,9 @@ def offers(**args):
     while True:
         tipos = {"keyword": "String", "itemId": "Int64", "shopId": "Int64", "sortType": "Int",
                  "page": "Int", "limit": "Int", "isAMSOffer": "Boolean"}
-        usados = {k: v for k, v in args.items() if v is not None and not k.startswith("_")}
+        # itemId e shopId vão como texto: a API recusa Int64 em número ("wrong type")
+        usados = {k: str(v) if k in ("itemId", "shopId") else v
+                  for k, v in args.items() if v is not None and not k.startswith("_")}
         decl = ", ".join(f"${k}: {tipos[k]}" for k in usados)
         uso = ", ".join(f"{k}: ${k}" for k in usados)
         q = f"query({decl}) {{ productOfferV2({uso}) {{ nodes {{ {CAMPOS} }} pageInfo {{ hasNextPage }} }} }}"
@@ -209,6 +211,10 @@ def precos(n):
     return preco, antigo
 
 
+AVISO_PRECO = ("Preço sem cupom: na Shopee pode sair por menos no Pix ou com cupom da loja. "
+               "Pode variar por cor ou tamanho; confira a opção escolhida antes de pagar.")
+
+
 def novo_produto(n, nicho, cat, prox_id, slugs):
     preco, antigo = precos(n)
     titulo = titulo_curto(n["productName"])
@@ -231,7 +237,7 @@ def novo_produto(n, nicho, cat, prox_id, slugs):
         "img": n["imageUrl"],
         "desc": f"{cat} na Shopee com {int(num(n.get('priceDiscountRate')))}% de desconto sobre o preço anterior.",
         "pros": "\n".join(x for x in pros if x),
-        "contras": "Preço da Shopee pode variar por cor ou tamanho: confira a opção escolhida antes de pagar.",
+        "contras": AVISO_PRECO,
         "cupom": "",
         "dest": False,
         "data": hoje(),
@@ -283,6 +289,15 @@ def conferir(p, c=None):
     if num(n.get("priceDiscountRate")) < c["desconto_min"] / 2:
         p["ativo"] = False
         return "SAIU: desconto acabou"
+    base = num(p.get("sp_base"))
+    if base:  # "preco" foi visto no Pix com cupom; a API só informa o preço sem cupom (sp_base)
+        if abs(preco - base) <= base * 0.01:
+            p["data"] = hoje()
+            return "ok (preço com cupom mantido)"
+        # o preço de base mudou: o do cupom já não vale, volta para o preço da API
+        p.pop("sp_base")
+        p["cupom"] = ""
+        p["contras"] = AVISO_PRECO
     mud = "ok" if abs(preco - num(p.get("preco"))) < 0.01 else f"preço {num(p.get('preco')):.2f} -> {preco:.2f}"
     p["preco"], p["antigo"], p["ativo"], p["data"] = preco, antigo, True, hoje()
     return mud
@@ -361,8 +376,20 @@ def teste(termo):
     for n in offers(keyword=termo, sortType=int(os.environ.get("SORT", "2")), isAMSOffer=True, page=1, limit=50):
         print(f"{n.get('itemId')} | extra {num(n.get('sellerCommissionRate')):.0%} | total {num(n.get('commissionRate')):.0%} | "
               f"R$ {n.get('priceMin')} | -{n.get('priceDiscountRate')}% | nota {n.get('ratingStar')} | {n.get('sales')} vendas | "
-              f"fim {datetime.fromtimestamp(int(num(n.get('periodEndTime'))), BRT):%d/%m} | {n.get('productName', '')[:60]}"
+              f"fim {datetime.fromtimestamp(int(num(n.get('periodEndTime'))), BRT):%d/%m/%Y} | {n.get('productName', '')[:60]}"
               f" | {motivo_recusa(n, PADRAO, set()) or 'SERVE'}")
+
+
+def itens(lista):
+    """Mostra os dados crus de itens escolhidos à mão ("loja.item,loja.item"). Não grava nada."""
+    for par in lista.replace(" ", "").split(","):
+        loja, item = par.split(".")
+        try:
+            nodes = offers(itemId=item, shopId=loja, limit=1)
+            print("ITEM " + (json.dumps(nodes[0], ensure_ascii=False) if nodes else f"{par} sem oferta de afiliado"))
+        except Exception as e:
+            print(f"ITEM {par} erro: {e}")
+        time.sleep(1)
 
 
 def diag(termo):
@@ -391,6 +418,9 @@ def diag(termo):
 def main():
     if "--diag" in sys.argv:
         diag(sys.argv[sys.argv.index("--diag") + 1])
+        return
+    if "--itens" in sys.argv:
+        itens(sys.argv[sys.argv.index("--itens") + 1])
         return
     if "--teste" in sys.argv:
         teste(sys.argv[sys.argv.index("--teste") + 1])

@@ -10,6 +10,10 @@ on:
         description: "Só testar a API com este termo (não grava nada). Deixe vazio para rodar de verdade."
         required: false
         default: ""
+      itens:
+        description: "Só mostrar estes itens, no formato loja.item,loja.item (não grava nada)."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,8 +37,9 @@ jobs:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           TESTE: ${{ inputs.teste }}
+          ITENS: ${{ inputs.itens }}
         run: |
-          if [ -n "$TESTE" ]; then python3 shopee.py --teste "$TESTE"; else python3 shopee.py; fi
+          if [ -n "$ITENS" ]; then python3 shopee.py --itens "$ITENS"; elif [ -n "$TESTE" ]; then python3 shopee.py --teste "$TESTE"; else python3 shopee.py; fi
       - name: Salvar (o site se atualiza sozinho)
         run: |
           git config user.name "pedal-bot"
