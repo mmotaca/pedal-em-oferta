@@ -1,104 +1,85 @@
 {
- "data": "2026-12-24-wide-leg",
+ "data": "2026-12-25",
  "tipo": "unico",
- "categoria": "Calça wide leg",
+ "pronto": true,
+ "categoria": "Achados até R$ 70",
  "ids": [
-  "sp10"
+  "sp17",
+  "sp14",
+  "ml40",
+  "ml117"
  ],
- "busca": "wide leg",
+ "tetos": {
+  "sp17": 70,
+  "sp14": 70,
+  "ml40": 70,
+  "ml117": 40
+ },
  "cenas": [
   {
+   "id": "sp17",
    "linhas": [
-    "Jeans com elástico",
-    "na cintura"
+    "Ganhou dinheiro",
+    "no Natal?"
    ],
-   "sub": "por menos de R$ 70",
-   "de": [
-    0.26,
-    0.27,
-    0.52
-   ],
-   "ate": [
-    0.28,
-    0.32,
-    0.68
-   ]
+   "sub": "4 achados por menos de R$ 70 cada"
   },
   {
+   "id": "sp17",
+   "num": 1,
    "linhas": [
-    "Wide leg de",
-    "cintura alta"
+    "Escova elétrica",
+    "sem fio"
    ],
-   "sub": "100% algodão, tecido leve",
-   "de": [
-    0.3,
-    0.35,
-    0.66
-   ],
-   "ate": [
-    0.3,
-    0.7,
-    0.72
-   ]
+   "sub": "menos de R$ 70"
   },
   {
+   "id": "sp14",
+   "num": 2,
    "linhas": [
-    "4 lavagens,",
-    "da clara à escura"
+    "Espelho",
+    "orgânico"
    ],
-   "sub": "do 36 ao 46",
-   "de": [
-    0.25,
-    0.45,
-    0.58
-   ],
-   "ate": [
-    0.78,
-    0.45,
-    0.58
-   ]
+   "sub": "80 x 40 cm, menos de R$ 70"
   },
   {
+   "id": "ml40",
+   "num": 3,
    "linhas": [
-    "Nota 4,8",
-    "na Shopee"
+    "Mochila",
+    "impermeável"
    ],
-   "sub": "mais de 35 mil avaliações",
-   "de": [
-    0.6,
-    0.5,
-    0.7
-   ],
-   "ate": [
-    0.5,
-    0.5,
-    0.92
-   ]
+   "sub": "cabe o notebook, menos de R$ 70"
   },
   {
-   "tipo": "preco",
-   "sub": "na Shopee, preço visto em 24/12",
-   "de": [
-    0.42,
-    0.5,
-    0.92
+   "id": "ml117",
+   "num": 4,
+   "linhas": [
+    "Calça jogger",
+    "de treino"
    ],
-   "ate": [
-    0.24,
-    0.4,
-    0.62
-   ]
+   "sub": "menos de R$ 40"
   },
   {
    "tipo": "final",
+   "titulo": "Qual você levava?",
    "linhas": [
-    "Qual lavagem",
-    "você usaria?"
-   ]
+    "Só pode levar um.",
+    "Qual é o seu?"
+   ],
+   "votos": 4
   }
  ],
- "legenda": "Jeans com elástico na cintura por R$ 69,90 👖 Qual lavagem você usaria?",
- "tags": "#calcawideleg #wideleg #jeans #modafeminina #lookdodia #achadinhosshopee #shopee",
- "postar": true,
- "texto": "Cintura alta, 100% algodão e tecido leve, em quatro lavagens, do 36 ao 46. Nota 4,8 com mais de 35 mil avaliações na Shopee.\n\nNo site, busque por \"wide leg\"."
+ "falas": [
+  "Ganhou dinheiro no Natal? Olha o que dá pra levar com menos de setenta reais.",
+  "Um: escova elétrica sem fio, pra box, rejunte e fogão. Ela gira, você só segura.",
+  "Dois: aquele espelho orgânico, que deixa o quarto com cara de revista.",
+  "Três: mochila impermeável, que cabe até o notebook.",
+  "E quatro: calça jogger pra treinar, por menos de quarenta.",
+  "Só pode levar um. Qual é o seu? Comenta o número."
+ ],
+ "legenda": "Ganhou dinheiro no Natal? Só pode levar um: 1, 2, 3 ou 4? 👇",
+ "texto": "Comente o número do seu.",
+ "tags": "#achadinhos #achadinhosshopee #natal #casa #ofertas #mercadolivre",
+ "postar": true
 }
