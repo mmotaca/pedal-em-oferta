@@ -988,9 +988,13 @@ def lateral():
 
 JS = """<script>
 const L=document.getElementById('lista'),q=document.getElementById('busca'),cs=[...L.querySelectorAll('.oferta')],F={cat:'',x:'',c:0,f:0};
-function f(){const t=(q.value||'').toLowerCase();let n=0;cs.forEach(c=>{const d=c.dataset,ok=d.b.includes(t)&&(!F.cat||d.cat==F.cat)&&(!F.x||d.x==F.x)&&(!F.c||d.c=='1')&&(!F.f||d.f=='1');c.hidden=!ok;if(ok)n++});
+function f(){const t=(q.value||'').trim().toLowerCase();let n=0;cs.forEach(c=>{const d=c.dataset,ok=d.b.includes(t)&&(!F.cat||d.cat==F.cat)&&(!F.x||d.x==F.x)&&(!F.c||d.c=='1')&&(!F.f||d.f=='1');c.hidden=!ok;if(ok)n++});
 document.getElementById('vazio').hidden=!!n;document.getElementById('n').textContent=n+(n==1?' oferta':' ofertas')}
-q.addEventListener('input',f);
+// buscando: some com o que fica acima da lista, senão o resultado aparece milhares de px abaixo e parece que nada aconteceu
+const ac=[];for(let e=L;e&&e!==document.body;e=e.parentElement)for(let s=e.previousElementSibling;s;s=s.previousElementSibling)if(!s.contains(q)&&!s.querySelector('#n,#ord,#vazio')&&!s.matches('#n,#ord,#vazio,script,style'))ac.push(s);
+function bq(){const on=q.value.trim().length>1;ac.forEach(s=>s.style.display=on?'none':'');f();if(on)scrollTo(0,0)}
+q.addEventListener('input',bq);q.addEventListener('keydown',e=>{if(e.key=='Enter')q.blur()});
+const uq=new URLSearchParams(location.search).get('q');if(uq){q.value=uq;bq()}
 document.querySelectorAll('[data-fil]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset.fil;F[k]=el.type=='checkbox'?(el.checked?1:0):el.value;f()}));
 const sc=document.querySelector('select[data-fil=cat]'),tb=[...document.querySelectorAll('[data-cat-b]')];
 tb.forEach(b=>b.addEventListener('click',()=>{sc.value=b.getAttribute('aria-pressed')=='true'?'':b.dataset.catB;sc.dispatchEvent(new Event('change'))}));
