@@ -355,13 +355,12 @@ body{font-size:15px;line-height:22px}
 .r2-b{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .rbtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:10px;background:#fff;color:var(--t1);font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}.rbtn:hover{background:#e9e9e6}
 .fone-r{background:#fff;color:var(--t1);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.fr-h{display:flex;gap:10px;align-items:center;margin-bottom:12px}.fr-h b{display:block;font-size:15px;line-height:18px;font-weight:600}.fr-h span{font-size:12px;line-height:16px;color:var(--t3)}
-.fone-r .av{width:38px;height:38px;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #e8590c}
+.fr-h{display:flex;gap:12px;align-items:center;margin-bottom:14px;color:var(--t1);text-decoration:none}.fr-h .lg{flex:none}.fr-n{flex:1;min-width:0}.fr-n b{display:block;font-size:22px;line-height:26px;font-weight:700;font-stretch:88%}.fr-n small{display:block;font-size:13px;line-height:18px;color:var(--t3)}
+.fr-go{flex:none;height:36px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;color:#fff;font-size:14px;font-weight:600}.go-ig{background:#c4246c}.go-tt{background:#000}.go-tg{background:#1d75b0}.fr-h:hover .fr-go{filter:brightness(.88)}.fr-h:hover .go-tt{background:#333;filter:none}
 .fr-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;overflow:hidden}.fr-feed img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
-.r2-m{display:grid;gap:20px;min-width:0}.fr-tt{display:flex;gap:16px;align-items:center;text-decoration:none}
+.r2-m{display:grid;gap:20px;min-width:0}.fr-v{display:flex;gap:16px;align-items:center;color:var(--t1);text-decoration:none;font-size:15px;line-height:22px}
 .tt-capa{position:relative;flex:0 0 96px;border-radius:10px;overflow:hidden}.tt-capa img{display:block;width:100%;height:auto}
 .tt-capa i{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.65)}.tt-capa i:after{content:"";position:absolute;left:14px;top:10px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
-.tt-t{display:flex;flex-direction:column;font-size:14px;line-height:20px}.tt-t b{font-size:15px;line-height:18px;font-weight:600}.tt-t small{font-size:12px;line-height:16px;color:var(--t3);margin-bottom:6px}.tt-t em{font-style:normal;font-weight:600;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .fr-chat{background:#dfe8d6;border-radius:10px;padding:12px}
 .fr-msg{background:#fff;border-radius:10px;padding:8px;font-size:13px;line-height:18px;display:flex;flex-direction:column;gap:2px}
 .fr-msg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px;margin-bottom:6px}
@@ -456,7 +455,6 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .redes2{border-radius:0;margin:56px -24px 0;padding:56px 48px}
 .redes2 h2{color:var(--y);font-weight:700;font-stretch:70%;font-size:60px;line-height:56px;text-transform:uppercase}
 .rbtn{background:var(--y);color:var(--ink);font-weight:600}.rbtn:hover{background:#ffe066}
-.fone-r .av{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--y)}
 .como .n{color:var(--ac)}.como{border-top:4px solid var(--ink);margin-top:48px}
 /* páginas internas */
 .review,aside .box,.rc,.so,.benef li,.mini{background:var(--card);border-color:transparent}
@@ -873,18 +871,22 @@ def card_tele_mini():
 def redes():
     fotos = feed_ig(3)
     feed = "".join(f'<a href="{e(INSTA)}" target="_blank" rel="noopener"><img src="/ig/{e(x)}" alt="Post do Instagram @valeocupom" loading="lazy" width="180" height="225"></a>' for x in fotos)
-    ig = f"""<div class="fone-r fl-a"><div class="fr-h">{AVATAR}<div><b>valeocupom</b><span>Instagram · 2 posts por dia, Top 5 aos domingos</span></div></div>
+    # Logotipo e nome da rede vêm antes de tudo: o cartão tem que ser reconhecido de relance
+    cab = lambda href, logo, nome, sub, cls, acao: (f'<a class="fr-h" href="{e(href)}" target="_blank" rel="noopener">{logo(48)}<span class="fr-n"><b>{nome}</b>'
+                                                    f'<small>{sub}</small></span><span class="fr-go {cls}">{acao}</span></a>')
+    ig = f"""<div class="fone-r fl-a">{cab(INSTA, logo_ig, "Instagram", "@valeocupom · 2 posts por dia", "go-ig", "Seguir")}
 <div class="fr-feed">{feed}</div></div>""" if len(fotos) >= 3 else ""
     p = ultima_tele()
     tg = ""
     if cfg.get("tele") and p:
         d = _pct(p)
         preco = f"<s>{_rs(p['antigo'])}</s> {_rs(p['preco'])} ({d}% OFF)" if d else _rs(p["preco"])
-        tg = f"""<div class="fone-r fl-b"><div class="fr-h">{AVATAR}<div><b>Vale o Cupom</b><span>Canal no Telegram · 4 ofertas por dia</span></div></div>
+        tg = f"""<div class="fone-r fl-b">{cab(cfg["tele"], logo_tg, "Telegram", "4 ofertas por dia", "go-tg", "Entrar")}
 <div class="fr-chat"><div class="fr-msg">{foto_card(p, "")}<b>{e(p['titulo'])}</b><span>{preco}</span>{'<span class="fr-cup">Tem cupom: ative no anúncio</span>' if p.get('cupom') else ''}<a href="{e(cfg['tele'])}" target="_blank" rel="noopener">Ver no canal</a></div></div></div>"""
     # A capa é um quadro de vídeo já publicado, cortado sem preço para não envelhecer
-    tt = f"""<a class="fone-r fr-tt" href="{e(TIKTOK)}" target="_blank" rel="noopener"><span class="tt-capa"><img src="/tiktok-capa-v1.jpg" alt="Vídeo do TikTok @valeocupom" loading="lazy" width="300" height="412"><i aria-hidden="true"></i></span>
-<span class="tt-t"><b>valeocupom</b><small>TikTok</small><span>Achados em vídeos curtos, para ver o produto antes de clicar</span><em>Assistir no TikTok</em></span></a>"""
+    tt = f"""<div class="fone-r">{cab(TIKTOK, logo_tt, "TikTok", "@valeocupom", "go-tt", "Assistir")}
+<a class="fr-v" href="{e(TIKTOK)}" target="_blank" rel="noopener"><span class="tt-capa"><img src="/tiktok-capa-v1.jpg" alt="Vídeo do TikTok @valeocupom" loading="lazy" width="300" height="412"><i aria-hidden="true"></i></span>
+<span>Achados em vídeos curtos, para ver o produto antes de clicar</span></a></div>"""
     bt = f'<a class="rbtn" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Seguir no Instagram</a>'
     bt += f'<a class="rbtn" href="{e(TIKTOK)}" target="_blank" rel="noopener">{logo_tt(18)}Ver vídeos no TikTok</a>'
     if cfg.get("tele"):
