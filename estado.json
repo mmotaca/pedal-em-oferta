@@ -56,10 +56,11 @@
   "ml29",
   "ml127",
   "ml96",
-  "sp10"
+  "sp10",
+  "sp7"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Beleza",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -96,5 +97,5 @@
   "ml80.jpg",
   "ml8.jpg"
  ],
- "ultima_cat": "Roupas"
+ "ultima_cat": "Pele e skincare"
 }
