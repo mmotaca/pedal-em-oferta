@@ -42,7 +42,7 @@ def inteira(im, w, h, margem):
     fundo = Image.new("RGB", (w, h), "white")
     k = min((w - 2 * margem) / im.width, (h - 2 * margem) / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-    fundo.paste(im, ((w - im.width) // 2, (h - im.height) // 2))
+    fundo.paste(im, ((w - im.width) // 2, (h - im.height) // 2 + margem // 3))
     return fundo
 
 
@@ -60,11 +60,11 @@ def etiqueta(d, x, y, t, tam=58, fundo=PRETO, cor="white"):
     return y + tam * 1.62
 
 
-def marca(img, d):
+def marca(img, d, y=150):
     f = fonte(700, 38, 90)
-    d.rounded_rectangle((60, 150, 60 + 88 + d.textlength("Vale o Cupom", font=f) + 28, 226), 18, fill=PRETO)
-    ticket(img, 76, 162, 52)
-    d.text((142, 188), "Vale o Cupom", font=f, fill="white", anchor="lm")
+    d.rounded_rectangle((60, y, 60 + 88 + d.textlength("Vale o Cupom", font=f) + 28, y + 76), 18, fill=PRETO)
+    ticket(img, 76, y + 12, 52)
+    d.text((142, y + 38), "Vale o Cupom", font=f, fill="white", anchor="lm")
 
 
 def bola(d, cx, cy, r, n):
@@ -80,18 +80,21 @@ def capa():
     c = pedido["capa"]
     img = Image.new("RGB", (W, H), AM)
     img.paste(corte(foto(c["foto"]), W, HF, c.get("foco", (0.5, 0.5))), (0, 0))
+    if "ceu" in c:  # tira um logo cortado no canto direito do céu: espelha o céu ao lado
+        x0, h = c["ceu"]
+        pedaco = img.crop((2 * x0 - W, 0, x0, h)).transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(6))
+        mask = Image.new("L", pedaco.size, 0)
+        ImageDraw.Draw(mask).rectangle((14, -20, W, h - 14), fill=255)
+        img.paste(pedaco, (x0, 0), mask.filter(ImageFilter.GaussianBlur(6)))
     d = ImageDraw.Draw(img)
-    marca(img, d)
-    f, tam = cabe(d, c["linhas"], 200, 900)
-    y = HF - 90
-    alt = tam * 1.0 * len(c["linhas"]) + 60
-    d.rounded_rectangle((0, y, W, y + 60), 0, fill=AM)
-    y += 26
+    marca(img, d, HF - 38)
+    f, tam = cabe(d, c["linhas"], 190, 900)
+    y = HF + 50
     for t in c["linhas"]:
         d.text((60, y), t, font=f, fill=PRETO)
         y += tam * 0.98
-    y = etiqueta(d, 60, y + 34, c["etiqueta"], 62)
-    d.text((60, y + 28), c["gancho"], font=cabe(d, [c["gancho"]], 46, 860, 600)[0], fill=PRETO)
+    y = etiqueta(d, 60, y + 24, c["etiqueta"], 60)
+    d.text((60, y + 16), c["gancho"], font=cabe(d, [c["gancho"]], 46, 860, 600)[0], fill=PRETO)
     salvar(img, 1)
 
 

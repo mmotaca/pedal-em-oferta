@@ -4,3 +4,4 @@ vale/
 .ig_token_novo
 reels/tmp/
 __pycache__/
+carrossel/saida/*/fotos/

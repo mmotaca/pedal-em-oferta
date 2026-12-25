@@ -2,7 +2,8 @@
   "nome": "2026-12-25-praia",
   "capa": {
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_815784-MLA99301068005_112025-F.webp",
-    "foco": [0.5, 0.5],
+    "foco": [0.46, 0.5],
+    "ceu": [800, 180],
     "linhas": ["5 achados", "de praia"],
     "etiqueta": "por menos de R$ 90 cada",
     "gancho": "O nº 5 já vendeu mais de 50 mil"
