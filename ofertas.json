@@ -103,7 +103,7 @@
    "contras": "",
    "cupom": "",
    "dest": true,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703320,
    "ativo": true,
    "preco_ref": 519.99,
@@ -149,7 +149,7 @@
    "contras": "",
    "cupom": "",
    "dest": true,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703318,
    "ativo": true,
    "preco_ref": 35.63,
@@ -195,7 +195,7 @@
    "contras": "",
    "cupom": "",
    "dest": true,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703316,
    "ativo": true,
    "preco_ref": 78.99,
@@ -218,7 +218,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703315,
    "ativo": true,
    "preco_ref": 539.4,
@@ -241,7 +241,7 @@
    "contras": "",
    "cupom": "",
    "dest": true,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703314,
    "ativo": true,
    "preco_ref": 107.99,
@@ -264,7 +264,7 @@
    "contras": "Preço no Pix; em outros meios sai por R$ 805,41.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703313,
    "ativo": true,
    "preco_ref": 732.92,
@@ -287,11 +287,11 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 54.",
    "cupom": "ative no anúncio",
    "dest": true,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703312,
    "ativo": true,
    "preco_ref": 67.99,
-   "preco_sem_cupom": 67.99,
+   "preco_sem_cupom": 99.99,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4430492525-oculos-esportivo-pace-premium-proteco-uv400-baixa-ciclismo-_JM"
@@ -378,7 +378,7 @@
    "contras": "",
    "cupom": "",
    "dest": true,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327116,
    "ativo": true,
    "preco_ref": 86.94,
@@ -403,7 +403,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703307,
    "ativo": true,
    "preco_ref": 94.9,
@@ -448,7 +448,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797012703305,
    "ativo": true,
    "preco_ref": 29.64,
@@ -563,10 +563,10 @@
    "contras": "Preço no Pix; em outros meios sai por R$ 769.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797017173649,
    "ativo": true,
-   "preco_sem_cupom": 707.48,
+   "preco_sem_cupom": 769.0,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-spinning-romantic-crown-preto-roda-inercia-13kg/p/MLB62816576"
@@ -677,7 +677,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 971.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936159,
    "ativo": true,
    "preco_ref": 999.9,
@@ -692,8 +692,8 @@
    "slug": "bicicleta-eletrica-dobravel-honeywhale-b20-440-w",
    "link": "https://meli.la/23JVhjK",
    "titulo": "Bicicleta elétrica dobrável Honeywhale B20, 440 W",
-   "preco": 2388.62,
-   "antigo": 4665,
+   "preco": 2388.0,
+   "antigo": 4665.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_603508-MLA113190607451_062026-E.webp",
    "desc": "E-bike dobrável aro 14 com motor de 440 W, até 25 km/h e cerca de 35 km de autonomia.",
@@ -701,7 +701,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936160,
    "ativo": true,
    "preco_ref": 2388.62,
@@ -709,7 +709,7 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/p/MLB53624671",
-   "preco_sem_cupom": 2388.62
+   "preco_sem_cupom": 2388.0
   },
   {
    "id": "ml28",
@@ -725,7 +725,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 663.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936161,
    "ativo": true,
    "preco_ref": 670.8,
@@ -749,7 +749,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936162,
    "ativo": true,
    "preco_ref": 39.87,
@@ -773,7 +773,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936163,
    "ativo": true,
    "preco_ref": 23.99,
@@ -797,7 +797,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936164,
    "ativo": true,
    "preco_ref": 34.99,
@@ -821,7 +821,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936165,
    "ativo": true,
    "preco_ref": 119.99,
@@ -852,7 +852,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936166,
    "ativo": true,
    "preco_ref": 65,
@@ -860,7 +860,7 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4302264687-conjunto-plus-size-calca-e-blusa-feminino-alfaiataria-duna-_JM",
-   "preco_sem_cupom": 65
+   "preco_sem_cupom": 65.0
   },
   {
    "id": "ml34",
@@ -876,7 +876,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936167,
    "ativo": true,
    "preco_ref": 50.34,
@@ -900,7 +900,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 59.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936168,
    "ativo": true,
    "preco_ref": 62.99,
@@ -924,7 +924,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797428936169,
    "ativo": true,
    "preco_ref": 96.9,
@@ -948,7 +948,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797536499972,
    "ativo": true,
    "preco_ref": 196.68,
@@ -973,7 +973,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797536499973,
    "ativo": true,
    "preco_ref": 85,
@@ -982,7 +982,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60/p/MLB43444252",
    "origem": "busca: skincare (prioridade da semana)",
-   "preco_sem_cupom": 85
+   "preco_sem_cupom": 85.0
   },
   {
    "id": "ml39",
@@ -998,7 +998,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797536499974,
    "ativo": true,
    "preco_ref": 92.92,
@@ -1007,7 +1007,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-5198266734-chinelo-kenner-new-summer-preto-e-laranja-_JM",
    "origem": "busca",
-   "preco_sem_cupom": 92.92
+   "preco_sem_cupom": 97.81
   },
   {
    "id": "ml40",
@@ -1023,7 +1023,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797536499975,
    "ativo": true,
    "preco_ref": 65.6,
@@ -1048,7 +1048,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797536499976,
    "ativo": true,
    "preco_ref": 575,
@@ -1057,7 +1057,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4992873530-bicicleta-infantil-masculina-aro-16-menino-com-rodinha-husky-_JM",
    "origem": "busca: presente de Natal (prioridade da semana)",
-   "preco_sem_cupom": 575
+   "preco_sem_cupom": 575.0
   },
   {
    "id": "ml42",
@@ -1073,7 +1073,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797536499977,
    "ativo": true,
    "preco_ref": 543.54,
@@ -1098,7 +1098,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797619004323,
    "ativo": true,
    "preco_ref": 392.71,
@@ -1123,7 +1123,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797619004324,
    "ativo": true,
    "preco_ref": 168.9,
@@ -1132,7 +1132,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/lego-speed-champions-mercedes-amg-f1-w15-77244-brinquedo-de-construcao-de-carro-de-corrida-inclui-minifigura-de-piloto-modelo-colecionavel-de-formula-1-presente-de-natal-10/p/MLB46014518",
    "origem": "marca: LEGO",
-   "preco_sem_cupom": 168.9
+   "preco_sem_cupom": 179.9
   },
   {
    "id": "ml45",
@@ -1173,16 +1173,16 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797619004326,
-   "ativo": true,
+   "ativo": false,
    "preco_ref": 136.84,
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": false,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-2728098206-camisa-polo-nikecourt-dri-fit-masculina-_JM",
    "origem": "marca: Nike",
-   "preco_sem_cupom": 136.84
+   "preco_sem_cupom": 349.99
   },
   {
    "id": "ml47",
@@ -1223,7 +1223,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797619004328,
    "ativo": true,
    "preco_ref": 239.99,
@@ -1248,16 +1248,16 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797619004329,
-   "ativo": true,
+   "ativo": false,
    "preco_ref": 109.99,
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/sacola-nike-brasilia-95-unissex/p/MLB23390837",
    "origem": "marca: Nike",
-   "preco_sem_cupom": 109.99
+   "preco_sem_cupom": 168.41
   },
   {
    "id": "ml50",
@@ -1298,7 +1298,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021067,
    "ativo": true,
    "preco_ref": 68.9,
@@ -1323,7 +1323,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021068,
    "ativo": true,
    "preco_ref": 78.9,
@@ -1398,7 +1398,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021071,
    "ativo": true,
    "preco_ref": 76.9,
@@ -1423,7 +1423,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021072,
    "ativo": true,
    "preco_ref": 271.49,
@@ -1432,7 +1432,7 @@
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/mascara-de-reconstrucao-profunda-para-cabelos-danificados-forca-e-elasticidade-resistance-therapiste-kerastase-200ml/p/MLB19462412",
    "origem": "ganhos extras",
-   "preco_sem_cupom": 271.49
+   "preco_sem_cupom": 310.25
   },
   {
    "id": "ml57",
@@ -1448,7 +1448,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021073,
    "ativo": true,
    "preco_ref": 438.11,
@@ -1464,8 +1464,8 @@
    "slug": "geladeira-consul-frost-free-377l-duplex-inox",
    "link": "https://meli.la/1mkp7tW",
    "titulo": "Geladeira Consul Frost Free 377L duplex inox",
-   "preco": 2659.05,
-   "antigo": 2799,
+   "preco": 2659.0,
+   "antigo": 2799.0,
    "cat": "Eletrodomésticos",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_971476-MLA99507216790_112025-AB.webp",
    "desc": "Geladeira duplex frost free da Consul com R$ 500 de desconto.",
@@ -1473,7 +1473,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021074,
    "ativo": true,
    "preco_ref": 2659.05,
@@ -1482,7 +1482,7 @@
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/geladeira-consul-frost-free-377-litros-duplex-inox-crm44mk/p/MLB53493242",
    "origem": "ganhos extras",
-   "preco_sem_cupom": 2659.05
+   "preco_sem_cupom": 2659.0
   },
   {
    "id": "ml59",
@@ -1498,7 +1498,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021075,
    "ativo": true,
    "preco_ref": 699,
@@ -1507,7 +1507,7 @@
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/fritadeira-sem-oleo-air-fryer-arno-easy-fry-superficie-afp4/p/MLB47041742",
    "origem": "ganhos extras",
-   "preco_sem_cupom": 699
+   "preco_sem_cupom": 699.0
   },
   {
    "id": "ml60",
@@ -1523,7 +1523,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021076,
    "ativo": true,
    "preco_ref": 239.9,
@@ -1548,7 +1548,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021077,
    "ativo": true,
    "preco_ref": 1299,
@@ -1557,7 +1557,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/piscina-estrutural-bestway-deluxe-6473l-circular-com-filtro-e-capa/p/MLB53348340",
    "origem": "ganhos extras: verão",
-   "preco_sem_cupom": 1299
+   "preco_sem_cupom": 1299.0
   },
   {
    "id": "ml62",
@@ -1598,7 +1598,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021079,
    "ativo": true,
    "preco_ref": 78.25,
@@ -1623,7 +1623,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797620021080,
    "ativo": true,
    "preco_ref": 276.97,
@@ -1648,7 +1648,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 402.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797635667492,
    "ativo": true,
    "preco_ref": 407.33,
@@ -1673,7 +1673,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797635667493,
    "ativo": true,
    "preco_ref": 52.9,
@@ -1698,7 +1698,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797635667494,
    "ativo": true,
    "preco_ref": 74.9,
@@ -1723,7 +1723,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797635667495,
    "ativo": true,
    "preco_ref": 69.9,
@@ -1748,7 +1748,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797635667496,
    "ativo": true,
    "preco_ref": 309.12,
@@ -1773,7 +1773,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1797635667497,
    "ativo": true,
    "preco_ref": 194,
@@ -1782,7 +1782,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/patins-infantil-quad-ajustavel-4-rodas-com-kit-protecao-e-capacete-preto-e-amarelo/p/MLB57001621",
    "origem": "tendência: patins infantil",
-   "preco_sem_cupom": 194
+   "preco_sem_cupom": 194.0
   },
   {
    "id": "ml71",
@@ -1850,7 +1850,7 @@
    "dest": false,
    "data": "24/12/2026",
    "criado": 1798136819976,
-   "ativo": true,
+   "ativo": false,
    "preco_ref": 1682.91,
    "nicho": "Casa",
    "loja": "Mercado Livre",
@@ -1889,8 +1889,8 @@
    "slug": "ar-condicionado-elgin-eco-inverter-ii-18-000-btus-quente-e-frio",
    "link": "https://meli.la/1vzf5ZX",
    "titulo": "Ar-condicionado Elgin Eco Inverter II 18.000 BTUs quente e frio",
-   "preco": 3449.25,
-   "antigo": 4599,
+   "preco": 3449.0,
+   "antigo": 4599.0,
    "cat": "Ar e ventilação",
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_791190-MLA99993163245_112025-O.webp",
    "desc": "Split inverter de 18.000 BTUs para ambientes maiores.",
@@ -1898,7 +1898,7 @@
    "contras": "Só 220 V. Instalação não inclusa. Confira o prazo de entrega para o seu CEP.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819978,
    "ativo": true,
    "preco_ref": 3449.25,
@@ -1907,7 +1907,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/ar-condicionado-inverter-elgin-eco-ii-18000-btus-qf-r-32/p/MLB43992537",
    "origem": "busca: verão",
-   "preco_sem_cupom": 3449.25
+   "preco_sem_cupom": 3449.0
   },
   {
    "id": "ml76",
@@ -1923,7 +1923,7 @@
    "contras": "Usa duto para fora da janela. Confira a voltagem no anúncio antes de comprar.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819979,
    "ativo": true,
    "preco_ref": 2699.99,
@@ -1932,7 +1932,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/ar-condicionado-portatil-rheem-quente-e-frio-12000-btu-branco/p/MLB41085642",
    "origem": "busca: verão",
-   "preco_sem_cupom": 2699.99
+   "preco_sem_cupom": 2879.0
   },
   {
    "id": "ml77",
@@ -1948,7 +1948,7 @@
    "contras": "Escolha a voltagem certa no anúncio.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819980,
    "ativo": true,
    "preco_ref": 279.99,
@@ -1957,7 +1957,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/ventilador-de-mesa-40cm-arno-x-treme-7-7-pas-150w-ve70/p/MLB62957152",
    "origem": "busca: verão",
-   "preco_sem_cupom": 279.99
+   "preco_sem_cupom": 299.77
   },
   {
    "id": "ml78",
@@ -1973,7 +1973,7 @@
    "contras": "Escolha a voltagem certa no anúncio.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819981,
    "ativo": true,
    "preco_ref": 299,
@@ -1982,7 +1982,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/ventilador-de-mesa-arno-ultra-silence-force-bluetooth-vdbt/p/MLB22306110",
    "origem": "busca: verão",
-   "preco_sem_cupom": 299
+   "preco_sem_cupom": 299.0
   },
   {
    "id": "ml79",
@@ -1998,7 +1998,7 @@
    "contras": "Preço no Pix; em outros meios sai por R$ 245,72. Modelo 127 V.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819982,
    "ativo": true,
    "preco_ref": 221.15,
@@ -2023,7 +2023,7 @@
    "contras": "Preço no Pix; em outros meios sai por R$ 248,32. Precisa de instalação.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819983,
    "ativo": true,
    "preco_ref": 235.9,
@@ -2048,7 +2048,7 @@
    "contras": "Escolha a voltagem certa no anúncio.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819984,
    "ativo": true,
    "preco_ref": 191.32,
@@ -2064,7 +2064,7 @@
    "slug": "climatizador-portatil-symphony-ventus-7i-7-litros",
    "link": "https://meli.la/1utEGfz",
    "titulo": "Climatizador portátil Symphony Ventus 7i, 7 litros",
-   "preco": 414,
+   "preco": 380.88,
    "antigo": 697.79,
    "cat": "Ar e ventilação",
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_766506-MLA101263098913_122025-O.webp",
@@ -2073,7 +2073,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 393. Climatizador não gela como ar-condicionado. Escolha a voltagem certa no anúncio.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819985,
    "ativo": true,
    "preco_ref": 414,
@@ -2082,7 +2082,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/climatizador-portatil-symphony-ventus-7i-branco-de-7-litros/p/MLB63138902",
    "origem": "busca: verão",
-   "preco_sem_cupom": 414
+   "preco_sem_cupom": 380.88
   },
   {
    "id": "ml83",
@@ -2098,7 +2098,7 @@
    "contras": "Climatizador não gela como ar-condicionado. Modelo 127 V, frete à parte.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819986,
    "ativo": true,
    "preco_ref": 546.9,
@@ -2139,7 +2139,7 @@
    "slug": "caixa-termica-termolar-suv-20-litros",
    "link": "https://meli.la/1rzSKVt",
    "titulo": "Caixa térmica Termolar SUV 20 litros",
-   "preco": 76.9,
+   "preco": 69.9,
    "antigo": 109.9,
    "cat": "Verão e piscina",
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_775306-MLA98822261106_112025-O.webp",
@@ -2148,7 +2148,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819988,
    "ativo": true,
    "preco_ref": 76.9,
@@ -2157,7 +2157,7 @@
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/caixa-termica-cooler-suv-20l-alca-mais-resistente-termolar-preto/p/MLB62480264",
    "origem": "busca: verão",
-   "preco_sem_cupom": 76.9
+   "preco_sem_cupom": 69.9
   },
   {
    "id": "ml86",
@@ -2173,7 +2173,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819989,
    "ativo": true,
    "preco_ref": 78.9,
@@ -2189,8 +2189,8 @@
    "slug": "cadeira-de-praia-mor-dobravel-em-aco-ate-110-kg",
    "link": "https://meli.la/165vEf2",
    "titulo": "Cadeira de praia Mor dobrável em aço, até 110 kg",
-   "preco": 71.95,
-   "antigo": 119.9,
+   "preco": 66.7,
+   "antigo": 120.0,
    "cat": "Verão e piscina",
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_695489-MLA118417099476_102026-O.webp",
    "desc": "Cadeira de praia dobrável da Mor, 39% mais barata.",
@@ -2198,7 +2198,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819990,
    "ativo": true,
    "preco_ref": 71.95,
@@ -2207,7 +2207,7 @@
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/cadeira-de-praia-mor-dobravel-preta-para-110-kg-com-estrutura-em-aco/p/MLB51044183",
    "origem": "busca: verão",
-   "preco_sem_cupom": 71.95
+   "preco_sem_cupom": 66.7
   },
   {
    "id": "ml88",
@@ -2223,7 +2223,7 @@
    "contras": "Confira o prazo de entrega para o seu CEP.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136819991,
    "ativo": true,
    "preco_ref": 218,
@@ -2232,7 +2232,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/guarda-sol-26-metro-piscina-praia-pesca-articulado-azul-mor/p/MLB28747487",
    "origem": "busca: verão",
-   "preco_sem_cupom": 218
+   "preco_sem_cupom": 231.9
   },
   {
    "id": "ml90",
@@ -2248,7 +2248,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 313. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917006,
    "ativo": true,
    "preco_ref": 320.35,
@@ -2257,7 +2257,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4992739018-tenis-new-balance-masculino-500-v2-original-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 320.35
+   "preco_sem_cupom": 348.66
   },
   {
    "id": "ml91",
@@ -2273,7 +2273,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 263. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917007,
    "ativo": true,
    "preco_ref": 270.05,
@@ -2282,7 +2282,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4671203078-tnis-new-balance-bb80-unissex-original-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 270.05
+   "preco_sem_cupom": 320.88
   },
   {
    "id": "ml92",
@@ -2298,7 +2298,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 348. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917008,
    "ativo": true,
    "preco_ref": 355.93,
@@ -2307,7 +2307,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4160099949-tnis-feminino-new-balance-fresh-foam-arishi-v4-corrida-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 355.93
+   "preco_sem_cupom": 378.74
   },
   {
    "id": "ml93",
@@ -2323,7 +2323,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 448. Confira o tamanho disponível antes de comprar. Preço no Pix; em outros meios, R$ 455,14.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917009,
    "ativo": true,
    "preco_ref": 455.14,
@@ -2332,7 +2332,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4197862013-tnis-masculino-calvin-klein-palito-basic-original-couro-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 455.14
+   "preco_sem_cupom": 515.12
   },
   {
    "id": "ml94",
@@ -2348,7 +2348,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 271. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917010,
    "ativo": true,
    "preco_ref": 278.56,
@@ -2357,7 +2357,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4039633769-chuteira-society-penalty-se7e-locker-y-2-suico-quadra-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 278.56
+   "preco_sem_cupom": 287.18
   },
   {
    "id": "ml95",
@@ -2373,7 +2373,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917011,
    "ativo": true,
    "preco_ref": 296.99,
@@ -2382,7 +2382,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-6897809208-tnis-torx-ultra-max-corrida-placa-propulso-220g-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 296.99
+   "preco_sem_cupom": 299.9
   },
   {
    "id": "ml96",
@@ -2398,7 +2398,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 374. Preço no Pix; em outros meios, R$ 420,00.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917012,
    "ativo": true,
    "preco_ref": 382.2,
@@ -2407,7 +2407,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul/p/MLB77251642",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 382.2
+   "preco_sem_cupom": 399.0
   },
   {
    "id": "ml97",
@@ -2423,7 +2423,7 @@
    "contras": "Preço no Pix; em outros meios, R$ 188,69.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917013,
    "ativo": true,
    "preco_ref": 183.03,
@@ -2448,7 +2448,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917014,
    "ativo": true,
    "preco_ref": 225.99,
@@ -2464,8 +2464,8 @@
    "slug": "bicicleta-aro-29-absolute-nero-6-12v-com-freio-hidraulico",
    "link": "https://meli.la/1tqYXAr",
    "titulo": "Bicicleta aro 29 Absolute Nero 6 12v com freio hidráulico",
-   "preco": 1824.23,
-   "antigo": 2299,
+   "preco": 1824.0,
+   "antigo": 2299.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_654156-MLB119262080605_102026-E.webp",
    "desc": "MTB aro 29 com 12 velocidades, freio hidráulico e trava na suspensão.",
@@ -2473,7 +2473,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 1.796.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798136917015,
    "ativo": true,
    "preco_ref": 1824.23,
@@ -2482,7 +2482,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-absolute-nero-6-12v-freio-hidraulico-trava/up/MLBU5511507054",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 1824.23
+   "preco_sem_cupom": 1824.0
   },
   {
    "id": "ml100",
@@ -2498,7 +2498,7 @@
    "contras": "Só tamanho P (15). O anúncio tem poucas vendas e uma avaliação. Entrega em meados de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327216,
    "ativo": true,
    "preco_ref": 3995,
@@ -2507,15 +2507,15 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-cannondale-trail-sl4-azul-tamanho-p/up/MLBU3921993890",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 3995
+   "preco_sem_cupom": 3995.0
   },
   {
    "id": "ml101",
    "slug": "bicicleta-aro-29-oggi-big-wheel-7-0-2026-shimano-cues-9v",
    "link": "https://meli.la/1XJrx8U",
    "titulo": "Bicicleta aro 29 Oggi Big Wheel 7.0 2026, Shimano Cues 9v",
-   "preco": 2734.55,
-   "antigo": 3005,
+   "preco": 2734.0,
+   "antigo": 3005.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_713393-MLA98097127339_112025-E.webp",
    "desc": "MTB aro 29 modelo 2026 com grupo Shimano Cues de 9 velocidades e freio hidráulico.",
@@ -2523,7 +2523,7 @@
    "contras": "Tamanho 15. Confira se serve para a sua altura.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327217,
    "ativo": true,
    "preco_ref": 2734.55,
@@ -2532,15 +2532,15 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-big-wheel-70-modelo-2026-cues-9-velocidades-freio-hidraulico-azul-vermelho-tamanho-15-seguro-gratis/p/MLB62062690",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 2734.55
+   "preco_sem_cupom": 2734.0
   },
   {
    "id": "ml102",
    "slug": "bicicleta-mtb-sense-impact-pro-2025-aro-29-shimano-cues-11v",
    "link": "https://meli.la/1p6h9cf",
    "titulo": "Bicicleta MTB Sense Impact Pro 2025 aro 29, Shimano Cues 11v",
-   "preco": 5889.52,
-   "antigo": 6199.5,
+   "preco": 5889.0,
+   "antigo": 6199.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_667753-MLA111033304784_052026-E.webp",
    "desc": "MTB da Sense com grupo Shimano Cues de 11 velocidades, tamanho M.",
@@ -2548,7 +2548,7 @@
    "contras": "Era a última unidade em 24/12. Desconto pequeno, de 5%.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327218,
    "ativo": true,
    "preco_ref": 5889.52,
@@ -2557,7 +2557,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-mtb-sense-impact-pro-2025-aro-29-shimano-cues-11v-azul-m-17-171-a-177cm/p/MLB70093425",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 5889.52
+   "preco_sem_cupom": 5889.0
   },
   {
    "id": "ml103",
@@ -2573,7 +2573,7 @@
    "contras": "Desconto de 9%. Confira o tamanho do quadro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327219,
    "ativo": true,
    "preco_ref": 3349,
@@ -2582,15 +2582,15 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-absolute-nero-6-comp-shimano-deore-freio-mt200-12v/up/MLBU4320802679",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 3349
+   "preco_sem_cupom": 3349.0
   },
   {
    "id": "ml104",
    "slug": "bicicleta-mtb-caloi-explorer-sport-2026-aro-29-9-velocidades",
    "link": "https://meli.la/1rsKnWw",
    "titulo": "Bicicleta MTB Caloi Explorer Sport 2026 aro 29, 9 velocidades",
-   "preco": 3051.5,
-   "antigo": 3590,
+   "preco": 3051.0,
+   "antigo": 3590.0,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_868734-MLA98092919807_112025-E.webp",
    "desc": "MTB Caloi modelo 2026, quadro M, preta e rosé.",
@@ -2598,7 +2598,7 @@
    "contras": "Quadro M (17). Entrega em meados de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327220,
    "ativo": true,
    "preco_ref": 3051.5,
@@ -2607,7 +2607,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-mtb-29-caloi-explorer-sport-9v-2026-cor-preto-rose-tamanho-do-quadro-m-17/p/MLB62061651",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 3051.5
+   "preco_sem_cupom": 3051.0
   },
   {
    "id": "ml105",
@@ -2623,7 +2623,7 @@
    "contras": "Desconto de 5%. Confira o tamanho do quadro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327221,
    "ativo": true,
    "preco_ref": 1690,
@@ -2632,7 +2632,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-absolute-nero-6-expert-9v-11-42-cubo-rolamentado/up/MLBU4369256409",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 1690
+   "preco_sem_cupom": 1690.0
   },
   {
    "id": "ml106",
@@ -2648,7 +2648,7 @@
    "contras": "Confira o tamanho do quadro antes de comprar.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327222,
    "ativo": true,
    "preco_ref": 2430,
@@ -2657,7 +2657,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-absolute-nero-6-aro-29-cambio-shimano-deore-12v/up/MLBU4695104754",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 2430
+   "preco_sem_cupom": 2430.0
   },
   {
    "id": "ml107",
@@ -2673,7 +2673,7 @@
    "contras": "Quadro 17 (M). Só duas avaliações por enquanto. Entrega em meados de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327223,
    "ativo": true,
    "preco_ref": 5399,
@@ -2682,15 +2682,15 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-caloi-explorer-pro-sl-12-velocidades-shimano-deore-suspensao-rockshox-judy-silver-freio-hidraulico-shimano-mt200-cor-cinza-quadro-17-m/p/MLB70240650",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 5399
+   "preco_sem_cupom": 5399.0
   },
   {
    "id": "ml108",
    "slug": "bicicleta-infantil-nathor-homem-aranha-aro-12",
    "link": "https://meli.la/1aSvmnu",
    "titulo": "Bicicleta infantil Nathor Homem-Aranha aro 12",
-   "preco": 303.24,
-   "antigo": 399,
+   "preco": 281.99,
+   "antigo": 299.99,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_734496-MLB123138381327_122026-E.webp",
    "desc": "Aro 12 da Nathor com tema do Homem-Aranha, uma das infantis mais vendidas.",
@@ -2698,7 +2698,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327224,
    "ativo": true,
    "preco_ref": 303.24,
@@ -2707,7 +2707,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-infantil-aro-12-homem-aranha-nathor-spider-man-cor-vermelho-azul-e-preto/p/MLB22648882",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 303.24
+   "preco_sem_cupom": 281.99
   },
   {
    "id": "ml109",
@@ -2723,7 +2723,7 @@
    "contras": "Entrega em meados de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327225,
    "ativo": true,
    "preco_ref": 789.9,
@@ -2748,7 +2748,7 @@
    "contras": "Preço no Pix; em outros meios, R$ 269,89.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327226,
    "ativo": true,
    "preco_ref": 237.5,
@@ -2757,7 +2757,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-12-disney-minnie-2-2026-pp-nathor/p/MLB75173975",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 237.5
+   "preco_sem_cupom": 295.26
   },
   {
    "id": "ml111",
@@ -2773,7 +2773,7 @@
    "contras": "Preço no Pix, com 5% de desconto; no cartão, R$ 479.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327227,
    "ativo": true,
    "preco_ref": 455.05,
@@ -2798,7 +2798,7 @@
    "contras": "Entrega na segunda quinzena de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327228,
    "ativo": true,
    "preco_ref": 634.9,
@@ -2823,7 +2823,7 @@
    "contras": "Desconto pequeno, de 6%.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327229,
    "ativo": true,
    "preco_ref": 795,
@@ -2832,7 +2832,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-gps-aro-20-dupla-suspensao-21-marchas-colli-cor-laranja/p/MLB21548234",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 795
+   "preco_sem_cupom": 795.0
   },
   {
    "id": "ml114",
@@ -2848,7 +2848,7 @@
    "contras": "Quadro 15. O frete pode ser cobrado; confira para o seu CEP.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327230,
    "ativo": true,
    "preco_ref": 809.99,
@@ -2873,7 +2873,7 @@
    "contras": "Entrega na segunda quinzena de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327231,
    "ativo": true,
    "preco_ref": 691.99,
@@ -2898,7 +2898,7 @@
    "contras": "Anúncio novo, ainda sem avaliações. Entrega no fim de janeiro.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327232,
    "ativo": true,
    "preco_ref": 990.78,
@@ -2923,7 +2923,7 @@
    "contras": "Confira o tamanho disponível antes de comprar. O preço anterior é o informado pelo vendedor.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327233,
    "ativo": true,
    "preco_ref": 32.79,
@@ -2932,7 +2932,7 @@
    "frete": false,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4689565015-calca-jogger-tactel-masculina-slim-academia-treino-esporte-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 32.79
+   "preco_sem_cupom": 37.99
   },
   {
    "id": "ml118",
@@ -2948,7 +2948,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327234,
    "ativo": true,
    "preco_ref": 114.9,
@@ -2957,7 +2957,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/mesa-dobravel-praia-camping-aluminio-60x45cm-vira-maleta-cor-branco-e-prateado-the-black-tools/p/MLB29196551",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 114.9
+   "preco_sem_cupom": 119.98
   },
   {
    "id": "ml119",
@@ -2973,7 +2973,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 94. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327235,
    "ativo": true,
    "preco_ref": 99.89,
@@ -2982,7 +2982,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4063210052-camisa-so-paulo-fc-away-classmate-licenciada-original-spfc-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 99.89
+   "preco_sem_cupom": 125.99
   },
   {
    "id": "ml120",
@@ -2998,7 +2998,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 264. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327236,
    "ativo": true,
    "preco_ref": 271.94,
@@ -3007,7 +3007,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4671031972-tnis-new-balance-bb80-masculino-original-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 271.94
+   "preco_sem_cupom": 320.88
   },
   {
    "id": "ml121",
@@ -3023,7 +3023,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 73. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327237,
    "ativo": true,
    "preco_ref": 76.62,
@@ -3032,7 +3032,7 @@
    "frete": false,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-1779173134-tnis-infantil-masculino-slip-on-casual-ziper-22337-pequito-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 76.62
+   "preco_sem_cupom": 78.99
   },
   {
    "id": "ml122",
@@ -3048,7 +3048,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 73. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327238,
    "ativo": true,
    "preco_ref": 76,
@@ -3057,7 +3057,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-2624006574-tnis-infantil-slip-on-menino-iate-casual-moda-classic-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 76
+   "preco_sem_cupom": 76.0
   },
   {
    "id": "ml123",
@@ -3073,7 +3073,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 103. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327239,
    "ativo": true,
    "preco_ref": 106.69,
@@ -3082,7 +3082,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-5780126392-tnis-infantil-menino-escolar-confortavel-fecho-5201-pequito-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 106.69
+   "preco_sem_cupom": 109.99
   },
   {
    "id": "ml124",
@@ -3098,7 +3098,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 112. Preço no Pix; em outros meios, R$ 121,15. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327240,
    "ativo": true,
    "preco_ref": 115.09,
@@ -3107,7 +3107,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3513677871-tnis-branco-menino-infantil-unissex-casual-calce-facil-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 115.09
+   "preco_sem_cupom": 124.9
   },
   {
    "id": "ml125",
@@ -3123,7 +3123,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 73. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327241,
    "ativo": true,
    "preco_ref": 76.62,
@@ -3132,7 +3132,7 @@
    "frete": false,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-2707779760-tnis-slip-on-menino-infantil-iate-classic-22397-pequito-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 76.62
+   "preco_sem_cupom": 78.99
   },
   {
    "id": "ml126",
@@ -3148,7 +3148,7 @@
    "contras": "Confira o tamanho disponível antes de comprar.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327242,
    "ativo": true,
    "preco_ref": 381,
@@ -3157,7 +3157,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-5405339612-tnis-masculino-new-balance-arishiv4-original-tenis-academia-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 381
+   "preco_sem_cupom": 383.0
   },
   {
    "id": "ml127",
@@ -3173,7 +3173,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 93. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327243,
    "ativo": true,
    "preco_ref": 98,
@@ -3182,7 +3182,7 @@
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3908254863-camisa-flamengo-zico-retr-comemorativa-licenciada-mengo-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 98
+   "preco_sem_cupom": 99.99
   },
   {
    "id": "ml128",
@@ -3198,7 +3198,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 58. Preço no Pix; em outros meios, R$ 67. Confira o tamanho disponível antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327244,
    "ativo": true,
    "preco_ref": 61.64,
@@ -3207,7 +3207,7 @@
    "frete": false,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3975618401-camisa-palmeiras-1914-ii-juvenil-original-licenciada-casual-_JM",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 61.64
+   "preco_sem_cupom": 68.9
   },
   {
    "id": "ml129",
@@ -3223,7 +3223,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327245,
    "ativo": true,
    "preco_ref": 66.35,
@@ -3248,7 +3248,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327246,
    "ativo": true,
    "preco_ref": 283.37,
@@ -3298,7 +3298,7 @@
    "contras": "Este anúncio ainda não tem avaliações.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327248,
    "ativo": true,
    "preco_ref": 201.6,
@@ -3314,7 +3314,7 @@
    "slug": "lanterna-traseira-com-radar-ant-la150",
    "link": "https://meli.la/2btFPoo",
    "titulo": "Lanterna traseira com radar ANT+ LA150",
-   "preco": 263.82,
+   "preco": 246.21,
    "antigo": 365.98,
    "cat": "Lanternas traseiras",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_929386-CBT121796633897_112026-E.webp",
@@ -3323,7 +3323,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar. A entrega pode levar até meados de janeiro.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327249,
    "ativo": true,
    "preco_ref": 263.82,
@@ -3331,7 +3331,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/lanterna-traseira-bicicleta-com-radar-ant-la150-vermelho/p/MLB2121536976",
-   "origem": "indicação do Marcelo"
+   "origem": "indicação do Marcelo",
+   "preco_sem_cupom": 246.21
   },
   {
    "id": "ml134",
@@ -3347,7 +3348,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar. Só três avaliações por enquanto (nota 4,7).",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327250,
    "ativo": true,
    "preco_ref": 275.75,
@@ -3355,7 +3356,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/lanterna-traseira-radar-bike-alerta-de-veiculo-sinal-sonoro/up/MLBU3147263830",
-   "origem": "indicação do Marcelo"
+   "origem": "indicação do Marcelo",
+   "preco_sem_cupom": 290.26
   },
   {
    "id": "ml135",
@@ -3371,7 +3373,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327251,
    "ativo": true,
    "preco_ref": 75,
@@ -3380,15 +3382,15 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/lanterna-traseira-bike-inteligente-com-luz-freio-giyo-gl09s/up/MLBU1461400481",
    "origem": "pedido: acessórios de bike",
-   "preco_sem_cupom": 75
+   "preco_sem_cupom": 75.0
   },
   {
    "id": "ml136",
    "slug": "farol-de-bike-camperluz-monster-tg3-com-5-leds-recarregavel",
    "link": "https://meli.la/21si4Fw",
    "titulo": "Farol de bike Camperluz Monster TG3 com 5 LEDs, recarregável",
-   "preco": 85.59,
-   "antigo": 150,
+   "preco": 84.9,
+   "antigo": 99.9,
    "cat": "Faróis de bike",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_853126-MLB123972399087_122026-E.webp",
    "desc": "Farol dianteiro forte, recarregável por USB, para bike e patinete.",
@@ -3396,7 +3398,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327252,
    "ativo": true,
    "preco_ref": 85.59,
@@ -3405,7 +3407,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/farol-monster-5-led-tg3-lanterna-bike-20000-lumens-forte-potente-barra-recarregavel-usb-bicicleta-patinete/p/MLB47820796",
    "origem": "pedido: acessórios de bike",
-   "preco_sem_cupom": 85.59
+   "preco_sem_cupom": 84.9
   },
   {
    "id": "ml137",
@@ -3421,7 +3423,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327253,
    "ativo": true,
    "preco_ref": 58.9,
@@ -3446,7 +3448,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798140327254,
    "ativo": true,
    "preco_ref": 26.8,
@@ -3471,7 +3473,7 @@
    "contras": "Sem desconto no anúncio: é o preço normal. Só cinco avaliações por enquanto (nota 5,0). Só 220 V. Confira a instalação e o prazo de entrega para o seu CEP.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798141848085,
    "ativo": true,
    "preco_ref": 2199,
@@ -3479,7 +3481,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/ar-condicionado-split-inverter-agratto-12500-btus-frio-branco/p/MLB87235499",
-   "origem": "indicação do Marcelo"
+   "origem": "indicação do Marcelo",
+   "preco_sem_cupom": 2199.0
   },
   {
    "id": "ml140",
@@ -3495,7 +3498,7 @@
    "contras": "Confira a tabela de medidas antes de escolher o tamanho.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798154334607,
    "ativo": true,
    "preco_ref": 226.92,
@@ -3503,7 +3506,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3924807097-macaquinho-triathlon-vezzo-bike-corrida-ciclismo-nataco-_JM",
-   "origem": "ganhos extras"
+   "origem": "ganhos extras",
+   "preco_sem_cupom": 226.92
   },
   {
    "id": "ml141",
@@ -3519,7 +3523,7 @@
    "contras": "Preço com cupom: ative o cupom na página do anúncio antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798154334608,
    "ativo": true,
    "preco_ref": 113.26,
@@ -3527,7 +3531,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/capacete-ciclismo-bike-rider-mtb-ajustavel-led-traseiro/up/MLBU3552722618",
-   "origem": "ganhos extras"
+   "origem": "ganhos extras",
+   "preco_sem_cupom": 113.26
   },
   {
    "id": "ml142",
@@ -3543,7 +3548,7 @@
    "contras": "Confira a numeração e a cor disponíveis no anúncio.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798154334609,
    "ativo": true,
    "preco_ref": 255.99,
@@ -3551,7 +3556,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4035712637-tnis-adidas-feminino-corrida-caminhada-leve-confortavel-_JM",
-   "origem": "marca: adidas"
+   "origem": "marca: adidas",
+   "preco_sem_cupom": 255.99
   },
   {
    "id": "ml143",
@@ -3567,7 +3573,7 @@
    "contras": "O frete grátis é na entrega mais demorada; a rápida pode ser paga.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798154334610,
    "ativo": true,
    "preco_ref": 69.22,
@@ -3575,7 +3581,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/macaquinho-regata-verao-elegante-festa-fresquinho-casual/up/MLBU3950842312",
-   "origem": "tendência: macaquinho"
+   "origem": "tendência: macaquinho",
+   "preco_sem_cupom": 69.22
   },
   {
    "id": "ml144",
@@ -3591,7 +3598,7 @@
    "contras": "",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798154334611,
    "ativo": true,
    "preco_ref": 230.3,
@@ -3599,7 +3606,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/perfume-club-de-nuit-intense-da-armaf-edt-105ml-masculino/up/MLBU3782392794",
-   "origem": "ganhos extras"
+   "origem": "ganhos extras",
+   "preco_sem_cupom": 230.3
   },
   {
    "id": "ml145",
@@ -3615,7 +3623,7 @@
    "contras": "O frete grátis é na entrega mais demorada; a rápida pode ser paga.",
    "cupom": "",
    "dest": false,
-   "data": "24/12/2026",
+   "data": "25/12/2026",
    "criado": 1798154334612,
    "ativo": true,
    "preco_ref": 44.9,
@@ -3623,7 +3631,8 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/protetor-solar-facial-toque-seco-fps50-40g-sallve/p/MLB23285219",
-   "origem": "ganhos extras: verão"
+   "origem": "ganhos extras: verão",
+   "preco_sem_cupom": 44.9
   },
   {
    "id": "sp1",
