@@ -9,12 +9,14 @@ Roda no GitHub Actions (.github/workflows/facebook.yml).
 - "a_cada_dias" no facebook.json: 2 = posta dia sim, dia não, contando do primeiro post. Só vale para o horário
   automático (--agenda); disparo manual posta na hora.
 - O link vai no primeiro comentário: a Meta testa um limite de posts com link em páginas, e comentário fica fora dele.
+  Se o comentário for recusado, o link entra no texto do post.
 Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement, pages_manage_posts e
 pages_manage_engagement). A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
 Uso:  python3 facebook.py            uma oferta em cada página
       python3 facebook.py --dica     a dica do dia nas páginas com calendário; oferta nas outras
       python3 facebook.py --previa   mostra os próximos textos, sem postar
       python3 facebook.py --vigia    diz se ontem saiu tudo e quantas dicas faltam no calendário (sai com erro se faltou)
+      python3 facebook.py --links    põe o link nos posts que ficaram sem ele
       python3 facebook.py --teste    confere o token e as páginas, sem postar
 """
 import importlib
@@ -39,6 +41,7 @@ API_VIDEO = "https://graph-video.facebook.com/v26.0"
 SITE = "https://valeocupom.com.br"
 REPETIR_DIAS = 15
 POSTS_POR_DIA = 3  # horários no facebook.yml
+AVISO_LINK = "👇 Link no primeiro comentário"
 SEGUNDOS = 12  # duração do vídeo
 AVISAR_RESTANDO = 5  # dicas que faltam para avisar e montar o próximo bloco
 TENTATIVAS = 8  # quantas ofertas conferir até achar uma com preço confirmado
@@ -70,7 +73,7 @@ def legenda(p):
         linhas.append("🎟️ Preço com cupom: ative no anúncio antes de comprar")
     if p.get("desc"):
         linhas += ["", p["desc"]]
-    linhas += ["", "👇 Link no primeiro comentário", "",
+    linhas += ["", AVISO_LINK, "",
                f"Preço conferido em {hoje().strftime('%d/%m')}, pode mudar a qualquer momento. "
                "Somos afiliados: podemos receber comissão da loja, sem custo extra para você."]
     return "\n".join(linhas)
@@ -187,14 +190,48 @@ def publicar(pid, token, jpg, texto, estado):
 
 
 def comentar(id_post, token, texto):
-    """O vídeo leva um tempo para aceitar comentário depois de enviado."""
+    """O vídeo leva um tempo para aceitar comentário depois de enviado. Sem permissão (código 200), não adianta insistir."""
     for i in range(5):
         try:
             return api("POST", f"{id_post}/comments", token, {"message": texto})
-        except RuntimeError:
-            if i == 4:
+        except RuntimeError as e:
+            if i == 4 or "'code': 200" in str(e):
                 raise
             time.sleep(20)
+
+
+def por_link(pid, id_post, token, texto):
+    """Link no comentário; se o Facebook recusar, edita o texto do post e põe o link nele. Post nunca fica sem link."""
+    for alvo in [id_post] + ([] if "_" in id_post else [f"{pid}_{id_post}"]):
+        try:
+            comentar(alvo, token, texto)
+            print("Link no comentário:", texto)
+            return
+        except RuntimeError as e:
+            print("::warning::Comentário recusado:", e)
+    campo = "message" if "_" in id_post else "description"
+    atual = api("GET", f"{id_post}?fields={campo}", token).get(campo, "")
+    novo = atual.replace(AVISO_LINK, texto) if AVISO_LINK in atual else f"{atual}\n\n{texto}"
+    api("POST", id_post, token, {campo: novo})
+    print("Link no texto do post:", texto)
+
+
+def levar_link(pid, token, texto, estados, estado):
+    """Anota o link como pendente antes de tentar: se falhar, a próxima execução tenta de novo."""
+    reg = estado["log"][-1]
+    reg["falta_link"] = texto
+    salvar(estados)
+    por_link(pid, reg["post"], token, texto)
+    del reg["falta_link"]
+    salvar(estados)
+
+
+def links_pendentes(pid, token, estados, estado):
+    for reg in estado.get("log", []):
+        if reg.get("falta_link"):
+            por_link(pid, reg["post"], token, reg["falta_link"])
+            del reg["falta_link"]
+            salvar(estados)
 
 
 def salvar(estados):
@@ -204,12 +241,12 @@ def salvar(estados):
 def postar_dica(cfg, post, estados, pid, token):
     import arte
 
-    id_post = publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), f"{post['titulo']}\n\n{post['texto']}",
+    publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), f"{post['titulo']}\n\n{post['texto']}",
                        estados[cfg["chave"]])
     estados[cfg["chave"]]["dicas"] = estados[cfg["chave"]].get("dicas", 0) + 1
     salvar(estados)
     if post["link"]:
-        comentar(id_post, token, f"👉 Ofertas que a gente conferiu: {post['link']}")
+        levar_link(pid, token, f"👉 Ofertas que a gente conferiu: {post['link']}", estados, estados[cfg["chave"]])
 
 
 def postar_oferta(cfg, produtos, estados, pid, token):
@@ -233,17 +270,21 @@ def postar_oferta(cfg, produtos, estados, pid, token):
     foto = arte.foto_produto(escolhida)
     if foto is None:
         raise RuntimeError("A foto do produto não baixou: nada postado.")
-    id_post = publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no comentário"), legenda(escolhida), estado)
+    publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no comentário"), legenda(escolhida), estado)
     estado["postados"][escolhida["id"]] = hoje().isoformat()
     estado["ultima_cat"] = escolhida["cat"]
     salvar(estados)
-    comentar(id_post, token, comentario(escolhida))
+    levar_link(pid, token, comentario(escolhida), estados, estado)
 
 
 def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
     print("==", cfg["nome"])
     pid, token = achar(cfg, paginas)
     estado = estados.setdefault(cfg["chave"], {"postados": {}})
+    try:
+        links_pendentes(pid, token, estados, estado)
+    except RuntimeError as e:  # não impede o post de hoje; continua anotado para a próxima
+        print("::warning::Link pendente ainda recusado:", e)
     posts, n = posts_do_calendario(cfg), estado.get("dicas", 0)
     if dica and n < len(posts):
         postar_dica(cfg, posts[n], estados, pid, token)
@@ -265,8 +306,10 @@ def vigia(cfgs, estados):
             do_dia = [x for x in est["log"] if x["dia"] == ontem.isoformat()]
             falta = len(do_dia) < POSTS_POR_DIA and ontem.isoformat() != est["inicio"]  # o 1º dia pode começar no meio
             ok = ok and not falta
+            sem_link = [x["post"] for x in est["log"] if x.get("falta_link")]
+            ok = ok and not sem_link
             print(cfg["nome"], f"-> ontem: {len(do_dia)} de {POSTS_POR_DIA} posts,", sum(not x["musica"] for x in do_dia), "sem música",
-                  "| FALTOU POST" if falta else "")
+                  "| FALTOU POST" if falta else "", f"| POST SEM LINK {sem_link}" if sem_link else "")
         total = len(posts_do_calendario(cfg))
         if total:
             resta = max(total - est.get("dicas", 0), 0)
@@ -300,6 +343,9 @@ def main():
         try:
             if "--teste" in sys.argv:
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
+            elif "--links" in sys.argv:
+                pid, token = achar(cfg, paginas)
+                links_pendentes(pid, token, estados, estados.get(cfg["chave"], {}))
             elif "--agenda" in sys.argv and dia_de_folga(cfg, estados.get(cfg["chave"], {}), dia_de_post()):
                 print(cfg["nome"], "-> hoje não é dia de post")
             else:
