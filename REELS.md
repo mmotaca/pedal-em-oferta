@@ -50,3 +50,9 @@ Este container não acessa as fotos do Mercado Livre (http2.mlstatic.com). Não 
 `"tipo": "unico"` no `reels/pedido.json` usa `reels/unico.py`: movimento de câmera sobre a foto do anúncio, um texto por fala e final com o site e a busca.
 Exemplo completo no pedido de 24/12/2026 (`2026-12-24-wide-leg`). Oferta da Shopee é conferida pela API de afiliados.
 `python3 reels/unico.py` aceita uma foto local como 4º argumento, só para prévia.
+
+## Semana agendada (Reels e TikTok com o mesmo vídeo)
+
+`reels/semana/<data>.json` é um pedido pronto, com `"pronto": true` e `"tetos"`: o vídeo fala "menos de R$ 70", não o preço exato, e só sai se o preço do dia não passar do teto. A legenda leva o preço do dia.
+O workflow **Vídeos da semana** monta os arquivos em `reels/saida/` sem postar. Para postar no Instagram, copie o do dia para `reels/pedido.json` e envie.
+Cenas com `id` e `num` formam uma lista numerada (final com `votos`); `viagens` usa os pacotes de `viagens.json`, com crédito da foto.
