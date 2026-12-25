@@ -503,7 +503,7 @@ CK_CSS = """
 #cookies{scroll-margin-top:140px}
 @media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px}}
 """
-CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Ao tocar em OK, você aceita os cookies do Google Analytics. Com eles vemos quais ofertas mais interessam e trazemos mais delas. <a href="/privacidade/#cookies">Saiba mais ou desligue</a></p>
+CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Usamos cookies para ver quais ofertas fazem mais sucesso e trazer mais delas. <a href="/privacidade/#cookies">Saiba mais</a></p>
 <button type="button" id="ck-ok">OK</button></section>"""
 GA_JS = """<script>
 (function(){var G='__ID__',K='vc-cookies',b=document.getElementById('ck'),on=0,w=window,d=document;
