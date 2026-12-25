@@ -1,6 +1,6 @@
 """Calendário da página "Bike - Vale o Cupom": 30 posts sem produto (dicas e perguntas), um por dia, lidos por facebook.py.
 
-Cada semana: (tema, categorias de oferta que combinam, posts). Cada post: (título, itens da arte, texto, link do comentário ou "").
+Cada semana: (tema, categorias de oferta que combinam, posts). Cada post: (título, itens da arte, texto, link no fim do texto ou "").
 """
 
 S = "https://valeocupom.com.br/guia/"
