@@ -690,10 +690,11 @@ def card(p, pos=99):
     de = (f'<div class="ln"><span>De</span><i></i><s>{brl(p["antigo"])}</s></div>'
           f'<div class="ln off"><span>Desconto {d}%</span><i></i><span>−{brl(p["antigo"] - p["preco"])}</span></div>') if d else ""
     fre = '<div class="ln fg"><span>Frete</span><i></i><span>GRÁTIS</span></div>' if p.get("frete") else ""
+    loja = f'<div class="ln"><span>Loja</span><i></i><span>{e(p["loja"])}</span></div>'
     return f"""<article class="oferta slip" style="--tilt:{TILT[pos % 6] if pos < 99 else 0}deg" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
 <div class="sl-h"><span>{num}</span><span>{e((p.get('cat') or p['nicho']).upper())}</span></div>
 <a class="foto" href="{url}">{foto_card(p, p['titulo'], pos)}{stamp}</a>
-<h2><a href="{url}">{e(p['titulo'])}</a></h2>{de}
+<h2><a href="{url}">{e(p['titulo'])}</a></h2>{loja}{de}
 <div class="sl-p"><span class="pl">Por</span><span class="por">{preco_html(p["preco"])}</span>
 <a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(p['titulo'])}">{I_ARROW}</a></div>{fre}</article>"""
 
@@ -1025,6 +1026,16 @@ def video(p):
 <script>document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);f.focus()}}))</script>"""
 
 
+def comparacao(p):
+    """Mesmo produto em outra loja. Só aparece enquanto o preço desta oferta for o menor dos dois."""
+    outros = [o for o in p.get("comparar") or [] if o["preco"] > p["preco"]]
+    if not outros:
+        return ""
+    lin = "".join(f'<li>{e(o["loja"])}: {brl(o["preco"])}, visto em {e(dm(o["data"]))}</li>' for o in outros)
+    return (f'<h2 class="h3">Comparamos as lojas</h2><ul><li><b>{e(p["loja"])}: {brl(p["preco"])}, o menor preço</b></li>{lin}</ul>'
+            '<p class="nota">Preços sem frete e sem cupons extras</p>')
+
+
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
     # O site é afiliado (não vende) e não tem avaliações próprias: marcamos a página como análise editorial
@@ -1045,7 +1056,7 @@ def review(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>{video(p)}
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>{comparacao(p)}{video(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
