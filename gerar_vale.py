@@ -69,6 +69,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 hoje = date.today().isoformat()
 atualizado = max((p.get("data", "") for p in produtos), default="")
 INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
+TIKTOK = cfg.get("tiktok") or "https://www.tiktok.com/@valeocupom"
 nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos + sem_preco)]
 
 # Logo (23/12/2026, escolha do Marcelo): recibo saindo da impressora com o % impresso e o risco vermelho.
@@ -357,6 +358,10 @@ body{font-size:15px;line-height:22px}
 .fr-h{display:flex;gap:10px;align-items:center;margin-bottom:12px}.fr-h b{display:block;font-size:15px;line-height:18px;font-weight:600}.fr-h span{font-size:12px;line-height:16px;color:var(--t3)}
 .fone-r .av{width:38px;height:38px;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #e8590c}
 .fr-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;overflow:hidden}.fr-feed img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.r2-m{display:grid;gap:20px;min-width:0}.fr-tt{display:flex;gap:16px;align-items:center;text-decoration:none}
+.tt-capa{position:relative;flex:0 0 96px;border-radius:10px;overflow:hidden}.tt-capa img{display:block;width:100%;height:auto}
+.tt-capa i{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.65)}.tt-capa i:after{content:"";position:absolute;left:14px;top:10px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.tt-t{display:flex;flex-direction:column;font-size:14px;line-height:20px}.tt-t b{font-size:15px;line-height:18px;font-weight:600}.tt-t small{font-size:12px;line-height:16px;color:var(--t3);margin-bottom:6px}.tt-t em{font-style:normal;font-weight:600;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .fr-chat{background:#dfe8d6;border-radius:10px;padding:12px}
 .fr-msg{background:#fff;border-radius:10px;padding:8px;font-size:13px;line-height:18px;display:flex;flex-direction:column;gap:2px}
 .fr-msg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px;margin-bottom:6px}
@@ -608,7 +613,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
 </body></html>"""
 
 
@@ -744,6 +749,13 @@ def logo_tg(px=16):
             '<path fill="#fff" d="M5.4 11.7l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1L8.2 13l-3-.9c-.6-.2-.6-.6.2-.9z"/></svg>')
 
 
+def logo_tt(px=16):
+    nota = "M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+    camada = lambda cor, dx: f'<path transform="translate({5.2 + dx:.1f} {5.2 + dx:.1f}) scale(.57)" fill="{cor}" d="{nota}"/>'
+    return (f'<svg class="lg" width="{px}" height="{px}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#000"/>'
+            + camada("#25F4EE", -.6) + camada("#FE2C55", .6) + camada("#fff", 0) + '</svg>')
+
+
 def feed_ig(n=6):
     """Últimas artes postadas no Instagram (mais recente primeiro), só as que têm miniatura."""
     pt = ESTADO.get("ig_postados", [])
@@ -808,11 +820,15 @@ def redes():
         preco = f"<s>{_rs(p['antigo'])}</s> {_rs(p['preco'])} ({d}% OFF)" if d else _rs(p["preco"])
         tg = f"""<div class="fone-r fl-b"><div class="fr-h">{AVATAR}<div><b>Vale o Cupom</b><span>Canal no Telegram · 4 ofertas por dia</span></div></div>
 <div class="fr-chat"><div class="fr-msg">{foto_card(p, "")}<b>{e(p['titulo'])}</b><span>{preco}</span>{'<span class="fr-cup">Tem cupom: ative no anúncio</span>' if p.get('cupom') else ''}<a href="{e(cfg['tele'])}" target="_blank" rel="noopener">Ver no canal</a></div></div></div>"""
+    # A capa é um quadro de vídeo já publicado, cortado sem preço para não envelhecer
+    tt = f"""<a class="fone-r fr-tt" href="{e(TIKTOK)}" target="_blank" rel="noopener"><span class="tt-capa"><img src="/tiktok-capa-v1.jpg" alt="Vídeo do TikTok @valeocupom" loading="lazy" width="300" height="412"><i aria-hidden="true"></i></span>
+<span class="tt-t"><b>valeocupom</b><small>TikTok</small><span>Achados em vídeos curtos, para ver o produto antes de clicar</span><em>Assistir no TikTok</em></span></a>"""
     bt = f'<a class="rbtn" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Seguir no Instagram</a>'
+    bt += f'<a class="rbtn" href="{e(TIKTOK)}" target="_blank" rel="noopener">{logo_tt(18)}Ver vídeos no TikTok</a>'
     if cfg.get("tele"):
         bt += f'<a class="rbtn" href="{e(cfg["tele"])}" target="_blank" rel="noopener">{logo_tg(18)}Entrar no canal do Telegram</a>'
     return f"""<section class="redes2"><div class="r2-t"><h2>A nota chega no seu celular</h2>
-<p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p><div class="r2-b">{bt}</div></div>{ig}{tg}</section>"""
+<p>Ofertas com o preço do dia no Instagram e no Telegram, e achados em vídeo no TikTok</p><div class="r2-b">{bt}</div></div><div class="r2-m">{ig}{tt}</div>{tg}</section>"""
 
 
 def _ergometrica(p):
@@ -1036,7 +1052,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
 <label class="chk"><input type="checkbox" data-fil="c">{I_TICKET}Só com cupom</label>{frete}
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
-    faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
+    faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(TIKTOK)}" target="_blank" rel="noopener">{logo_tt(18)}TikTok</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
@@ -1047,7 +1063,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     ld = [itemlist(ps + sps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
-               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
+               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA, TIKTOK] if x]}]
     else:
         ld.append(migalhas(([(f"Ofertas de {nicho}", f"/{slug(nicho)}/")] if aba == "sub" else []) + [(titulo, url)]))
     tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho and aba != "sub" else titulo
@@ -1145,7 +1161,7 @@ PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
-<h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram ou Instagram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
+<h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
 <p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
@@ -1245,6 +1261,7 @@ def links_page():
     if cfg.get("tele"):
         principais += bt(cfg["tele"], "Canal no Telegram", "Ofertas novas no celular, 4 vezes por dia", True)
     principais += bt(INSTA, "Instagram @valeocupom", "2 ofertas por dia e o Top 5 da semana", True)
+    principais += bt(TIKTOK, "TikTok @valeocupom", "Achados em vídeos curtos", True)
     principais += bt("/app/", "Instale o app", "Grátis, sem login, menos de 1 MB")
     ofs = "".join(bt(p["link"], p["titulo"], f"{_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" · {pct(p)}% off" if pct(p) else ""), True) for p in top)
     corpo = f"""<main class="links"><div class="lk-topo">{TICKET}<h1>Vale o Cupom</h1><p>Ofertas com cupom, conferidas todo dia</p></div>
@@ -1601,7 +1618,7 @@ def main():
         (OUT / "cupom" / slug(l)).mkdir()
         (OUT / "cupom" / slug(l) / "index.html").write_text(shopee_page(ps) if l == "Shopee" else loja_page(l, ps), encoding="utf-8")
         urls.append(f"/cupom/{slug(l)}/")
-    redes = " · ".join(x for x in [f'<a href="{e(cfg["tele"])}">Telegram</a>' if cfg.get("tele") else "", '<a href="https://www.instagram.com/valeocupom/">Instagram @valeocupom</a>'] if x)
+    redes = " · ".join(x for x in [f'<a href="{e(cfg["tele"])}">Telegram</a>' if cfg.get("tele") else "", '<a href="https://www.instagram.com/valeocupom/">Instagram @valeocupom</a>', f'<a href="{e(TIKTOK)}">TikTok @valeocupom</a>'] if x)
     (OUT / "sobre").mkdir()
     (OUT / "sobre" / "index.html").write_text(pagina(f"Como conferimos as ofertas | {NOME}", "Como o Vale o Cupom escolhe e confere cada oferta e cupom, todos os dias.", "/sobre/", SOBRE.format(redes=redes, lat=lateral()), busca=False), encoding="utf-8")
     urls.append("/sobre/")
