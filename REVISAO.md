@@ -40,4 +40,13 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
 5. Rode `python3 gerar_vale.py` para conferir que não quebrou (não commite a pasta `vale/`).
 6. Sempre grave `cfg.ultima_revisao` = hoje (aaaa-mm-dd) em `ofertas.json`, mesmo sem outras mudanças (o vigia das 21h30 confere isso).
    Depois `git pull --rebase`, commit e push em `main` com a mensagem "Revisão de preços dd/mm".
-7. Termine com um resumo curto: quantas conferidas, quantas mudaram de preço (título: antes → depois), cupons que acabaram ou apareceram, e quantas saíram.
+7. Viagens (`viagens.json`, pacotes da Decolar). Faça por último, no mesmo commit ou em outro; se a Decolar não abrir, pule e avise.
+   - Para cada pacote com `"ativo": true`, abra `https://www.decolar.com` + `caminho` direto (não pelo link da Awin, para não gerar clique falso).
+     A página leva de 10 a 20 s e já vem com voo e hotel escolhidos. Se pedir verificação que não passa sozinha, pare: não tente contornar.
+   - Regrave o que a página mostrar: `preco` e `antigo` (por pessoa; sem preço riscado, `antigo` = null), `hotel`, `nota`, `onde`, `cafe`, `voo`
+     (aeroportos e horários) e `conferido` = hoje (aaaa-mm-dd). Nunca regrave `conferido` sem ter aberto o pacote.
+   - Não abriu, sem vaga, ou ida a menos de 10 dias: troque as datas (em `ida`, `volta`, `noites` e `caminho`) por outras próximas que abram com
+     hotel nota 8 ou mais, ou marque `ativo` = false. Prefira voo direto e o menor preço.
+   - Links `/trip/bundle/` da Decolar dão erro e o preço da lista de pacotes nem sempre bate: vale só o preço da página do pacote aberto.
+   - Preço com mais de 2 dias sem conferência some sozinho do site.
+8. Termine com um resumo curto: quantas conferidas, quantas mudaram de preço (título: antes → depois), cupons que acabaram ou apareceram, e quantas saíram.

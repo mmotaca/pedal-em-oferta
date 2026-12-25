@@ -5,7 +5,7 @@ import html
 import json
 import re
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from postar import brl, desconto, ordenar
@@ -469,8 +469,18 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .viagem h3{margin:0 0 6px;font-weight:700;font-stretch:80%;font-size:22px;line-height:24px}
 .v-t{font-size:14px;line-height:20px;color:var(--t2);margin-bottom:14px}
 .v-b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px;font-weight:600;font-size:15px}
+.pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 20px;padding-top:20px}
+.slip.pk{color:var(--t1);text-decoration:none;padding:0 0 26px}.slip.pk:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.pk>*{margin-left:16px;margin-right:16px}.pk .pk-f{position:relative;display:block;margin:0 0 14px;aspect-ratio:16/10;background:#cfe3ea}.pk-f img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-f b{position:absolute;left:0;bottom:12px;background:var(--y);color:var(--ink);font:600 13px/28px var(--sans);padding:0 12px}
+.pk h3{margin-top:0;margin-bottom:6px;font-weight:700;font-stretch:75%;font-size:30px;line-height:30px}
+.pk p{margin-top:0;margin-bottom:10px;font-size:14px;line-height:20px;color:var(--t2)}.pk p b{color:var(--t1);font-weight:600;font-size:15px}
+.pk-p{display:flex;align-items:flex-end;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px}.pk-p s{font-size:14px;color:var(--t2)}.pk-p small{font-size:13px;color:var(--t2)}.slip.pk .por{font-size:42px;line-height:42px}
+.btn.pk-b{margin-top:12px;justify-content:center;background:var(--ac);color:#fff}.pk:hover .pk-b{background:var(--ac2)}
+.pk-o{margin-top:48px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
 .v-n{font-size:14px;line-height:21px;color:var(--t2);max-width:720px;margin:24px 0 0}
 @media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
+ .pk-g{grid-template-columns:1fr;gap:24px}.viagens .pk-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip.pk{flex:0 0 78%;padding:0 0 22px}
  .viagens .v-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip{flex:0 0 46%;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.tick div,.paper{animation:none}}
 """
@@ -511,7 +521,8 @@ def verao():
 
 
 # Viagens (24/12): Decolar, anunciante 102459 na Awin, conta 3191552. A comissão só conta pelo link da Awin.
-# Sem preço nem desconto no texto: a tarifa muda a toda hora e o site não confere viagem como confere oferta.
+# Os pacotes com preço ficam em viagens.json e são conferidos no Chrome (passos no REVISAO.md). Pacote sem conferência há mais
+# de PACOTE_DIAS dias, ou com ida a menos de 5 dias, some sozinho; com menos de 3 no ar, voltam só os atalhos.
 # Regra do programa: nada de anúncio pago levando direto para a Decolar nem com o nome dela como palavra-chave.
 DECOLAR = "https://www.awin1.com/cread.php?awinmid=102459&awinaffid=3191552"
 _ico = lambda d: f'<svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
@@ -530,6 +541,18 @@ VIAGENS_VERAO = ("Viagens de verão", "A seleção da Decolar para as férias de
 
 def viagens():
     return ([VIAGENS_VERAO] if VERAO_NO_AR else []) + VIAGENS
+
+
+PACOTE_DIAS = 2
+
+
+def pacotes():
+    arq = BASE / "viagens.json"
+    if not arq.exists():
+        return []
+    ps = [p for p in json.loads(arq.read_text(encoding="utf-8"))["pacotes"] if p.get("ativo") and (date.today() - date.fromisoformat(p["conferido"])).days <= PACOTE_DIAS
+          and (date.fromisoformat(p["ida"]) - date.today()).days >= 5]
+    return sorted(ps, key=lambda p: p["rank"]) if len(ps) >= 3 else []
 
 
 def decolar_link(caminho, ref):
@@ -888,21 +911,64 @@ def cards_viagem(origem):
                    for i, (n, t, b, c, ref, ico) in enumerate(viagens()))
 
 
+def _periodo(p):
+    i, v = date.fromisoformat(p["ida"]), date.fromisoformat(p["volta"])
+    m = lambda d: MESES[d.month - 1][:3]
+    return f"{i.day} a {v.day} de {m(v)}" if i.month == v.month else f"{i.day} de {m(i)} a {v.day} de {m(v)}"
+
+
+def _reais(v):
+    return f"{v:,.0f}".replace(",", ".")
+
+
+def card_pacote(p, origem, pos):
+    foto = p["foto"]
+    de = f'<s>R$ {_reais(p["antigo"])}</s>' if p.get("antigo") and p["antigo"] > p["preco"] else ""
+    ate = (date.fromisoformat(p["conferido"]) + timedelta(days=PACOTE_DIAS)).isoformat()
+    return f'''<a class="slip pk" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(decolar_link(p["caminho"], origem + "-" + slug(p["destino"])))}" target="_blank" rel="sponsored noopener">
+<span class="pk-f"><img src="{e(foto["src"])}" alt="{e(p["destino"])}" width="640" height="400" {"" if pos < 2 and origem != "home" else 'loading="lazy" '}decoding="async"><b>{p["rank"]}º mais buscado</b></span>
+<h3>{e(p["destino"])}</h3><p class="pk-d"><b>{p["noites"]} noites, voo e hotel{" com café" if p.get("cafe") else ""}</b><br>{_periodo(p)}</p>
+<p class="pk-h">{e(p["hotel"])}, nota {str(p["nota"]).replace(".", ",")}<br>{e(p["onde"][0].upper() + p["onde"][1:])}</p><p class="pk-v">{e(p["voo"])}</p>
+<div class="pk-p" data-ate="{ate}"><div>{de}<div class="por"><span class="cifra">R$</span>{_reais(p["preco"])}</div><small>por pessoa, mais taxas</small></div></div><span class="btn pk-b">Ver este pacote{I_ARROW}</span></a>'''
+
+
+# Se o site ficar dias sem ser gerado, o preço vencido some no navegador do visitante
+PK_JS = """<script>(function(){var h=new Date(Date.now()-108e5).toISOString().slice(0,10),v=0;document.querySelectorAll('.pk-p[data-ate]').forEach(function(x){if(x.dataset.ate<h){x.innerHTML='<b>Veja o preço de hoje na Decolar</b>';v=1}});if(v)document.querySelectorAll('.pk-m').forEach(function(x){x.remove()})})()</script>"""
+
+
 def faixa_viagens():
-    """Faixa "Viagens" (só na home)."""
-    return f"""<section class="baratas viagens"><div class="b-h"><h2>Viagens</h2><p>Voo, hotel, pacote e carro na Decolar. <a href="/viagens/">Ver a página de viagens</a></p></div>
+    """Faixa "Viagens" (só na home): os 4 pacotes mais baratos; sem pacote conferido, os atalhos."""
+    pk = sorted(pacotes(), key=lambda p: p["preco"])[:4]
+    if not pk:
+        return f"""<section class="baratas viagens"><div class="b-h"><h2>Viagens</h2><p>Voo, hotel, pacote e carro na Decolar. <a href="/viagens/">Ver a página de viagens</a></p></div>
 <div class="v-g">{cards_viagem("home")}</div></section>"""
+    return f"""<section class="baratas viagens"><div class="b-h"><h2>Praia com voo e hotel</h2><p>Saindo de São Paulo<span class="pk-m">, a partir de R$ {_reais(pk[0]["preco"])} por pessoa, mais taxas</span>. <a href="/viagens/">Ver todos os pacotes</a></p></div>
+<div class="pk-g">{"".join(card_pacote(p, "home", i) for i, p in enumerate(pk))}</div>{PK_JS}</section>"""
 
 
 def viagens_page():
-    corpo = f"""<main class="cheia"><section><div class="titulo"><div><h1>Viagens</h1><p>Voo, hotel, pacote e carro na Decolar. Os preços e a disponibilidade aparecem lá, na hora da busca</p></div></div>
-<div class="v-g">{cards_viagem("pagina")}</div>
+    pk = pacotes()
+    if pk:
+        menor, conf = min(p["preco"] for p in pk), min(p["conferido"] for p in pk)
+        cab = f"""<h1>Praia com voo e hotel</h1><p>Pacotes para os destinos mais buscados do Brasil, saindo de São Paulo<span class="pk-m">, a partir de R$ {_reais(menor)} por pessoa, mais taxas. Preços vistos em {conf[8:]}/{conf[5:7]}</span></p>"""
+        creditos = " · ".join(f'<a href="{e(p["foto"]["pagina"])}" target="_blank" rel="noopener">{e(p["destino"])}</a>: {e(p["foto"]["autor"])}, {e(p["foto"]["licenca"])}' for p in pk)
+        lista_pk = f"""<div class="pk-g">{"".join(card_pacote(p, "pagina", i) for i, p in enumerate(pk))}</div>{PK_JS}
+<p class="v-n">Preço por pessoa, em quarto para duas pessoas, sem taxas e impostos, que a Decolar mostra antes do pagamento. O valor e as vagas mudam durante o dia: vale o que aparecer lá.</p>
+<div class="b-h pk-o"><h2>Outra cidade ou outra data?</h2><p>Monte a sua viagem direto na Decolar</p></div>"""
+        rodape = f'<p class="v-n">A ordem segue o ranking de destinos mais buscados na Decolar para janeiro de 2027, divulgado em 15/12/2026. São Paulo ficou de fora por ser a cidade de saída.</p><p class="v-n pk-c">Fotos dos destinos, não dos hotéis (Wikimedia Commons, recortadas). {creditos}</p>'
+        titulo = "Pacotes de praia com voo e hotel saindo de São Paulo"
+        desc = f"{', '.join(p['destino'] for p in pk[:4])} e mais: pacotes com voo e hotel saindo de São Paulo, com preço, datas e nota do hotel."
+    else:
+        cab = "<h1>Viagens</h1><p>Voo, hotel, pacote e carro na Decolar. Os preços e a disponibilidade aparecem lá, na hora da busca</p>"
+        lista_pk = rodape = ""
+        titulo, desc = "Viagens: voos, hotéis, pacotes e carros", "Atalhos para buscar passagens aéreas, hotéis, pacotes e aluguel de carro na Decolar, com dicas para comparar o valor final antes de comprar."
+    corpo = f"""<main class="cheia"><section><div class="titulo"><div>{cab}</div></div>
+{lista_pk}<div class="v-g">{cards_viagem("pagina")}</div>
 <section class="como"><div><h2>Compare o pacote com a compra separada</h2><p>Some o voo e o hotel comprados à parte, nas mesmas datas, antes de fechar o pacote</p></div>
-<div><h2>Olhe o valor final</h2><p>Confira taxas, bagagem despachada e café da manhã. A tarifa mais baixa pode não incluir esses itens</p></div>
+<div><h2>Olhe o valor final</h2><p>Confira taxas e bagagem despachada. A tarifa mais baixa pode não incluir a mala</p></div>
 <div><h2>Leia a regra de cancelamento</h2><p>Ela muda de uma tarifa para outra. Veja a multa e o prazo antes de pagar</p></div></section>
-<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela Decolar.</p>{redes()}</section></main>"""
-    return pagina(f"Viagens: voos, hotéis, pacotes e carros | {NOME}", "Atalhos para buscar passagens aéreas, hotéis, pacotes e aluguel de carro na Decolar, com dicas para comparar o valor final antes de comprar.",
-                  "/viagens/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/")])))
+<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela Decolar.</p>{rodape}{redes()}</section></main>"""
+    return pagina(f"{titulo} | {NOME}", desc[:160], "/viagens/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/")])))
 
 
 COMO = f"""<section class="como"><div><span class="n">1</span><h2>Achamos a oferta</h2><p>Todo dia procuramos cupons e descontos de verdade nos nichos do site, começando pelo que está em alta no Mercado Livre</p></div>
@@ -1337,7 +1403,6 @@ SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 
 
 
-from datetime import timedelta
 
 
 def _nth_weekday(ano, mes, wd, n):
