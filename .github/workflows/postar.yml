@@ -7,7 +7,12 @@ on:
     - cron: "7 15 * * *"
     - cron: "7 21 * * *"
     - cron: "7 0 * * *"
-  workflow_dispatch: {}   # botão "Run workflow" para postar na hora
+  workflow_dispatch:   # botão "Run workflow" para postar na hora
+    inputs:
+      oferta:
+        description: "Id da oferta para postar agora (ex.: sp10). Vazio: a próxima da fila."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,6 +38,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://valeocupom.com.br/' }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          OFERTA_ID: ${{ inputs.oferta }}
         run: python3 postar.py
       - name: Salvar o que já foi postado
         run: |

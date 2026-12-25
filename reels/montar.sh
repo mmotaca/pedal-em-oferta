@@ -6,10 +6,13 @@ DATA=$(python3 -c "import json;print(json.load(open('pedido.json'))['data'])")
 NARR=narracao/$DATA
 rm -rf tmp && mkdir -p saida tmp
 for f in $NARR/t*.mp3; do ffmpeg -v error -y -i "$f" -ar 44100 -ac 2 "tmp/$(basename "${f%.mp3}").wav"; done
-python3 - <<'PY'
-import json, subprocess
+python3 - "$@" <<'PY'
+import json, subprocess, sys
 p = json.load(open('pedido.json'))
-subprocess.run(['python3', 'reels.py', '..', 'tmp', 'tmp/reels.mp4', p['capa'][0], p['capa'][1], *p['ids']], check=True)
+if p.get('tipo') == 'unico':  # um produto só (TikTok e Reels)
+    subprocess.run(['python3', 'unico.py', '..', 'tmp', 'tmp/reels.mp4', *sys.argv[1:]], check=True)
+else:
+    subprocess.run(['python3', 'reels.py', '..', 'tmp', 'tmp/reels.mp4', p['capa'][0], p['capa'][1], *p['ids']], check=True)
 t = json.load(open('tmp/tempos.json')); d = t['duracoes']; g = t['gap']
 starts = [sum(d[:k]) + g for k in range(len(d))]; total = sum(d)
 subprocess.run(['python3', 'musica.py', 'tmp/musica.wav', str(total)], check=True)

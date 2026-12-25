@@ -1,17 +1,104 @@
 {
- "data": "2026-12-23-nike",
- "categoria": "Nike em oferta",
- "capa": [
-  "4 ofertas",
-  "da Nike"
- ],
+ "data": "2026-12-24-wide-leg",
+ "tipo": "unico",
+ "categoria": "Calça wide leg",
  "ids": [
-  "ml49",
-  "ml46",
-  "ml48",
-  "ml45"
+  "sp10"
  ],
- "legenda": "4 ofertas da Nike com até 61% off no Mercado Livre 👟",
- "tags": "#nike #tenisnike #mochila #academia #ofertas #achadinhos #mercadolivre",
- "postar": true
+ "busca": "wide leg",
+ "cenas": [
+  {
+   "linhas": [
+    "Jeans com elástico",
+    "na cintura"
+   ],
+   "sub": "por menos de R$ 70",
+   "de": [
+    0.26,
+    0.27,
+    0.52
+   ],
+   "ate": [
+    0.28,
+    0.32,
+    0.68
+   ]
+  },
+  {
+   "linhas": [
+    "Wide leg de",
+    "cintura alta"
+   ],
+   "sub": "100% algodão, tecido leve",
+   "de": [
+    0.3,
+    0.35,
+    0.66
+   ],
+   "ate": [
+    0.3,
+    0.7,
+    0.72
+   ]
+  },
+  {
+   "linhas": [
+    "4 lavagens,",
+    "da clara à escura"
+   ],
+   "sub": "do 36 ao 46",
+   "de": [
+    0.25,
+    0.45,
+    0.58
+   ],
+   "ate": [
+    0.78,
+    0.45,
+    0.58
+   ]
+  },
+  {
+   "linhas": [
+    "Nota 4,8",
+    "na Shopee"
+   ],
+   "sub": "mais de 35 mil avaliações",
+   "de": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "ate": [
+    0.5,
+    0.5,
+    0.92
+   ]
+  },
+  {
+   "tipo": "preco",
+   "sub": "na Shopee, preço visto em 24/12",
+   "de": [
+    0.42,
+    0.5,
+    0.92
+   ],
+   "ate": [
+    0.24,
+    0.4,
+    0.62
+   ]
+  },
+  {
+   "tipo": "final",
+   "linhas": [
+    "Qual lavagem",
+    "você usaria?"
+   ]
+  }
+ ],
+ "legenda": "Jeans com elástico na cintura por R$ 69,90 👖 Qual lavagem você usaria?",
+ "tags": "#calcawideleg #wideleg #jeans #modafeminina #lookdodia #achadinhosshopee #shopee",
+ "postar": false,
+ "texto": "Cintura alta, 100% algodão e tecido leve, em quatro lavagens, do 36 ao 46. Nota 4,8 com mais de 35 mil avaliações na Shopee.\n\nNo site, busque por \"wide leg\"."
 }
