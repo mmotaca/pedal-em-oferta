@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 import time
+from datetime import date
 from pathlib import Path
 
 import arte
@@ -33,6 +34,8 @@ TAGS = {
     "Casa": "#casa #eletrodomesticos #verao #ofertas #cupomdedesconto #achadinhos",
     "Bebês e brinquedos": "#brinquedos #lego #presente #natal #ofertas #cupomdedesconto #achadinhos",
 }
+AULAS = "#voltaasaulas #materialescolar #mochila #escola #ofertas #cupomdedesconto #achadinhos"
+AULAS_CATS = ("Bolsas e mochilas", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
 REPETIR_DIAS = 15  # oferta já postada volta à fila depois disso, se ainda tiver cupom
 
 
@@ -49,7 +52,8 @@ def legenda(p):
         linhas += ["", p["desc"]]
     linhas += ["", "👉 Link na bio: https://valeocupom.com.br", "",
                "Preço e cupom podem mudar a qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.",
-               "", TAGS.get(p.get("nicho", ""), "#ofertas #cupomdedesconto #promoção")]
+               "", AULAS if p.get("aulas") or (p.get("cat") in AULAS_CATS and date.today().month in (12, 1, 2))
+               else TAGS.get(p.get("nicho", ""), "#ofertas #cupomdedesconto #promoção")]
     return "\n".join(linhas)
 
 
