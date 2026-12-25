@@ -50,3 +50,17 @@ Este container não acessa as fotos do Mercado Livre (http2.mlstatic.com). Não 
 `"tipo": "unico"` no `reels/pedido.json` usa `reels/unico.py`: movimento de câmera sobre a foto do anúncio, um texto por fala e final com o site e a busca.
 Exemplo completo no pedido de 24/12/2026 (`2026-12-24-wide-leg`). Oferta da Shopee é conferida pela API de afiliados.
 `python3 reels/unico.py` aceita uma foto local como 4º argumento, só para prévia.
+
+### Cenas reais de banco livre (formato aprovado pelo Marcelo em 25/12/2026)
+
+Em vez da foto, uma cena pode usar `"clipe": {"url": "https://videos.pexels.com/video-files/<id>/<arquivo>.mp4", "ini": 0}`.
+Abra com 2 cenas reais que mostram o problema (até ~7 s) e depois entre com a foto do produto, o preço e o final. `"chamada"` troca o título da tela final.
+
+- Só Pexels: a licença permite uso comercial e edição. Vídeo de anúncio, de loja ou de outra pessoa não entra sem autorização por escrito.
+- Nada de rosto identificável nem marca visível na cena. Assista ao trecho antes.
+- A cena mostra a situação, nunca outro produto passando pelo anunciado. O selo "Cena ilustrativa" entra sozinho.
+
+```json
+{"linhas": ["Você enxergaria", "esse ciclista?"], "sub": "estrada escura, sem luz",
+ "clipe": {"url": "https://videos.pexels.com/video-files/41455235/17774180_1080_1920_60fps.mp4", "ini": 0}}
+```
