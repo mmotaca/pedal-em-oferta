@@ -368,7 +368,8 @@ def main():
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
             elif "--video" in sys.argv:
                 postar_video_pronto(cfg, produtos, estados, paginas)
-            elif "--diaria" in sys.argv and cfg.get("diaria"):
+            elif "--diaria" in sys.argv and cfg.get("diaria") and (
+                    "--agenda" not in sys.argv or dia_de_post() >= date.fromisoformat(cfg["diaria"]["desde"])):
                 postar_na_pagina(cfg, produtos, estados, paginas, diaria=True)
             elif "--agenda" in sys.argv and dia_de_folga(cfg, estados.get(cfg["chave"], {}), dia_de_post()):
                 print(cfg["nome"], "-> hoje não é dia de post")
