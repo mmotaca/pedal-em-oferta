@@ -990,7 +990,7 @@ def review_sp(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}escolhido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img">{SEM_FOTO}</div><div class="canhoto"><div class="por sp-por">Preço, fotos e estoque na página da {e(p['loja'])}</div>{botao}</div></div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p)}</div>
 <p class="nota">Como associado da Amazon, ganho com compras qualificadas. O preço e o estoque são os da página da {e(p['loja'])} no momento da compra</p></article>{lateral()}</main>"""
     return pagina(f"{p['titulo']}: vale a pena? | {NOME}", f"{p['titulo']}: por que escolhemos, pontos fortes e o que observar antes de comprar na {p['loja']}."[:160],
                   f"/oferta/{p['slug']}/", corpo, p["nicho"], busca=False, extra_head=ld)
@@ -1026,6 +1026,12 @@ def video(p):
 <script>document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);f.focus()}}))</script>"""
 
 
+def atencao(p):
+    """Bloco "Atenção" só quando há algo a avisar (sem título solto)."""
+    itens = li(p.get("contras"))
+    return f'<div><h2 class="h3">Atenção</h2><ul>{itens}</ul></div>' if itens else ""
+
+
 def comparacao(p):
     """Mesmo produto em outra loja. Só aparece enquanto o preço desta oferta for o menor dos dois."""
     outros = [o for o in p.get("comparar") or [] if o["preco"] > p["preco"]]
@@ -1056,7 +1062,7 @@ def review(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div><div><h2 class="h3">Atenção</h2><ul>{li(p.get('contras'))}</ul></div></div>{comparacao(p)}{video(p)}
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p)}</div>{comparacao(p)}{video(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
