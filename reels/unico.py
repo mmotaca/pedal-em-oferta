@@ -1,13 +1,14 @@
-"""Vídeo vertical 1080x1920 de UM produto só (TikTok e Reels), com movimento de câmera sobre a foto do anúncio.
+"""Vídeo vertical 1080x1920 de um produto, ou de uma lista numerada, (TikTok e Reels), com movimento de câmera sobre a foto do anúncio.
 Uso: unico.py repo_dir audio_dir saida.mp4   (lê reels/pedido.json, "tipo": "unico")
 
 pedido["cenas"]: uma por fala (t0.wav, t1.wav...). Campos:
   linhas  texto grande (até 2 linhas)        sub  linha menor
   de/ate  recorte da foto [cx, cy, largura], de 0 a 1, no começo e no fim da cena
+  id      oferta (ou "viagem": destino) da cena, quando o vídeo tem várias; num = número na foto
   tipo    "preco" (mostra o preço) ou "final" (recibo com a busca no site)
 Área segura do TikTok: nada importante abaixo de y=1560 nem à direita de x=930 na metade de baixo.
 """
-import io, json, subprocess, sys, wave
+import io, json, os, subprocess, sys, wave
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -17,20 +18,52 @@ from arte import brl, desconto, fonte, mono, ticket  # noqa: E402
 
 W, H, FPS, HF = 1080, 1920, 30, 1190  # HF = altura da foto
 AM, PAPEL, PRETO, VERM = "#ffd21f", "#fffdf6", "#111111", "#d7261e"
-pedido = json.loads((REPO / "reels" / "pedido.json").read_text(encoding="utf-8"))
-p = next(x for x in json.loads((REPO / "ofertas.json").read_text(encoding="utf-8"))["produtos"] if x["id"] == pedido["ids"][0])
+pedido = json.loads((REPO / "reels" / os.environ.get("PEDIDO", "pedido.json")).read_text(encoding="utf-8"))
+db = {x["id"]: x for x in json.loads((REPO / "ofertas.json").read_text(encoding="utf-8"))["produtos"]}
+if pedido.get("viagens"):
+    pac = {x["destino"]: x for x in json.loads((REPO / "viagens.json").read_text(encoding="utf-8"))["pacotes"]}
+    db.update({k: {**pac[k], "img": pac[k]["foto"]["src"]} for k in pedido["viagens"]})
+p = db[(pedido["ids"] or pedido["viagens"])[0]]
 
 
-def foto():
+def foto(q):
     if len(sys.argv) > 4:  # foto local, só para prévia
         return Image.open(sys.argv[4]).convert("RGB")
     import requests
-    r = requests.get(p["img"], timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+    r = requests.get(q["img"], timeout=30, headers={"User-Agent": "Mozilla/5.0 (ValeOCupom)"})
     r.raise_for_status()  # sem foto não tem vídeo
-    return Image.open(io.BytesIO(r.content)).convert("RGB")
+    im = Image.open(io.BytesIO(r.content))
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)
+    return im.convert("RGB")
 
 
-FOTO = foto()
+def inteira(im):
+    """Produto inteiro no quadro: completa os lados com branco até a proporção da área da foto."""
+    fw, fh = im.size
+    w, h = max(fw, round(fh * W / HF)), max(fh, round(fw * HF / W))
+    q = Image.new("RGB", (round(w * 1.04), round(h * 1.04)), "white")
+    q.paste(im, ((q.width - fw) // 2, (q.height - fh) // 2))
+    return q
+
+
+FOTOS = {}
+
+
+def preparar(c):
+    """Guarda em c["_foto"] a foto da cena. Sem "de"/"ate", usa a foto inteira com aproximação lenta."""
+    k = c.get("id") or pedido["ids"][0]
+    if k not in FOTOS:
+        FOTOS[k] = foto(db[k])
+    c["_foto"] = FOTOS[k]
+    if "de" not in c:
+        if not c.get("viagem"):
+            c["_foto"] = inteira(FOTOS[k])
+        c["de"], c["ate"] = [0.5, 0.5, 1], [0.5, 0.5, 0.9]
+    if c.get("viagem"):
+        f = db[k]["foto"]
+        c["credito"] = f"Foto: {f['autor']}, {f['licenca']}"
 
 
 def ease(x):
@@ -38,7 +71,7 @@ def ease(x):
     return 1 - (1 - x) ** 3
 
 
-def recorte(a, b, t):
+def recorte(FOTO, a, b, t):
     """Quadro da foto no instante t (0 a 1), sem sair da borda."""
     fw, fh = FOTO.size
     k = t * t * (3 - 2 * t)
@@ -62,8 +95,16 @@ def cabe(d, t, peso, tam, larg, estreita=80):
     return f
 
 
-def marca(img):
+def marca(img, c={}):
     d = ImageDraw.Draw(img)
+    if c.get("num"):
+        d.ellipse([60, 1030, 200, 1170], fill=VERM)
+        d.text((130, 1101), str(c["num"]), font=fonte(800, 100, 90), fill="#ffffff", anchor="mm")
+    if c.get("credito"):
+        f = fonte(500, 24, 90)
+        tw = d.textlength(c["credito"], font=f)
+        d.rectangle([W - tw - 40, 1146, W, HF], fill=PRETO)
+        d.text((W - 20, 1168), c["credito"], font=f, fill="#ffffff", anchor="rm")
     d.rounded_rectangle([50, 150, 398, 230], radius=18, fill=PRETO)
     ticket(img, 62, 158, 64)
     d.text((138, 190), "Vale o Cupom", font=fonte(600, 38, 88), fill="#ffffff", anchor="lm")
@@ -108,7 +149,8 @@ def final(c):
     marca(bg)
     a, b, e = camada(), camada(), camada()
     d = ImageDraw.Draw(a)
-    d.text((60, 330), "Quer ver a sua?", font=cabe(d, "Quer ver a sua?", 800, 130, 900), fill=PRETO)
+    tit = c.get("titulo", "Quer ver a sua?")
+    d.text((60, 330), tit, font=cabe(d, tit, 800, 130, 870), fill=PRETO)
     x0, x1, topo, base = 60, 930, 540, 1190
     n = 20
     passo = (x1 - x0) / n
@@ -117,17 +159,26 @@ def final(c):
     d.text((110, 640), "1. Entre no site", font=fonte(600, 52, 90), fill=PRETO, anchor="lm")
     d.text((110, 735), "valeocupom.com.br", font=cabe(d, "valeocupom.com.br", 800, 100, 770), fill=VERM, anchor="lm")
     d = ImageDraw.Draw(b)
-    d.text((110, 900), "2. Busque por", font=fonte(600, 52, 90), fill=PRETO, anchor="lm")
-    d.rounded_rectangle([110, 960, 880, 1090], radius=24, fill="#ffffff", outline=PRETO, width=6)
-    d.ellipse([146, 998, 190, 1042], outline=PRETO, width=7)
-    d.line([184, 1036, 204, 1056], fill=PRETO, width=9)
-    d.text((234, 1024), pedido["busca"], font=fonte(700, 74, 86), fill=PRETO, anchor="lm")
+    if c.get("votos"):
+        d.text((110, 900), "2. Comente o número", font=fonte(600, 52, 90), fill=PRETO, anchor="lm")
+        for i in range(c["votos"]):
+            x = 175 + i * 190
+            d.ellipse([x - 65, 960, x + 65, 1090], fill=VERM)
+            d.text((x, 1026), str(i + 1), font=fonte(800, 92, 90), fill="#ffffff", anchor="mm")
+    else:
+        d.text((110, 900), "2. Busque por", font=fonte(600, 52, 90), fill=PRETO, anchor="lm")
+        d.rounded_rectangle([110, 960, 880, 1090], radius=24, fill="#ffffff", outline=PRETO, width=6)
+        d.ellipse([146, 998, 190, 1042], outline=PRETO, width=7)
+        d.line([184, 1036, 204, 1056], fill=PRETO, width=9)
+        d.text((234, 1024), pedido["busca"], font=fonte(700, 74, 86), fill=PRETO, anchor="lm")
     d = ImageDraw.Draw(e)
     f = cabe(d, max(c["linhas"], key=len), 800, 96, 860)
     y = 1300
     for t in c["linhas"]:
         d.text((60, y), t, font=f, fill=PRETO)
         y += int(f.size * 1.06)
+    if c.get("aviso"):
+        d.text((60, y + 34), c["aviso"], font=cabe(d, c["aviso"], 500, 40, 860, 90), fill=PRETO, anchor="lm")
     return bg, [(a, 0.0, 60), (b, 0.5, 60), (e, 1.6, 60)]
 
 
@@ -137,6 +188,9 @@ def dur(k):
 
 
 cenas = pedido["cenas"]
+for c in cenas:
+    if c.get("tipo") != "final":
+        preparar(c)
 GAP = 0.12
 duracoes = [dur(k) + 2 * GAP for k in range(len(cenas))]
 duracoes[-1] += 0.9
@@ -153,8 +207,8 @@ for k, (c, dr) in enumerate(zip(cenas, duracoes)):
         t = fr / FPS
         img = bg.copy()
         if not fim:
-            img.paste(recorte(c["de"], c["ate"], fr / max(1, nf - 1)), (0, 0))
-            marca(img)
+            img.paste(recorte(c["_foto"], c["de"], c["ate"], fr / max(1, nf - 1)), (0, 0))
+            marca(img, c)
         for lay, atraso, dy in cams:
             e = 1 if k == 0 else ease((t - atraso) / 0.3)  # a 1ª cena já abre com o texto na tela (vira a capa)
             if e <= 0:

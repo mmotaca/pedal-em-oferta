@@ -1,0 +1,123 @@
+{
+ "data": "2026-12-29",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Calça wide leg",
+ "ids": [
+  "sp10"
+ ],
+ "tetos": {
+  "sp10": 80
+ },
+ "cenas": [
+  {
+   "id": "sp10",
+   "linhas": [
+    "Jeans que não aperta",
+    "depois do almoço"
+   ],
+   "sub": "olha essa cintura",
+   "de": [
+    0.26,
+    0.24,
+    0.36
+   ],
+   "ate": [
+    0.28,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "id": "sp10",
+   "linhas": [
+    "Elástico e cordão",
+    "na cintura"
+   ],
+   "sub": "cintura alta",
+   "de": [
+    0.62,
+    0.28,
+    0.42
+   ],
+   "ate": [
+    0.6,
+    0.34,
+    0.6
+   ]
+  },
+  {
+   "id": "sp10",
+   "linhas": [
+    "Perna larga,",
+    "tecido leve"
+   ],
+   "sub": "100% algodão",
+   "de": [
+    0.3,
+    0.4,
+    0.6
+   ],
+   "ate": [
+    0.3,
+    0.72,
+    0.7
+   ]
+  },
+  {
+   "id": "sp10",
+   "linhas": [
+    "Do 36 ao 46"
+   ],
+   "sub": "4 lavagens",
+   "de": [
+    0.25,
+    0.5,
+    0.6
+   ],
+   "ate": [
+    0.78,
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "id": "sp10",
+   "linhas": [
+    "Menos de R$ 80"
+   ],
+   "sub": "nota 4,8 na Shopee",
+   "de": [
+    0.45,
+    0.5,
+    0.7
+   ],
+   "ate": [
+    0.5,
+    0.5,
+    0.95
+   ]
+  },
+  {
+   "tipo": "final",
+   "titulo": "Quer ver a sua?",
+   "linhas": [
+    "Clara ou",
+    "escura?"
+   ]
+  }
+ ],
+ "falas": [
+  "Jeans que não aperta depois do almoço? Olha essa cintura.",
+  "Ela tem elástico e cordão, e a cintura é alta.",
+  "A perna é larga e o tecido é leve, cem por cento algodão.",
+  "São quatro lavagens, do trinta e seis ao quarenta e seis.",
+  "E custa menos de oitenta reais.",
+  "Você é time clara ou time escura? Comenta aí."
+ ],
+ "legenda": "Jeans que não aperta depois do almoço: time clara ou time escura? 👖",
+ "texto": "No site, busque por \"wide leg\".",
+ "tags": "#calcawideleg #wideleg #jeans #modafeminina #lookdodia #achadinhosshopee",
+ "postar": true,
+ "busca": "wide leg"
+}

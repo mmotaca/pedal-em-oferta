@@ -1,0 +1,79 @@
+{
+ "data": "2026-12-30",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Viagens da Decolar",
+ "tetos": {
+  "Natal": 1400,
+  "Recife": 1600,
+  "Rio de Janeiro": 1600
+ },
+ "cenas": [
+  {
+   "id": "Natal",
+   "viagem": "Natal",
+   "linhas": [
+    "Janeiro ficou caro?",
+    "Espera um pouco"
+   ],
+   "sub": "voo + hotel, saindo de São Paulo"
+  },
+  {
+   "viagem": "Natal",
+   "id": "Natal",
+   "num": 1,
+   "linhas": [
+    "Natal, em",
+    "fevereiro"
+   ],
+   "sub": "menos de R$ 1.400 + taxas"
+  },
+  {
+   "viagem": "Recife",
+   "id": "Recife",
+   "num": 2,
+   "linhas": [
+    "Recife, no fim",
+    "de fevereiro"
+   ],
+   "sub": "menos de R$ 1.600 + taxas"
+  },
+  {
+   "viagem": "Rio de Janeiro",
+   "id": "Rio de Janeiro",
+   "num": 3,
+   "linhas": [
+    "Rio de Janeiro,",
+    "em março"
+   ],
+   "sub": "menos de R$ 1.600 + taxas"
+  },
+  {
+   "tipo": "final",
+   "titulo": "Pra onde você ia?",
+   "linhas": [
+    "Marca quem",
+    "vai com você"
+   ],
+   "votos": 3,
+   "aviso": "Por pessoa, em quarto duplo. Preços vistos em dezembro"
+  }
+ ],
+ "falas": [
+  "Viajar em janeiro ficou caro? Então espera só mais um pouquinho.",
+  "Um: Natal, no comecinho de fevereiro. Voo e hotel por menos de mil e quatrocentos por pessoa, mais as taxas.",
+  "Dois: Recife, no fim de fevereiro, por menos de mil e seiscentos.",
+  "E três: Rio de Janeiro, em março, também por menos de mil e seiscentos.",
+  "Pra qual você ia? Marca aqui quem vai com você."
+ ],
+ "legenda": "Janeiro ficou caro? Olha fevereiro e março ✈️ Pra qual você ia?",
+ "texto": "Voo + hotel saindo de São Paulo, por pessoa em quarto duplo, mais taxas.",
+ "tags": "#viagem #natalrn #recife #riodejaneiro #ferias2027 #viajarbarato",
+ "postar": true,
+ "viagens": [
+  "Natal",
+  "Recife",
+  "Rio de Janeiro"
+ ],
+ "ids": []
+}

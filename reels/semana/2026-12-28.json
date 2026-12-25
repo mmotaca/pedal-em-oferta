@@ -1,0 +1,85 @@
+{
+ "data": "2026-12-28",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Praia até R$ 90",
+ "ids": [
+  "ml87",
+  "ml86",
+  "ml145",
+  "ml29"
+ ],
+ "tetos": {
+  "ml87": 80,
+  "ml86": 90,
+  "ml145": 50,
+  "ml29": 50
+ },
+ "cenas": [
+  {
+   "id": "ml87",
+   "linhas": [
+    "Vai pra praia?",
+    "Leva de casa"
+   ],
+   "sub": "4 itens por menos de R$ 90 cada"
+  },
+  {
+   "id": "ml87",
+   "num": 1,
+   "linhas": [
+    "Cadeira de",
+    "praia Mor"
+   ],
+   "sub": "menos de R$ 80"
+  },
+  {
+   "id": "ml86",
+   "num": 2,
+   "linhas": [
+    "Caixa térmica",
+    "de 26 litros"
+   ],
+   "sub": "menos de R$ 90"
+  },
+  {
+   "id": "ml145",
+   "num": 3,
+   "linhas": [
+    "Protetor Sallve",
+    "FPS 50"
+   ],
+   "sub": "menos de R$ 50"
+  },
+  {
+   "id": "ml29",
+   "num": 4,
+   "linhas": [
+    "Óculos com",
+    "proteção UV400"
+   ],
+   "sub": "menos de R$ 50"
+  },
+  {
+   "tipo": "final",
+   "titulo": "Faltou alguma coisa?",
+   "linhas": [
+    "O que não pode",
+    "faltar na praia?"
+   ],
+   "votos": 4
+  }
+ ],
+ "falas": [
+  "Vai pra praia no fim do ano? Então leva essas coisas de casa.",
+  "Um: cadeira dobrável, que aguenta até cento e dez quilos.",
+  "Dois: caixa térmica de vinte e seis litros, pra bebida da turma toda.",
+  "Três: protetor pro rosto, de toque seco, fator cinquenta.",
+  "E quatro: óculos com proteção contra o sol, por menos de cinquenta.",
+  "O que nunca pode faltar na sua bolsa de praia? Comenta aí."
+ ],
+ "legenda": "O que nunca pode faltar na sua bolsa de praia? 🏖️",
+ "texto": "Tudo por menos de R$ 90 cada.",
+ "tags": "#praia #verao #ferias #achadinhos #mercadolivre #ofertas",
+ "postar": true
+}

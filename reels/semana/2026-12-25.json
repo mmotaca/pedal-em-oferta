@@ -1,0 +1,85 @@
+{
+ "data": "2026-12-25",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Achados até R$ 70",
+ "ids": [
+  "sp17",
+  "sp14",
+  "ml40",
+  "ml117"
+ ],
+ "tetos": {
+  "sp17": 70,
+  "sp14": 70,
+  "ml40": 70,
+  "ml117": 40
+ },
+ "cenas": [
+  {
+   "id": "sp17",
+   "linhas": [
+    "Ganhou dinheiro",
+    "no Natal?"
+   ],
+   "sub": "4 achados por menos de R$ 70 cada"
+  },
+  {
+   "id": "sp17",
+   "num": 1,
+   "linhas": [
+    "Escova elétrica",
+    "sem fio"
+   ],
+   "sub": "menos de R$ 70"
+  },
+  {
+   "id": "sp14",
+   "num": 2,
+   "linhas": [
+    "Espelho",
+    "orgânico"
+   ],
+   "sub": "80 x 40 cm, menos de R$ 70"
+  },
+  {
+   "id": "ml40",
+   "num": 3,
+   "linhas": [
+    "Mochila",
+    "impermeável"
+   ],
+   "sub": "cabe o notebook, menos de R$ 70"
+  },
+  {
+   "id": "ml117",
+   "num": 4,
+   "linhas": [
+    "Calça jogger",
+    "de treino"
+   ],
+   "sub": "menos de R$ 40"
+  },
+  {
+   "tipo": "final",
+   "titulo": "Qual você levava?",
+   "linhas": [
+    "Só pode levar um.",
+    "Qual é o seu?"
+   ],
+   "votos": 4
+  }
+ ],
+ "falas": [
+  "Ganhou dinheiro no Natal? Olha o que dá pra levar com menos de setenta reais.",
+  "Um: escova elétrica sem fio, pra box, rejunte e fogão. Ela gira, você só segura.",
+  "Dois: aquele espelho orgânico, que deixa o quarto com cara de revista.",
+  "Três: mochila impermeável, que cabe até o notebook.",
+  "E quatro: calça jogger pra treinar, por menos de quarenta.",
+  "Só pode levar um. Qual é o seu? Comenta o número."
+ ],
+ "legenda": "Ganhou dinheiro no Natal? Só pode levar um: 1, 2, 3 ou 4? 👇",
+ "texto": "Comente o número do seu.",
+ "tags": "#achadinhos #achadinhosshopee #natal #casa #ofertas #mercadolivre",
+ "postar": true
+}

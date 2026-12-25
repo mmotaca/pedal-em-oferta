@@ -1,0 +1,42 @@
+name: Vídeos da semana
+
+# Monta os vídeos de reels/semana/*.json que mudaram (Reels e TikTok). Não posta nada.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reels/semana/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semana-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install pillow numpy requests
+      - name: Montar
+        run: |
+          for f in reels/semana/*.json; do
+            d=$(basename "$f" .json)
+            if [ -f "reels/saida/$d.mp4" ] && git diff --quiet HEAD~1 -- "$f" "reels/narracao/$d"; then continue; fi
+            echo "== $d"; PEDIDO="semana/$d.json" bash reels/montar.sh
+          done
+      - name: Salvar
+        run: |
+          git config user.name "pedal-bot"
+          git config user.email "pedal-bot@users.noreply.github.com"
+          git add reels/saida
+          git diff --cached --quiet || git commit -m "Vídeos da semana montados [skip ci]"
+          git pull --rebase && git push

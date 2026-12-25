@@ -1,0 +1,86 @@
+{
+ "data": "2026-12-26",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Look de Réveillon até R$ 100",
+ "ids": [
+  "sp11",
+  "sp12",
+  "ml143",
+  "ml33"
+ ],
+ "tetos": {
+  "sp11": 70,
+  "sp12": 100,
+  "ml143": 80,
+  "ml33": 80
+ },
+ "cenas": [
+  {
+   "id": "sp11",
+   "linhas": [
+    "Já tem look pro",
+    "Réveillon?"
+   ],
+   "sub": "4 opções por menos de R$ 100"
+  },
+  {
+   "id": "sp11",
+   "num": 1,
+   "linhas": [
+    "Conjunto com",
+    "pantalona"
+   ],
+   "sub": "menos de R$ 70"
+  },
+  {
+   "id": "sp12",
+   "num": 2,
+   "linhas": [
+    "Maiô com",
+    "pareô"
+   ],
+   "sub": "menos de R$ 100"
+  },
+  {
+   "id": "ml143",
+   "num": 3,
+   "linhas": [
+    "Macaquinho",
+    "de verão"
+   ],
+   "sub": "menos de R$ 80"
+  },
+  {
+   "id": "ml33",
+   "num": 4,
+   "linhas": [
+    "Conjunto plus size",
+    "de alfaiataria"
+   ],
+   "sub": "menos de R$ 80"
+  },
+  {
+   "tipo": "final",
+   "titulo": "Qual é o seu?",
+   "linhas": [
+    "Praia ou festa",
+    "em casa?"
+   ],
+   "votos": 4,
+   "aviso": "Veja no anúncio se chega a tempo no seu CEP"
+  }
+ ],
+ "falas": [
+  "Já sabe o que vai vestir no Réveillon? Olha essas quatro opções, por menos de cem reais.",
+  "Um: conjunto de pantalona e blusa. Soltinho, bom pro calor.",
+  "Dois: maiô com pareô combinando, pra quem vai virar o ano na praia.",
+  "Três: macaquinho fresquinho. É só vestir e sair.",
+  "E quatro: conjunto plus size de alfaiataria, calça e blusa.",
+  "Vai passar na praia ou em casa? Comenta o número do seu look."
+ ],
+ "legenda": "Look de Réveillon por menos de R$ 100: 1, 2, 3 ou 4? ✨",
+ "texto": "Antes de comprar, veja no anúncio se a entrega chega a tempo no seu CEP.",
+ "tags": "#reveillon #lookreveillon #modafeminina #lookdodia #achadinhosshopee #plussize",
+ "postar": true
+}

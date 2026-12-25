@@ -1,0 +1,85 @@
+{
+ "data": "2026-12-31",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Meta de 2027: treino",
+ "ids": [
+  "ml32",
+  "ml142",
+  "ml49",
+  "sp1"
+ ],
+ "tetos": {
+  "ml32": 130,
+  "ml142": 280,
+  "ml49": 130,
+  "sp1": 40
+ },
+ "cenas": [
+  {
+   "id": "ml32",
+   "linhas": [
+    "Meta de 2027:",
+    "dessa vez vai"
+   ],
+   "sub": "o kit pra começar"
+  },
+  {
+   "id": "ml32",
+   "num": 1,
+   "linhas": [
+    "Tênis Kappa",
+    "pra correr"
+   ],
+   "sub": "menos de R$ 130"
+  },
+  {
+   "id": "ml142",
+   "num": 2,
+   "linhas": [
+    "Tênis adidas",
+    "feminino"
+   ],
+   "sub": "menos de R$ 280"
+  },
+  {
+   "id": "ml49",
+   "num": 3,
+   "linhas": [
+    "Bolsa de treino",
+    "da Nike"
+   ],
+   "sub": "menos de R$ 130"
+  },
+  {
+   "id": "sp1",
+   "num": 4,
+   "linhas": [
+    "Luva pra",
+    "musculação"
+   ],
+   "sub": "menos de R$ 40"
+  },
+  {
+   "tipo": "final",
+   "titulo": "Qual é a sua meta?",
+   "linhas": [
+    "Escreve a sua meta.",
+    "Eu cobro depois."
+   ],
+   "votos": 4
+  }
+ ],
+ "falas": [
+  "Meta de dois mil e vinte e sete: dessa vez vai.",
+  "Um: tênis Kappa pra corrida, por menos de cento e trinta. Já vendeu mais de cem mil.",
+  "Dois: se preferir adidas, esse é leve e serve pra caminhada também.",
+  "Três: bolsa de treino da Nike, pra já deixar pronta na porta.",
+  "E quatro: luva de musculação, por menos de quarenta.",
+  "Qual é a sua meta? Escreve aqui, que depois eu cobro."
+ ],
+ "legenda": "Qual é a sua meta de 2027? Escreve aqui que depois eu cobro 💪",
+ "texto": "Pra começar o ano com o pé direito.",
+ "tags": "#metas2027 #treino #academia #corrida #anonovo #mercadolivre",
+ "postar": true
+}

@@ -1,0 +1,85 @@
+{
+ "data": "2026-12-27",
+ "tipo": "unico",
+ "pronto": true,
+ "categoria": "Ventilador e climatizador",
+ "ids": [
+  "ml81",
+  "ml80",
+  "ml78",
+  "ml83"
+ ],
+ "tetos": {
+  "ml81": 220,
+  "ml80": 260,
+  "ml78": 320,
+  "ml83": 600
+ },
+ "cenas": [
+  {
+   "id": "ml81",
+   "linhas": [
+    "Dormiu suando",
+    "de novo?"
+   ],
+   "sub": "4 jeitos de fugir do calor"
+  },
+  {
+   "id": "ml81",
+   "num": 1,
+   "linhas": [
+    "Ventilador de",
+    "coluna WAP"
+   ],
+   "sub": "50 cm, na faixa de R$ 200"
+  },
+  {
+   "id": "ml80",
+   "num": 2,
+   "linhas": [
+    "Ventilador de teto",
+    "com luz"
+   ],
+   "sub": "com controle, menos de R$ 260"
+  },
+  {
+   "id": "ml78",
+   "num": 3,
+   "linhas": [
+    "Arno Ultra Silence",
+    "com Bluetooth"
+   ],
+   "sub": "menos de R$ 320"
+  },
+  {
+   "id": "ml83",
+   "num": 4,
+   "linhas": [
+    "Climatizador",
+    "de 20 litros"
+   ],
+   "sub": "menos de R$ 600, mais frete"
+  },
+  {
+   "tipo": "final",
+   "titulo": "Qual é o seu?",
+   "linhas": [
+    "Qual aguenta o",
+    "calor da sua casa?"
+   ],
+   "votos": 4
+  }
+ ],
+ "falas": [
+  "Dormiu suando de novo? Olha esses quatro jeitos de fugir do calor.",
+  "Um: ventilador de coluna, grandão, de cinquenta centímetros. Fica na faixa dos duzentos reais.",
+  "Dois: ventilador de teto que já vem com luz e controle remoto.",
+  "Três: esse da Arno, que tem até Bluetooth.",
+  "E quatro: climatizador de vinte litros. Refresca, mas não gela igual ar-condicionado.",
+  "Qual aguenta o calor da sua casa? Comenta o número."
+ ],
+ "legenda": "Dormiu suando de novo? Escolha o seu: 1, 2, 3 ou 4 🥵",
+ "texto": "Confira a voltagem no anúncio antes de comprar.",
+ "tags": "#calor #ventilador #climatizador #verao #casa #mercadolivre #ofertas",
+ "postar": true
+}

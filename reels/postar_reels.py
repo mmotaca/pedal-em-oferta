@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -18,6 +19,36 @@ from postar import brl, desconto  # noqa: E402
 
 PEDIDO = RAIZ / "reels" / "pedido.json"
 HIST = RAIZ / "reels" / "historico.json"
+
+
+def conferir_teto(ps, tetos, viagens):
+    """Vídeo sem preço exato ("menos de R$ 70"): vale se o preço de agora não passa do teto. A legenda sai com o preço de agora."""
+    problemas = []
+    for p in ps:
+        if p.get("loja") == "Shopee":
+            import shopee
+            res = shopee.conferir(p)
+            agora = None if res.startswith(("não conferido", "SAIU")) else float(p["preco"])
+        else:
+            c = verificar.checar(p["link"])
+            res = "página não carregou" if c is None else "anúncio indisponível"
+            agora = float(c["preco"]) if c and c["ativo"] else None
+            if agora is not None:
+                p["preco"], p["antigo"] = agora, c["antigo"] or p.get("antigo")
+            time.sleep(2)
+        if agora is None:
+            problemas.append(f"{p['titulo']}: {res}")
+        elif agora > tetos[p["id"]]:
+            problemas.append(f"{p['titulo']}: vídeo diz até {brl(tetos[p['id']])}, agora {brl(agora)}")
+        else:
+            print("Dentro do teto:", p["titulo"], brl(agora))
+    ontem = (datetime.now(timezone(timedelta(hours=-3))) - timedelta(days=1)).strftime("%Y-%m-%d")
+    for v in viagens:
+        if not v["ativo"] or v["conferido"] < ontem:
+            problemas.append(f"{v['destino']}: pacote sem conferência recente ({v['conferido']})")
+        elif float(v["preco"]) > tetos[v["destino"]]:
+            problemas.append(f"{v['destino']}: vídeo diz até {brl(tetos[v['destino']])}, agora {brl(v['preco'])}")
+    return problemas
 
 
 def conferir(ps):
@@ -54,6 +85,8 @@ def legenda(titulo, ps, tags, pedido={}):
     for p in ps:
         d = desconto(p)
         linhas.append(f"• {p['titulo']}: {brl(p['preco'])}" + (f" ({d}% off)" if d else ""))
+    for v in pedido.get("_viagens", []):
+        linhas.append(f"• {v['destino']}: {brl(v['preco'])} por pessoa, mais taxas")
     linhas += ["", "👉 Link na bio: https://valeocupom.com.br", "",
                f"Preços conferidos em {verificar.hoje()}. Podem mudar a qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.",
                "", tags]
@@ -72,7 +105,10 @@ def main():
     video = f"reels/saida/{pedido['data']}.mp4"
     db = {p["id"]: p for p in json.loads((RAIZ / "ofertas.json").read_text(encoding="utf-8"))["produtos"]}
     ps = [db[i] for i in pedido["ids"]]
-    problemas = conferir(ps)
+    if pedido.get("viagens"):
+        pac = {v["destino"]: v for v in json.loads((RAIZ / "viagens.json").read_text(encoding="utf-8"))["pacotes"]}
+        pedido["_viagens"] = [pac[d] for d in pedido["viagens"]]
+    problemas = conferir_teto(ps, pedido["tetos"], pedido.get("_viagens", [])) if pedido.get("tetos") else conferir(ps)
     if problemas:
         print("NÃO POSTADO. Conferência de preço falhou:")
         print("\n".join("- " + x for x in problemas))
