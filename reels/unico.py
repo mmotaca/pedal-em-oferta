@@ -5,6 +5,8 @@ pedido["cenas"]: uma por fala (t0.wav, t1.wav...). Campos:
   linhas  texto grande (até 2 linhas)        sub  linha menor
   de/ate  recorte da foto [cx, cy, largura], de 0 a 1, no começo e no fim da cena
   tipo    "preco" (mostra o preço) ou "final" (recibo com a busca no site)
+  clipe   {"url": arquivo .mp4 de videos.pexels.com, "ini": segundo inicial}: cena real em tela cheia no lugar da foto.
+          Só banco com licença comercial (nunca vídeo de anúncio ou de outra pessoa). Leva o selo "Cena ilustrativa".
 Área segura do TikTok: nada importante abaixo de y=1560 nem à direita de x=930 na metade de baixo.
 """
 import io, json, subprocess, sys, wave
@@ -31,6 +33,7 @@ def foto():
 
 
 FOTO = foto()
+CHAMADA = pedido.get("chamada", "Quer ver a sua?")
 
 
 def ease(x):
@@ -88,16 +91,17 @@ def textos(c):
         d.text((54, 1484), brl(p["preco"]), font=f, fill=VERM, anchor="ls")
         d.text((60, 1556), c["sub"], font=fonte(500, 38, 92), fill=PRETO, anchor="lm")
         return [(a, 0.0, 50), (b, 0.25, 90)]
+    clipe = bool(c.get("clipe"))
     f = min((cabe(d, t, 800, 118, 860) for t in c["linhas"]), key=lambda f: f.size)
     y = 1230
     for t in c["linhas"]:
-        d.text((58, y), t, font=f, fill=PRETO)
+        d.text((58, y), t, font=f, fill="#ffffff" if clipe else PRETO)
         y += int(f.size * 1.04)
     d = ImageDraw.Draw(b)
     fs = cabe(d, c["sub"], 600, 56, 800, 88)
     sw = d.textlength(c["sub"], font=fs)
-    d.rounded_rectangle([58, y + 26, 58 + sw + 56, y + 116], radius=18, fill=PRETO)
-    d.text((86, y + 71), c["sub"], font=fs, fill="#ffffff", anchor="lm")
+    d.rounded_rectangle([58, y + 26, 58 + sw + 56, y + 116], radius=18, fill=AM if clipe else PRETO)
+    d.text((86, y + 71), c["sub"], font=fs, fill=PRETO if clipe else "#ffffff", anchor="lm")
     return [(a, 0.0, 50), (b, 0.3, 50)]
 
 
@@ -108,7 +112,7 @@ def final(c):
     marca(bg)
     a, b, e = camada(), camada(), camada()
     d = ImageDraw.Draw(a)
-    d.text((60, 330), "Quer ver a sua?", font=cabe(d, "Quer ver a sua?", 800, 130, 900), fill=PRETO)
+    d.text((60, 330), CHAMADA, font=cabe(d, CHAMADA, 800, 130, 900), fill=PRETO)
     x0, x1, topo, base = 60, 930, 540, 1190
     n = 20
     passo = (x1 - x0) / n
@@ -131,6 +135,48 @@ def final(c):
     return bg, [(a, 0.0, 60), (b, 0.5, 60), (e, 1.6, 60)]
 
 
+def baixar(url):
+    import requests
+    from urllib.parse import urlparse
+    if urlparse(url).scheme != "https" or urlparse(url).hostname != "videos.pexels.com":
+        sys.exit(f"clipe fora do banco permitido: {url}")
+    arq = OUT.parent / Path(urlparse(url).path).name
+    if not arq.exists():
+        r = requests.get(url, timeout=120)
+        r.raise_for_status()
+        arq.write_bytes(r.content)
+    return arq
+
+
+def quadros(c, nf):
+    """Quadros do clipe em tela cheia; repete o último se o clipe acabar antes da fala."""
+    arq = baixar(c["clipe"]["url"])
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(c["clipe"].get("ini", 0)), "-i", str(arq), "-an",
+                           "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                           "-frames:v", str(nf), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    img = None
+    for _ in range(nf):
+        b = pr.stdout.read(W * H * 3)
+        if len(b) == W * H * 3:
+            img = Image.frombytes("RGB", (W, H), b)
+        if img is None:
+            sys.exit(f"clipe sem quadros: {arq.name}")
+        yield img.copy()
+    pr.stdout.close()
+    pr.wait()
+
+
+def sombra():
+    """Escurece a parte de baixo para o texto branco ficar legível sobre o clipe."""
+    m = Image.new("L", (1, H))
+    m.putdata([int(205 * max(0.0, min(1.0, (y - 900) / 420))) for y in range(H)])
+    s = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    s.putalpha(m.resize((W, H)))
+    d = ImageDraw.Draw(s)
+    d.text((60, 268), "Cena ilustrativa", font=fonte(600, 34, 92), fill="#ffffff", anchor="lm", stroke_width=3, stroke_fill="#000000")
+    return s
+
+
 def dur(k):
     with wave.open(str(AUD / f"t{k}.wav")) as w:
         return w.getnframes() / w.getframerate()
@@ -149,10 +195,15 @@ for k, (c, dr) in enumerate(zip(cenas, duracoes)):
     fim = c.get("tipo") == "final"
     bg, cams = final(c) if fim else (Image.new("RGB", (W, H), AM), textos(c))
     nf = round(dr * FPS)
+    clipe = quadros(c, nf) if c.get("clipe") else None
+    escuro = sombra() if clipe else None
     for fr in range(nf):
         t = fr / FPS
-        img = bg.copy()
-        if not fim:
+        img = next(clipe) if clipe else bg.copy()
+        if clipe:
+            img.paste(escuro, (0, 0), escuro)
+            marca(img)
+        elif not fim:
             img.paste(recorte(c["de"], c["ate"], fr / max(1, nf - 1)), (0, 0))
             marca(img)
         for lay, atraso, dy in cams:

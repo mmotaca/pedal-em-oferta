@@ -1,104 +1,86 @@
 {
- "data": "2026-12-24-wide-leg",
+ "data": "2026-12-25-kit-farol-cenas",
  "tipo": "unico",
- "categoria": "Calça wide leg",
+ "categoria": "Kit farol de bike",
  "ids": [
-  "sp10"
+  "ml137"
  ],
- "busca": "wide leg",
+ "busca": "kit farol",
+ "chamada": "Quer ver o kit?",
  "cenas": [
   {
    "linhas": [
-    "Jeans com elástico",
-    "na cintura"
+    "Você enxergaria",
+    "esse ciclista?"
    ],
-   "sub": "por menos de R$ 70",
-   "de": [
-    0.26,
-    0.27,
-    0.52
-   ],
-   "ate": [
-    0.28,
-    0.32,
-    0.68
-   ]
+   "sub": "estrada escura, sem luz",
+   "clipe": {
+    "url": "https://videos.pexels.com/video-files/41455235/17774180_1080_1920_60fps.mp4",
+    "ini": 0
+   }
   },
   {
    "linhas": [
-    "Wide leg de",
-    "cintura alta"
+    "Sem luz, só te",
+    "veem de perto"
    ],
-   "sub": "100% algodão, tecido leve",
+   "sub": "perto demais",
+   "clipe": {
+    "url": "https://videos.pexels.com/video-files/35695822/15128489_1080_1920_60fps.mp4",
+    "ini": 2
+   }
+  },
+  {
+   "linhas": [
+    "Frente e traseira",
+    "num kit só"
+   ],
+   "sub": "resolve os dois lados",
+   "clipe": {
+    "url": "https://videos.pexels.com/video-files/34355877/14554613_1080_1920_30fps.mp4",
+    "ini": 1
+   }
+  },
+  {
+   "linhas": [
+    "Farol + lanterna",
+    "traseira"
+   ],
+   "sub": "6 LEDs, recarregáveis",
    "de": [
-    0.3,
-    0.35,
-    0.66
+    0.5,
+    0.5,
+    1.0
    ],
    "ate": [
-    0.3,
-    0.7,
+    0.5,
+    0.5,
     0.72
    ]
   },
   {
-   "linhas": [
-    "4 lavagens,",
-    "da clara à escura"
-   ],
-   "sub": "do 36 ao 46",
-   "de": [
-    0.25,
-    0.45,
-    0.58
-   ],
-   "ate": [
-    0.78,
-    0.45,
-    0.58
-   ]
-  },
-  {
-   "linhas": [
-    "Nota 4,8",
-    "na Shopee"
-   ],
-   "sub": "mais de 35 mil avaliações",
-   "de": [
-    0.6,
-    0.5,
-    0.7
-   ],
-   "ate": [
-    0.5,
-    0.5,
-    0.92
-   ]
-  },
-  {
    "tipo": "preco",
-   "sub": "na Shopee, preço visto em 24/12",
+   "sub": "no Mercado Livre, preço visto em 25/12",
    "de": [
-    0.42,
     0.5,
-    0.92
+    0.45,
+    0.72
    ],
    "ate": [
-    0.24,
-    0.4,
-    0.62
+    0.5,
+    0.5,
+    1.0
    ]
   },
   {
    "tipo": "final",
    "linhas": [
-    "Qual lavagem",
-    "você usaria?"
+    "Você pedala",
+    "de noite?"
    ]
   }
  ],
- "legenda": "Jeans com elástico na cintura por R$ 69,90 👖 Qual lavagem você usaria?",
- "tags": "#calcawideleg #wideleg #jeans #modafeminina #lookdodia #achadinhosshopee #shopee",
- "postar": true,
- "texto": "Cintura alta, 100% algodão e tecido leve, em quatro lavagens, do 36 ao 46. Nota 4,8 com mais de 35 mil avaliações na Shopee.\n\nNo site, busque por \"wide leg\"."
+ "legenda": "Você enxergaria esse ciclista à noite? 🚲",
+ "tags": "#bike #ciclismo #mtb #pedal #farolbike #achadinhos #mercadolivre",
+ "postar": false
 }
