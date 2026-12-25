@@ -1285,6 +1285,11 @@ def loja_sem_cupom_page(loja, ps):
     return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "cupom", busca=False, extra_head=ld)
 
 
+def shopee_page(ps):
+    """Vitrine com foto só das ofertas da Shopee (compra por impulso: foto e preço vendem mais que lista de texto)."""
+    return lista(ps, "Ofertas da Shopee", f"{len(ps)} ofertas da Shopee com nota alta e muitas vendas, conferidas em {atualizado}. Beleza, moda, casa e mais.", "/cupom/shopee/", aba="cupom")
+
+
 def loja_page(loja, ps):
     sl = slug(loja)
     url = f"/cupom/{sl}/"
@@ -1340,7 +1345,7 @@ def cupom_index(lojas):
 
 SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 <p>O Vale o Cupom reúne ofertas com cupom, desconto de verdade ou bom preço. Não inventamos código e não publicamos oferta que não abrimos.</p>
-<h2 class="h3">Antes de publicar</h2><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Só entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado. Na Shopee, conferimos preço, desconto e validade da oferta todos os dias pelo sistema oficial de afiliados da loja, e só entram produtos com nota alta e muitas vendas.</p>
+<h2 class="h3">Antes de publicar</h2><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado. Quando escolhemos um produto só pelo bom preço, sem desconto, a página avisa. Na Shopee, conferimos preço, desconto e validade da oferta todos os dias pelo sistema oficial de afiliados da loja, e só entram produtos com nota alta e muitas vendas.</p>
 <h2 class="h3">Todo dia</h2><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
 <h2 class="h3">Prós e contras</h2><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
 <h2 class="h3">Como ganhamos dinheiro</h2><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
@@ -1518,7 +1523,7 @@ def main():
     urls.append("/cupom/")
     for l, ps in lojas.items():
         (OUT / "cupom" / slug(l)).mkdir()
-        (OUT / "cupom" / slug(l) / "index.html").write_text(loja_page(l, ps), encoding="utf-8")
+        (OUT / "cupom" / slug(l) / "index.html").write_text(shopee_page(ps) if l == "Shopee" else loja_page(l, ps), encoding="utf-8")
         urls.append(f"/cupom/{slug(l)}/")
     redes = " · ".join(x for x in [f'<a href="{e(cfg["tele"])}">Telegram</a>' if cfg.get("tele") else "", '<a href="https://www.instagram.com/valeocupom/">Instagram @valeocupom</a>'] if x)
     (OUT / "sobre").mkdir()
