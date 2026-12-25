@@ -491,20 +491,20 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 """
 
 
-# Google Analytics (25/12): só carrega depois do "Aceitar" e só no domínio de verdade (prévia não conta visita).
+# Google Analytics (25/12): só carrega depois do "OK" no aviso e só no domínio de verdade (prévia não conta visita).
 # Cada clique que leva para a loja vira o evento "clique_oferta", com oferta, loja e página.
 GA_ID = "G-D9GYTNFWXB"
 POR_LINK = {}
 CK_CSS = """
-.ck{position:fixed;left:16px;bottom:16px;z-index:20;width:min(400px,calc(100% - 32px));background:var(--card);color:var(--t1);border:2px solid var(--ink);border-radius:12px;padding:14px 16px 16px;box-shadow:0 6px 0 rgba(17,17,17,.18)}
-.ck[hidden]{display:none}.ck p{margin:0 0 12px;font-size:14px;line-height:20px}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ck button{height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--t1);font:600 15px var(--sans);cursor:pointer}.ck button:hover{background:var(--y)}
-.ck button:focus-visible,.ck-b:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-#cookies{scroll-margin-top:140px}.ck-b{background:none;border:0;padding:0;font:inherit;color:#d9d9d9;text-decoration:underline;cursor:pointer}
-@media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px 12px 14px}}
+.ck{position:fixed;left:16px;bottom:16px;z-index:20;width:min(400px,calc(100% - 32px));background:var(--card);color:var(--t1);border:2px solid var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 6px 0 rgba(17,17,17,.18)}
+.ck{display:flex;align-items:center;gap:14px}.ck[hidden]{display:none}.ck p{margin:0;font-size:14px;line-height:20px;flex:1}
+.ck button,.ck-t{height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--y);font:600 15px var(--sans);cursor:pointer}.ck button:hover,.ck-t:hover{background:#2a2a2a}
+.ck button:focus-visible,.ck-t:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#cookies{scroll-margin-top:140px}
+@media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px}}
 """
-CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p><b>Podemos contar sua visita?</b> Com os cookies do Google Analytics, vemos quais ofertas mais interessam e trazemos mais delas. <a href="/privacidade/#cookies">Saiba mais</a></p>
-<div><button type="button" data-ck="0">Recusar</button><button type="button" data-ck="1">Aceitar</button></div></section>"""
+CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Ao tocar em OK, você aceita os cookies do Google Analytics. Com eles vemos quais ofertas mais interessam e trazemos mais delas. <a href="/privacidade/#cookies">Saiba mais ou desligue</a></p>
+<button type="button" id="ck-ok">OK</button></section>"""
 GA_JS = """<script>
 (function(){var G='__ID__',K='vc-cookies',b=document.getElementById('ck'),on=0,w=window,d=document;
 function ler(){try{return localStorage.getItem(K)}catch(x){return null}}
@@ -516,8 +516,11 @@ gtag('js',new Date());gtag('config',G,{allow_google_signals:false,allow_ad_perso
 var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s)}
 function desligar(){w['ga-disable-'+G]=true;d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))['','; domain=.valeocupom.com.br'].forEach(function(x){d.cookie=n+'=; max-age=0; path=/'+x})})}
 var v=ler();if(v=='1')ligar();else if(v!='0')b.hidden=false;
-b.addEventListener('click',function(e){var x=e.target.closest('[data-ck]');if(!x)return;gravar(x.dataset.ck);b.hidden=true;x.dataset.ck=='1'?ligar():desligar()});
-d.getElementById('ck-abrir').addEventListener('click',function(){b.hidden=false;b.querySelector('button').focus()});
+var t=d.getElementById('ck-t');
+function rot(){if(t)t.textContent=ler()=='1'?'Desligar a contagem':ler()=='0'?'Ligar a contagem':'Não quero ser contado'}
+function mudar(v){gravar(v);b.hidden=true;v=='1'?ligar():desligar();rot();var m=d.getElementById('ck-m');if(m)m.textContent=v=='1'?'Contagem ligada neste navegador.':'Pronto, sua visita não é contada neste navegador.'}
+d.getElementById('ck-ok').addEventListener('click',function(){mudar('1')});rot();
+if(t)t.addEventListener('click',function(){mudar(ler()=='0'?'1':'0')});
 function clique(e){if(!on||w['ga-disable-'+G]||(e.type=='auxclick'&&e.button!=1))return;var a=e.target.closest('a[data-o]');if(!a)return;
 gtag('event','clique_oferta',{oferta:a.dataset.o,loja:a.dataset.l,pagina:location.pathname,transport_type:'beacon'})}
 d.addEventListener('click',clique);d.addEventListener('auxclick',clique)})();
@@ -672,7 +675,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <button class="ck-b" id="ck-abrir" type="button">Cookies</button></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/privacidade/#cookies">Cookies</a></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
 </body></html>""")
 
 
@@ -1217,8 +1220,8 @@ def review(p):
 
 
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
-<p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não pede seu nome, e-mail ou telefone. Só contamos visitas com cookies se você aceitar.</p>
-<h3 id="cookies">Cookies e Google Analytics</h3><p>Se você tocar em Aceitar no aviso de cookies, o site carrega o Google Analytics, que grava cookies no seu navegador (os que começam com _ga) e envia ao Google dados como páginas vistas, de onde veio a visita, tipo de aparelho, cidade aproximada e em quais ofertas você clicou. Usamos isso só para saber quais ofertas interessam mais e de que canal as pessoas chegam. Não usamos para anúncios nem para descobrir quem você é. O Google trata esses dados, inclusive em servidores fora do Brasil, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p><p>Se você recusar, nada disso é carregado e o site funciona igual. Para mudar de ideia, toque em Cookies no rodapé de qualquer página: ao recusar, a contagem para e os cookies _ga são apagados.</p>
+<p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não pede seu nome, e-mail ou telefone. Só contamos visitas com cookies depois do seu OK.</p>
+<h3 id="cookies">Cookies e Google Analytics</h3><p>Se você tocar em OK no aviso de cookies, o site carrega o Google Analytics, que grava cookies no seu navegador (os que começam com _ga) e envia ao Google dados como páginas vistas, de onde veio a visita, tipo de aparelho, cidade aproximada e em quais ofertas você clicou. Usamos isso só para saber quais ofertas interessam mais e de que canal as pessoas chegam. Não usamos para anúncios nem para descobrir quem você é. O Google trata esses dados, inclusive em servidores fora do Brasil, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p><p>Antes do OK, nada disso é carregado. Se preferir ficar de fora, use o botão abaixo: a contagem não liga (ou para, se já estava ligada), os cookies _ga são apagados e o site funciona igual.</p><p><button class="ck-t" id="ck-t" type="button">Não quero ser contado</button></p><p id="ck-m" role="status"></p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para ter o total de visitas usamos também o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
