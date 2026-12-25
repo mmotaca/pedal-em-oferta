@@ -370,7 +370,21 @@ def itens(lista):
     for par in lista.replace(" ", "").split(","):
         loja, item = par.split(".")
         try:
-            nodes = offers(itemId=int(item), shopId=int(loja), limit=1)
+            nodes = None
+            for forma, f in (("texto", str), ("número", int)):
+                for args in ({"itemId": f(item), "shopId": f(loja), "limit": 1}, {"itemId": f(item), "limit": 1}):
+                    if nodes is None:
+                        try:
+                            nodes = offers(**args)
+                        except RuntimeError as e:
+                            print(f"  {forma} {list(args)}: {str(e)[:90]}")
+                if nodes is None:
+                    try:  # valor escrito direto na pergunta, sem variável
+                        nodes = gql(f"{{ productOfferV2(itemId: {item}, shopId: {loja}, limit: 1) {{ nodes {{ {CAMPOS} }} }} }}")["productOfferV2"]["nodes"]
+                        print("  direto na pergunta: OK")
+                    except RuntimeError as e:
+                        print(f"  direto: {str(e)[:90]}")
+            nodes = nodes or []
             print("ITEM " + (json.dumps(nodes[0], ensure_ascii=False) if nodes else f"{par} sem oferta de afiliado"))
         except Exception as e:
             print(f"ITEM {par} erro: {e}")
