@@ -1,5 +1,5 @@
 {
- "data": "2026-12-24-wide-leg",
+ "data": "2026-12-25-wide-leg-roberta",
  "tipo": "unico",
  "categoria": "Calça wide leg",
  "ids": [
@@ -77,7 +77,7 @@
   },
   {
    "tipo": "preco",
-   "sub": "na Shopee, preço visto em 24/12",
+   "sub": "na Shopee, preço visto em 25/12",
    "de": [
     0.42,
     0.5,
@@ -99,6 +99,6 @@
  ],
  "legenda": "Jeans com elástico na cintura por R$ 69,90 👖 Qual lavagem você usaria?",
  "tags": "#calcawideleg #wideleg #jeans #modafeminina #lookdodia #achadinhosshopee #shopee",
- "postar": true,
+ "postar": false,
  "texto": "Cintura alta, 100% algodão e tecido leve, em quatro lavagens, do 36 ao 46. Nota 4,8 com mais de 35 mil avaliações na Shopee.\n\nNo site, busque por \"wide leg\"."
 }
