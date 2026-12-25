@@ -18,3 +18,7 @@ Shopee (comissão extra):
 - Ajustes opcionais em `ofertas.json` > `cfg.shopee` (meta, novas_por_dia, nota_min, desconto_min, vendas_min, comissao_extra_min, termos por nicho).
 - Secrets `SHOPEE_APP_ID` e `SHOPEE_SECRET`: gerados em https://affiliate.shopee.com.br/open_api. Sem eles, o robô só avisa e não mexe em nada.
 - Teste rápido: `SHOPEE_APP_ID=... SHOPEE_SECRET=... python3 shopee.py --teste "tenis"`.
+
+## Cuidado ao juntar PR com commits dos robôs
+
+Os robôs gravam commits com "[skip ci]" no branch. No squash, o GitHub copia essas mensagens para o commit da main, e aí o Cloudflare não publica o site. Ao juntar, escreva a mensagem do commit à mão, sem esse texto.

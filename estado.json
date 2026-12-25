@@ -56,10 +56,11 @@
   "ml29",
   "ml127",
   "ml96",
-  "sp10"
+  "sp10",
+  "sp7"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Beleza",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -75,12 +76,13 @@
   "ml21": "2026-12-20",
   "ml39": "2026-12-21",
   "ml80": "2026-12-24",
-  "sp10": "2026-12-24"
+  "sp10": "2026-12-24",
+  "ml8": "2026-12-25"
  },
- "ig_ultimo_nicho": "Casa",
+ "ig_ultimo_nicho": "Esporte e ciclismo",
  "ig_ultimos_nichos": [
-  "Casa",
-  "Calçados e roupas"
+  "Esporte e ciclismo",
+  "Casa"
  ],
  "ig_feed": [
   "ml0.jpg",
@@ -92,7 +94,8 @@
   "ml21.jpg",
   "top5-2026-12-20.jpg",
   "ml39.jpg",
-  "ml80.jpg"
+  "ml80.jpg",
+  "ml8.jpg"
  ],
- "ultima_cat": "Roupas"
+ "ultima_cat": "Pele e skincare"
 }

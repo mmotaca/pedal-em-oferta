@@ -8,9 +8,9 @@ Roda no GitHub Actions (.github/workflows/facebook.yml).
 - Cada post sai como vídeo curto: a arte parada com trilha própria (reels/musica.py). Se o vídeo falhar, sai só a foto.
 - "a_cada_dias" no facebook.json: 2 = posta dia sim, dia não, contando do primeiro post. Só vale para o horário
   automático (--agenda); disparo manual posta na hora.
-- O link vai no primeiro comentário: a Meta testa um limite de posts com link em páginas, e comentário fica fora dele.
-Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement, pages_manage_posts e
-pages_manage_engagement). A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
+- O link vai no texto do post: o Facebook recusa comentário do robô (pede pages_read_user_content, 24/12/2026).
+Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement e pages_manage_posts).
+A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
 Uso:  python3 facebook.py            uma oferta em cada página
       python3 facebook.py --dica     a dica do dia nas páginas com calendário; oferta nas outras
       python3 facebook.py --previa   mostra os próximos textos, sem postar
@@ -23,7 +23,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -63,21 +62,21 @@ def link(p):
 
 
 def legenda(p):
-    linhas = [p["titulo"], ""]
+    linhas = [p["titulo"], f"👉 {link(p)}", ""]
     d = desconto(p)
     linhas.append(f"De {brl(p['antigo'])} por {brl(p['preco'])} ({d}% off)" if d else f"Por {brl(p['preco'])}")
     if p.get("cupom"):
         linhas.append("🎟️ Preço com cupom: ative no anúncio antes de comprar")
     if p.get("desc"):
         linhas += ["", p["desc"]]
-    linhas += ["", "👇 Link no primeiro comentário", "",
-               f"Preço conferido em {hoje().strftime('%d/%m')}, pode mudar a qualquer momento. "
-               "Somos afiliados: podemos receber comissão da loja, sem custo extra para você."]
+    linhas += ["", f"Preço conferido em {hoje().strftime('%d/%m')}, pode mudar a qualquer momento. "
+                   "Somos afiliados: podemos receber comissão da loja, sem custo extra para você."]
     return "\n".join(linhas)
 
 
-def comentario(p):
-    return f"👉 Ver a oferta: {link(p)}"
+def texto_da_dica(post):
+    fim = f"\n\n👉 Ofertas que a gente conferiu: {post['link']}" if post["link"] else ""
+    return f"{post['titulo']}\n\n{post['texto']}{fim}"
 
 
 def ergometrica(p):  # pedido do Marcelo (23/12): ergométrica não é destaque
@@ -186,17 +185,6 @@ def publicar(pid, token, jpg, texto, estado):
     return post
 
 
-def comentar(id_post, token, texto):
-    """O vídeo leva um tempo para aceitar comentário depois de enviado."""
-    for i in range(5):
-        try:
-            return api("POST", f"{id_post}/comments", token, {"message": texto})
-        except RuntimeError:
-            if i == 4:
-                raise
-            time.sleep(20)
-
-
 def salvar(estados):
     ESTADO.write_text(json.dumps(estados, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -204,12 +192,9 @@ def salvar(estados):
 def postar_dica(cfg, post, estados, pid, token):
     import arte
 
-    id_post = publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), f"{post['titulo']}\n\n{post['texto']}",
-                       estados[cfg["chave"]])
+    publicar(pid, token, arte.dica(post["titulo"], post["itens"], cfg["nome"]), texto_da_dica(post), estados[cfg["chave"]])
     estados[cfg["chave"]]["dicas"] = estados[cfg["chave"]].get("dicas", 0) + 1
     salvar(estados)
-    if post["link"]:
-        comentar(id_post, token, f"👉 Ofertas que a gente conferiu: {post['link']}")
 
 
 def postar_oferta(cfg, produtos, estados, pid, token):
@@ -233,11 +218,10 @@ def postar_oferta(cfg, produtos, estados, pid, token):
     foto = arte.foto_produto(escolhida)
     if foto is None:
         raise RuntimeError("A foto do produto não baixou: nada postado.")
-    id_post = publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no comentário"), legenda(escolhida), estado)
+    publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no texto do post"), legenda(escolhida), estado)
     estado["postados"][escolhida["id"]] = hoje().isoformat()
     estado["ultima_cat"] = escolhida["cat"]
     salvar(estados)
-    comentar(id_post, token, comentario(escolhida))
 
 
 def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
@@ -284,9 +268,9 @@ def main():
             print("==", cfg["nome"])
             est = estados.get(cfg["chave"], {})
             for x in posts_do_calendario(cfg)[est.get("dicas", 0):][:3]:
-                print(x["titulo"], x["texto"], sep="\n\n", end="\n" + "-" * 40 + "\n")
+                print(texto_da_dica(x), end="\n" + "-" * 40 + "\n")
             for p in fila(produtos, est, cfg["cats"], hoje(), foco(cfg, est))[:3]:
-                print(legenda(p), "\n[comentário]", comentario(p), "\n" + "-" * 40)
+                print(legenda(p), "\n" + "-" * 40)
         return
     if "--vigia" in sys.argv:
         return vigia(cfgs, estados)
