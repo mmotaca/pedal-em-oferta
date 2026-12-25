@@ -146,6 +146,9 @@ def main():
         pendentes,
         key=lambda p: (1 if p.get("nicho", "Esporte e ciclismo") == ult else 0, 1 if p.get("cat", "") == ult_cat else 0),
     )
+    pedida = os.environ.get("OFERTA_ID", "").strip()
+    if pedida:  # divulgação pedida: só essa oferta, sem trocar por outra se ela tiver caído
+        pendentes = [p for p in produtos if p["id"] == pedida]
     if not os.environ.get("TELEGRAM_TOKEN", "").strip() or not os.environ.get("TELEGRAM_CANAL", "").strip():
         print("TELEGRAM_TOKEN ou TELEGRAM_CANAL ainda não configurados: nada postado.")
         return
@@ -168,7 +171,8 @@ def main():
     OFERTAS.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
     if escolhido:
         enviar(escolhido)
-        estado["postados"].append(escolhido["id"])
+        if escolhido["id"] not in estado["postados"]:
+            estado["postados"].append(escolhido["id"])
         estado["ultimo_nicho"] = escolhido.get("nicho", "Esporte e ciclismo")
         estado["ultima_cat"] = escolhido.get("cat", "")
     else:

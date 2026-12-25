@@ -44,3 +44,9 @@ Nada sai sem a resposta dele no dia.
    (`reels/historico.json` ou log "Reels postado:"). Se falhou por preço, troque a oferta e envie um pedido novo com a mesma data.
 
 Este container não acessa as fotos do Mercado Livre (http2.mlstatic.com). Não tente baixar por outro caminho: o vídeo é montado no GitHub.
+
+## Vídeo de um produto só (Reels e TikTok)
+
+`"tipo": "unico"` no `reels/pedido.json` usa `reels/unico.py`: movimento de câmera sobre a foto do anúncio, um texto por fala e final com o site e a busca.
+Exemplo completo no pedido de 24/12/2026 (`2026-12-24-wide-leg`). Oferta da Shopee é conferida pela API de afiliados.
+`python3 reels/unico.py` aceita uma foto local como 4º argumento, só para prévia.

@@ -55,10 +55,11 @@
   "ml69",
   "ml29",
   "ml127",
-  "ml96"
+  "ml96",
+  "sp10"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Esporte e ciclismo",
+ "ultimo_nicho": "Calçados e roupas",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -73,7 +74,8 @@
   "ml61": "2026-12-19",
   "ml21": "2026-12-20",
   "ml39": "2026-12-21",
-  "ml80": "2026-12-24"
+  "ml80": "2026-12-24",
+  "sp10": "2026-12-24"
  },
  "ig_ultimo_nicho": "Casa",
  "ig_ultimos_nichos": [
@@ -92,5 +94,5 @@
   "ml39.jpg",
   "ml80.jpg"
  ],
- "ultima_cat": "Bicicletas"
+ "ultima_cat": "Roupas"
 }

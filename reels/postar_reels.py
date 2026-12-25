@@ -23,6 +23,17 @@ HIST = RAIZ / "reels" / "historico.json"
 def conferir(ps):
     problemas = []
     for p in ps:
+        if p.get("loja") == "Shopee":  # a página da Shopee não abre no servidor: confere pela API de afiliados
+            import shopee
+            novo = dict(p)
+            res = shopee.conferir(novo)
+            if res.startswith(("não conferido", "SAIU")):
+                problemas.append(f"{p['titulo']}: {res}")
+            elif abs(float(novo["preco"]) - float(p["preco"])) > 0.009:
+                problemas.append(f"{p['titulo']}: no vídeo {brl(p['preco'])}, agora {brl(novo['preco'])}")
+            else:
+                print("Preço confere:", p["titulo"], brl(novo["preco"]))
+            continue
         c = verificar.checar(p["link"])
         if c is None:
             problemas.append(f"{p['titulo']}: página não carregou")
@@ -36,8 +47,10 @@ def conferir(ps):
     return problemas
 
 
-def legenda(titulo, ps, tags):
+def legenda(titulo, ps, tags, pedido={}):
     linhas = [titulo, ""]
+    if pedido.get("texto"):
+        linhas += [pedido["texto"], ""]
     for p in ps:
         d = desconto(p)
         linhas.append(f"• {p['titulo']}: {brl(p['preco'])}" + (f" ({d}% off)" if d else ""))
@@ -75,7 +88,7 @@ def main():
         time.sleep(6)
     print("Vídeo:", url)
     cont = ig.api("POST", f"{conta}/media", media_type="REELS", video_url=url,
-                  caption=legenda(pedido["legenda"], ps, pedido.get("tags", "#ofertas #achadinhos #mercadolivre")), share_to_feed="true")["id"]
+                  caption=legenda(pedido["legenda"], ps, pedido.get("tags", "#ofertas #achadinhos #mercadolivre"), pedido), share_to_feed="true")["id"]
     for _ in range(40):
         st = ig.api("GET", cont, fields="status_code,status").get("status_code")
         print("status:", st)
