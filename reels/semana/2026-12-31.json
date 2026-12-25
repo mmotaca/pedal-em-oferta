@@ -46,8 +46,8 @@
    "id": "ml49",
    "num": 3,
    "linhas": [
-    "Bolsa de treino",
-    "da Nike"
+    "Bolsa saco",
+    "de treino Nike"
    ],
    "sub": "menos de R$ 130"
   },
@@ -67,7 +67,8 @@
     "Escreve a sua meta.",
     "Eu cobro depois."
    ],
-   "votos": 4
+   "passo2": "2. Comente aqui",
+   "caixa": "minha meta é…"
   }
  ],
  "falas": [

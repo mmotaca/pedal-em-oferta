@@ -8,7 +8,7 @@ pedido["cenas"]: uma por fala (t0.wav, t1.wav...). Campos:
   tipo    "preco" (mostra o preço) ou "final" (recibo com a busca no site)
 Área segura do TikTok: nada importante abaixo de y=1560 nem à direita de x=930 na metade de baixo.
 """
-import io, json, os, subprocess, sys, wave
+import io, json, os, subprocess, sys, time, wave
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -30,7 +30,11 @@ def foto(q):
     if len(sys.argv) > 4:  # foto local, só para prévia
         return Image.open(sys.argv[4]).convert("RGB")
     import requests
-    r = requests.get(q["img"], timeout=30, headers={"User-Agent": "Mozilla/5.0 (ValeOCupom)"})
+    for espera in (5, 15, 30, 60, 0):  # a Wikimedia limita pedidos vindos do GitHub (429)
+        r = requests.get(q["img"], timeout=30, headers={"User-Agent": "video-builder/1.0" if "wikimedia" in q["img"] else "Mozilla/5.0"})
+        if r.status_code != 429:
+            break
+        time.sleep(espera)
     r.raise_for_status()  # sem foto não tem vídeo
     im = Image.open(io.BytesIO(r.content))
     if im.mode in ("RGBA", "LA", "P"):
@@ -166,11 +170,12 @@ def final(c):
             d.ellipse([x - 65, 960, x + 65, 1090], fill=VERM)
             d.text((x, 1026), str(i + 1), font=fonte(800, 92, 90), fill="#ffffff", anchor="mm")
     else:
-        d.text((110, 900), "2. Busque por", font=fonte(600, 52, 90), fill=PRETO, anchor="lm")
+        d.text((110, 900), c.get("passo2", "2. Busque por"), font=fonte(600, 52, 90), fill=PRETO, anchor="lm")
         d.rounded_rectangle([110, 960, 880, 1090], radius=24, fill="#ffffff", outline=PRETO, width=6)
         d.ellipse([146, 998, 190, 1042], outline=PRETO, width=7)
         d.line([184, 1036, 204, 1056], fill=PRETO, width=9)
-        d.text((234, 1024), pedido["busca"], font=fonte(700, 74, 86), fill=PRETO, anchor="lm")
+        caixa = c.get("caixa") or pedido["busca"]
+        d.text((234, 1024), caixa, font=cabe(d, caixa, 700, 74, 610, 86), fill=PRETO, anchor="lm")
     d = ImageDraw.Draw(e)
     f = cabe(d, max(c["linhas"], key=len), 800, 96, 860)
     y = 1300
