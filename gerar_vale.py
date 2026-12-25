@@ -491,6 +491,65 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 """
 
 
+# Google Analytics (25/12): só carrega depois do "Aceitar" e só no domínio de verdade (prévia não conta visita).
+# Cada clique que leva para a loja vira o evento "clique_oferta", com oferta, loja e página.
+GA_ID = "G-D9GYTNFWXB"
+POR_LINK = {}
+CK_CSS = """
+.ck{position:fixed;left:16px;bottom:16px;z-index:20;width:min(400px,calc(100% - 32px));background:var(--card);color:var(--t1);border:2px solid var(--ink);border-radius:12px;padding:14px 16px 16px;box-shadow:0 6px 0 rgba(17,17,17,.18)}
+.ck[hidden]{display:none}.ck p{margin:0 0 12px;font-size:14px;line-height:20px}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck button{height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--t1);font:600 15px var(--sans);cursor:pointer}.ck button:hover{background:var(--y)}
+.ck button:focus-visible,.ck-b:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#cookies{scroll-margin-top:140px}.ck-b{background:none;border:0;padding:0;font:inherit;color:#d9d9d9;text-decoration:underline;cursor:pointer}
+@media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px 12px 14px}}
+"""
+CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p><b>Podemos contar sua visita?</b> Com os cookies do Google Analytics, vemos quais ofertas mais interessam e trazemos mais delas. <a href="/privacidade/#cookies">Saiba mais</a></p>
+<div><button type="button" data-ck="0">Recusar</button><button type="button" data-ck="1">Aceitar</button></div></section>"""
+GA_JS = """<script>
+(function(){var G='__ID__',K='vc-cookies',b=document.getElementById('ck'),on=0,w=window,d=document;
+function ler(){try{return localStorage.getItem(K)}catch(x){return null}}
+function gravar(v){try{localStorage.setItem(K,v)}catch(x){}}
+w.dataLayer=w.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function ligar(){w['ga-disable-'+G]=false;if(on||!/(^|\\.)valeocupom\\.com\\.br$/.test(location.hostname))return;on=1;
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('js',new Date());gtag('config',G,{allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s)}
+function desligar(){w['ga-disable-'+G]=true;d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))['','; domain=.valeocupom.com.br'].forEach(function(x){d.cookie=n+'=; max-age=0; path=/'+x})})}
+var v=ler();if(v=='1')ligar();else if(v!='0')b.hidden=false;
+b.addEventListener('click',function(e){var x=e.target.closest('[data-ck]');if(!x)return;gravar(x.dataset.ck);b.hidden=true;x.dataset.ck=='1'?ligar():desligar()});
+d.getElementById('ck-abrir').addEventListener('click',function(){b.hidden=false;b.querySelector('button').focus()});
+function clique(e){if(!on||w['ga-disable-'+G]||(e.type=='auxclick'&&e.button!=1))return;var a=e.target.closest('a[data-o]');if(!a)return;
+gtag('event','clique_oferta',{oferta:a.dataset.o,loja:a.dataset.l,pagina:location.pathname,transport_type:'beacon'})}
+d.addEventListener('click',clique);d.addEventListener('auxclick',clique)})();
+</script>""".replace("__ID__", GA_ID)
+
+
+def _por_link():
+    ps = [p for p in db["produtos"] if p.get("link") and p.get("titulo")]
+    return {e(u): p for p in ps for u in {p["link"], amz_link(p["link"]) if "amazon.com.br" in p["link"] else p["link"]}}
+
+
+def marcar_cliques(html):
+    """Põe o nome da oferta e a loja em cada link de afiliado, para o Analytics saber o que foi clicado."""
+    global POR_LINK
+    POR_LINK = POR_LINK or _por_link()
+
+    def f(m):
+        href = m[1]
+        p = POR_LINK.get(href)
+        if p:
+            nome, loja = p["titulo"], p["loja"]
+        elif "awin1.com" in href:
+            ref = re.search(r"clickref=([^&]+)", href)
+            nome, loja = "Viagem: " + (ref[1] if ref else "atalho"), "Decolar"
+        elif "amazon.com.br" in href:
+            nome, loja = "Vitrine da Amazon", "Amazon"
+        else:
+            return m[0]
+        return m[0][:-1] + f' data-o="{e(nome[:100])}" data-l="{e(loja)}">'
+    return re.sub(r'<a [^>]*?href="([^"]+)"[^>]*rel="sponsored noopener"[^>]*>', f, html)
+
+
 PWA_JS = """<script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 (function(){const box=document.getElementById('app');if(!box)return;
@@ -603,18 +662,18 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/verao/" class="{"on" if nicho_on == "verao" else ""}">Verão</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
-    return f"""<!DOCTYPE html>
+    return marcar_cliques(f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon-v2.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffd21f"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
-<style>{FONT_FACE}{CSS}</style></head><body>
+<style>{FONT_FACE}{CSS}{CK_CSS}</style></head><body>
 <header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
-</body></html>"""
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <button class="ck-b" id="ck-abrir" type="button">Cookies</button></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
+</body></html>""")
 
 
 def slug(t):
@@ -1158,11 +1217,12 @@ def review(p):
 
 
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
-<p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
+<p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não pede seu nome, e-mail ou telefone. Só contamos visitas com cookies se você aceitar.</p>
+<h3 id="cookies">Cookies e Google Analytics</h3><p>Se você tocar em Aceitar no aviso de cookies, o site carrega o Google Analytics, que grava cookies no seu navegador (os que começam com _ga) e envia ao Google dados como páginas vistas, de onde veio a visita, tipo de aparelho, cidade aproximada e em quais ofertas você clicou. Usamos isso só para saber quais ofertas interessam mais e de que canal as pessoas chegam. Não usamos para anúncios nem para descobrir quem você é. O Google trata esses dados, inclusive em servidores fora do Brasil, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p><p>Se você recusar, nada disso é carregado e o site funciona igual. Para mudar de ideia, toque em Cookies no rodapé de qualquer página: ao recusar, a contagem para e os cookies _ga são apagados.</p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
-<h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
+<h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para ter o total de visitas usamos também o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
-<h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
+<h3>Mudanças</h3><p>Se um dia passarmos a coletar outro dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
 <p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
 
@@ -1646,8 +1706,11 @@ def main():
         shutil.copy(f, OUT / f.name)
     # Cache longo para arquivos que quase não mudam (o Cloudflare Pages lê o _headers). HTML segue sem cache.
     # Categoria dividida em 24/12 (faróis e lanternas): o endereço antigo do guia continua valendo.
-    if not (OUT / "guia" / "ciclocomputador-gps-e-luzes").exists():
-        (OUT / "_redirects").write_text("/guia/ciclocomputador-gps-e-luzes/ /guia/farois-de-bike/ 301\n", encoding="utf-8")
+    redir = "" if (OUT / "guia" / "ciclocomputador-gps-e-luzes").exists() else "/guia/ciclocomputador-gps-e-luzes/ /guia/farois-de-bike/ 301\n"
+    # Links para a bio de cada rede: o app do TikTok e o do Instagram costumam esconder de onde veio a visita.
+    for rede in ("tiktok", "instagram", "facebook", "telegram"):
+        redir += "".join(f"/{rede}{b} /?utm_source={rede}&utm_medium=social&utm_campaign=bio 302\n" for b in ("", "/"))
+    (OUT / "_redirects").write_text(redir, encoding="utf-8")
     (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
                                   "/icon-*\n  Cache-Control: public, max-age=604800\n"
                                   "/apple-touch-icon-v2.png\n  Cache-Control: public, max-age=604800\n"
