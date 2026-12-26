@@ -2,7 +2,8 @@
  "bike": {
   "postados": {
    "ml135": "2026-12-24",
-   "ml137": "2026-12-25"
+   "ml137": "2026-12-25",
+   "ml141": "2026-12-26"
   },
   "log": [
    {
@@ -20,10 +21,15 @@
     "post": "1050223884082253",
     "musica": true,
     "video": "facebook_videos/kit-farol.mp4"
+   },
+   {
+    "dia": "2026-12-26",
+    "post": "1207165271824055",
+    "musica": true
    }
   ],
   "inicio": "2026-12-24",
   "dicas": 1,
-  "ultima_cat": "Lanternas traseiras"
+  "ultima_cat": "Capacetes e proteção"
  }
 }
