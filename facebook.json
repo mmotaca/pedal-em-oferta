@@ -4,6 +4,7 @@
    "chave": "bike",
    "nome": "Bike - Vale o Cupom",
    "calendario": "calendario_bike", "a_cada_dias": 2,
+   "diaria": {"origem": "perfil: bikeproclub", "desde": "2026-12-26", "fora": ["ml108", "ml110", "ml112"]},
    "cats": ["Bicicletas", "Peças e componentes", "Acessórios para bike", "Capacetes e proteção", "Roupas de ciclismo", "Ciclocomputador, GPS e luzes", "Ferramentas e manutenção", "Bombas e compressores", "Faróis de bike", "Lanternas traseiras"]
   }
  ]

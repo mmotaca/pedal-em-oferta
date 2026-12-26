@@ -69,6 +69,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 hoje = date.today().isoformat()
 atualizado = max((p.get("data", "") for p in produtos), default="")
 INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
+TIKTOK = cfg.get("tiktok") or "https://www.tiktok.com/@valeocupom"
 nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos + sem_preco)]
 
 # Logo (23/12/2026, escolha do Marcelo): recibo saindo da impressora com o % impresso e o risco vermelho.
@@ -354,9 +355,12 @@ body{font-size:15px;line-height:22px}
 .r2-b{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .rbtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:10px;background:#fff;color:var(--t1);font-weight:500;text-decoration:none;transition:background-color .15s var(--ease)}.rbtn:hover{background:#e9e9e6}
 .fone-r{background:#fff;color:var(--t1);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.fr-h{display:flex;gap:10px;align-items:center;margin-bottom:12px}.fr-h b{display:block;font-size:15px;line-height:18px;font-weight:600}.fr-h span{font-size:12px;line-height:16px;color:var(--t3)}
-.fone-r .av{width:38px;height:38px;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #e8590c}
+.fr-h{display:flex;gap:12px;align-items:center;margin-bottom:14px;color:var(--t1);text-decoration:none}.fr-h .lg{flex:none}.fr-n{flex:1;min-width:0}.fr-n b{display:block;font-size:22px;line-height:26px;font-weight:700;font-stretch:88%}.fr-n small{display:block;font-size:13px;line-height:18px;color:var(--t3)}
+.fr-go{flex:none;height:36px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;color:#fff;font-size:14px;font-weight:600}.go-ig{background:#c4246c}.go-tt{background:#000}.go-tg{background:#1d75b0}.fr-h:hover .fr-go{filter:brightness(.88)}.fr-h:hover .go-tt{background:#333;filter:none}
 .fr-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;overflow:hidden}.fr-feed img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.r2-m{display:grid;gap:28px;min-width:0}.fr-v{display:flex;gap:16px;align-items:center;color:var(--t1);text-decoration:none;font-size:15px;line-height:22px}
+.tt-capa{position:relative;flex:0 0 96px;border-radius:10px;overflow:hidden}.tt-capa img{display:block;width:100%;height:auto}
+.tt-capa i{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.65)}.tt-capa i:after{content:"";position:absolute;left:14px;top:10px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
 .fr-chat{background:#dfe8d6;border-radius:10px;padding:12px}
 .fr-msg{background:#fff;border-radius:10px;padding:8px;font-size:13px;line-height:18px;display:flex;flex-direction:column;gap:2px}
 .fr-msg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px;margin-bottom:6px}
@@ -370,9 +374,10 @@ body{font-size:15px;line-height:22px}
 .btn-ig{background:#0074cc}.btn-tg{background:#1d75b0}.btn-ig:hover{background:#0062ad}.btn-tg:hover{background:#17679c}
 @keyframes flutua{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
 @keyframes vibra{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}92%{transform:rotate(-8deg)}94%{transform:rotate(6deg)}96%{transform:rotate(0)}}
-.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}
+.fl-a{--r:-2deg;animation:flutua 6s ease-in-out infinite}.fl-b{--r:2deg;animation:flutua 6s ease-in-out -3s infinite}.fl-c{--r:1.5deg;animation:diagonal 6s ease-in-out -1.5s infinite}
+@keyframes diagonal{0%,100%{transform:translate(-7px,2px) rotate(var(--r))}50%{transform:translate(7px,-6px) rotate(var(--r))}}
 .hdr-app .ic{animation:vibra 5s ease-in-out 1.5s infinite;transform-origin:50% 60%}
-@media(prefers-reduced-motion:reduce){.fl-a,.fl-b,.hdr-app .ic{animation:none}}
+@media(prefers-reduced-motion:reduce){.fl-a,.fl-b,.fl-c,.hdr-app .ic{animation:none}}
 @media(max-width:1000px){.redes2{grid-template-columns:1fr 1fr}.r2-t{grid-column:1/-1}.b-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.achado{grid-template-columns:1fr;gap:20px;padding:0 0 28px}.ach-f{order:-1;aspect-ratio:16/11;display:flex;align-items:center;justify-content:flex-start;padding-left:12px}.ach-f img{width:auto;height:92%}
 .achado h2,.achado h2.longo{font-size:26px;line-height:30px;margin-top:12px}.why{font-size:16px;line-height:24px}.facts{gap:20px}.facts b{font-size:19px}
@@ -381,7 +386,7 @@ body{font-size:15px;line-height:22px}
 .por{font-size:24px;line-height:26px}.por .cifra{font-size:13px}.por .cent{font-size:15px}.go{width:36px;height:36px}
 .grade h2{font-size:14px;line-height:19px;min-height:38px}.stub,.frete{font-size:12px;padding:2px 8px 2px 6px}
 .baratas{padding:16px;border-radius:16px;margin:0 -4px 24px}.b-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.b-g .oferta{flex:0 0 46%;scroll-snap-align:start}
-.redes2{grid-template-columns:1fr;padding:24px;border-radius:16px}.redes2 h2{font-size:26px;line-height:30px}.fl-a,.fl-b{--r:0deg}
+.redes2{grid-template-columns:1fr;padding:24px;border-radius:16px}.redes2 h2{font-size:26px;line-height:30px}.fl-a,.fl-b,.fl-c{--r:0deg}
 .como{grid-template-columns:1fr;gap:20px}}
 /* ===== Visual "cupom fiscal" (23/12/2026): amarelo de encarte, ofertas em tirinhas de papel térmico ===== */
 :root{--bg:#ffd21f;--card:#fffdf6;--raised:rgba(17,17,17,.07);--line:rgba(17,17,17,.14);--t1:#111;--t2:#3d3d3d;--t3:#555;--ac:#d7261e;--ac2:#b81f18;--ink:#111;--y:#ffd21f;--nota:'Nota',ui-monospace,monospace}
@@ -451,7 +456,6 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .redes2{border-radius:0;margin:56px -24px 0;padding:56px 48px}
 .redes2 h2{color:var(--y);font-weight:700;font-stretch:70%;font-size:60px;line-height:56px;text-transform:uppercase}
 .rbtn{background:var(--y);color:var(--ink);font-weight:600}.rbtn:hover{background:#ffe066}
-.fone-r .av{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--y)}
 .como .n{color:var(--ac)}.como{border-top:4px solid var(--ink);margin-top:48px}
 /* páginas internas */
 .review,aside .box,.rc,.so,.benef li,.mini{background:var(--card);border-color:transparent}
@@ -486,6 +490,68 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 """
 
 
+# Google Analytics (25/12): só carrega depois do "OK" no aviso e só no domínio de verdade (prévia não conta visita).
+# Cada clique que leva para a loja vira o evento "clique_oferta", com oferta, loja e página.
+GA_ID = "G-D9GYTNFWXB"
+POR_LINK = {}
+CK_CSS = """
+.ck{position:fixed;left:16px;bottom:16px;z-index:20;width:min(400px,calc(100% - 32px));background:var(--card);color:var(--t1);border:2px solid var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 6px 0 rgba(17,17,17,.18)}
+.ck{display:flex;align-items:center;gap:14px}.ck[hidden]{display:none}.ck p{margin:0;font-size:14px;line-height:20px;flex:1}
+.ck button,.ck-t{height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--y);font:600 15px var(--sans);cursor:pointer}.ck button:hover,.ck-t:hover{background:#2a2a2a}
+.ck button:focus-visible,.ck-t:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+@media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px}}
+"""
+CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Usamos cookies para saber quais ofertas fazem mais sucesso e melhorar o site. <a href="/cookies/">Saiba mais</a></p>
+<button type="button" id="ck-ok">OK</button></section>"""
+GA_JS = """<script>
+(function(){var G='__ID__',K='vc-cookies',b=document.getElementById('ck'),on=0,w=window,d=document;
+function ler(){try{return localStorage.getItem(K)}catch(x){return null}}
+function gravar(v){try{localStorage.setItem(K,v)}catch(x){}}
+w.dataLayer=w.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function ligar(){w['ga-disable-'+G]=false;if(on||!/(^|\\.)valeocupom\\.com\\.br$/.test(location.hostname))return;on=1;
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('js',new Date());gtag('config',G,{allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s)}
+function desligar(){w['ga-disable-'+G]=true;d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))['','; domain=.valeocupom.com.br'].forEach(function(x){d.cookie=n+'=; max-age=0; path=/'+x})})}
+var v=ler();if(v=='1')ligar();else if(v!='0')b.hidden=false;
+var t=d.getElementById('ck-t');
+function rot(){if(t)t.textContent=ler()=='1'?'Desligar a contagem':ler()=='0'?'Ligar a contagem':'Não quero ser contado'}
+function mudar(v){gravar(v);b.hidden=true;v=='1'?ligar():desligar();rot();var m=d.getElementById('ck-m');if(m)m.textContent=v=='1'?'Contagem ligada neste navegador.':'Pronto, sua visita não é contada neste navegador.'}
+d.getElementById('ck-ok').addEventListener('click',function(){mudar('1')});rot();
+if(t)t.addEventListener('click',function(){mudar(ler()=='0'?'1':'0')});
+function clique(e){if(!on||w['ga-disable-'+G]||(e.type=='auxclick'&&e.button!=1))return;var a=e.target.closest('a[data-o]');if(!a)return;
+gtag('event','clique_oferta',{oferta:a.dataset.o,loja:a.dataset.l,pagina:location.pathname,transport_type:'beacon'})}
+d.addEventListener('click',clique);d.addEventListener('auxclick',clique)})();
+</script>""".replace("__ID__", GA_ID)
+
+
+def _por_link():
+    ps = [p for p in db["produtos"] if p.get("link") and p.get("titulo")]
+    return {e(u): p for p in ps for u in {p["link"], amz_link(p["link"]) if "amazon.com.br" in p["link"] else p["link"]}}
+
+
+def marcar_cliques(html):
+    """Põe o nome da oferta e a loja em cada link de afiliado, para o Analytics saber o que foi clicado."""
+    global POR_LINK
+    POR_LINK = POR_LINK or _por_link()
+
+    def f(m):
+        href = m[1]
+        p = POR_LINK.get(href)
+        if p:
+            nome, loja = p["titulo"], p["loja"]
+        elif "awin1.com" in href:
+            ref = re.search(r"clickref=([^&]+)", href)
+            nome, loja = "Viagem: " + (ref[1] if ref else "atalho"), "Decolar"
+        elif "amazon.com.br" in href:
+            nome, loja = "Vitrine da Amazon", "Amazon"
+        else:
+            return m[0]
+        return m[0][:-1] + f' data-o="{e(nome[:100])}" data-l="{e(loja)}">'
+    return re.sub(r'<a [^>]*?href="([^"]+)"[^>]*rel="sponsored noopener"[^>]*>', f, html)
+
+
 PWA_JS = """<script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 (function(){const box=document.getElementById('app');if(!box)return;
@@ -517,6 +583,28 @@ VERAO_NO_AR = date.today().month in (12, 1, 2, 3)
 def verao():
     """Ofertas de verão, alternando ventilação e piscina/praia, das de maior desconto para as de menor."""
     grupos = [sorted([p for p in produtos if p.get("cat") == c], key=desconto, reverse=True) for c in VERAO_CATS]
+    return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
+
+
+# Volta às aulas (pedido do Marcelo em 25/12): de dezembro a fevereiro, aba, página /volta-as-aulas/ e faixa na home.
+# Entram as categorias abaixo e o que tiver "aulas": true (tênis infantil ou de escola; false tira, ex.: mochila de viagem).
+AULAS_CATS = ("Bolsas e mochilas", "Tênis", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
+AULAS_SEMPRE = ("Bolsas e mochilas", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
+AULAS_MARCAS = ("nike", "adidas", "puma", "olympikus", "bibi", "molekinho", "faber-castell", "stanley")
+AULAS_NO_AR = date.today().month in (12, 1, 2)
+AULAS_ANO = date.today().year + (date.today().month == 12)
+
+
+def aulas():
+    """Uma oferta de cada tipo por vez. Dentro do tipo, na faixa de R$ 100 a R$ 300 (paga mais por venda) vêm primeiro as de
+    marca conhecida, depois as com ganhos extras; o resto segue pelo maior desconto."""
+    ok = [p for p in produtos if p.get("aulas", p.get("cat") in AULAS_SEMPRE)]
+
+    def chave(p):
+        marca = any(m in p["titulo"].lower() for m in AULAS_MARCAS)
+        extra = (p.get("origem") or "").startswith("ganhos extras")
+        return (0 if marca else 1 if extra else 2) if 100 <= p["preco"] <= 300 else 2, -desconto(p)
+    grupos = [sorted([p for p in ok if p.get("cat") == c], key=chave) for c in AULAS_CATS]
     return [g[i] for i in range(max(map(len, grupos))) for g in grupos if i < len(g)]
 
 
@@ -575,6 +663,10 @@ def subsecao(cats):
 def sub_nav(url):
     """Botões das subseções; na página de acessórios, também um botão por tipo, que usa o filtro de categoria."""
     base = f"/{slug(BIKE)}/"
+    if url == "/volta-as-aulas/":
+        cs = [c for c in AULAS_CATS if any(p.get("cat") == c for p in aulas())]
+        return '<div class="subs tipos" role="group" aria-label="Tipo de produto">' + "".join(
+            f'<button type="button" data-cat-b="{e(c)}" aria-pressed="false">{e({"Bolsas e mochilas": "Mochilas", "Tênis": "Tênis para a escola"}.get(c, c))}</button>' for c in cs) + "</div>"
     if not url.startswith(base):
         return ""
     itens = [("Tudo", base)] + [(n, f"{base}{s}/") for n, s, c in SUBSECOES if subsecao(c)]
@@ -597,19 +689,22 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     if VERAO_NO_AR and verao():
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/verao/" class="{"on" if nicho_on == "verao" else ""}">Verão</a>' + nav[i_:]
+    if AULAS_NO_AR and len(aulas()) >= 4:
+        i_ = nav.index("</a>") + 4
+        nav = nav[:i_] + f'<a href="/volta-as-aulas/" class="{"on" if nicho_on == "aulas" else ""}">Volta às aulas</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
-    return f"""<!DOCTYPE html>
+    return marcar_cliques(f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon-v2.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffd21f"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
-<style>{FONT_FACE}{CSS}</style></head><body>
+<style>{FONT_FACE}{CSS}{CK_CSS}</style></head><body>
 <header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a></p></div></footer>{PWA_JS}
-</body></html>"""
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/cookies/">Cookies</a></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
+</body></html>""")
 
 
 def slug(t):
@@ -744,6 +839,13 @@ def logo_tg(px=16):
             '<path fill="#fff" d="M5.4 11.7l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1L8.2 13l-3-.9c-.6-.2-.6-.6.2-.9z"/></svg>')
 
 
+def logo_tt(px=16):
+    nota = "M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+    camada = lambda cor, dx: f'<path transform="translate({5.2 + dx:.1f} {5.2 + dx:.1f}) scale(.57)" fill="{cor}" d="{nota}"/>'
+    return (f'<svg class="lg" width="{px}" height="{px}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#000"/>'
+            + camada("#25F4EE", -.6) + camada("#FE2C55", .6) + camada("#fff", 0) + '</svg>')
+
+
 def feed_ig(n=6):
     """Últimas artes postadas no Instagram (mais recente primeiro), só as que têm miniatura."""
     pt = ESTADO.get("ig_postados", [])
@@ -799,20 +901,28 @@ def card_tele_mini():
 def redes():
     fotos = feed_ig(3)
     feed = "".join(f'<a href="{e(INSTA)}" target="_blank" rel="noopener"><img src="/ig/{e(x)}" alt="Post do Instagram @valeocupom" loading="lazy" width="180" height="225"></a>' for x in fotos)
-    ig = f"""<div class="fone-r fl-a"><div class="fr-h">{AVATAR}<div><b>valeocupom</b><span>Instagram · 2 posts por dia, Top 5 aos domingos</span></div></div>
+    # Logotipo e nome da rede vêm antes de tudo: o cartão tem que ser reconhecido de relance
+    cab = lambda href, logo, nome, sub, cls, acao: (f'<a class="fr-h" href="{e(href)}" target="_blank" rel="noopener">{logo(48)}<span class="fr-n"><b>{nome}</b>'
+                                                    f'<small>{sub}</small></span><span class="fr-go {cls}">{acao}</span></a>')
+    ig = f"""<div class="fone-r fl-a">{cab(INSTA, logo_ig, "Instagram", "@valeocupom · 2 posts por dia", "go-ig", "Seguir")}
 <div class="fr-feed">{feed}</div></div>""" if len(fotos) >= 3 else ""
     p = ultima_tele()
     tg = ""
     if cfg.get("tele") and p:
         d = _pct(p)
         preco = f"<s>{_rs(p['antigo'])}</s> {_rs(p['preco'])} ({d}% OFF)" if d else _rs(p["preco"])
-        tg = f"""<div class="fone-r fl-b"><div class="fr-h">{AVATAR}<div><b>Vale o Cupom</b><span>Canal no Telegram · 4 ofertas por dia</span></div></div>
+        tg = f"""<div class="fone-r fl-b">{cab(cfg["tele"], logo_tg, "Telegram", "4 ofertas por dia", "go-tg", "Entrar")}
 <div class="fr-chat"><div class="fr-msg">{foto_card(p, "")}<b>{e(p['titulo'])}</b><span>{preco}</span>{'<span class="fr-cup">Tem cupom: ative no anúncio</span>' if p.get('cupom') else ''}<a href="{e(cfg['tele'])}" target="_blank" rel="noopener">Ver no canal</a></div></div></div>"""
+    # A capa é um quadro de vídeo já publicado, cortado sem preço para não envelhecer
+    tt = f"""<div class="fone-r fl-c">{cab(TIKTOK, logo_tt, "TikTok", "@valeocupom", "go-tt", "Assistir")}
+<a class="fr-v" href="{e(TIKTOK)}" target="_blank" rel="noopener"><span class="tt-capa"><img src="/tiktok-capa-v1.jpg" alt="Vídeo do TikTok @valeocupom" loading="lazy" width="300" height="412"><i aria-hidden="true"></i></span>
+<span>Achados em vídeos curtos, para ver o produto antes de clicar</span></a></div>"""
     bt = f'<a class="rbtn" href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Seguir no Instagram</a>'
+    bt += f'<a class="rbtn" href="{e(TIKTOK)}" target="_blank" rel="noopener">{logo_tt(18)}Ver vídeos no TikTok</a>'
     if cfg.get("tele"):
         bt += f'<a class="rbtn" href="{e(cfg["tele"])}" target="_blank" rel="noopener">{logo_tg(18)}Entrar no canal do Telegram</a>'
     return f"""<section class="redes2"><div class="r2-t"><h2>A nota chega no seu celular</h2>
-<p>A mesma conferência do site, no Instagram e no Telegram. Cada post sai com o preço do dia e o aviso de cupom</p><div class="r2-b">{bt}</div></div>{ig}{tg}</section>"""
+<p>Ofertas com o preço do dia no Instagram e no Telegram, e achados em vídeo no TikTok</p><div class="r2-b">{bt}</div></div><div class="r2-m">{ig}{tt}</div>{tg}</section>"""
 
 
 def _ergometrica(p):
@@ -902,6 +1012,17 @@ def faixa_verao(sem):
     if not VERAO_NO_AR or len(escolha) < 3:
         return ""
     return f"""<section class="baratas"><div class="b-h"><h2>Verão</h2><p>Ar-condicionado, ventilador, piscina e praia. <a href="/verao/">Ver as {len(vs)} ofertas de verão</a></p></div>
+<div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
+
+
+def faixa_aulas(sem):
+    """Faixa "Volta às aulas" (só na home): a primeira oferta de cada tipo, começando pela mochila."""
+    vs = [p for p in aulas() if p is not sem]
+    escolha = [next((p for p in vs if p["cat"] == c), None) for c in AULAS_CATS]
+    escolha = [p for p in escolha if p][:4]
+    if not AULAS_NO_AR or len(escolha) < 3:
+        return ""
+    return f"""<section class="baratas"><div class="b-h"><h2>Volta às aulas</h2><p>Mochila, tênis, lancheira e material, a partir de {brl(min(p["preco"] for p in vs))}. <a href="/volta-as-aulas/">Ver as {len(vs)} ofertas para a escola</a></p></div>
 <div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
 
 
@@ -1036,18 +1157,18 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
 <label class="chk"><input type="checkbox" data-fil="c">{I_TICKET}Só com cupom</label>{frete}
 <span class="n" id="n"></span><select id="ord" aria-label="Ordenar"><option value="dest">Destaques</option><option value="t">Mais recentes</option><option value="d">Maior desconto</option><option value="p">Menor preço</option></select></div>"""
     faixa_canal = f'<a class="canal" href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener"><i class="dot"></i>Siga no Telegram{I_ARROW}</a>' if cfg.get("tele") else ""
-    faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
+    faixa_canal = f'<div class="canais"><a href="{e(INSTA)}" target="_blank" rel="noopener">{logo_ig(18)}Instagram</a><a href="{e(TIKTOK)}" target="_blank" rel="noopener">{logo_tt(18)}TikTok</a><a href="{e(cfg.get("tele", ""))}" target="_blank" rel="noopener">{logo_tg(18)}Telegram</a></div>'
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_verao(p_ach) + baratas(ps, p_ach) + faixa_viagens()
+        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_viagens()
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
     ld = [itemlist(ps + sps)]
     if url == "/":
         ld += [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": SITE + "/", "inLanguage": "pt-BR", "description": SLOGAN},
-               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA] if x]}]
+               {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA, TIKTOK] if x]}]
     else:
         ld.append(migalhas(([(f"Ofertas de {nicho}", f"/{slug(nicho)}/")] if aba == "sub" else []) + [(titulo, url)]))
     tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho and aba != "sub" else titulo
@@ -1141,12 +1262,23 @@ def review(p):
                   p["nicho"], busca=False, extra_head=ld)
 
 
+COOKIES = """<main><article class="review"><h1>Como usamos cookies</h1>
+<p>Cookie é um arquivo pequeno que o site guarda no seu navegador. O nosso serve para uma coisa: saber quais ofertas fazem mais sucesso, para trazer mais ofertas parecidas.</p>
+<h3>O que fica registrado</h3><p>Usamos o Google Analytics, uma ferramenta do Google. Depois do seu OK, ela grava cookies no navegador (os que começam com _ga) e envia ao Google:</p>
+<ul><li>as páginas que você abriu aqui e as ofertas em que clicou</li><li>de onde você veio, como TikTok, Instagram ou busca do Google</li><li>o tipo de aparelho e a cidade aproximada</li></ul>
+<h3>O que não fazemos</h3><p>Não pedimos nem registramos seu nome, e-mail, telefone ou dados de pagamento. Não usamos esses cookies para mostrar anúncios nem para descobrir quem você é.</p>
+<h3>Quem guarda os dados</h3><p>O Google trata os dados, inclusive em servidores fora do Brasil, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade dele</a>.</p>
+<h3>Prefere ficar de fora?</h3><p>Sem problema. Toque no botão abaixo: a contagem não liga (ou para, se já estava ligada), os cookies _ga são apagados e o site funciona igual.</p>
+<p><button class="ck-t" id="ck-t" type="button">Não quero ser contado</button></p><p id="ck-m" role="status"></p>
+<p>Quando você abre uma oferta, a loja pode usar os cookies dela. Isso está na nossa <a href="/privacidade/">política de privacidade</a>.</p></article>{lat}</main>"""
+
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
-<p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não coleta seus dados pessoais.</p>
+<p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não pede seu nome, e-mail ou telefone. Só contamos visitas com cookies depois do seu OK.</p>
+<h3>Cookies e Google Analytics</h3><p>Usamos o Google Analytics para saber quais ofertas interessam mais. Ele só é carregado depois do OK no aviso de cookies. Na página <a href="/cookies/">Como usamos cookies</a> você vê o que ele registra e desliga a contagem quando quiser.</p>
 <h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
-<h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
-<h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram ou Instagram, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
-<h3>Mudanças</h3><p>Se um dia passarmos a coletar algum dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
+<h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para ter o total de visitas usamos também o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
+<h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
+<h3>Mudanças</h3><p>Se um dia passarmos a coletar outro dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
 <p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
 
@@ -1245,6 +1377,7 @@ def links_page():
     if cfg.get("tele"):
         principais += bt(cfg["tele"], "Canal no Telegram", "Ofertas novas no celular, 4 vezes por dia", True)
     principais += bt(INSTA, "Instagram @valeocupom", "2 ofertas por dia e o Top 5 da semana", True)
+    principais += bt(TIKTOK, "TikTok @valeocupom", "Achados em vídeos curtos", True)
     principais += bt("/app/", "Instale o app", "Grátis, sem login, menos de 1 MB")
     ofs = "".join(bt(p["link"], p["titulo"], f"{_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" · {pct(p)}% off" if pct(p) else ""), True) for p in top)
     corpo = f"""<main class="links"><div class="lk-topo">{TICKET}<h1>Vale o Cupom</h1><p>Ofertas com cupom, conferidas todo dia</p></div>
@@ -1556,6 +1689,11 @@ def main():
         (OUT / "verao").mkdir()
         (OUT / "verao" / "index.html").write_text(lista(vs, "Ofertas de verão", f"Ar-condicionado, ventilador, climatizador, piscina e itens de praia: {len(vs)} ofertas conferidas em {atualizado}, até {max(_pct(p) for p in vs)}% OFF.", "/verao/", aba="verao"), encoding="utf-8")
         urls.append("/verao/")
+    vs = aulas()
+    if AULAS_NO_AR and len(vs) >= 4:
+        (OUT / "volta-as-aulas").mkdir()
+        (OUT / "volta-as-aulas" / "index.html").write_text(lista(vs, f"Volta às aulas {AULAS_ANO}", f"Mochila, tênis escolar, lancheira e material para a volta às aulas {AULAS_ANO}: {len(vs)} ofertas a partir de {_rs(min(p['preco'] for p in vs))}, conferidas em {atualizado}.", "/volta-as-aulas/", aba="aulas"), encoding="utf-8")
+        urls.append("/volta-as-aulas/")
     (OUT / "viagens").mkdir()
     (OUT / "viagens" / "index.html").write_text(viagens_page(), encoding="utf-8")
     urls.append("/viagens/")
@@ -1601,7 +1739,7 @@ def main():
         (OUT / "cupom" / slug(l)).mkdir()
         (OUT / "cupom" / slug(l) / "index.html").write_text(shopee_page(ps) if l == "Shopee" else loja_page(l, ps), encoding="utf-8")
         urls.append(f"/cupom/{slug(l)}/")
-    redes = " · ".join(x for x in [f'<a href="{e(cfg["tele"])}">Telegram</a>' if cfg.get("tele") else "", '<a href="https://www.instagram.com/valeocupom/">Instagram @valeocupom</a>'] if x)
+    redes = " · ".join(x for x in [f'<a href="{e(cfg["tele"])}">Telegram</a>' if cfg.get("tele") else "", '<a href="https://www.instagram.com/valeocupom/">Instagram @valeocupom</a>', f'<a href="{e(TIKTOK)}">TikTok @valeocupom</a>'] if x)
     (OUT / "sobre").mkdir()
     (OUT / "sobre" / "index.html").write_text(pagina(f"Como conferimos as ofertas | {NOME}", "Como o Vale o Cupom escolhe e confere cada oferta e cupom, todos os dias.", "/sobre/", SOBRE.format(redes=redes, lat=lateral()), busca=False), encoding="utf-8")
     urls.append("/sobre/")
@@ -1616,6 +1754,8 @@ def main():
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
     (OUT / "links" / "index.html").write_text(links_page(), encoding="utf-8")
+    (OUT / "cookies").mkdir()
+    (OUT / "cookies" / "index.html").write_text(pagina(f"Como usamos cookies | {NOME}", "O que os cookies do Vale o Cupom registram e como desligar.", "/cookies/", COOKIES.format(lat=lateral()), busca=False, extra_head='<meta name="robots" content="noindex">'), encoding="utf-8")
     (OUT / "privacidade").mkdir()
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -1629,8 +1769,11 @@ def main():
         shutil.copy(f, OUT / f.name)
     # Cache longo para arquivos que quase não mudam (o Cloudflare Pages lê o _headers). HTML segue sem cache.
     # Categoria dividida em 24/12 (faróis e lanternas): o endereço antigo do guia continua valendo.
-    if not (OUT / "guia" / "ciclocomputador-gps-e-luzes").exists():
-        (OUT / "_redirects").write_text("/guia/ciclocomputador-gps-e-luzes/ /guia/farois-de-bike/ 301\n", encoding="utf-8")
+    redir = "" if (OUT / "guia" / "ciclocomputador-gps-e-luzes").exists() else "/guia/ciclocomputador-gps-e-luzes/ /guia/farois-de-bike/ 301\n"
+    # Links para a bio de cada rede: o app do TikTok e o do Instagram costumam esconder de onde veio a visita.
+    for rede in ("tiktok", "instagram", "facebook", "telegram"):
+        redir += "".join(f"/{rede}{b} /?utm_source={rede}&utm_medium=social&utm_campaign=bio 302\n" for b in ("", "/"))
+    (OUT / "_redirects").write_text(redir, encoding="utf-8")
     (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
                                   "/icon-*\n  Cache-Control: public, max-age=604800\n"
                                   "/apple-touch-icon-v2.png\n  Cache-Control: public, max-age=604800\n"

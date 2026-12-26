@@ -8,11 +8,15 @@ Roda no GitHub Actions (.github/workflows/facebook.yml).
 - Cada post sai como vídeo curto: a arte parada com trilha própria (reels/musica.py). Se o vídeo falhar, sai só a foto.
 - "a_cada_dias" no facebook.json: 2 = posta dia sim, dia não, contando do primeiro post. Só vale para o horário
   automático (--agenda); disparo manual posta na hora.
+- "diaria" no facebook.json: 1 oferta todo dia, inclusive nos de folga, só com itens da "origem" indicada (menos os ids em
+  "fora"). Ela ocupa o horário da noite; as outras ofertas não usam esses itens.
 - O link vai no texto do post: o Facebook recusa comentário do robô (pede pages_read_user_content, 24/12/2026).
 Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement e pages_manage_posts).
 A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
 Uso:  python3 facebook.py            uma oferta em cada página
       python3 facebook.py --dica     a dica do dia nas páginas com calendário; oferta nas outras
+      python3 facebook.py --diaria   a oferta de todo dia ("diaria" no facebook.json); oferta comum nas outras páginas
+      python3 facebook.py --video    posta o vídeo pronto de facebook_videos/pedido.json (não repete)
       python3 facebook.py --previa   mostra os próximos textos, sem postar
       python3 facebook.py --vigia    diz se ontem saiu tudo e quantas dicas faltam no calendário (sai com erro se faltou)
       python3 facebook.py --teste    confere o token e as páginas, sem postar
@@ -33,6 +37,7 @@ BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
 CONFIG = BASE / "facebook.json"
 ESTADO = BASE / "estado_facebook.json"
+PEDIDO_VIDEO = BASE / "facebook_videos" / "pedido.json"
 API = "https://graph.facebook.com/v26.0"
 API_VIDEO = "https://graph-video.facebook.com/v26.0"
 SITE = "https://valeocupom.com.br"
@@ -61,7 +66,7 @@ def link(p):
     return f"{SITE}/oferta/{p['slug']}/"
 
 
-def legenda(p):
+def legenda(p, provas=False):
     linhas = [p["titulo"], f"👉 {link(p)}", ""]
     d = desconto(p)
     linhas.append(f"De {brl(p['antigo'])} por {brl(p['preco'])} ({d}% off)" if d else f"Por {brl(p['preco'])}")
@@ -69,6 +74,8 @@ def legenda(p):
         linhas.append("🎟️ Preço com cupom: ative no anúncio antes de comprar")
     if p.get("desc"):
         linhas += ["", p["desc"]]
+    if provas and p.get("pros"):
+        linhas += [""] + [f"✔️ {x}" for x in p["pros"].split("\n")]
     linhas += ["", f"Preço conferido em {hoje().strftime('%d/%m')}, pode mudar a qualquer momento. "
                    "Somos afiliados: podemos receber comissão da loja, sem custo extra para você."]
     return "\n".join(linhas)
@@ -108,6 +115,28 @@ def fila(produtos, estado, cats, dia, foco=()):
           and (dias(p) is None or dias(p) >= REPETIR_DIAS)]
     # inéditas primeiro, puxando para o tema da semana, sem repetir a categoria do último post; depois as postadas há mais tempo
     return sorted(ps, key=lambda p: (p["id"] in feitos, p["cat"] not in foco, p["cat"] == estado.get("ultima_cat"), -(dias(p) or 0)))
+
+
+def do_link(cfg, p):
+    """O item vem da lista que alimenta a oferta diária da página?"""
+    return bool(cfg.get("diaria")) and p.get("origem") == cfg["diaria"]["origem"]
+
+
+def fila_diaria(cfg, produtos, estado, dia):
+    """Itens da oferta diária: inéditos primeiro, alternando bike infantil e adulta, do maior desconto para o menor."""
+    feitos = estado.get("postados", {})
+    ps = fila([p for p in produtos if do_link(cfg, p) and p["id"] not in cfg["diaria"].get("fora", [])], estado, cfg["cats"], dia)
+
+    def infantil(p):
+        return "infantil" in p["titulo"].lower()
+
+    ja = [p for p in produtos if do_link(cfg, p) and p["id"] in feitos]
+    ultimo = max(ja, key=lambda p: feitos[p["id"]], default=None)
+    return sorted(ps, key=lambda p: (p["id"] in feitos, feitos.get(p["id"], ""), ultimo is not None and infantil(p) == infantil(ultimo), -desconto(p)))
+
+
+def fila_comum(cfg, produtos, estado, dia):
+    return fila([p for p in produtos if not do_link(cfg, p)], estado, cfg["cats"], dia, foco(cfg, estado))
 
 
 def preco_confirmado(p, c):
@@ -197,13 +226,14 @@ def postar_dica(cfg, post, estados, pid, token):
     salvar(estados)
 
 
-def postar_oferta(cfg, produtos, estados, pid, token):
+def postar_oferta(cfg, produtos, estados, pid, token, diaria=False):
     import arte
     from verificar import checar
 
     estado = estados[cfg["chave"]]
     escolhida = None
-    for p in fila(produtos, estado, cfg["cats"], hoje(), foco(cfg, estado))[:TENTATIVAS]:
+    opcoes = (fila_diaria(cfg, produtos, estado, hoje())[:TENTATIVAS] if diaria else []) + fila_comum(cfg, produtos, estado, hoje())
+    for p in opcoes[:TENTATIVAS * (2 if diaria else 1)]:
         if p.get("loja") == "Shopee":  # Shopee: confere pela API de afiliados (shopee.py)
             from shopee import conferir
             conferir(p)
@@ -218,13 +248,48 @@ def postar_oferta(cfg, produtos, estados, pid, token):
     foto = arte.foto_produto(escolhida)
     if foto is None:
         raise RuntimeError("A foto do produto não baixou: nada postado.")
-    publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no texto do post"), legenda(escolhida), estado)
+    publicar(pid, token, arte.gerar(escolhida, foto, rodape="Link no texto do post"), legenda(escolhida, provas=diaria), estado)
     estado["postados"][escolhida["id"]] = hoje().isoformat()
     estado["ultima_cat"] = escolhida["cat"]
     salvar(estados)
 
 
-def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
+def texto_do_video(ped, p):
+    d = desconto(p)
+    preco = f"{p['titulo']}: " + (f"de {brl(p['antigo'])} por {brl(p['preco'])} ({d}% off)" if d else brl(p["preco"]))
+    return (f"{ped['gancho']}\n\n{preco}\n👉 {link(p)}\n\n{ped['fim']}\n\nPreço conferido em {hoje().strftime('%d/%m')}, pode mudar a "
+            "qualquer momento. Somos afiliados: podemos receber comissão da loja, sem custo extra para você.")
+
+
+def postar_video_pronto(cfg, produtos, estados, paginas):
+    """Vídeo já montado (ex.: do TikTok), pedido em facebook_videos/pedido.json. Só sai se o preço dito no vídeo ainda valer."""
+    from verificar import checar
+
+    ped = json.loads(PEDIDO_VIDEO.read_text(encoding="utf-8"))
+    if ped["pagina"] != cfg["chave"]:
+        return
+    estado = estados.setdefault(cfg["chave"], {"postados": {}})
+    log = estado.setdefault("log", [])
+    if any(x.get("video") == ped["video"] for x in log):
+        print("Este vídeo já foi postado.")
+        return
+    p = next(x for x in produtos if x["id"] == ped["oferta"])
+    if p["cat"] not in cfg["cats"]:
+        raise RuntimeError(f"{p['titulo']} não é das categorias desta página.")
+    c = checar(p["link"])
+    if not c or not c["ativo"] or abs(c["preco"] - float(p["preco"])) > 0.009:
+        raise RuntimeError(f"Preço do vídeo não confirmado ({brl(p['preco'])}; agora: {c}): nada postado.")
+    pid, token = achar(cfg, paginas)
+    post = api("POST", f"{pid}/videos", token, {"description": texto_do_video(ped, p)},
+               {"source": ("post.mp4", (BASE / ped["video"]).read_bytes(), "video/mp4")}, base=API_VIDEO)["id"]
+    # "video" no registro: post extra, não conta como um dos 3 do dia
+    log.append({"dia": dia_de_post().isoformat(), "post": post, "musica": True, "video": ped["video"]})
+    estado["postados"][p["id"]] = hoje().isoformat()
+    salvar(estados)
+    print("Postado:", ped["video"], f"https://www.facebook.com/{post}")
+
+
+def postar_na_pagina(cfg, produtos, estados, paginas, dica=False, diaria=False):
     print("==", cfg["nome"])
     pid, token = achar(cfg, paginas)
     estado = estados.setdefault(cfg["chave"], {"postados": {}})
@@ -232,10 +297,19 @@ def postar_na_pagina(cfg, produtos, estados, paginas, dica=False):
     if dica and n < len(posts):
         postar_dica(cfg, posts[n], estados, pid, token)
     else:
-        postar_oferta(cfg, produtos, estados, pid, token)
+        postar_oferta(cfg, produtos, estados, pid, token, diaria)
 
 
-def vigia(cfgs, estados):
+def esperados(cfg, estado, dia):
+    """Quantos posts automáticos o dia devia ter."""
+    if dia < date.fromisoformat(estado["inicio"]):
+        return 0
+    if not dia_de_folga(cfg, estado, dia):
+        return POSTS_POR_DIA
+    return int(bool(cfg.get("diaria")) and dia >= date.fromisoformat(cfg["diaria"]["desde"]))
+
+
+def vigia(cfgs, estados, produtos):
     """Confere o último dia de post (até ontem) e o que resta do calendário. Usada pela tarefa diária que avisa o Marcelo."""
     ontem, ok = hoje() - timedelta(1), True
     for cfg in cfgs:
@@ -243,14 +317,18 @@ def vigia(cfgs, estados):
         if not est.get("inicio"):
             print(cfg["nome"], "-> ainda não começou a postar")
             continue
-        if dia_de_folga(cfg, est, ontem) or ontem < date.fromisoformat(est["inicio"]):
+        meta = esperados(cfg, est, ontem)
+        if not meta:
             print(cfg["nome"], "-> ontem não era dia de post")
         else:
-            do_dia = [x for x in est["log"] if x["dia"] == ontem.isoformat()]
-            falta = len(do_dia) < POSTS_POR_DIA and ontem.isoformat() != est["inicio"]  # o 1º dia pode começar no meio
+            do_dia = [x for x in est["log"] if x["dia"] == ontem.isoformat() and not x.get("video")]
+            falta = len(do_dia) < meta and ontem.isoformat() != est["inicio"]  # o 1º dia pode começar no meio
             ok = ok and not falta
-            print(cfg["nome"], f"-> ontem: {len(do_dia)} de {POSTS_POR_DIA} posts,", sum(not x["musica"] for x in do_dia), "sem música",
+            print(cfg["nome"], f"-> ontem: {len(do_dia)} de {meta} posts,", sum(not x["musica"] for x in do_dia), "sem música",
                   "| FALTOU POST" if falta else "")
+        if cfg.get("diaria"):
+            novos = sum(p["id"] not in est.get("postados", {}) for p in fila_diaria(cfg, produtos, est, hoje()))
+            print("   itens inéditos da oferta diária:", novos, "| BUSCAR MAIS ITENS" if novos <= AVISAR_RESTANDO else "")
         total = len(posts_do_calendario(cfg))
         if total:
             resta = max(total - est.get("dicas", 0), 0)
@@ -269,11 +347,15 @@ def main():
             est = estados.get(cfg["chave"], {})
             for x in posts_do_calendario(cfg)[est.get("dicas", 0):][:3]:
                 print(texto_da_dica(x), end="\n" + "-" * 40 + "\n")
-            for p in fila(produtos, est, cfg["cats"], hoje(), foco(cfg, est))[:3]:
+            for p in fila_comum(cfg, produtos, est, hoje())[:3]:
                 print(legenda(p), "\n" + "-" * 40)
+            if cfg.get("diaria"):
+                print("[oferta diária]")
+                for p in fila_diaria(cfg, produtos, est, hoje())[:3]:
+                    print(legenda(p, provas=True), "\n" + "-" * 40)
         return
     if "--vigia" in sys.argv:
-        return vigia(cfgs, estados)
+        return vigia(cfgs, estados, produtos)
     if not os.environ.get("FB_TOKEN", "").strip():
         if any(e.get("inicio") for e in estados.values()):
             sys.exit("FB_TOKEN sumiu: nada postado.")
@@ -284,6 +366,11 @@ def main():
         try:
             if "--teste" in sys.argv:
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
+            elif "--video" in sys.argv:
+                postar_video_pronto(cfg, produtos, estados, paginas)
+            elif "--diaria" in sys.argv and cfg.get("diaria") and (
+                    "--agenda" not in sys.argv or dia_de_post() >= date.fromisoformat(cfg["diaria"]["desde"])):
+                postar_na_pagina(cfg, produtos, estados, paginas, diaria=True)
             elif "--agenda" in sys.argv and dia_de_folga(cfg, estados.get(cfg["chave"], {}), dia_de_post()):
                 print(cfg["nome"], "-> hoje não é dia de post")
             else:
