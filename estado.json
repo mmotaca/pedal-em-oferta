@@ -81,15 +81,15 @@
   "ml80": "2026-12-24",
   "sp10": "2026-12-24",
   "ml8": "2026-12-25",
-  "sp7": "2026-12-25"
+  "sp7": "2026-12-25",
+  "ml127": "2026-12-26"
  },
- "ig_ultimo_nicho": "Beleza",
+ "ig_ultimo_nicho": "Calçados e roupas",
  "ig_ultimos_nichos": [
-  "Beleza",
-  "Esporte e ciclismo"
+  "Calçados e roupas",
+  "Beleza"
  ],
  "ig_feed": [
-  "ml0.jpg",
   "ml34.jpg",
   "ml37.jpg",
   "ml1.jpg",
@@ -100,7 +100,8 @@
   "ml39.jpg",
   "ml80.jpg",
   "ml8.jpg",
-  "sp7.jpg"
+  "sp7.jpg",
+  "ml127.jpg"
  ],
  "ultima_cat": "Roupas"
 }
