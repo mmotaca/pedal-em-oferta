@@ -1,85 +1,93 @@
 {
- "data": "2026-12-25",
+ "data": "2026-12-26",
  "tipo": "unico",
  "pronto": true,
- "categoria": "Achados até R$ 70",
+ "categoria": "Look de Réveillon até R$ 100",
  "ids": [
-  "sp17",
-  "sp14",
-  "ml40",
-  "ml117"
+  "sp11",
+  "sp12",
+  "ml143",
+  "ml33"
  ],
  "tetos": {
-  "sp17": 70,
-  "sp14": 70,
-  "ml40": 70,
-  "ml117": 40
+  "sp11": 70,
+  "sp12": 100,
+  "ml143": 80,
+  "ml33": 80
  },
  "cenas": [
   {
-   "id": "sp17",
+   "id": "sp11",
    "linhas": [
-    "Ganhou dinheiro",
-    "no Natal?"
+    "Já tem look pro",
+    "Réveillon?"
    ],
-   "sub": "4 achados por menos de R$ 70 cada"
+   "sub": "4 opções por menos de R$ 100"
   },
   {
-   "id": "sp17",
+   "id": "sp11",
    "num": 1,
    "linhas": [
-    "Escova elétrica",
-    "sem fio"
+    "Conjunto com",
+    "pantalona"
    ],
    "sub": "menos de R$ 70"
   },
   {
-   "id": "sp14",
+   "id": "sp12",
    "num": 2,
    "linhas": [
-    "Espelho",
-    "orgânico"
+    "Maiô com",
+    "pareô"
    ],
-   "sub": "80 x 40 cm, menos de R$ 70"
+   "sub": "menos de R$ 100"
   },
   {
-   "id": "ml40",
+   "id": "ml143",
    "num": 3,
    "linhas": [
-    "Mochila",
-    "impermeável"
+    "Macaquinho",
+    "de verão"
    ],
-   "sub": "cabe o notebook, menos de R$ 70"
+   "sub": "menos de R$ 80"
   },
   {
-   "id": "ml117",
+   "id": "ml33",
    "num": 4,
    "linhas": [
-    "Calça jogger",
-    "de treino"
+    "Conjunto plus size",
+    "de alfaiataria"
    ],
-   "sub": "menos de R$ 40"
+   "sub": "menos de R$ 80"
   },
   {
    "tipo": "final",
-   "titulo": "Qual você levava?",
+   "titulo": "Qual é o seu?",
    "linhas": [
-    "Só pode levar um.",
-    "Qual é o seu?"
+    "Praia ou festa",
+    "em casa?"
    ],
-   "votos": 4
+   "votos": 4,
+   "aviso": "Veja no anúncio se chega a tempo no seu CEP"
   }
  ],
  "falas": [
-  "Ganhou dinheiro no Natal? Olha o que dá pra levar com menos de setenta reais.",
-  "Um: escova elétrica sem fio, pra box, rejunte e fogão. Ela gira, você só segura.",
-  "Dois: aquele espelho orgânico, que deixa o quarto com cara de revista.",
-  "Três: mochila impermeável, que cabe até o notebook.",
-  "E quatro: calça jogger pra treinar, por menos de quarenta.",
-  "Só pode levar um. Qual é o seu? Comenta o número."
+  "Gente, já sabe o que vai vestir no Réveillon? Olha essas quatro opções por menos de cem reais.",
+  "Um: conjunto de pantalona e blusa. Soltinho, ótimo pro calor.",
+  "Dois: maiô com pareô combinando, pra quem vai virar o ano na praia.",
+  "Três: esse macaquinho fresquinho. É só vestir e sair.",
+  "E quatro: conjunto plus size de alfaiataria, já vem calça e blusa.",
+  "E aí, vai passar na praia ou em casa? Comenta o número do seu look."
  ],
- "legenda": "Ganhou dinheiro no Natal? Só pode levar um: 1, 2, 3 ou 4? 👇",
- "texto": "Comente o número do seu.",
- "tags": "#achadinhos #achadinhosshopee #natal #casa #ofertas #mercadolivre",
- "postar": true
+ "legenda": "Look de Réveillon por menos de R$ 100: 1, 2, 3 ou 4? ✨",
+ "texto": "Antes de comprar, veja no anúncio se a entrega chega a tempo no seu CEP.",
+ "tags": "#reveillon #lookreveillon #modafeminina #lookdodia #achadinhosshopee #plussize",
+ "postar": true,
+ "voz": {
+  "voice_id": "ohZOfA9iwlZ5nOsoY7LB",
+  "model_id": "eleven_v4",
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "seed": 42
+ }
 }
