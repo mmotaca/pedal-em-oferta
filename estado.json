@@ -62,10 +62,11 @@
   "ml82",
   "ml128",
   "ml94",
-  "ml92"
+  "ml92",
+  "ml133"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Esporte e ciclismo",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -106,5 +107,5 @@
   "ml127.jpg",
   "ml96.jpg"
  ],
- "ultima_cat": "Tênis"
+ "ultima_cat": "Lanternas traseiras"
 }
