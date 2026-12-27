@@ -71,6 +71,9 @@ Ofertas da Shopee (`loja` "Shopee", id `sp...`) entram e saem sozinhas pelo `sho
 9. Termine com um resumo curto: quantas entraram (título, preço e origem), as tendências usadas e quantas saíram.
 
 ## Amazon (loja "Amazon", tag valeocupom-20)
+**PAUSADA desde 27/12/2026 (decisão do Marcelo): produto da Amazon só entra com foto. Pule esta seção até existir `cfg.amazon_api`.**
+Os 5 primeiros (az1 a az5) estão em `ofertas.json` com `ativo` false: com a API, preencha `preco` e `img` por ela e volte `ativo` para true.
+O texto abaixo é de antes da pausa.
 Faça junto com a busca do ML, pelo mesmo Chrome (a Amazon não abre pelo servidor nem pelo navegador do app). Não precisa estar logado.
 - Até 2 por dia (máximo 12 ativas da Amazon), nos nichos do site. Fontes, nesta ordem:
   https://www.amazon.com.br/deals (Ofertas do Dia), https://www.amazon.com.br/gp/bestsellers/sports ,
