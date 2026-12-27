@@ -17,6 +17,10 @@
    0,
    0.79,
    1
+  ],
+  "foco_ig": [
+   0.5,
+   0.24
   ]
  },
  "itens": [
@@ -81,6 +85,10 @@
     0,
     0.79,
     1
+   ],
+   "foco_ig": [
+    0.5,
+    0.24
    ]
   },
   {
@@ -126,5 +134,11 @@
    "look da virada?"
   ],
   "etiqueta": "Comente o número"
+ },
+ "instagram": {
+  "categoria": "Look de Réveillon (carrossel)",
+  "legenda": "Já sabe com que roupa vai virar o ano? Escolha o seu: 1, 2, 3, 4 ou 5 ✨",
+  "texto": "Comente o número e salve para não esquecer. Antes de comprar, veja no anúncio se chega a tempo no seu CEP.",
+  "tags": "#reveillon #lookreveillon #modafeminina #lookdodia #achadinhos #plussize"
  }
 }

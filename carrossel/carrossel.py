@@ -1,5 +1,5 @@
-"""Carrossel de fotos 1080x1920 para o TikTok: capa, um produto por foto e pergunta final.
-Uso: python3 carrossel/carrossel.py   (lê carrossel/pedido.json, salva em carrossel/saida/<nome>/)
+"""Carrossel de fotos 1080x1920 para o TikTok (ou 1080x1350 para o feed do Instagram, com --ig): capa, um produto por foto e pergunta final.
+Uso: python3 carrossel/carrossel.py   (lê carrossel/pedido.json, salva em carrossel/saida/<nome>/; com --ig, em <nome>/ig/)
 
 Área segura do TikTok: nada importante abaixo de y=1560 nem à direita de x=930 na metade de baixo.
 """
@@ -11,10 +11,14 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from arte import fonte, ticket  # noqa: E402
 
-W, H, HF = 1080, 1920, 1130
+IG = "--ig" in sys.argv
+W, H, HF = (1080, 1350, 760) if IG else (1080, 1920, 1130)
 AM, PAPEL, PRETO, VERM = "#ffd21f", "#fffdf6", "#111111", "#d7261e"
 pedido = json.loads((REPO / "carrossel/pedido.json").read_text(encoding="utf-8"))
 ofertas = {p["id"]: p for p in json.loads((REPO / "ofertas.json").read_text(encoding="utf-8"))["produtos"]}
+for x in [pedido["capa"], *pedido["itens"]]:
+    if IG and "foco_ig" in x:
+        x["foco"] = x["foco_ig"]
 OUT = REPO / "carrossel/saida" / pedido["nome"]
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -81,7 +85,9 @@ def bola(d, cx, cy, r, n):
 
 
 def salvar(img, n):
-    img.save(OUT / f"foto-{n}.jpg", quality=93, subsampling=0)
+    pasta = OUT / "ig" if IG else OUT
+    pasta.mkdir(exist_ok=True)
+    img.save(pasta / f"foto-{n}.jpg", quality=93, subsampling=0)
 
 
 def capa():
@@ -96,7 +102,7 @@ def capa():
         img.paste(pedaco, (x0, 0), mask.filter(ImageFilter.GaussianBlur(6)))
     d = ImageDraw.Draw(img)
     marca(img, d, HF - 38)
-    f, tam = cabe(d, c["linhas"], 190, 900)
+    f, tam = cabe(d, c["linhas"], 160 if IG else 190, 900)
     y = HF + 50
     for t in c["linhas"]:
         d.text((60, y), t, font=f, fill=PRETO)
@@ -113,7 +119,7 @@ def item(i, it):
     im = imagem(it)
     img.paste(corte(im, W, HF, it.get("foco", (0.5, 0.5))) if it["modo"] == "corte" else inteira(im, W, HF, 90), (0, 0))
     d = ImageDraw.Draw(img)
-    marca(img, d)
+    marca(img, d, 50 if IG else 150)
     bola(d, 140, HF, 84, i)
     f, tam = cabe(d, it["linhas"], 112, 870)
     y = HF + 98
@@ -129,14 +135,14 @@ def final():
     c, itens = pedido["final"], pedido["itens"]
     img = Image.new("RGB", (W, H), AM)
     d = ImageDraw.Draw(img)
-    marca(img, d)
-    f, tam = cabe(d, c["linhas"], 124, 960)
-    y = 280
+    marca(img, d, 50 if IG else 150)
+    f, tam = cabe(d, c["linhas"], 104 if IG else 124, 960)
+    y = 155 if IG else 280
     for t in c["linhas"]:
         d.text((60, y), t, font=f, fill=PRETO)
         y += tam * 1.04
-    y = int(y + 50)
-    lado, vao = 300, 30
+    y = int(y + (30 if IG else 50))
+    lado, vao = (240 if IG else 300), 30
     for n, it in enumerate(itens):
         x = 60 + (n % 3) * (lado + vao)
         yy = y + (n // 3) * (lado + vao + 20)
