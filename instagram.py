@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 
 import arte
-from postar import brl, desconto, ordenar
+from postar import brl, com_preco_seguro, desconto, dia_de_post, ordenar
 
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
@@ -188,8 +188,7 @@ def top5(produtos):
 
 def postar_carrossel(ps):
     conta = conta_ig()
-    from datetime import date
-    hoje = date.today()
+    hoje = dia_de_post()
     arquivos = [(f"top5-{hoje.isoformat()}.jpg", arte.capa(ps, f"Conferidas em {hoje.strftime('%d/%m/%Y')}"))]
     arquivos += [(f"{p['id']}.jpg", arte.gerar(p)) for p in ps]
     urls = publicar_artes(arquivos)
@@ -215,16 +214,16 @@ def postar(p):
     print("Postado no Instagram:", p["titulo"], pub.get("id"))
 
 
-def domingo_de_manha():
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
-    return agora.weekday() == 6 and agora.hour < 15
+def falta_top5():
+    """Domingo sem o carrossel Top 5 ainda: vale para o primeiro post do dia, em qualquer horário (o GitHub atrasa)."""
+    dia = dia_de_post()
+    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
+    return dia.weekday() == 6 and f"top5-{dia.isoformat()}.jpg" not in estado.get("ig_feed", [])
 
 
 def main():
     db = json.loads(OFERTAS.read_text(encoding="utf-8"))
-    produtos = ordenar([p for p in db["produtos"] if p.get("link") and p.get("ativo", True) and p.get("img")])
+    produtos = ordenar([p for p in com_preco_seguro(db) if p.get("link") and p.get("ativo", True) and p.get("img")])
     if "--previa" in sys.argv:
         for p in produtos[:3]:
             print(legenda(p), "\n", "-" * 40)
@@ -236,7 +235,7 @@ def main():
     renovar_token()
     from datetime import date
     hoje = date.today()
-    if "--carrossel" in sys.argv or (domingo_de_manha() and "--um" not in sys.argv):
+    if "--carrossel" in sys.argv or (falta_top5() and "--um" not in sys.argv):
         ps = top5(produtos)
         if len(ps) >= 3:
             postar_carrossel(ps)
