@@ -30,6 +30,14 @@ def foto(url):
     return Image.open(local).convert("RGB")
 
 
+def imagem(it):
+    """Foto do item; "zona" [x0, y0, x1, y1] (0 a 1) tira faixas brancas e textos do anúncio."""
+    im = foto(it["foto"])
+    if "zona" in it:
+        im = im.crop([round(v * t) for v, t in zip(it["zona"], im.size * 2)])
+    return im
+
+
 def corte(im, w, h, foco=(0.5, 0.5)):
     k = max(w / im.width, h / im.height)
     cw, ch = w / k, h / k
@@ -79,7 +87,7 @@ def salvar(img, n):
 def capa():
     c = pedido["capa"]
     img = Image.new("RGB", (W, H), AM)
-    img.paste(corte(foto(c["foto"]), W, HF, c.get("foco", (0.5, 0.5))), (0, 0))
+    img.paste(corte(imagem(c), W, HF, c.get("foco", (0.5, 0.5))), (0, 0))
     if "ceu" in c:  # tira um logo cortado no canto direito do céu: espelha o céu ao lado
         x0, h = c["ceu"]
         pedaco = img.crop((2 * x0 - W, 0, x0, h)).transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(6))
@@ -102,7 +110,7 @@ def item(i, it):
     p = ofertas[it["id"]]
     assert p.get("ativo") and float(p["preco"]) < it["teto"], f"conferir preço de {it['id']}: {p['preco']}"
     img = Image.new("RGB", (W, H), AM)
-    im = foto(it["foto"])
+    im = imagem(it)
     img.paste(corte(im, W, HF, it.get("foco", (0.5, 0.5))) if it["modo"] == "corte" else inteira(im, W, HF, 90), (0, 0))
     d = ImageDraw.Draw(img)
     marca(img, d)
@@ -132,7 +140,7 @@ def final():
     for n, it in enumerate(itens):
         x = 60 + (n % 3) * (lado + vao)
         yy = y + (n // 3) * (lado + vao + 20)
-        im = foto(it["foto"])
+        im = imagem(it)
         m = corte(im, lado, lado, it.get("foco", (0.5, 0.5))) if it["modo"] == "corte" else inteira(im, lado, lado, 22)
         mask = Image.new("L", (lado, lado), 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, lado - 1, lado - 1), 28, fill=255)

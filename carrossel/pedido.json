@@ -1,17 +1,23 @@
 {
  "nome": "2026-12-27-reveillon",
  "capa": {
-  "foto": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfl7ey8h27lw3b",
+  "foto": "https://http2.mlstatic.com/D_Q_NP_2X_715477-MLB117930747954_102026-E.webp",
   "foco": [
    0.5,
-   0.35
+   0.3
   ],
   "linhas": [
    "Look de",
    "Réveillon"
   ],
   "etiqueta": "5 opções por menos de R$ 100",
-  "gancho": "O nº 1 já vendeu mais de 60 mil"
+  "gancho": "O nº 1 já vendeu mais de 60 mil",
+  "zona": [
+   0.18,
+   0,
+   0.79,
+   1
+  ]
  },
  "itens": [
   {
@@ -26,7 +32,13 @@
    "modo": "corte",
    "foco": [
     0.5,
-    0.35
+    0.4
+   ],
+   "zona": [
+    0.11,
+    0,
+    0.8,
+    1
    ]
   },
   {
@@ -41,7 +53,13 @@
    "modo": "corte",
    "foco": [
     0.5,
-    0.35
+    0.4
+   ],
+   "zona": [
+    0.17,
+    0,
+    0.77,
+    1
    ]
   },
   {
@@ -56,22 +74,34 @@
    "modo": "corte",
    "foco": [
     0.5,
-    0.35
+    0.38
+   ],
+   "zona": [
+    0.18,
+    0,
+    0.79,
+    1
    ]
   },
   {
    "id": "ml34",
    "linhas": [
-    "Shorts jeans",
-    "de cintura alta"
+    "Shorts de cordão",
+    "e cintura alta"
    ],
    "teto": 60,
-   "sub": "Com cordão, pra festa em casa",
+   "sub": "Nota 4,8, mais de 10 mil vendidos",
    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_656984-MLB121764743421_112026-E.webp",
    "modo": "corte",
    "foco": [
     0.5,
     0.35
+   ],
+   "zona": [
+    0,
+    0,
+    0.9,
+    1
    ]
   },
   {
