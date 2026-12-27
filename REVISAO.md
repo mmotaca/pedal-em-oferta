@@ -12,8 +12,8 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
 
 ## Amazon (loja "Amazon")
 - Não grave preço nem foto das ofertas da Amazon (`preco` e `img` ficam vazios até a API liberar; regra do Associados).
-- Só abra a página do produto (o `link`, que já tem `?tag=valeocupom-20`) e confira se está disponível e ainda com nota 4,3+.
-  Indisponível, "não disponível no momento" ou nota abaixo de 4,3: `ativo` = false. Nunca troque a tag do link.
+- Não abra a Amazon (bloqueada em todos os navegadores daqui). Ofertas da Amazon ficam ativas até o Marcelo pedir para tirar
+  ou completarem 30 dias (`data`); aí `ativo` = false. Nunca troque o link.
 
 ## Passos
 1. Clone `mmotaca/pedal-em-oferta` (add_repo, acesso push) e leia `ofertas.json`.
