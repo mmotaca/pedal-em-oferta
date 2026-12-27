@@ -4,20 +4,20 @@
  "pronto": true,
  "categoria": "Praia até R$ 90",
  "ids": [
-  "ml87",
+  "ml66",
   "ml86",
   "ml145",
   "ml29"
  ],
  "tetos": {
-  "ml87": 80,
   "ml86": 90,
   "ml145": 50,
-  "ml29": 50
+  "ml29": 50,
+  "ml66": 70
  },
  "cenas": [
   {
-   "id": "ml87",
+   "id": "ml66",
    "linhas": [
     "Vai pra praia?",
     "Leva de casa"
@@ -25,13 +25,13 @@
    "sub": "4 itens por menos de R$ 90 cada"
   },
   {
-   "id": "ml87",
+   "id": "ml66",
    "num": 1,
    "linhas": [
-    "Cadeira de",
-    "praia Mor"
+    "Chinelo",
+    "Havaianas"
    ],
-   "sub": "menos de R$ 80"
+   "sub": "menos de R$ 70"
   },
   {
    "id": "ml86",
@@ -72,7 +72,7 @@
  ],
  "falas": [
   "Vai pra praia no fim do ano? Então leva essas coisas de casa.",
-  "Um: cadeira dobrável, que aguenta até cento e dez quilos.",
+  "Um: chinelo Havaianas, que é mais confortável e não pode faltar.",
   "Dois: caixa térmica de vinte e seis litros, pra bebida da turma toda.",
   "Três: protetor pro rosto, de toque seco, fator cinquenta.",
   "E quatro: óculos com proteção contra o sol, por menos de cinquenta.",

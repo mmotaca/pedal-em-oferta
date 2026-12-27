@@ -6,14 +6,14 @@
  "ids": [
   "ml32",
   "ml142",
-  "ml49",
+  "ml51",
   "sp1"
  ],
  "tetos": {
   "ml32": 130,
   "ml142": 280,
-  "ml49": 130,
-  "sp1": 40
+  "sp1": 40,
+  "ml51": 90
  },
  "cenas": [
   {
@@ -43,13 +43,13 @@
    "sub": "menos de R$ 280"
   },
   {
-   "id": "ml49",
+   "id": "ml51",
    "num": 3,
    "linhas": [
-    "Bolsa saco",
-    "de treino Nike"
+    "Creatina",
+    "de 1 kg"
    ],
-   "sub": "menos de R$ 130"
+   "sub": "menos de R$ 90"
   },
   {
    "id": "sp1",
@@ -75,7 +75,7 @@
   "Meta de dois mil e vinte e sete: dessa vez vai.",
   "Um: tênis Kappa pra corrida, por menos de cento e trinta. Já vendeu mais de cem mil.",
   "Dois: se preferir adidas, esse é leve e serve pra caminhada também.",
-  "Três: bolsa de treino da Nike, pra já deixar pronta na porta.",
+  "Três: creatina de um quilo, sem sabor, por menos de noventa reais.",
   "E quatro: luva de musculação, por menos de quarenta.",
   "Qual é a sua meta? Escreve aqui, que depois eu cobro."
  ],
