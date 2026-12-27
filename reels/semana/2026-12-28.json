@@ -11,7 +11,7 @@
  ],
  "tetos": {
   "ml86": 90,
-  "ml145": 50,
+  "ml145": 60,
   "ml29": 50,
   "ml66": 70
  },
@@ -49,7 +49,7 @@
     "Protetor Sallve",
     "FPS 50"
    ],
-   "sub": "menos de R$ 50"
+   "sub": "menos de R$ 60"
   },
   {
    "id": "ml29",

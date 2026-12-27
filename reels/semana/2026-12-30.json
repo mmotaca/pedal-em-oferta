@@ -4,8 +4,8 @@
  "pronto": true,
  "categoria": "Viagens da Decolar",
  "tetos": {
-  "Natal": 1400,
-  "Recife": 1600,
+  "Natal": 1800,
+  "Recife": 1800,
   "Rio de Janeiro": 1600
  },
  "cenas": [
@@ -26,7 +26,7 @@
     "Natal, em",
     "fevereiro"
    ],
-   "sub": "menos de R$ 1.400 + taxas"
+   "sub": "menos de R$ 1.800 + taxas"
   },
   {
    "viagem": "Recife",
@@ -36,7 +36,7 @@
     "Recife, no fim",
     "de fevereiro"
    ],
-   "sub": "menos de R$ 1.600 + taxas"
+   "sub": "menos de R$ 1.800 + taxas"
   },
   {
    "viagem": "Rio de Janeiro",
@@ -61,9 +61,9 @@
  ],
  "falas": [
   "Viajar em janeiro ficou caro? Então espera só mais um pouquinho.",
-  "Um: Natal, no comecinho de fevereiro. Voo e hotel por menos de mil e quatrocentos por pessoa, mais as taxas.",
-  "Dois: Recife, no fim de fevereiro, por menos de mil e seiscentos.",
-  "E três: Rio de Janeiro, em março, também por menos de mil e seiscentos.",
+  "Um: Natal, no comecinho de fevereiro. Voo e hotel por menos de mil e oitocentos por pessoa, mais as taxas.",
+  "Dois: Recife, no fim de fevereiro, também por menos de mil e oitocentos.",
+  "E três: Rio de Janeiro, em março, por menos de mil e seiscentos.",
   "Pra qual você ia? Marca aqui quem vai com você."
  ],
  "legenda": "Janeiro ficou caro? Olha fevereiro e março ✈️ Pra qual você ia?",
