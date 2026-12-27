@@ -30,11 +30,12 @@ def foto(q):
     if len(sys.argv) > 4:  # foto local, só para prévia
         return Image.open(sys.argv[4]).convert("RGB")
     import requests
-    for espera in (5, 15, 30, 60, 0):  # a Wikimedia limita pedidos vindos do GitHub (429)
+    for espera in (10, 45, 120, 240, 0):  # a Wikimedia limita pedidos vindos do GitHub (429)
         r = requests.get(q["img"], timeout=30, headers={"User-Agent": "video-builder/1.0" if "wikimedia" in q["img"] else "Mozilla/5.0"})
         if r.status_code != 429:
             break
-        time.sleep(espera)
+        pede = r.headers.get("Retry-After", "")
+        time.sleep(min(max(espera, int(pede) if pede.isdigit() else 0), 300) if espera else 0)
     r.raise_for_status()  # sem foto não tem vídeo
     im = Image.open(io.BytesIO(r.content))
     if im.mode in ("RGBA", "LA", "P"):
