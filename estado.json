@@ -61,7 +61,11 @@
   "ml119",
   "ml82",
   "ml128",
-  "ml94"
+  "ml94",
+  "ml92",
+  "ml133",
+  "ml91",
+  "ml134"
  ],
  "ciclo": 1,
  "ultimo_nicho": "Esporte e ciclismo",
@@ -83,16 +87,16 @@
   "sp10": "2026-12-24",
   "ml8": "2026-12-25",
   "sp7": "2026-12-25",
-  "ml127": "2026-12-26"
+  "ml127": "2026-12-26",
+  "ml96": "2026-12-26",
+  "ml82": "2026-12-27"
  },
- "ig_ultimo_nicho": "Calçados e roupas",
+ "ig_ultimo_nicho": "Casa",
  "ig_ultimos_nichos": [
-  "Calçados e roupas",
-  "Beleza"
+  "Casa",
+  "Esporte e ciclismo"
  ],
  "ig_feed": [
-  "ml34.jpg",
-  "ml37.jpg",
   "ml1.jpg",
   "ml65.jpg",
   "ml61.jpg",
@@ -102,7 +106,9 @@
   "ml80.jpg",
   "ml8.jpg",
   "sp7.jpg",
-  "ml127.jpg"
+  "ml127.jpg",
+  "ml96.jpg",
+  "ml82.jpg"
  ],
- "ultima_cat": "Outros esportes"
+ "ultima_cat": "Lanternas traseiras"
 }
