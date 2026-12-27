@@ -1,0 +1,100 @@
+{
+ "nome": "2026-12-27-reveillon",
+ "capa": {
+  "foto": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfl7ey8h27lw3b",
+  "foco": [
+   0.5,
+   0.35
+  ],
+  "linhas": [
+   "Look de",
+   "Réveillon"
+  ],
+  "etiqueta": "5 opções por menos de R$ 100",
+  "gancho": "O nº 1 já vendeu mais de 60 mil"
+ },
+ "itens": [
+  {
+   "id": "sp11",
+   "linhas": [
+    "Conjunto soltinho",
+    "pra virar o ano"
+   ],
+   "teto": 70,
+   "sub": "Pantalona e blusa, nota 4,8",
+   "foto": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfl7ey8h27lw3b",
+   "modo": "corte",
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "id": "sp12",
+   "linhas": [
+    "Maiô com pareô",
+    "pra praia"
+   ],
+   "teto": 100,
+   "sub": "Já vem combinando, nota 4,9",
+   "foto": "https://cf.shopee.com.br/file/br-11134207-81z1k-mg6tehtmcp3810",
+   "modo": "corte",
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "id": "ml33",
+   "linhas": [
+    "Alfaiataria",
+    "plus size"
+   ],
+   "teto": 80,
+   "sub": "Calça e blusa, nota 4,8",
+   "foto": "https://http2.mlstatic.com/D_Q_NP_2X_715477-MLB117930747954_102026-E.webp",
+   "modo": "corte",
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "id": "ml34",
+   "linhas": [
+    "Shorts jeans",
+    "de cintura alta"
+   ],
+   "teto": 60,
+   "sub": "Com cordão, pra festa em casa",
+   "foto": "https://http2.mlstatic.com/D_Q_NP_2X_656984-MLB121764743421_112026-E.webp",
+   "modo": "corte",
+   "foco": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "id": "sp2",
+   "linhas": [
+    "Rasteirinha pra",
+    "dançar a noite toda"
+   ],
+   "teto": 60,
+   "sub": "Bico redondo, nota 4,9",
+   "foto": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh9inl3qdlhg90",
+   "modo": "inteira",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "final": {
+  "linhas": [
+   "Qual vai ser o seu",
+   "look da virada?"
+  ],
+  "etiqueta": "Comente o número"
+ }
+}
