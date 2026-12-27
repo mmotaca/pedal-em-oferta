@@ -450,6 +450,7 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .slip .por{flex:1;font:700 36px/36px var(--sans);font-stretch:70%}.slip .por .cifra{font-size:16px;margin-right:3px}.slip .por .cent{font-size:20px}
 .slip .go{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--y)}.slip:hover .go{background:var(--ac);color:#fff}
 .oferta.sp{background:var(--card)}
+.marca-sp{font:800 34px/34px var(--sans);font-stretch:70%;text-transform:uppercase;color:var(--ink);text-align:center;overflow-wrap:anywhere}.slip.sp .foto,.grade .slip.sp .foto,.b-g .slip.sp .foto{background:var(--y);aspect-ratio:16/9;text-decoration:none}.review .marca-sp{font-size:56px;line-height:56px}.sp-g{font-size:14px;line-height:20px;color:var(--t2);margin:0 0 14px;flex:1}.sp-b{width:100%;box-sizing:border-box;justify-content:center;text-align:center;font-size:14px;padding:12px 8px}
 .baratas{background:rgba(17,17,17,.06);border-radius:0;border-top:4px solid var(--ink);padding:20px 0 28px;background:none}
 .baratas h2{font-weight:700;font-stretch:70%;font-size:40px;line-height:40px;text-transform:uppercase}.b-g{gap:20px}
 /* redes */
@@ -782,15 +783,19 @@ def _cat_card(p):
     return f'{e(p["loja"])} · {cat}' if p["loja"] != "Mercado Livre" else cat
 
 
+def marca_sp(p):
+    """No lugar da foto (a Amazon não deixa usar sem a API): o nome da marca em letra grande."""
+    return f'<span class="marca-sp">{e(p["marca"])}</span>' if p.get("marca") else SEM_FOTO
+
+
 def card_sp(p):
     busca = e((p["titulo"] + " " + p.get("cat", "") + " " + p["nicho"] + " " + p["loja"]).lower())
     url = f"/oferta/{e(p['slug'])}/"
-    fre = f'<span class="frete">{I_TRUCK}Frete grátis com Prime</span>' if p.get("frete") else ""
-    return f"""<article class="oferta sp" data-b="{busca}" data-d="0" data-c="0" data-f="{1 if p.get('frete') else 0}" data-p="999999" data-x="" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
-<a class="foto" href="{url}">{SEM_FOTO}</a>
-<div class="corpo"><span class="cat">{_cat_card(p)}</span><h2><a href="{url}">{e(p['titulo'])}</a></h2></div>
-<div class="canhoto"><div class="pr"><div class="pv"><div class="por sp-por">Preço na {e(p['loja'])}</div></div>
-<a class="go" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener" aria-label="Ver na {e(p['loja'])}: {e(p['titulo'])}">{I_ARROW}</a></div><div class="tags">{fre}</div></div></article>"""
+    fre = f'<div class="tags"><span class="frete">{I_TRUCK}Frete grátis com Prime</span></div>' if p.get("frete") else ""
+    return f"""<article class="oferta slip sp" data-b="{busca}" data-d="0" data-c="0" data-f="{1 if p.get('frete') else 0}" data-p="999999" data-x="" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
+<a class="foto" href="{url}">{marca_sp(p)}</a>
+<span class="cat">{_cat_card(p)}</span><h2><a href="{url}">{e(p['titulo'])}</a></h2><p class="sp-g">{e(p.get('desc'))}</p>{fre}
+<a class="btn sp-b" href="{e(amz_link(p["link"]))}" target="_blank" rel="sponsored noopener" aria-label="Ver preço na {e(p['loja'])}: {e(p['titulo'])}">Ver preço na {e(p['loja'])}</a></article>"""
 
 
 TILT = [-1.2, .8, -.4, 1.1, -.9, .5]
@@ -1003,6 +1008,16 @@ def baratas(ps, sem):
 <div class="b-g">{''.join(card(p) for p in bs)}</div></section>"""
 
 
+def faixa_amazon():
+    """Faixa "Achados na Amazon" (só na home): sem ela, os itens sem preço ficam depois de todas as outras ofertas."""
+    az = [p for p in sem_preco if p["loja"] == "Amazon"]
+    if len(az) < 3:
+        return ""
+    k = date.today().toordinal() % len(az)  # gira um por dia, para todos aparecerem entre os 4
+    return f"""<section class="baratas"><div class="b-h"><h2>Achados na Amazon</h2><p>Marcas conhecidas para usar já neste verão. O preço de agora está na página da Amazon. <a href="/cupom/amazon/">Ver os {len(az)} escolhidos</a></p></div>
+<div class="b-g">{''.join(card(p) for p in (az[k:] + az[:k])[:4])}</div></section>"""
+
+
 def faixa_verao(sem):
     """Faixa "Verão" (só na home): 2 de ventilação com preço de até R$ 400, 1 ar-condicionado e 1 de praia/piscina."""
     vs = [p for p in verao() if p is not sem]
@@ -1145,7 +1160,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     ncup = sum(1 for p in ps if p.get("cupom"))
     sub = f"Conferidas em {e(atualizado)}{f', {ncup} com cupom' if ncup else ''}. O preço final é sempre o da loja"
     cats = []
-    for p in ps:
+    for p in ps + sps:
         c = p.get("cat") or p["nicho"]
         if c not in cats:
             cats.append(c)
@@ -1161,7 +1176,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_viagens()
+        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_amazon() + faixa_viagens()
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -1181,7 +1196,7 @@ def review_sp(p):
     ld = jsonld(migalhas([(p["nicho"], f"/{slug(p['nicho'])}/"), (p["titulo"], f"/oferta/{p['slug']}/")]))
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}escolhido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
-<div class="vitrine"><div class="img">{SEM_FOTO}</div><div class="canhoto"><div class="por sp-por">Preço, fotos e estoque na página da {e(p['loja'])}</div>{botao}</div></div>
+<div class="vitrine"><div class="img">{marca_sp(p)}</div><div class="canhoto"><div class="por sp-por">Preço, fotos e estoque na página da {e(p['loja'])}</div>{botao}</div></div>
 <p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p, li)}</div>
 <p class="nota">Como associado da Amazon, ganho com compras qualificadas. O preço e o estoque são os da página da {e(p['loja'])} no momento da compra</p></article>{lateral()}</main>"""
     return pagina(f"{p['titulo']}: vale a pena? | {NOME}", f"{p['titulo']}: por que escolhemos, pontos fortes e o que observar antes de comprar na {p['loja']}."[:160],
@@ -1193,8 +1208,8 @@ def amazon_page():
     itens = "".join(f'<li><h2><a href="/oferta/{e(p["slug"])}/">{e(p["titulo"])}</a></h2><p class="g-preco">{e(p.get("cat") or p["nicho"])} · escolhido {e(dm(p.get("data")))}</p><p>{e(p.get("desc"))}</p></li>' for p in sem_preco if p["loja"] == "Amazon")
     escolhas = f'<h2 class="g-faq">Escolhidos na Amazon</h2><ol class="g-lista">{itens}</ol>' if itens else ""
     corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">Amazon</span></div>
-<h1>Ofertas Amazon de {MES}</h1><p>Atalhos para as vitrines de ofertas da Amazon e os produtos que escolhemos lá. O preço, o estoque e os cupons aparecem na própria página da Amazon.</p>
-<h2 class="g-faq">Vitrines de ofertas</h2><ol class="g-lista">{vit}</ol>{escolhas}
+<h1>Ofertas Amazon de {MES}</h1><p>Os produtos que escolhemos na Amazon e atalhos para as vitrines de ofertas de lá. O preço, o estoque e os cupons aparecem na própria página da Amazon.</p>
+{escolhas}<h2 class="g-faq">Vitrines de ofertas</h2><ol class="g-lista">{vit}</ol>
 <p class="nota">Como associado da Amazon, ganho com compras qualificadas. Você não paga nada a mais por isso</p></article>{lateral()}</main>"""
     return pagina(f"Ofertas Amazon de {MES} | {NOME}", f"Ofertas do Dia, mais vendidos e produtos escolhidos na Amazon em {MES}.", "/cupom/amazon/", corpo, "cupom", busca=False,
                   extra_head=jsonld(migalhas([("Cupons", "/cupom/"), ("Amazon", "/cupom/amazon/")])))
