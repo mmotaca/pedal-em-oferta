@@ -87,15 +87,15 @@
   "ml8": "2026-12-25",
   "sp7": "2026-12-25",
   "ml127": "2026-12-26",
-  "ml96": "2026-12-26"
+  "ml96": "2026-12-26",
+  "ml82": "2026-12-27"
  },
- "ig_ultimo_nicho": "Esporte e ciclismo",
+ "ig_ultimo_nicho": "Casa",
  "ig_ultimos_nichos": [
-  "Esporte e ciclismo",
-  "Calçados e roupas"
+  "Casa",
+  "Esporte e ciclismo"
  ],
  "ig_feed": [
-  "ml37.jpg",
   "ml1.jpg",
   "ml65.jpg",
   "ml61.jpg",
@@ -106,7 +106,8 @@
   "ml8.jpg",
   "sp7.jpg",
   "ml127.jpg",
-  "ml96.jpg"
+  "ml96.jpg",
+  "ml82.jpg"
  ],
  "ultima_cat": "Tênis"
 }
