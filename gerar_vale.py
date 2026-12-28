@@ -450,7 +450,7 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .slip .por{flex:1;font:700 36px/36px var(--sans);font-stretch:70%}.slip .por .cifra{font-size:16px;margin-right:3px}.slip .por .cent{font-size:20px}
 .slip .go{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--y)}.slip:hover .go{background:var(--ac);color:#fff}
 .oferta.sp{background:var(--card)}
-.az-l{list-style:none;margin:0 0 16px;padding:0}.az-l li{border-top:1px dashed rgba(20,20,20,.28)}.az-l li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px;line-height:20px;font-weight:500;text-decoration:none;color:var(--ink)}.az-l li a:hover span{text-decoration:underline}.az-l svg{flex:none}.az-l li p{margin:0 0 12px;font-size:14px;line-height:20px;color:var(--t2)}
+.az-l{list-style:none;margin:0 0 16px;padding:0}.az-l li{border-top:1px dashed rgba(20,20,20,.28)}.az-l li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px;line-height:20px;font-weight:500;text-decoration:none;color:var(--ink)}.az-l li a:hover span{text-decoration:underline}.az-l li b{flex:none;font-size:13px;line-height:18px;font-weight:600;background:var(--y);color:var(--ink);padding:5px 9px;border-radius:7px}.az-l li p{margin:0 0 12px;font-size:14px;line-height:20px;color:var(--t2)}
 .pk.az{display:flex;flex-direction:column}.pk.az .az-l{flex:1;margin-left:16px;margin-right:16px}.pk.az .az-b{justify-content:center;text-align:center;box-sizing:border-box}.pk.az h3 a{color:inherit;text-decoration:none}.az-n{font-size:13px;line-height:18px;color:var(--t2);margin:18px 0 0}
 .az-t{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:2px solid var(--ink);scroll-margin-top:80px}.az-f img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}.az-t h2{margin:0 0 6px}.az-t>div>p{margin:0 0 14px}
 @media(max-width:860px){.az-t{grid-template-columns:1fr;gap:16px}}
@@ -686,8 +686,8 @@ def sub_nav(url):
 
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
-    nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
-        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/viagens/" class="{"on" if nicho_on == "viagens" else ""}">Viagens</a><a href="/cupom/amazon/" class="{"on" if nicho_on == "amazon" else ""}">Amazon</a><a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
+    nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a><a href="/cupom/amazon/" class="{"on" if nicho_on == "amazon" else ""}">Amazon</a>' + "".join(
+        f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/viagens/" class="{"on" if nicho_on == "viagens" else ""}">Viagens</a><a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
     if sl_ and (d_ - date.today()).days <= 40:
         i_ = nav.index("</a>") + 4
@@ -1025,11 +1025,11 @@ def foto_tema(t, pos):
 
 
 def item_amazon(x, porque=False):
-    return f'<li><a href="{e(amz_link(x["link"]))}" target="_blank" rel="sponsored noopener"><span>{e(x["nome"])}</span>{I_ARROW}</a>{"<p>" + e(x["porque"]) + "</p>" if porque else ""}</li>'
+    return f'<li><a href="{e(amz_link(x["link"]))}" target="_blank" rel="sponsored noopener"><span>{e(x["nome"])}</span><b>Ver preço</b></a>{"<p>" + e(x["porque"]) + "</p>" if porque else ""}</li>'
 
 
 def faixa_amazon():
-    ts = temas_amazon()
+    ts = temas_amazon()[:3]  # 3 por linha no computador; os outros ficam na página da Amazon
     if not ts:
         return ""
     cards = "".join(f"""<article class="slip pk az" style="--tilt:{TILT[i % len(TILT)] / 2}deg"><a class="pk-f" href="/cupom/amazon/#{e(t["id"])}">{foto_tema(t, i)}</a>
