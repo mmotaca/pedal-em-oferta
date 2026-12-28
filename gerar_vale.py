@@ -1520,8 +1520,8 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
         vs = campeas_verao(ja)
         rs = recordistas(ps, ja)
         ja |= {p["id"] for p in vs + rs}
-        # Ordem do Marcelo (28/12). A Amazon abre o verão enquanto a conta precisa das 3 vendas; sem selo no prazo, a faixa não existe.
-        topo = topo + faixa_recordes(rs) + bloco_amazon(True) + faixa_verao(vs) + faixa_video() + faixa_aulas(ja) + baratas(ps, ja) + faixa_viagens() + faixa_esim("home")
+        # Ordem do Marcelo (28/12). A Amazon vem antes dos recordistas enquanto a conta precisa das 3 vendas; sem selo no prazo, a faixa não existe.
+        topo = topo + bloco_amazon(True) + faixa_recordes(rs) + faixa_verao(vs) + faixa_video() + faixa_aulas(ja) + baratas(ps, ja) + faixa_viagens() + faixa_esim("home")
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
