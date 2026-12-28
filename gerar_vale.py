@@ -518,7 +518,7 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .v-t{font-size:14px;line-height:20px;color:var(--t2);margin-bottom:14px}
 .v-b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px;font-weight:600;font-size:15px}
 .pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 20px;padding-top:20px}
-.slip.pk{color:var(--t1);text-decoration:none;padding:0 0 26px}.slip.pk:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.slip.pk{color:var(--t1);text-decoration:none;padding:0 0 26px;scroll-margin-top:120px}.slip.pk:target{outline:4px solid var(--ac);outline-offset:4px}.slip.pk:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .pk>*{margin-left:16px;margin-right:16px}.pk .pk-f{position:relative;display:block;margin:0 0 14px;aspect-ratio:16/10;background:#cfe3ea}.pk-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pk-f b{position:absolute;left:0;bottom:12px;background:var(--y);color:var(--ink);font:600 13px/28px var(--sans);padding:0 12px}
 .pk h3{margin-top:0;margin-bottom:6px;font-weight:700;font-stretch:75%;font-size:30px;line-height:30px}
@@ -1187,7 +1187,7 @@ def card_pacote(p, origem, pos):
     par = f'<br>em até {p["parcelas"]}x sem juros' if p.get("parcelas") else ""
     de = f'<s>R$ {_reais(p["antigo"])}</s>' if p.get("antigo") and p["antigo"] > p["preco"] else ""
     ate = (date.fromisoformat(p["conferido"]) + timedelta(days=PACOTE_DIAS)).isoformat()
-    return f'''<a class="slip pk" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(decolar_link(p["caminho"], origem + "-" + slug(p["destino"])))}" target="_blank" rel="sponsored noopener">
+    return f'''<a class="slip pk" id="{slug(p["destino"])}" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(decolar_link(p["caminho"], origem + "-" + slug(p["destino"])))}" target="_blank" rel="sponsored noopener">
 <span class="pk-f"><img src="{e(foto["src"])}" alt="{e(p["destino"])}" width="640" height="400" {"" if pos < 2 and origem != "home" else 'loading="lazy" '}decoding="async"><b>{p["rank"]}º mais buscado</b></span>
 <h3>{e(p["destino"])}</h3><p class="pk-d"><b>{p["noites"]} noites, voo e hotel{" com café" if p.get("cafe") else ""}</b><br>{_periodo(p)}</p>
 <p class="pk-h">{e(p["hotel"])}, nota {str(p["nota"]).replace(".", ",")}<br>{e(p["onde"][0].upper() + p["onde"][1:])}</p><p class="pk-v">{e(p["voo"])}</p>
@@ -1237,7 +1237,7 @@ def card_esim(d, origem, pos):
     else:
         preco = '<div class="pk-p"><b>Veja o preço de hoje na Simbye</b></div>'
     redes_ = f"Usa as redes {e(d['redes'])}" if d.get("redes") else "Um eSIM só, sem trocar de plano a cada fronteira"
-    return f'''<a class="slip pk" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(simbye_link(d["caminho"], origem + "-esim-" + slug(d["nome"])))}" target="_blank" rel="sponsored noopener">
+    return f'''<a class="slip pk" id="{slug(d["nome"])}" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(simbye_link(d["caminho"], origem + "-esim-" + slug(d["nome"])))}" target="_blank" rel="sponsored noopener">
 <span class="pk-f"><img src="{e(foto["src"])}" alt="{e(foto["alt"])}" width="640" height="400" {"" if pos < 2 and origem == "esim" else 'loading="lazy" '}decoding="async"><b>eSIM de internet</b></span>
 <h3>{e(d["nome"])}</h3><p>{redes_}</p>
 {preco}<span class="btn pk-b">Ver planos {e(d["de"])}{I_ARROW}</span></a>'''
