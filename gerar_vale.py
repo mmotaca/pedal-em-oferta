@@ -535,11 +535,17 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .pk p{margin-top:0;margin-bottom:10px;font-size:14px;line-height:20px;color:var(--t2)}.pk p b{color:var(--t1);font-weight:600;font-size:15px}
 .pk-p{display:flex;align-items:flex-end;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px}.pk-p s{font-size:14px;color:var(--t2)}.pk-p small{font-size:13px;color:var(--t2)}.slip.pk .por{font-size:42px;line-height:42px}
 .btn.pk-b{margin-top:12px;justify-content:center;background:var(--ac);color:#fff}.pk:hover .pk-b{background:var(--ac2)}
-.slip.viagem .v-f{margin:0 0 14px;overflow:hidden}.v-f img{animation:vzoom 14s ease-in-out infinite alternate;transform-origin:50% 60%}.slip.viagem:nth-child(2n) .v-f img{animation-delay:-7s;transform-origin:30% 40%}
+.slip.viagem .v-f{margin:0 0 14px;overflow:hidden}
+.slip.viagem.vfull{position:relative;overflow:hidden;min-height:400px;justify-content:flex-end;padding:20px;color:#fff;background:#1b2a33}
+.vfull .v-f{position:absolute;inset:0;margin:0;aspect-ratio:auto;z-index:0}.vfull .v-f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.82) 100%)}
+.vfull>*:not(.v-f){position:relative;z-index:1}.vfull .sl-h{position:absolute;top:16px;left:16px;right:auto;border:0;padding:4px 10px;background:var(--y);color:var(--ink);font-weight:700}.vfull .sl-h span:last-child{display:none}
+.vfull h3{color:#fff;font-size:26px;line-height:28px;text-shadow:0 1px 8px rgba(0,0,0,.4)}.vfull .v-t{color:rgba(255,255,255,.9)}
+.vfull .v-b{border:0;margin-top:4px;padding:0 16px;min-height:44px;background:var(--y);color:var(--ink);border-radius:22px}.slip.viagem.vfull:hover .v-b{background:#fff}
+.slip.viagem.vfull:hover .v-f img{animation-play-state:paused;transform:scale(1.14)}.v-f img{animation:vzoom 14s ease-in-out infinite alternate;transform-origin:50% 60%}.slip.viagem:nth-child(2n) .v-f img{animation-delay:-7s;transform-origin:30% 40%}
 @keyframes vzoom{from{transform:scale(1)}to{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.v-f img{animation:none}}
 .pk-o{margin-top:48px}.pk-sec{margin-top:40px}.pk-sec .pk-bar{margin-top:12px}.pk-sec .slip.pk[hidden]{display:none}.pk-pais{display:block;font:500 14px/20px var(--sans);font-stretch:100%;color:var(--t2);margin-top:2px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
 .v-n{font-size:14px;line-height:21px;color:var(--t2);max-width:720px;margin:24px 0 0}
-@media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
+@media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.slip.viagem.vfull{min-height:300px;padding:14px}.vfull h3{font-size:21px;line-height:23px}.vfull .v-t{font-size:13px;line-height:18px}.vfull .v-b{padding:0 12px;font-size:14px;white-space:nowrap;min-height:40px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
  .pk-g{grid-template-columns:1fr;gap:24px}.viagens .pk-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip.pk{flex:0 0 78%;padding:0 0 22px}
  .viagens .v-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip{flex:0 0 46%;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.tick div,.paper{animation:none}}
@@ -1202,7 +1208,7 @@ def creditos_v(refs):
 
 def cards_viagem(origem, sem_carro=False):
     """origem ("home" ou "pagina") entra no código do clique, para a Awin mostrar de onde veio a venda."""
-    return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(decolar_link(c, origem + "-" + ref))}" target="_blank" rel="sponsored noopener">
+    return "".join(f'''<a class="slip viagem{" vfull" if ref in FOTOS_V else ""}" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(decolar_link(c, origem + "-" + ref))}" target="_blank" rel="sponsored noopener">
 <span class="sl-h"><span>DECOLAR</span><span></span></span>{_v_foto(ref, i) or f'<span class="v-ico">{ico}</span>'}<h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
                    for i, (n, t, b, c, ref, ico) in enumerate(v for v in viagens() if not (sem_carro and v[4] == "carros")))
 
@@ -1316,7 +1322,7 @@ TP_EXTRAS = [  # nome, texto, botão, link, loja, ícone
 
 
 def cards_extras():
-    return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(u)}" target="_blank" rel="sponsored noopener">
+    return "".join(f'''<a class="slip viagem{" vfull" if ref in FOTOS_V else ""}" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(u)}" target="_blank" rel="sponsored noopener">
 <span class="sl-h"><span>{loja}</span><span></span></span>{_v_foto(ref, i) or f'<span class="v-ico">{ico}</span>'}<h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
                    for i, (n, t, b, u, loja, ref, ico) in enumerate(TP_EXTRAS))
 
