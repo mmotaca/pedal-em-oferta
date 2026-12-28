@@ -1,0 +1,308 @@
+{
+ "slug": "ventilador-ou-ar-condicionado-qual-gasta-mais",
+ "data": "2026-12-28",
+ "nome": "Ventilador ou ar-condicionado: qual gasta mais?",
+ "h1": "Ar-condicionado gasta igual a ventilador? Fizemos a conta",
+ "title": "Ventilador ou ar-condicionado: qual gasta mais energia?",
+ "descricao": "Comparamos o consumo do Inmetro: ventilador de 40 cm, split inverter e split comum. Veja quanto cada um pesa na conta de luz e calcule o seu.",
+ "chamada": "A conta com os números do Inmetro, e uma calculadora para o seu caso",
+ "nicho": "Casa",
+ "cats": [
+  "Ar e ventilação"
+ ],
+ "imagem": "guia-ventilador-x-ar-v1.jpg",
+ "resposta": "<b>Quase, mas só nos inverters mais econômicos e quando o calor não está forte.</b> Em 8 horas por dia, um ventilador de 40 cm soma de R$ 17 a R$ 31 por mês. Um split inverter de 9.000 BTUs soma de R$ 30 a R$ 47 pela etiqueta do Inmetro. Só que, em noite de muito calor, o ar trabalha mais e a conta sobe. A do ventilador não muda.",
+ "recibo": {
+  "titulo": "1 mês de uso, 8 horas por dia, kWh a R$ 1",
+  "itens": [
+   {
+    "nome": "Ventilador de 40 cm",
+    "faixa": [
+     17,
+     31
+    ],
+    "nota": "sempre no máximo"
+   },
+   {
+    "nome": "Split inverter 9.000",
+    "faixa": [
+     30,
+     47
+    ],
+    "nota": "etiqueta do Inmetro"
+   },
+   {
+    "nome": "Split comum 9.000",
+    "faixa": [
+     73,
+     73
+    ],
+    "nota": "etiqueta do Inmetro"
+   }
+  ],
+  "pe": "Se o compressor passar as 8 horas na potência cheia, o split de 9.000 BTUs chega perto de R$ 195, inverter ou não."
+ },
+ "calc": {
+  "horas": 8,
+  "kwh": 1.0,
+  "titulo": "Calcule para a sua casa",
+  "intro": "Ponha as horas de uso e o preço do kWh que está na sua conta de luz.",
+  "legenda": [
+   "Gasto pela etiqueta",
+   "Até onde vai com o compressor no máximo"
+  ],
+  "itens": [
+   {
+    "nome": "Ventilador Ventisol Turbo 6 pás, 40 cm",
+    "tipo": "vento",
+    "kwh_h": 0.069
+   },
+   {
+    "nome": "Ventilador Arno Ultra Silence Force Bluetooth, 40 cm",
+    "tipo": "vento",
+    "kwh_h": 0.128
+   },
+   {
+    "nome": "Daikin EcoSwing inverter, 9.000 BTUs",
+    "tipo": "ar",
+    "kwh_ano": 263,
+    "max_w": 658
+   },
+   {
+    "nome": "Elgin Eco Inverter II (HJFI09C2WB), 9.000 BTUs",
+    "tipo": "ar",
+    "kwh_ano": 287,
+    "max_w": 813
+   },
+   {
+    "nome": "TCL inverter TAC-09CSA2, 9.000 BTUs",
+    "tipo": "ar",
+    "kwh_ano": 355,
+    "max_w": 815
+   },
+   {
+    "nome": "Midea Inverter Lite, 9.000 BTUs",
+    "tipo": "ar",
+    "kwh_ano": 411.3
+   },
+   {
+    "nome": "Gree comum (sem inverter), 9.000 BTUs",
+    "tipo": "ar",
+    "kwh_ano": 634,
+    "max_w": 818
+   }
+  ],
+  "nota": "Ventiladores na velocidade máxima. A Midea não informa a potência máxima do Inverter Lite na página do produto, por isso ele aparece só com o número da etiqueta."
+ },
+ "textos": [
+  {
+   "h2": "De onde vem a história de que o gasto é igual",
+   "p": [
+    "Ela tem um fundo de verdade. Divida o consumo da etiqueta de um inverter muito econômico pelas horas do teste e dá 0,13 kWh por hora. É o mesmo que um ventilador forte de 40 cm no máximo.",
+    "O inverter consegue isso porque não liga e desliga: depois de gelar o quarto, ele diminui o ritmo e só mantém a temperatura.",
+    "O detalhe é como o teste é feito. A etiqueta do ar-condicionado considera 2.080 horas por ano, com o calor da rua variando. Nas regras de 2021 do Inmetro, cerca de 7 em cada 10 dessas horas têm 27 °C ou menos lá fora. Numa noite abafada, com sol batendo no quarto ou porta aberta, o consumo real fica acima disso."
+   ]
+  },
+  {
+   "h2": "Quando a diferença quase some",
+   "lista": [
+    "Quarto pequeno, porta e janela fechadas, inverter de 9.000 BTUs com consumo baixo na etiqueta.",
+    "Ar em 23 a 25 °C a noite inteira, em vez de 18 °C.",
+    "Do outro lado, dois ventiladores fortes ligados ao mesmo tempo: juntos gastam uns R$ 61 por mês, mais do que os inverters da nossa conta gastam pela etiqueta."
+   ]
+  },
+  {
+   "h2": "Quando o ar-condicionado pesa de verdade",
+   "lista": [
+    "Aparelho comum, sem inverter: mais que o dobro de um inverter econômico, já na etiqueta.",
+    "BTUs de menos para o tamanho do quarto: o compressor não descansa.",
+    "Sol da tarde na parede, telhado sem forro, porta abrindo toda hora, filtro sujo."
+   ]
+  },
+  {
+   "h2": "Qual comprar",
+   "p": [
+    "<b>Quer gastar o mínimo?</b> Ventilador. Custa menos para comprar, não precisa de instalação e a conta é previsível. Só não baixa a temperatura do quarto.",
+    "<b>Não dorme de calor?</b> Split inverter. Olhe o consumo em kWh por ano na etiqueta, não só a letra: entre dois inverters de 9.000 BTUs a diferença passa de 100 kWh por ano. Some a instalação ao preço.",
+    "<b>Tem os dois?</b> Use o ventilador para espalhar o ar frio e suba o ar-condicionado um ou dois graus."
+   ]
+  }
+ ],
+ "ofertas": {
+  "titulo": "Ofertas de hoje",
+  "intro": "Preços conferidos no anúncio. O consumo aparece quando a etiqueta do modelo informa, na mesma conta de 8 horas por dia.",
+  "grupos": [
+   {
+    "nome": "Ventiladores",
+    "inclui": "^(ventilador|circulador)",
+    "max": 4
+   },
+   {
+    "nome": "Ar-condicionado",
+    "inclui": "^ar-condicionado",
+    "max": 4
+   }
+  ],
+  "consumo": {
+   "ml78": "3,84 kWh na etiqueta: até R$ 31 por mês",
+   "ml77": "3,81 kWh na etiqueta: até R$ 30 por mês",
+   "ml163": "411 kWh por ano: R$ 47 por mês",
+   "ml75": "548 a 674 kWh por ano, conforme a versão: R$ 63 a R$ 78 por mês"
+  }
+ },
+ "faq": [
+  [
+   "Ventilador gasta muita energia?",
+   "Pouca. Um de 40 cm na velocidade máxima usa de 0,07 a 0,13 kWh por hora. Em 8 horas por dia dá de R$ 17 a R$ 31 por mês, com o kWh a R$ 1. Na velocidade baixa, o Arno da nossa conta cai de R$ 31 para R$ 21."
+  ],
+  [
+   "Quanto gasta um ar-condicionado de 9.000 BTUs por mês?",
+   "Pela etiqueta do Inmetro, de R$ 30 a R$ 47 nos inverters que comparamos e R$ 73 em um modelo comum, com 8 horas por dia e kWh a R$ 1. Em calor forte pode passar bastante disso."
+  ],
+  [
+   "Dormir com o ar ligado a noite toda sai caro?",
+   "Em um inverter de 9.000 BTUs, 8 horas saem de R$ 1 a R$ 1,60 por noite pela etiqueta. Se o compressor não descansar, chega perto de R$ 6,50."
+  ],
+  [
+   "Climatizador substitui o ar-condicionado?",
+   "Não. Ele sopra ar umedecido e refresca um pouco em lugar seco, mas não gela o quarto. Em cidade úmida o efeito é pequeno."
+  ],
+  [
+   "Onde vejo o preço do meu kWh?",
+   "Na conta de luz, divida o valor cobrado pela energia pelos kWh do mês. Usamos R$ 1 porque a tarifa residencial média das distribuidoras é de cerca de R$ 0,83 sem impostos, e eles entram na sua conta."
+  ]
+ ],
+ "como": "O consumo por hora do ar-condicionado é o consumo anual da etiqueta dividido pelas 2.080 horas do teste. O do ventilador é o da etiqueta na velocidade máxima, em 127 V, que considera 1 hora por dia. Multiplicamos pelas horas de uso, por 30 dias e pelo preço do kWh. Os dois testes não são iguais, então a comparação é uma boa estimativa, não uma medição. Não testamos os aparelhos.",
+ "fontes": [
+  [
+   "Inmetro, tabela de condicionadores de ar de 31/12/2025 (Daikin e Elgin)",
+   "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/condicionadores-de-ar"
+  ],
+  [
+   "Inmetro, tabela de ventiladores de mesa e coluna de 31/12/2025 (Arno)",
+   "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/ventiladores"
+  ],
+  [
+   "Inmetro, tabela de condicionadores de ar de 22/12/2023 (TCL, Gree e potência máxima)",
+   "https://www.gov.br/inmetro/pt-br/assuntos/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/condicionadores-de-ar/condicionadores-de-ar-indices-novos-idrs.pdf"
+  ],
+  [
+   "Inmetro, Portaria 269/2021, temperaturas do teste (substituída em 2026)",
+   "https://www.legisweb.com.br/legislacao/?id=485949"
+  ],
+  [
+   "Midea, Inverter Lite Conectado 9.000 BTUs",
+   "https://www.midea.com.br/ar-condicionado-split-9000-btus-inverter-lite-conectado-frio-midea/p"
+  ],
+  [
+   "Guia do Clima, consumo do Ventisol na tabela do Inmetro",
+   "https://guiadoclima.com.br/melhor-ventilador-de-mesa/"
+  ],
+  [
+   "Calculadora de Energia, tarifas da ANEEL em 25/12/2026",
+   "https://calculadoraenergia.com.br/tarifa/light"
+  ]
+ ],
+ "carrossel": {
+  "fotos": [
+   "ml78",
+   "ml163"
+  ],
+  "og": {
+   "linhas": [
+    "Ar-condicionado gasta",
+    "igual a ventilador?"
+   ],
+   "etiqueta": "Fizemos a conta"
+  },
+  "slides": [
+   {
+    "tipo": "capa",
+    "linhas": [
+     "Ar-condicionado",
+     "gasta igual a",
+     "ventilador?"
+    ],
+    "etiqueta": "Fizemos a conta",
+    "gancho": "A resposta surpreende"
+   },
+   {
+    "tipo": "valor",
+    "foto": "ml78",
+    "sobre": "Ventilador de 40 cm",
+    "valor": "R$ 17 a 31",
+    "unidade": "por mês",
+    "sub": "8 horas por dia, no máximo, com o kWh a R$ 1"
+   },
+   {
+    "tipo": "valor",
+    "foto": "ml163",
+    "sobre": "Split inverter 9.000 BTUs",
+    "valor": "R$ 30 a 47",
+    "unidade": "por mês",
+    "sub": "Mesmas 8 horas, pela etiqueta do Inmetro. Quase empata!"
+   },
+   {
+    "tipo": "barras",
+    "linhas": [
+     "Só que, no calor",
+     "forte, o ar dispara"
+    ],
+    "itens": [
+     [
+      "Ventilador forte",
+      31,
+      0
+     ],
+     [
+      "Inverter econômico",
+      33,
+      195
+     ],
+     [
+      "Ar comum, sem inverter",
+      73,
+      196
+     ]
+    ],
+    "legenda": [
+     "pela etiqueta",
+     "com o compressor no máximo"
+    ],
+    "sub": "Por mês, 8 horas por dia, kWh a R$ 1"
+   },
+   {
+    "tipo": "compra",
+    "linhas": [
+     "Qual comprar?"
+    ],
+    "itens": [
+     {
+      "foto": "ml78",
+      "t": "Quer gastar o mínimo",
+      "r": "Ventilador",
+      "s": "Não gela o quarto, mas a conta não assusta"
+     },
+     {
+      "foto": "ml163",
+      "t": "Não dorme de calor",
+      "r": "Split inverter",
+      "s": "Compare os kWh por ano na etiqueta"
+     }
+    ]
+   },
+   {
+    "tipo": "final",
+    "linhas": [
+     "E na sua casa,",
+     "quanto dá?"
+    ],
+    "sub": "No site tem a calculadora: ponha suas horas e o preço do seu kWh",
+    "etiqueta": "valeocupom.com.br",
+    "pergunta": "Você é time ventilador ou time ar?"
+   }
+  ],
+  "legenda": "Ar-condicionado gasta igual a ventilador? Pegamos o consumo do Inmetro e fizemos a conta. Nos inverters mais econômicos quase empata, mas no calor forte o ar sobe bem mais. A calculadora para a sua casa está no link da bio. Você é time ventilador ou time ar? #arcondicionado #ventilador #contadeluz #economia #verao"
+ },
+ "facebook": "Ar-condicionado gasta igual a ventilador? Fizemos a conta com os números do Inmetro, 8 horas por dia e kWh a R$ 1:\n\nVentilador de 40 cm: R$ 17 a R$ 31 por mês\nSplit inverter de 9.000 BTUs: R$ 30 a R$ 47 por mês\nSplit comum, sem inverter: R$ 73 por mês\n\nQuase empata no inverter econômico. Só que em noite muito quente o ar trabalha mais e pode passar bastante disso.\n\nDá para calcular com as suas horas e o preço do seu kWh aqui: https://valeocupom.com.br/guia/ventilador-ou-ar-condicionado-qual-gasta-mais/\n\nE aí na sua casa, é ventilador ou ar?"
+}
