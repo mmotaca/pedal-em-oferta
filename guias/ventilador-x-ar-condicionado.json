@@ -232,7 +232,7 @@
     "sobre": "Ventilador de 40 cm",
     "valor": "R$ 17 a 31",
     "unidade": "por mês",
-    "sub": "8 horas por dia, no máximo, com o kWh a R$ 1"
+    "sub": "8 horas por dia na velocidade máxima, com o kWh a R$ 1"
    },
    {
     "tipo": "valor",
@@ -245,8 +245,7 @@
    {
     "tipo": "barras",
     "linhas": [
-     "Só que, no calor",
-     "forte, o ar dispara"
+     "Só que, no calor forte,","o ar pode disparar"
     ],
     "itens": [
      [

@@ -11,7 +11,7 @@ const css = `@font-face{font-family:A;src:url(${b64('fontes/Archivo.ttf', 'font/
 *{box-sizing:border-box;margin:0}body{font-family:A;background:#ffd21f;color:#111;width:1080px;overflow:hidden}
 .s{width:1080px;height:var(--h);padding:var(--t) 60px var(--b);display:flex;flex-direction:column;align-items:flex-start;gap:36px}
 .marca{display:flex;align-items:center;gap:14px;background:#111;color:#fff;border-radius:18px;padding:12px 28px 12px 16px;font-size:38px;font-weight:700;font-stretch:90%}.marca img{width:52px}
-h1{font-size:var(--f);line-height:1.02;font-weight:700;font-stretch:80%;letter-spacing:-.01em}
+h1{font-size:var(--f);line-height:1.02;font-weight:700;font-stretch:80%;letter-spacing:-.01em;white-space:nowrap}
 .et{background:#111;color:#fff;border-radius:18px;padding:14px 28px;font-size:56px;font-weight:700;font-stretch:85%}
 p{font-size:44px;line-height:1.3;font-weight:500}.fs{display:flex;gap:28px;width:100%;flex:1;min-height:0}
 .f{flex:1;background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:36px;min-width:0;min-height:0;width:100%}.f img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
@@ -21,7 +21,7 @@ p{font-size:44px;line-height:1.3;font-weight:500}.fs{display:flex;gap:28px;width
 .b{height:72px;border-radius:12px;background:rgba(17,17,17,.07);position:relative;overflow:hidden}.b i{position:absolute;left:0;top:0;bottom:0}.b .m{background:repeating-linear-gradient(135deg,#ec8f8a 0 10px,#fbe3e1 10px 22px)}.b .g{background:#d7261e}.b .k{background:#111}
 .lg{font-size:36px;font-weight:500;display:flex;gap:36px}.lg span{display:flex;align-items:center;gap:12px}.lg i{width:40px;height:26px;border-radius:6px}.lg .m{background:repeating-linear-gradient(135deg,#ec8f8a 0 8px,#fbe3e1 8px 16px)}.lg .g{background:#d7261e}
 .cp{width:100%;flex:1;min-height:0;background:#fffdf6;border-radius:28px;padding:36px;display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:center}.cp .f{padding:0;height:100%}.cp b{display:block;font-size:76px;line-height:1.05;font-stretch:80%;margin:6px 0 14px}.cp p{font-size:38px}
-.og{width:1200px;height:630px;display:grid;grid-template-columns:660px 1fr;gap:36px;padding:48px;align-items:stretch}.og .x{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}.og h1{font-size:76px}.og .fs{flex-direction:column;gap:20px;height:534px}.og .f{padding:18px}`;
+.og{width:1200px;height:630px;display:grid;grid-template-columns:660px 1fr;gap:36px;padding:48px;align-items:stretch}.og .x{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}.og h1{font-size:76px}.og .fs{flex-direction:column;gap:20px;height:534px}.og .f{padding:18px}`;
 function slide(s) {
   const T = {
     capa: () => `${marca}<div class="fs">${c.fotos.map(i => `<div class="f">${foto(i)}</div>`).join('')}</div>${h(s.linhas)}<div class="et">${s.etiqueta}</div><p>${s.gancho}</p>`,
@@ -41,6 +41,7 @@ function slide(s) {
     await p.setViewportSize({ width: w, height: alt });
     await p.setContent(`<style>${css}body{${vars};width:${w}px}</style>${html}`);
     await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(() => document.querySelectorAll('h1').forEach(t => { const m = t.closest('.x')?.clientWidth || 960; let f = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > m && f > 40) t.style.fontSize = (f -= 2) + 'px'; }));
     const sobra = await p.evaluate(() => { const s = document.querySelector('.s'); return s ? Math.max(s.scrollHeight - s.clientHeight, s.scrollWidth - s.clientWidth) : 0; });
     if (sobra > 0) console.log('NÃO CABE', arq, sobra);
     fs.mkdirSync(path.dirname(arq), { recursive: true });
