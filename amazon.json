@@ -17,7 +17,8 @@
       "id": "LIjrglr2q_Y",
       "canal": "Samsung Ghana",
       "tempo": "0:15",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da Samsung"
      },
      "home": 1
     },
@@ -30,7 +31,8 @@
       "id": "lxC0rjhyO3I",
       "canal": "Samsung India",
       "tempo": "1:11",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da Samsung"
      }
     },
     {
@@ -42,7 +44,8 @@
       "id": "O5uzUN77fl4",
       "canal": "Motorola Colombia",
       "tempo": "0:31",
-      "lingua": "em espanhol"
+      "lingua": "em espanhol",
+      "de": "da Motorola"
      },
      "home": 5
     },
@@ -55,7 +58,8 @@
       "id": "Tz3My4lUF9I",
       "canal": "Samsung India",
       "tempo": "1:30",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da Samsung"
      }
     },
     {
@@ -67,7 +71,8 @@
       "id": "9paI0L4ezrQ",
       "canal": "Samsung",
       "tempo": "2:06",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da Samsung"
      }
     }
    ]
@@ -85,7 +90,8 @@
       "id": "dJxt7IQRoq0",
       "canal": "Stanley 1913",
       "tempo": "0:30",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da Stanley"
      },
      "home": 2
     },
@@ -97,7 +103,8 @@
       "id": "Lp9GsbSQy8E",
       "canal": "JBL",
       "tempo": "0:30",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da JBL"
      },
      "home": 3
     },
@@ -109,7 +116,8 @@
       "id": "g9eAEXwCS8s",
       "canal": "CeraVe",
       "tempo": "0:27",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da CeraVe"
      },
      "home": 6
     }
@@ -128,7 +136,8 @@
       "id": "JTIO7rKxicI",
       "canal": "Amazon Alexa",
       "tempo": "0:36",
-      "lingua": "em inglês"
+      "lingua": "em inglês",
+      "de": "da Amazon"
      },
      "home": 4
     },
@@ -140,7 +149,8 @@
       "id": "4uFpzMH6iaE",
       "canal": "Positivo Casa Inteligente",
       "tempo": "4:21",
-      "lingua": "em português"
+      "lingua": "em português",
+      "de": "da Positivo"
      }
     },
     {
@@ -151,7 +161,8 @@
       "id": "Io1d900zRK4",
       "canal": "Grupo Editorial Record",
       "tempo": "1:31",
-      "lingua": "em português"
+      "lingua": "em português",
+      "de": "da editora Record"
      }
     }
    ]

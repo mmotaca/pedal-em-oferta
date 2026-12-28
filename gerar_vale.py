@@ -450,7 +450,7 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .slip .por{flex:1;font:700 36px/36px var(--sans);font-stretch:70%}.slip .por .cifra{font-size:16px;margin-right:3px}.slip .por .cent{font-size:20px}
 .slip .go{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--y)}.slip:hover .go{background:var(--ac);color:#fff}
 .oferta.sp{background:var(--card)}
-.slip.pk.az{display:flex;flex-direction:column;transform:none}.pk.az h3{font-size:26px;line-height:27px}.pk.az h3 a{color:inherit;text-decoration:none}.pk.az h3 a:hover{text-decoration:underline}.pk.az .az-pq{flex:1;margin-bottom:14px}.pk.az .az-b{justify-content:center;text-align:center}.az-c[hidden]{display:none!important}
+.slip.pk.az{min-width:0;display:flex;flex-direction:column;transform:none}.pk.az h3{font-size:26px;line-height:27px}.pk.az h3 a{color:inherit;text-decoration:none}.pk.az h3 a:hover{text-decoration:underline}.pk.az .az-pq{flex:1;margin-bottom:14px}.pk.az .az-b{justify-content:center;text-align:center}.az-c[hidden]{display:none!important}
 .pk>.az-v{margin:0}.az-v .yt{min-height:200px}.az-v .yt img{position:absolute;left:0;top:50%;height:133.4%;transform:translateY(-50%)}.pk.az .az-cr{font-size:12px;line-height:18px;margin-top:8px;margin-bottom:10px}.yt:hover .play{background:var(--ac);color:#fff}
 .az-n{font-size:13px;line-height:18px;color:var(--t2);margin:18px 0 0}.az-m{margin:24px 0 0;text-align:center}
 .az-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 4px}.az-q b{width:100%}.az-q button{font:500 14px/20px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer}.az-q button[aria-pressed=true]{background:var(--ink);color:var(--y)}
@@ -1028,7 +1028,7 @@ def temas_amazon():
 def item_amazon(x, pos=9, h="h3"):
     v, link = x["video"], e(amz_link(x["link"]))
     return f"""<article class="slip pk az az-c"><div class="az-v"><a class="yt" data-yt="{e(v["id"])}" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(x["nome"])}"><img src="https://i.ytimg.com/vi/{e(v["id"])}/sddefault.jpg" alt="" width="640" height="480" {"" if pos < 2 else 'loading="lazy" '}decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
-<p class="az-cr">Vídeo de {e(v["canal"])}, {e(v["lingua"])} ({e(v["tempo"])})</p>
+<p class="az-cr">Vídeo oficial {e(v["de"])} ({e(v["tempo"])})</p>
 <{h}><a href="{link}" target="_blank" rel="sponsored noopener">{e(x["nome"])}</a></{h}><p class="az-pq">{e(x["porque"])}</p>
 <a class="btn az-b" href="{link}" target="_blank" rel="sponsored noopener">Ver preço na Amazon</a></article>"""
 
@@ -1047,7 +1047,7 @@ b.forEach(function(x,i){x.addEventListener('click',function(){var on=x.getAttrib
 # Um toque troca a capa pelo player; abrir outro vídeo fecha o anterior (nunca dois tocando).
 YT_JS = """<script>(function(){let at=null;document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();if(at)at.f.replaceWith(at.a);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);at={a:a,f:f};f.focus()}))})()</script>"""
 
-AZ_NOTA = f"""Como associado da Amazon, ganho com compras qualificadas. Os vídeos são dos canais das marcas no YouTube, que não têm ligação com o {NOME}, e seguem os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">termos do YouTube</a>. Cor, tamanho e versão podem mudar: confira no anúncio."""
+AZ_NOTA = f"""Como associado da Amazon, ganho com compras qualificadas. Os vídeos são dos canais das marcas no YouTube, que não têm ligação com o {NOME}, e seguem os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">termos do YouTube</a>. Alguns são em inglês ou espanhol. Cor, tamanho e versão podem mudar: confira no anúncio."""
 
 
 def faixa_amazon():
