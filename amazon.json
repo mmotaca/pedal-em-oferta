@@ -1,5 +1,5 @@
 {
- "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só aparece item com vídeo oficial E com \"selo_ate\" no futuro. selo_ate = hora em que o Marcelo disse o preço da Amazon + 24 h (ex.: \"2026-12-29T10:00:00-03:00\"), e só quando esse preço era o menor que achamos para o MESMO modelo. Depois disso o card some sozinho. Nunca pôr aqui preço, foto do anúncio, nota, % ou o nome de outra loja. Links sempre /dp/ASIN?tag=valeocupom-20. \"igual_a\" = id da oferta do Mercado Livre com o mesmo produto: ela sai da faixa de vídeos da home enquanto o selo valer.",
+ "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só aparece item com vídeo oficial E com \"selo_ate\" no futuro. selo_ate = hora em que o Marcelo disse o preço da Amazon + 24 h (ex.: \"2026-12-29T10:00:00-03:00\"), e só quando esse preço era o menor que achamos para o MESMO modelo. Depois disso o card some sozinho. \"selo\" (opcional) troca o texto do selo quando não é o menor de todos: só fato conferido no dia, sem número e sem nome de loja. Nunca pôr aqui preço, foto do anúncio, nota, % ou o nome de outra loja. Links sempre /dp/ASIN?tag=valeocupom-20. \"igual_a\" = id da oferta do Mercado Livre com o mesmo produto: ela sai da faixa de vídeos da home enquanto o selo valer.",
  "itens": [
   {
    "nome": "Ventilador de mesa Arno Ultra Silence Force 40 cm",
@@ -23,7 +23,8 @@
     "de": "da SBP",
     "capa": "hqdefault"
    },
-   "selo_ate": null
+   "selo": "Abaixo do preço de 3 grandes farmácias hoje",
+   "selo_ate": "2026-12-29T14:37:00-03:00"
   },
   {
    "nome": "Protetor facial La Roche-Posay Anthelios UVMune 400, 50 ml",

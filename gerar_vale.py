@@ -500,6 +500,9 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .pk>.az-v{margin:0}.az-v .yt{min-height:200px}.az-v .yt img{position:absolute;left:0;top:50%;height:133.4%;transform:translateY(-50%)}.pk.az .az-cr{font-size:12px;line-height:18px;margin-top:8px;margin-bottom:10px}.az-v .yt .play{inset:auto auto 12px 12px;margin:0;width:52px;height:52px}.yt:hover .play{background:var(--ac);color:#fff}
 .az-t .slip.pk.az>*{margin-left:0;margin-right:0}.az-t .slip.pk.az h3{margin-top:0;margin-bottom:6px}
 .az-p{border-top:2px dashed var(--line);padding-top:12px}.az-de{display:flex;gap:10px;align-items:center;font-size:15px;line-height:22px;color:var(--t2)}.az-de b{background:var(--ac);color:#fff;font-weight:600;font-size:14px;padding:0 8px}.az-p small{display:block;font-size:13px;line-height:18px;color:var(--t2);margin-top:4px}.pk.az .az-b{margin-top:14px;background:var(--ac);color:#fff}.pk.az .az-s{align-self:flex-start;background:var(--y);color:var(--ink);font-weight:600;font-size:15px;line-height:28px;padding:0 10px}
+/* um item só na faixa da Amazon: vídeo grande de um lado, texto do outro */
+@media(min-width:861px){.amazon .pk-g:has(>.az-c:only-child){grid-template-columns:1fr}.amazon .az-c:only-child:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:32px;padding:0 32px 0 0}.amazon .az-c:only-child>*{grid-column:2;margin-left:0;margin-right:0}.amazon .az-c:only-child .az-v{grid-column:1;grid-row:1/-1;align-self:stretch}.amazon .az-c:only-child .az-v .yt{height:100%;min-height:340px}.amazon .az-c:only-child .az-cr{grid-row:6;align-self:end}.amazon .az-c:only-child .az-s{grid-row:2;justify-self:start}.amazon .az-c:only-child h3{grid-row:3;font-size:38px;line-height:40px}.amazon .az-c:only-child .az-pq{grid-row:4;font-size:18px;line-height:26px}.amazon .az-c:only-child .az-b{grid-row:5;justify-self:start}}
+@media(max-width:860px){.viagens.amazon .slip.pk.az-c:only-child{flex:0 0 100%}}
 .az-n{font-size:13px;line-height:18px;color:var(--t2);margin:18px 0 0}.az-m{margin:24px 0 0;text-align:center}
 .az-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 4px}.az-q b{width:100%}.az-q button{font:500 14px/20px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer}.az-q button[aria-pressed=true]{background:var(--ink);color:var(--y)}
 .az-t{padding:28px 0;border-top:2px solid var(--ink);scroll-margin-top:80px}.az-t>h2{margin:0 0 6px}.az-t>p{margin:0 0 14px}
@@ -1142,7 +1145,7 @@ def item_video(x, pos=9):
 
 def item_amazon(x, pos=9):
     link = e(amz_link(x["link"]))
-    return f"""<article class="slip pk az az-c" data-ate="{e(x["selo_ate"])}" hidden>{fachada(x, pos)}<p class="az-s">Menor preço que achamos hoje</p>
+    return f"""<article class="slip pk az az-c" data-ate="{e(x["selo_ate"])}" hidden>{fachada(x, pos)}<p class="az-s">{e(x.get("selo") or "Menor preço que achamos hoje")}</p>
 <h3><a href="{link}" target="_blank" rel="sponsored noopener">{e(x["nome"])}</a></h3><p class="az-pq">{e(x["porque"])}</p>
 <a class="btn az-b" href="{link}" target="_blank" rel="sponsored noopener">Ver o preço na Amazon{I_ARROW}</a></article>"""
 
