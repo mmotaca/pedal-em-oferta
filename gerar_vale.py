@@ -1120,8 +1120,8 @@ def card_esim(d, origem, pos):
 
 
 def faixa_esim(origem):
-    """4 destinos na home e na página de viagens; a lista toda fica em /viagens/esim/."""
-    ds = [d for d in esims() if d.get("home")][:4]
+    """3 destinos (uma fileira) na home e na página de viagens; a lista toda fica em /viagens/esim/."""
+    ds = [d for d in esims() if d.get("home")][:3]
     if len(ds) < 3:
         return ""
     return f"""<section class="baratas viagens"><div class="b-h"><h2>Vai para fora do Brasil?</h2><p>Compre a internet antes de embarcar e chegue conectado, sem trocar o seu chip. <a href="/viagens/esim/">Ver todos os destinos</a></p></div>
