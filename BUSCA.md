@@ -92,3 +92,7 @@ Faça junto com a busca do ML, pelo mesmo Chrome (a Amazon não abre pelo servid
   `origem` ("amazon: ofertas do dia" ou "amazon: mais vendidos <categoria>").
 - Quando `cfg.amazon_api` existir (API liberada com 10 vendas em 30 dias), esta seção muda: preço e foto passam a vir da API.
 
+## Topo da página inicial (pedido do Marcelo em 28/12/2026)
+Ordem: Amazon (só com selo no prazo), "Verão com preço campeão" (4 maiores descontos de verão), "Recordistas de desconto" (4 maiores do resto do site) e depois o que já existia.
+As duas faixas saem sozinhas dos dados de `ofertas.json`: não há lista à mão. Quando as 3 vendas da Amazon saírem, ela volta para depois do "Até R$ 70" (função `lista`, no `gerar_vale.py`).
+No `amazon.json`, "igual_a" é o id da oferta do Mercado Livre com o mesmo produto: ela sai da faixa de vídeos da home enquanto o selo da Amazon valer.

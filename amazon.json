@@ -1,17 +1,55 @@
 {
- "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só aparece item com vídeo oficial E com \"selo_ate\" no futuro. selo_ate = hora em que o Marcelo disse o preço da Amazon + 24 h (ex.: \"2026-12-29T10:00:00-03:00\"), e só quando esse preço era o menor que achamos para o MESMO modelo. Depois disso o card some sozinho. Nunca pôr aqui preço, foto do anúncio, nota, % ou o nome de outra loja. Links sempre /dp/ASIN?tag=valeocupom-20.",
+ "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só aparece item com vídeo oficial E com \"selo_ate\" no futuro. selo_ate = hora em que o Marcelo disse o preço da Amazon + 24 h (ex.: \"2026-12-29T10:00:00-03:00\"), e só quando esse preço era o menor que achamos para o MESMO modelo. Depois disso o card some sozinho. Nunca pôr aqui preço, foto do anúncio, nota, % ou o nome de outra loja. Links sempre /dp/ASIN?tag=valeocupom-20. \"igual_a\" = id da oferta do Mercado Livre com o mesmo produto: ela sai da faixa de vídeos da home enquanto o selo valer.",
  "itens": [
   {
-   "nome": "Echo Pop com Alexa",
-   "porque": "Música, timer, alarme e previsão do tempo sem pegar o celular. Precisa de tomada e Wi-Fi.",
-   "link": "https://www.amazon.com.br/dp/B09ZXN77L2?tag=valeocupom-20",
+   "nome": "Ventilador de mesa Arno Ultra Silence Force 40 cm",
+   "porque": "Para dormir no fresco: a Arno fala em até 4 vezes mais silêncio. Confira se é 110 V ou 220 V.",
+   "link": "https://www.amazon.com.br/dp/B07VFWNKP7?tag=valeocupom-20",
    "video": {
-    "id": "JTIO7rKxicI",
-    "canal": "Amazon Alexa",
-    "tempo": "0:36",
-    "lingua": "em inglês",
-    "de": "da Amazon"
+    "id": "sPJUa-6yHqs",
+    "canal": "Arno Oficial",
+    "de": "da Arno",
+    "capa": "hqdefault"
    },
+   "selo_ate": null
+  },
+  {
+   "nome": "Repelente SBP Advanced em spray, 100 ml",
+   "porque": "Pequeno, cabe na bolsa da praia e vai para o churrasco no fim da tarde.",
+   "link": "https://www.amazon.com.br/dp/B07DYXRWGM?tag=valeocupom-20",
+   "video": {
+    "id": "r1R-Aa74Q-Y",
+    "canal": "SBP Protege",
+    "de": "da SBP",
+    "capa": "hqdefault"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Protetor facial La Roche-Posay Anthelios UVMune 400, 50 ml",
+   "porque": "FPS 60 em textura fluida, para o rosto que vai pegar sol o dia todo.",
+   "link": "https://www.amazon.com.br/dp/B09SLDHKTN?tag=valeocupom-20",
+   "video": {
+    "id": "6s7WhPW2S-I",
+    "canal": "La Roche Posay España",
+    "de": "da La Roche-Posay",
+    "capa": "hqdefault"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Copo térmico Stanley Quencher 887 ml",
+   "porque": "Quase 900 ml de água gelada, com alça e canudo.",
+   "link": "https://www.amazon.com.br/dp/B0BTHRMZV4?tag=valeocupom-20",
+   "video": {
+    "id": "dJxt7IQRoq0",
+    "canal": "Stanley 1913",
+    "tempo": "0:30",
+    "lingua": "em inglês",
+    "de": "da Stanley",
+    "capa": "sd3"
+   },
+   "igual_a": "ml188",
    "selo_ate": null
   },
   {
@@ -24,6 +62,45 @@
     "tempo": "0:30",
     "lingua": "em inglês",
     "de": "da JBL"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Piscina inflável Intex Easy Set 2.419 litros",
+   "porque": "Enche a borda de ar, põe água e ela sobe sozinha. Confira o tamanho no seu quintal.",
+   "link": "https://www.amazon.com.br/dp/B0009PU0UQ?tag=valeocupom-20",
+   "video": {
+    "id": "-yfbkkkZLZw",
+    "canal": "Intex Recreation Corp.",
+    "de": "da Intex",
+    "capa": "hqdefault"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Creme hidratante CeraVe 454 g",
+   "porque": "Para a pele que repuxa depois de sol e piscina: ceramidas e ácido hialurônico em pote grande.",
+   "link": "https://www.amazon.com.br/dp/B07XP8K162?tag=valeocupom-20",
+   "video": {
+    "id": "g9eAEXwCS8s",
+    "canal": "CeraVe",
+    "tempo": "0:27",
+    "lingua": "em inglês",
+    "de": "da CeraVe"
+   },
+   "igual_a": "ml187",
+   "selo_ate": null
+  },
+  {
+   "nome": "Echo Pop com Alexa",
+   "porque": "Música, timer, alarme e previsão do tempo sem pegar o celular. Precisa de tomada e Wi-Fi.",
+   "link": "https://www.amazon.com.br/dp/B09ZXN77L2?tag=valeocupom-20",
+   "video": {
+    "id": "JTIO7rKxicI",
+    "canal": "Amazon Alexa",
+    "tempo": "0:36",
+    "lingua": "em inglês",
+    "de": "da Amazon"
    },
    "selo_ate": null
   },

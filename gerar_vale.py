@@ -506,6 +506,20 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .marca-sp{font:800 34px/34px var(--sans);font-stretch:70%;text-transform:uppercase;color:var(--ink);text-align:center;overflow-wrap:anywhere}.slip.sp .foto,.grade .slip.sp .foto,.b-g .slip.sp .foto{background:var(--y);aspect-ratio:16/9;text-decoration:none}.review .marca-sp{font-size:56px;line-height:56px}.sp-g{font-size:14px;line-height:20px;color:var(--t2);margin:0 0 14px;flex:1}.sp-b{width:100%;box-sizing:border-box;justify-content:center;text-align:center;font-size:14px;padding:12px 8px}
 .baratas{background:rgba(17,17,17,.06);border-radius:0;border-top:4px solid var(--ink);padding:20px 0 28px;background:none}
 .baratas h2{font-weight:700;font-stretch:70%;font-size:40px;line-height:40px;text-transform:uppercase}.b-g{gap:20px}
+.baratas.campea,.baratas.amazon{border-top:0;padding-top:0}.campea .b-h h2{font-size:56px;line-height:52px}
+/* recordistas: faixa preta de lado a lado e moldura de ouro com um reflexo que passa */
+.recordes{background:var(--ink);color:#fff;margin:0 calc(50% - 50vw) 40px;padding:36px max(24px,calc(50vw - 536px)) 44px}
+.recordes .b-h{display:flex;align-items:center;gap:16px;margin-bottom:24px}.recordes .b-h>.trofeu{width:68px;height:68px;flex:none}
+.recordes .b-h h2{margin:0;color:#f7c948;font-weight:700;font-stretch:70%;font-size:48px;line-height:46px;text-transform:uppercase}.recordes .b-h p{color:#d6d6d0;margin:6px 0 0}
+.ouro{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:0 7px 7px;border-radius:12px;background:linear-gradient(135deg,#fff0a8,#e0a21b 22%,#a86d08 45%,#f7d160 62%,#c1830f 82%,#ffe68a)}
+.ouro:before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-18deg);animation:reluz 6s ease-in-out infinite}
+.ouro:nth-child(2):before{animation-delay:.35s}.ouro:nth-child(3):before{animation-delay:.7s}.ouro:nth-child(4):before{animation-delay:1.05s}
+@keyframes reluz{0%,55%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(330%) skewX(-18deg)}}
+.ouro-t{position:relative;display:flex;align-items:center;gap:8px;margin:0;padding:8px 6px;color:#1c1300;font-weight:600;font-size:15px;line-height:20px}.ouro-t .trofeu{width:26px;height:26px;flex:none}.ouro-t b{margin-left:auto;font-weight:700;font-stretch:70%;font-size:32px;line-height:30px}
+.ouro-t .trofeu [fill="#f2b81f"]{fill:#1c1300}.ouro-t .trofeu [fill="#c98a12"]{fill:#1c1300}.ouro-t .trofeu g{stroke:#1c1300}
+.recordes .ouro .slip{position:relative;flex:1;color:var(--t1);transform:none}
+@media(max-width:860px){.campea .ln.off{display:flex}.campea .b-g .slip{flex-basis:58%}.campea .b-h h2{font-size:42px;line-height:40px}.recordes{padding:28px 16px 32px}.recordes .b-h h2{font-size:36px;line-height:35px}.recordes .b-h>.trofeu{width:52px;height:52px}.recordes .ouro{flex:0 0 62%;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.ouro:before{animation:none;opacity:0}}
 /* redes */
 .redes2{border-radius:0;margin:56px -24px 0;padding:56px 48px}
 .redes2 h2{color:var(--y);font-weight:700;font-stretch:70%;font-size:60px;line-height:56px;text-transform:uppercase}
@@ -879,7 +893,7 @@ def card_sp(p):
 TILT = [-1.2, .8, -.4, 1.1, -.9, .5]
 
 
-def card(p, pos=99):
+def card(p, pos=99, foto=None):
     """Oferta como tirinha de cupom fiscal: linhas De / Desconto / Por e carimbo TEM CUPOM."""
     if not p.get("preco"):
         return card_sp(p)
@@ -894,7 +908,7 @@ def card(p, pos=99):
     loja = f'<div class="ln"><span>Loja</span><i></i><span>{e(p["loja"])}</span></div>'
     return f"""<article class="oferta slip" style="--tilt:{TILT[pos % 6] if pos < 99 else 0}deg" data-b="{busca}" data-d="{d or 0}" data-c="{1 if p.get('cupom') else 0}" data-f="{1 if p.get('frete') else 0}" data-p="{p['preco']:.2f}" data-x="{faixa(p['preco'])}" data-cat="{e(p.get('cat') or p['nicho'])}" data-t="{p.get('criado', 0)}" data-dest="{p.get('_ordem', 0)}">
 <div class="sl-h"><span>{num}</span><span>{e((p.get('cat') or p['nicho']).upper())}</span></div>
-<a class="foto" href="{url}">{foto_card(p, p['titulo'], pos)}{stamp}</a>
+<a class="foto" href="{url}">{foto_card(p, p['titulo'], pos if foto is None else foto)}{stamp}</a>
 <h2><a href="{url}">{e(p['titulo'])}</a></h2>{loja}{de}
 <div class="sl-p"><span class="pl">Por</span><span class="por">{preco_html(p["preco"])}</span>
 <a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(p['titulo'])}">{I_ARROW}</a></div>{fre}</article>"""
@@ -1078,8 +1092,8 @@ def faixa_corre(ps):
 
 
 def baratas(ps, sem):
-    """Faixa "Até R$ 70" (só na home): até 4 ofertas baratas com maior desconto."""
-    bs = sorted([p for p in ps if p["preco"] <= 70 and p is not sem], key=lambda p: -desconto(p))[:4]
+    """Faixa "Até R$ 70" (só na home): até 4 ofertas baratas com maior desconto. sem = ids já mostrados acima."""
+    bs = sorted([p for p in ps if p["preco"] <= 70 and p["id"] not in sem], key=lambda p: -desconto(p))[:4]
     if len(bs) < 3:
         return ""
     return f"""<section class="baratas"><div class="b-h"><h2>Até R$ 70</h2><p>Para presente de última hora ou para completar o frete grátis</p></div>
@@ -1109,7 +1123,7 @@ def itens_amazon():
 def fachada(x, pos):
     v = x["video"]
     return f"""<div class="az-v"><a class="yt" data-yt="{e(v["id"])}" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(x["nome"])}"><img src="https://i.ytimg.com/vi/{e(v["id"])}/{e(v.get("capa", "sddefault"))}.jpg" alt="" width="640" height="480" {"" if pos < 2 else 'loading="lazy" '}decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
-<p class="az-cr">Vídeo oficial {e(v["de"])} ({e(v["tempo"])})</p>"""
+<p class="az-cr">Vídeo oficial {e(v["de"])}{f' ({e(v["tempo"])})' if v.get("tempo") else ""}</p>"""
 
 
 def item_video(x, pos=9):
@@ -1147,14 +1161,15 @@ AZ_JS = """<script>document.querySelectorAll('.az-q').forEach(function(q){var b=
 b.forEach(function(x,i){x.addEventListener('click',function(){var on=x.getAttribute('aria-pressed')!='true';b.forEach(function(y){y.setAttribute('aria-pressed',on&&y==x)});l.forEach(function(c,j){c.hidden=on&&j!=i})})})})</script>"""
 
 # Um toque troca a capa pelo player; abrir outro vídeo fecha o anterior (nunca dois tocando).
-YT_JS = """<script>(function(){let at=null;document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();if(at)at.f.replaceWith(at.a);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);at={a:a,f:f};f.focus()}))})()</script>"""
+YT_JS = """<script>(function(){if(window.vcYt)return;window.vcYt=1;let at=null;document.addEventListener('click',ev=>{const a=ev.target.closest('[data-yt]');if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();if(at)at.f.replaceWith(at.a);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);at={a:a,f:f};f.focus()})})()</script>"""
 
 YT_NOTA = f"""Os vídeos são dos canais das marcas no YouTube, que não têm ligação com o {NOME}, e seguem os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">termos do YouTube</a>. Alguns são em inglês ou espanhol. Cor, tamanho e versão podem mudar: confira no anúncio."""
 
 
 def faixa_video():
     ts = temas_video()
-    xs = sorted((x for t in ts for x in t["itens"] if x.get("home")), key=lambda x: x["home"])[:6]
+    na_amz = {x.get("igual_a") for x in itens_amazon()}  # mesmo produto nas duas lojas viraria comparação, que o ML proíbe
+    xs = sorted((x for t in ts for x in t["itens"] if x.get("home") and x["oferta"] not in na_amz), key=lambda x: x["home"])[:6]
     if len(xs) < 3:
         return ""
     n, m = sum(len(t["itens"]) for t in ts), max(desconto(x["p"]) or 0 for x in xs)
@@ -1167,26 +1182,49 @@ def bloco_amazon(home=False):
     xs = itens_amazon()
     if not xs:
         return ""
-    tit = "Bom preço hoje na Amazon"
-    return f"""<section class="{"baratas viagens " if home else "az-t "}amazon" hidden><div class="b-h"><h2>{tit}</h2><p>Preço de Amazon muda rápido: esta lista vale por 24 horas.</p></div>
+    tit = "Verão na Amazon" if VERAO_NO_AR else "Bom preço hoje na Amazon"
+    return f"""<section class="{"baratas viagens " if home else "az-t "}amazon" hidden><div class="b-h"><h2>{tit}</h2><p>Preço conferido hoje. Lá ele muda rápido, então esta lista sai do ar em 24 horas.</p></div>
 <div class="pk-g">{"".join(item_amazon(x) for x in xs)}</div><p class="az-n">Como associado da Amazon, ganho com compras qualificadas. {"" if not home else YT_NOTA}</p></section>{SELO_JS}{YT_JS}"""
 
 
-def faixa_verao(sem):
-    """Faixa "Verão" (só na home): 2 de ventilação com preço de até R$ 400, 1 ar-condicionado e 1 de praia/piscina."""
-    vs = [p for p in verao() if p is not sem]
-    ar = [p for p in vs if p["cat"] == VERAO_CATS[0]]
-    frio = [p for p in ar if p["titulo"].lower().startswith("ar-condicionado")]
-    escolha = frio[:1] + [p for p in ar if p not in frio and p["preco"] <= 400][:2] + [p for p in vs if p["cat"] == VERAO_CATS[1]][:1]
-    if not VERAO_NO_AR or len(escolha) < 3:
+# Topo da home (pedido do Marcelo em 28/12): 1) verão com preço campeão, 2) recordistas de desconto, 3) o resto como já era.
+# As duas faixas saem sempre dos dados do dia: "campeão" e "recorde" são as maiores quedas de preço do site, nunca escolha à mão.
+def campeas_verao(sem):
+    vs = [p for p in verao() if desconto(p) and p["id"] not in sem]
+    return sorted(vs, key=desconto, reverse=True)[:4] if VERAO_NO_AR else []
+
+
+def faixa_verao(vs):
+    if len(vs) < 3:
         return ""
-    return f"""<section class="baratas"><div class="b-h"><h2>Verão</h2><p>Ar-condicionado, ventilador, piscina e praia. <a href="/verao/">Ver as {len(vs)} ofertas de verão</a>{f' · <a href="/guia/{gc["slug"]}/">{e(gc["h1"])}</a>' if (gc := guia_da_cat(VERAO_CATS[0])) else ""}</p></div>
-<div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
+    gc = guia_da_cat(VERAO_CATS[0])
+    guia = f' <a href="/guia/{gc["slug"]}/">{e(gc["h1"])}</a>' if gc else ""
+    return f"""<section class="baratas campea"><div class="b-h"><h2>Verão com preço campeão</h2><p>Os {len(vs)} maiores descontos de verão do site hoje. <a href="/verao/">Veja as {len(verao())} ofertas de verão</a>.{guia}</p></div>
+<div class="b-g">{''.join(card(p, foto=i) for i, p in enumerate(vs))}</div></section>"""
+
+
+def recordistas(ps, sem):
+    """As 4 maiores quedas de preço do site fora das ofertas de verão, que têm a faixa delas."""
+    fora = set(sem) | {p["id"] for p in verao()}
+    return sorted([p for p in ps if desconto(p) and p.get("img") and p["id"] not in fora], key=desconto, reverse=True)[:4]
+
+
+TROFEU = ('<svg class="trofeu" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#c98a12" stroke-width="5" stroke-linecap="round"><path d="M17 14H8c0 11 4 17 12 18"/><path d="M47 14h9c0 11-4 17-12 18"/></g>'
+          '<path d="M16 7h32v15c0 11-6 19-16 19S16 33 16 22Z" fill="#f2b81f"/><path d="M22 12v11c0 6 2 10 5 12" fill="none" stroke="#fff3b8" stroke-width="4" stroke-linecap="round"/>'
+          '<path d="M28 40h8v8h-8z" fill="#c98a12"/><path d="M20 48h24v4H20z" fill="#f2b81f"/><path d="M16 52h32v6H16z" fill="#c98a12"/></svg>')
+
+
+def faixa_recordes(rs):
+    if len(rs) < 3:
+        return ""
+    itens = "".join(f"""<div class="ouro"><p class="ouro-t">{TROFEU}<span>{i}º lugar</span><b>−{desconto(p)}%</b></p>{card(p)}</div>""" for i, p in enumerate(rs, 1))
+    return f"""<section class="recordes"><div class="b-h">{TROFEU}<div><h2>Recordistas de desconto</h2><p>As maiores quedas de preço do site hoje, fora as de verão.</p></div></div>
+<div class="b-g">{itens}</div></section>"""
 
 
 def faixa_aulas(sem):
-    """Faixa "Volta às aulas" (só na home): a primeira oferta de cada tipo, começando pela mochila."""
-    vs = [p for p in aulas() if p is not sem]
+    """Faixa "Volta às aulas" (só na home): a primeira oferta de cada tipo, começando pela mochila. sem = ids já mostrados."""
+    vs = [p for p in aulas() if p["id"] not in sem]
     escolha = [next((p for p in vs if p["cat"] == c), None) for c in AULAS_CATS]
     escolha = [p for p in escolha if p][:4]
     if not AULAS_NO_AR or len(escolha) < 3:
@@ -1473,7 +1511,12 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_video() + faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + bloco_amazon(True) + faixa_viagens() + faixa_esim("home")
+        ja = {p_ach["id"]} if p_ach else set()
+        vs = campeas_verao(ja)
+        rs = recordistas(ps, ja)
+        ja |= {p["id"] for p in vs + rs}
+        # Amazon primeiro enquanto a conta precisa das 3 vendas do prazo; sem selo no prazo, a faixa não existe.
+        topo = bloco_amazon(True) + faixa_verao(vs) + faixa_recordes(rs) + topo + faixa_video() + faixa_aulas(ja) + baratas(ps, ja) + faixa_viagens() + faixa_esim("home")
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
