@@ -535,6 +535,8 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .pk p{margin-top:0;margin-bottom:10px;font-size:14px;line-height:20px;color:var(--t2)}.pk p b{color:var(--t1);font-weight:600;font-size:15px}
 .pk-p{display:flex;align-items:flex-end;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px}.pk-p s{font-size:14px;color:var(--t2)}.pk-p small{font-size:13px;color:var(--t2)}.slip.pk .por{font-size:42px;line-height:42px}
 .btn.pk-b{margin-top:12px;justify-content:center;background:var(--ac);color:#fff}.pk:hover .pk-b{background:var(--ac2)}
+.slip.viagem .v-f{margin:0 0 14px;overflow:hidden}.v-f img{animation:vzoom 14s ease-in-out infinite alternate;transform-origin:50% 60%}.slip.viagem:nth-child(2n) .v-f img{animation-delay:-7s;transform-origin:30% 40%}
+@keyframes vzoom{from{transform:scale(1)}to{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.v-f img{animation:none}}
 .pk-o{margin-top:48px}.pk-sec{margin-top:40px}.pk-sec .pk-bar{margin-top:12px}.pk-sec .slip.pk[hidden]{display:none}.pk-pais{display:block;font:500 14px/20px var(--sans);font-stretch:100%;color:var(--t2);margin-top:2px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
 .v-n{font-size:14px;line-height:21px;color:var(--t2);max-width:720px;margin:24px 0 0}
 @media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
@@ -680,6 +682,18 @@ VIAGENS = [  # nome, texto, botão, caminho na Decolar, código que aparece no r
      _ico('<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2zM5 17v2M19 17v2M7 14h.01M17 14h.01"/>'))]
 VIAGENS_VERAO = ("Viagens de verão", "A seleção da Decolar para as férias de verão", "Ver seleção", "/ofertas-viagens/viagens-verao", "verao",
                  _ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'))
+
+
+# Fotos dos cartões de atalho de viagem (Wikimedia Commons; crédito no rodapé de /viagens/). Pedido do Marcelo em 28/12: nada de cartão sem imagem.
+FOTOS_V = {
+    'verao': ('https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Praia_do_Espelho.jpg/960px-Praia_do_Espelho.jpg', 'https://commons.wikimedia.org/wiki/File:Praia_do_Espelho.jpg', 'Gabriel Castaldini', 'CC BY-SA 3.0', 'Praia do Espelho, na Bahia', 'Praia do Espelho'),
+    'voos': ('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Airplane_wing_sky_and_clouds.jpg/960px-Airplane_wing_sky_and_clouds.jpg', 'https://commons.wikimedia.org/wiki/File:Airplane_wing_sky_and_clouds.jpg', 'Tobias1984', 'CC BY-SA 3.0', 'Asa de avião sobre as nuvens', 'Asa de avião'),
+    'hoteis': ('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/A_bedroom_of_the_Grand_Hotel_Campo_dei_Fiori.jpg/960px-A_bedroom_of_the_Grand_Hotel_Campo_dei_Fiori.jpg', 'https://commons.wikimedia.org/wiki/File:A_bedroom_of_the_Grand_Hotel_Campo_dei_Fiori.jpg', 'Julius Barclay', 'CC BY-SA 4.0', 'Quarto de hotel com cama de casal', 'Quarto de hotel'),
+    'pacotes': ('https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Piscinas_Naturais_de_Porto_de_Galinhas_-_Pernambuco.jpg/960px-Piscinas_Naturais_de_Porto_de_Galinhas_-_Pernambuco.jpg', 'https://commons.wikimedia.org/wiki/File:Piscinas_Naturais_de_Porto_de_Galinhas_-_Pernambuco.jpg', 'Beto Quissak', 'CC BY-SA 4.0', 'Piscinas naturais de Porto de Galinhas', 'Porto de Galinhas'),
+    'carros': ('https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Rodovia_Rio_Santos.JPG/960px-Rodovia_Rio_Santos.JPG', 'https://commons.wikimedia.org/wiki/File:Rodovia_Rio_Santos.JPG', 'Cacobianchi', 'domínio público', 'Rodovia Rio-Santos à beira-mar', 'Rodovia Rio-Santos'),
+    'tiqets': ('https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Bondinho_do_P%C3%A3o_de_A%C3%A7%C3%BAcar_by_Diego_Baravelli.jpg/960px-Bondinho_do_P%C3%A3o_de_A%C3%A7%C3%BAcar_by_Diego_Baravelli.jpg', 'https://commons.wikimedia.org/wiki/File:Bondinho_do_P%C3%A3o_de_A%C3%A7%C3%BAcar_by_Diego_Baravelli.jpg', 'Diego Baravelli', 'CC BY-SA 4.0', 'Bondinho do Pão de Açúcar', 'Bondinho do Pão de Açúcar'),
+    'klook': ('https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Tour_boat_Discover_off_Arraial_do_Cabo%2C_Brazil.jpg/960px-Tour_boat_Discover_off_Arraial_do_Cabo%2C_Brazil.jpg', 'https://commons.wikimedia.org/wiki/File:Tour_boat_Discover_off_Arraial_do_Cabo,_Brazil.jpg', 'Wilfredo Rodríguez', 'CC0', 'Barco de passeio em Arraial do Cabo', 'Arraial do Cabo'),
+}
 
 
 def viagens():
@@ -1175,10 +1189,21 @@ def faixa_aulas(sem):
 <div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
 
 
+def _v_foto(ref, pos):
+    f = FOTOS_V.get(ref)
+    if not f:
+        return ""
+    return f'<span class="pk-f v-f"><img src="{e(f[0])}" alt="{e(f[4])}" width="640" height="400" loading="lazy" decoding="async"></span>'
+
+
+def creditos_v(refs):
+    return " · ".join(f'<a href="{e(FOTOS_V[r][1])}" target="_blank" rel="noopener">{e(FOTOS_V[r][5])}</a>: {e(FOTOS_V[r][2])}, {e(FOTOS_V[r][3])}' for r in refs if r in FOTOS_V)
+
+
 def cards_viagem(origem, sem_carro=False):
     """origem ("home" ou "pagina") entra no código do clique, para a Awin mostrar de onde veio a venda."""
     return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(decolar_link(c, origem + "-" + ref))}" target="_blank" rel="sponsored noopener">
-<span class="sl-h"><span>DECOLAR</span><span></span></span><span class="v-ico">{ico}</span><h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
+<span class="sl-h"><span>DECOLAR</span><span></span></span>{_v_foto(ref, i) or f'<span class="v-ico">{ico}</span>'}<h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
                    for i, (n, t, b, c, ref, ico) in enumerate(v for v in viagens() if not (sem_carro and v[4] == "carros")))
 
 
@@ -1282,18 +1307,18 @@ def esim_page():
 # Travelpayouts (conta 824329, projeto Valeocupom 619277). Links gerados pelo Marcelo no painel em 28/12/2026; são
 # os programas que o painel liberou para o projeto. O script Drive (TRAVELPAYOUTS, no <head>) também converte links.
 TP_EXTRAS = [  # nome, texto, botão, link, loja, ícone
-    ("Aluguel de carro", "Compare locadoras no aeroporto ou na cidade, no Brasil e fora", "Buscar carros", "https://economybookings.tpx.lu/4GL62MB1", "ECONOMYBOOKINGS",
+    ("Aluguel de carro", "Compare locadoras no aeroporto ou na cidade, no Brasil e fora", "Buscar carros", "https://economybookings.tpx.lu/4GL62MB1", "ECONOMYBOOKINGS", "carros",
      _ico('<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2zM5 17v2M19 17v2M7 14h.01M17 14h.01"/>')),
-    ("Ingressos para atrações", "Museus, parques e mirantes com entrada comprada antes, sem fila na bilheteria", "Ver ingressos", "https://tiqets.tpx.lu/IQU3DmBS", "TIQETS",
+    ("Ingressos para atrações", "Museus, parques e mirantes com entrada comprada antes, sem fila na bilheteria", "Ver ingressos", "https://tiqets.tpx.lu/IQU3DmBS", "TIQETS", "tiqets",
      _ico('<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>')),
-    ("Passeios e traslados", "Passeios de um dia, city tour e transporte do aeroporto ao hotel", "Ver passeios", "https://klook.tpx.lu/xjeormpL", "KLOOK",
+    ("Passeios e traslados", "Passeios de um dia, city tour e transporte do aeroporto ao hotel", "Ver passeios", "https://klook.tpx.lu/xjeormpL", "KLOOK", "klook",
      _ico('<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/>'))]
 
 
 def cards_extras():
     return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(u)}" target="_blank" rel="sponsored noopener">
-<span class="sl-h"><span>{loja}</span><span></span></span><span class="v-ico">{ico}</span><h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
-                   for i, (n, t, b, u, loja, ico) in enumerate(TP_EXTRAS))
+<span class="sl-h"><span>{loja}</span><span></span></span>{_v_foto(ref, i) or f'<span class="v-ico">{ico}</span>'}<h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
+                   for i, (n, t, b, u, loja, ref, ico) in enumerate(TP_EXTRAS))
 
 
 # Faixas de preço do filtro "Até quanto", por tipo de viagem
@@ -1371,7 +1396,7 @@ def viagens_page():
 <section class="como"><div><h2>Compare o pacote com a compra separada</h2><p>Some o voo e o hotel comprados à parte, nas mesmas datas, antes de fechar o pacote</p></div>
 <div><h2>Olhe o valor final</h2><p>Confira taxas e bagagem despachada. A tarifa mais baixa pode não incluir a mala</p></div>
 <div><h2>Leia a regra de cancelamento</h2><p>Ela muda de uma tarifa para outra. Veja a multa e o prazo antes de pagar</p></div></section>
-<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar, Economybookings, Tiqets, Klook ou Simbye depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela loja.</p>{rodape}{redes()}</section></main>"""
+<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar, Economybookings, Tiqets, Klook ou Simbye depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela loja.</p>{rodape}<p class="v-n pk-c">Fotos dos atalhos (Wikimedia Commons, recortadas). {creditos_v([v[4] for v in viagens() if v[4] != "carros"] + [x[5] for x in TP_EXTRAS])}</p>{redes()}</section></main>"""
     return pagina(f"{titulo} | {NOME}", desc[:160], "/viagens/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/")])))
 
 
