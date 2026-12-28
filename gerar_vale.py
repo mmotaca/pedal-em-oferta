@@ -476,7 +476,7 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .v-b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px;font-weight:600;font-size:15px}
 .pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 20px;padding-top:20px}
 .slip.pk{color:var(--t1);text-decoration:none;padding:0 0 26px}.slip.pk:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-.pk>*{margin-left:16px;margin-right:16px}.pk .pk-f{position:relative;display:block;margin:0 0 14px;aspect-ratio:16/10;background:#cfe3ea}.pk-f img{width:100%;height:100%;object-fit:cover;display:block}
+.pk>*{margin-left:16px;margin-right:16px}.pk .pk-f{position:relative;display:block;margin:0 0 14px;aspect-ratio:16/10;background:#cfe3ea}.pk-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pk-f b{position:absolute;left:0;bottom:12px;background:var(--y);color:var(--ink);font:600 13px/28px var(--sans);padding:0 12px}
 .pk h3{margin-top:0;margin-bottom:6px;font-weight:700;font-stretch:75%;font-size:30px;line-height:30px}
 .pk p{margin-top:0;margin-bottom:10px;font-size:14px;line-height:20px;color:var(--t2)}.pk p b{color:var(--t1);font-weight:600;font-size:15px}
@@ -544,7 +544,7 @@ def marcar_cliques(html):
             nome, loja = p["titulo"], p["loja"]
         elif "awin1.com" in href:
             ref = re.search(r"clickref=([^&]+)", href)
-            nome, loja = "Viagem: " + (ref[1] if ref else "atalho"), "Decolar"
+            nome, loja = "Viagem: " + (ref[1] if ref else "atalho"), "Simbye" if "awinmid=107814" in href else "Decolar"
         elif "amazon.com.br" in href:
             nome, loja = "Vitrine da Amazon", "Amazon"
         else:
@@ -1071,7 +1071,7 @@ def card_pacote(p, origem, pos):
 
 
 # Se o site ficar dias sem ser gerado, o preço vencido some no navegador do visitante
-PK_JS = """<script>(function(){var h=new Date(Date.now()-108e5).toISOString().slice(0,10),v=0;document.querySelectorAll('.pk-p[data-ate]').forEach(function(x){if(x.dataset.ate<h){x.innerHTML='<b>Veja o preço de hoje na Decolar</b>';v=1}});if(v)document.querySelectorAll('.pk-m').forEach(function(x){x.remove()})})()</script>"""
+PK_JS = """<script>(function(){var h=new Date(Date.now()-108e5).toISOString().slice(0,10),v=0;document.querySelectorAll('.pk-p[data-ate]').forEach(function(x){if(x.dataset.ate<h){x.innerHTML='<b>Veja o preço de hoje na '+(x.dataset.l||'Decolar')+'</b>';if(!x.dataset.l)v=1}});if(v)document.querySelectorAll('.pk-m').forEach(function(x){x.remove()})})()</script>"""
 
 
 def faixa_viagens():
@@ -1082,6 +1082,66 @@ def faixa_viagens():
 <div class="v-g">{cards_viagem("home")}</div></section>"""
     return f"""<section class="baratas viagens"><div class="b-h"><h2>Praia com voo e hotel</h2><p>Saindo de São Paulo<span class="pk-m">, a partir de R$ {_reais(pk[0]["preco"])} por pessoa, mais taxas</span>. <a href="/viagens/">Ver todos os pacotes</a></p></div>
 <div class="pk-g">{"".join(card_pacote(p, "home", i) for i, p in enumerate(pk))}</div>{PK_JS}</section>"""
+
+
+# eSIM de viagem (27/12): Simbye, anunciante 107814 na Awin. Destinos e preços em esim.json (conferência no REVISAO.md).
+# Preço sem conferência há mais de ESIM_DIAS dias some do card; o card continua, com "Veja o preço de hoje".
+# Regras do programa: nada de anúncio pago em buscador e só cupom que a Simbye tenha emitido para o Marcelo.
+# A Trustpilot escondeu a nota da Simbye por avaliações falsas: não citar nota nem número de avaliações dela.
+SIMBYE = "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3191552"
+ESIM_DIAS = 7
+
+
+def esims():
+    arq = BASE / "esim.json"
+    return [d for d in json.loads(arq.read_text(encoding="utf-8"))["destinos"] if d.get("ativo")] if arq.exists() else []
+
+
+def simbye_link(caminho, ref):
+    from urllib.parse import quote
+    return f"{SIMBYE}&clickref={ref}&ued={quote('https://simbye.com' + caminho, safe='')}"
+
+
+def _usd(v):
+    return f"{v:.2f}".replace(".", ",")
+
+
+def card_esim(d, origem, pos):
+    foto, ate = d["foto"], date.fromisoformat(d["conferido"]) + timedelta(days=ESIM_DIAS)
+    if date.today() <= ate:
+        preco = f'''<div class="pk-p" data-l="Simbye" data-ate="{ate.isoformat()}"><div><div class="por"><span class="cifra">US$</span>{_usd(d["gb1"])}</div><small>1 GB por 7 dias<br>5 GB por 30 dias: US$ {_usd(d["gb5"])}</small></div></div>'''
+    else:
+        preco = '<div class="pk-p"><b>Veja o preço de hoje na Simbye</b></div>'
+    redes_ = f"Usa as redes {e(d['redes'])}" if d.get("redes") else "Um eSIM só, sem trocar de plano a cada fronteira"
+    return f'''<a class="slip pk" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(simbye_link(d["caminho"], origem + "-esim-" + slug(d["nome"])))}" target="_blank" rel="sponsored noopener">
+<span class="pk-f"><img src="{e(foto["src"])}" alt="{e(foto["alt"])}" width="640" height="400" {"" if pos < 2 and origem == "esim" else 'loading="lazy" '}decoding="async"><b>eSIM de internet</b></span>
+<h3>{e(d["nome"])}</h3><p>{redes_}</p>
+{preco}<span class="btn pk-b">Ver planos {e(d["de"])}{I_ARROW}</span></a>'''
+
+
+def faixa_esim(origem):
+    """3 destinos (uma fileira) na home e na página de viagens; a lista toda fica em /viagens/esim/."""
+    ds = [d for d in esims() if d.get("home")][:3]
+    if len(ds) < 3:
+        return ""
+    return f"""<section class="baratas viagens"><div class="b-h"><h2>Vai para fora do Brasil?</h2><p>Compre a internet antes de embarcar e chegue conectado, sem trocar o seu chip. <a href="/viagens/esim/">Ver todos os destinos</a></p></div>
+<div class="pk-g">{"".join(card_esim(d, origem, i) for i, d in enumerate(ds))}</div>{PK_JS}</section>"""
+
+
+def esim_page():
+    ds = esims()
+    creditos = " · ".join(f'<a href="{e(d["foto"]["pagina"])}" target="_blank" rel="noopener">{e(d["nome"])}</a>: {e(d["foto"]["autor"])}, {e(d["foto"]["licenca"])}' for d in ds)
+    corpo = f"""<main class="cheia"><section><div class="titulo"><div><h1>Internet no exterior sem trocar de chip</h1><p>O eSIM é um chip digital: você compra antes de embarcar, instala pelo Wi-Fi e liga quando pousar. O seu número do WhatsApp continua o mesmo</p></div></div>
+<div class="pk-g">{"".join(card_esim(d, "esim", i) for i, d in enumerate(ds))}</div>{PK_JS}
+<p class="v-n">Preços em dólar. O valor em reais depende da cotação e das taxas do seu cartão. Vai para outro país? <a href="{e(simbye_link("/pt", "esim-outros"))}" target="_blank" rel="sponsored noopener">Procure o destino na Simbye</a>.</p>
+<section class="como"><div><h2>Veja se o seu celular aceita</h2><p>Digite *#06# no teclado de ligação. Se aparecer um número EID, ele tem eSIM. O aparelho também precisa estar desbloqueado</p></div>
+<div><h2>Escolha pelo uso</h2><p>Mapa e mensagem gastam pouco. Vídeo e internet dividida com outro aparelho gastam muito. Nos planos ilimitados, a velocidade cai depois de 2 GB no dia</p></div>
+<div><h2>Instale antes, ligue lá</h2><p>Instale em casa, no Wi-Fi. No destino, ative o roaming de dados só na linha do eSIM e deixe desligado no seu chip do Brasil</p></div></section>
+<p class="v-n">Estes planos são só de internet, sem número para ligação ou SMS. Pela política da Simbye, dá para pedir reembolso total em até 30 dias se o eSIM não foi instalado nem usado. Depois de usado, só se a falha for deles ou da rede.</p>
+<p class="v-n">Os links desta página são de afiliado: se você comprar na Simbye depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela Simbye.</p>
+<p class="v-n pk-c">Fotos dos destinos: Wikimedia Commons, recortadas. {creditos}</p>{redes()}</section></main>"""
+    return pagina(f"eSIM internacional: internet para viagem | {NOME}", "eSIM para Argentina, Chile, Estados Unidos, Portugal e Europa: planos, preços em dólar, redes usadas e como saber se o seu celular aceita.",
+                  "/viagens/esim/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/"), ("eSIM internacional", "/viagens/esim/")])))
 
 
 def viagens_page():
@@ -1102,10 +1162,11 @@ def viagens_page():
         titulo, desc = "Viagens: voos, hotéis, pacotes e carros", "Atalhos para buscar passagens aéreas, hotéis, pacotes e aluguel de carro na Decolar, com dicas para comparar o valor final antes de comprar."
     corpo = f"""<main class="cheia"><section><div class="titulo"><div>{cab}</div></div>
 {lista_pk}<div class="v-g">{cards_viagem("pagina")}</div>
+{faixa_esim("viagens")}
 <section class="como"><div><h2>Compare o pacote com a compra separada</h2><p>Some o voo e o hotel comprados à parte, nas mesmas datas, antes de fechar o pacote</p></div>
 <div><h2>Olhe o valor final</h2><p>Confira taxas e bagagem despachada. A tarifa mais baixa pode não incluir a mala</p></div>
 <div><h2>Leia a regra de cancelamento</h2><p>Ela muda de uma tarifa para outra. Veja a multa e o prazo antes de pagar</p></div></section>
-<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela Decolar.</p>{rodape}{redes()}</section></main>"""
+<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar ou na Simbye depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela loja.</p>{rodape}{redes()}</section></main>"""
     return pagina(f"{titulo} | {NOME}", desc[:160], "/viagens/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/")])))
 
 
@@ -1176,7 +1237,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_amazon() + faixa_viagens()
+        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_amazon() + faixa_viagens() + faixa_esim("home")
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -1290,7 +1351,7 @@ COOKIES = """<main><article class="review"><h1>Como usamos cookies</h1>
 PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <p><b>Resumo:</b> o Vale o Cupom não pede cadastro, não tem formulários e não pede seu nome, e-mail ou telefone. Só contamos visitas com cookies depois do seu OK.</p>
 <h3>Cookies e Google Analytics</h3><p>Usamos o Google Analytics para saber quais ofertas interessam mais. Ele só é carregado depois do OK no aviso de cookies. Na página <a href="/cookies/">Como usamos cookies</a> você vê o que ele registra e desliga a contagem quando quiser.</p>
-<h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon e a Decolar) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
+<h3>Links de afiliado</h3><p>Os botões das ofertas levam para lojas parceiras (como o Mercado Livre, a Amazon, a Decolar e a Simbye) por links de afiliado. Como associado da Amazon, o Vale o Cupom ganha com compras qualificadas. Ao clicar, a loja pode gravar cookies no seu navegador para saber que a visita veio daqui e nos pagar uma comissão se você comprar. Esses cookies e qualquer dado da compra ficam com a loja, de acordo com a política de privacidade dela. Você não paga nada a mais por isso.</p>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para ter o total de visitas usamos também o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar outro dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
@@ -1467,7 +1528,7 @@ def llms_txt(gs):
               "Os links de compra são links de afiliado. Preço, estoque e cupom podem mudar; o valor final é sempre o da loja.", "",
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
-    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): voos, hotéis, pacotes e carros na Decolar", f"- [Como conferimos]({SITE}/sobre/)"]
+    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): voos, hotéis, pacotes e carros na Decolar", f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil", f"- [Como conferimos]({SITE}/sobre/)"]
     linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord()]
     linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
@@ -1712,6 +1773,10 @@ def main():
     (OUT / "viagens").mkdir()
     (OUT / "viagens" / "index.html").write_text(viagens_page(), encoding="utf-8")
     urls.append("/viagens/")
+    if esims():
+        (OUT / "viagens" / "esim").mkdir()
+        (OUT / "viagens" / "esim" / "index.html").write_text(esim_page(), encoding="utf-8")
+        urls.append("/viagens/esim/")
     for p in produtos:
         d = OUT / "oferta" / p["slug"]
         d.mkdir(parents=True)
