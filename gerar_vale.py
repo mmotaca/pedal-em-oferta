@@ -1464,11 +1464,11 @@ def e_bom(p):
         frases.append(f"Quem comprou deu nota {nota[1]} de 5" + (f", em {nota[2]}" if nota[2] else "") + ".")
     if vend:
         frases.append(f"O anúncio mostra {lc(vend[1])}.")
-    grupo = sorted((q["preco"] for q in produtos if (q.get("cat") or q["nicho"]) == (p.get("cat") or p["nicho"])))
+    grupo = sorted((q["preco"] for q in produtos if q["loja"] == p["loja"] and (q.get("cat") or q["nicho"]) == (p.get("cat") or p["nicho"])))
     if len(grupo) >= 3:
         pos = grupo.index(p["preco"]) + 1
         lugar = "a mais barata" if pos == 1 else "a mais cara" if pos == len(grupo) else f"a {pos}ª mais barata"
-        frases.append(f"Das {len(grupo)} ofertas de {lc(p.get('cat') or p['nicho'])} no site hoje, é {lugar}: os preços vão de {_rs(grupo[0])} a {_rs(grupo[-1])}.")
+        frases.append(f"Das {len(grupo)} ofertas de {lc(p.get('cat') or p['nicho'])} {'da' if p['loja'] == 'Shopee' else 'do'} {p['loja']} no site hoje, é {lugar}: os preços vão de {_rs(grupo[0])} a {_rs(grupo[-1])}.")
     if not frases:
         return ""
     fonte = f" Não testamos o produto: a nota e as vendas são as do anúncio {'na' if p['loja'] == 'Shopee' else 'no'} {p['loja']}." if nota or vend else ""
@@ -1476,9 +1476,10 @@ def e_bom(p):
 
 
 def parecidas(p, n=4):
-    """Ofertas da mesma categoria, as de preço mais próximo primeiro; completa com o mesmo nicho."""
+    """Ofertas da mesma categoria, as de preço mais próximo primeiro; completa com o mesmo nicho. Só da mesma loja:
+    os termos de afiliado do Mercado Livre (item 5.3) proíbem comparar os produtos deles com os de outra loja."""
     crianca = lambda q: bool(re.search(r"infantil|infantis|escolar|criança|sapatênis inf|bebê", q["titulo"], re.I))
-    outras = sorted((q for q in produtos if q["slug"] != p["slug"] and q["nicho"] == p["nicho"]),
+    outras = sorted((q for q in produtos if q["slug"] != p["slug"] and q["loja"] == p["loja"] and q["nicho"] == p["nicho"]),
                     key=lambda q: ((q.get("cat") or q["nicho"]) != (p.get("cat") or p["nicho"]), crianca(q) != crianca(p), abs(q["preco"] - p["preco"])))[:n]
     if not outras:
         return ""
@@ -1486,7 +1487,7 @@ def parecidas(p, n=4):
     guia = next((g for g in montar_guias() if g["cat"] == (p.get("cat") or p["nicho"])), None)
     links = [f'<a href="/guia/{g_aro["slug"]}/">Bicicleta aro 29: qual comprar</a>' for g_aro in [ARO29] if p in aro29()]
     links += [f'<a href="/guia/{guia["slug"]}/">Todas as ofertas de {e(lc(guia["cat"]))}</a>'] if guia else []
-    return f'<div class="guia"><h2 class="g-faq">Compare com ofertas parecidas</h2><div class="parec">{itens}</div><p class="rel">{"".join(links)}</p></div>'
+    return f'<div class="guia"><h2 class="g-faq">Ofertas parecidas</h2><div class="parec">{itens}</div><p class="rel">{"".join(links)}</p></div>'
 
 
 def review(p):
@@ -1700,7 +1701,7 @@ ARO29_FAIXAS = [("Até R$ 1.000", 0, 1000, "Faixa de quem quer passear, ir ao tr
 
 
 def aro29():
-    return sorted((p for p in produtos if p.get("cat") == "Bicicletas" and re.search(r"\baro 29\b", f"{p['titulo']} {p.get('desc')}", re.I)
+    return sorted((p for p in produtos if p.get("cat") == "Bicicletas" and p["loja"] == "Mercado Livre" and re.search(r"\baro 29\b", f"{p['titulo']} {p.get('desc')}", re.I)
                    and not re.search(r"infantil|elétrica", p["titulo"], re.I)), key=lambda p: p["preco"])
 
 
