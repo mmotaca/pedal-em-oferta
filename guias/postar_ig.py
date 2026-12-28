@@ -8,7 +8,7 @@ sys.path.insert(0, str(RAIZ))
 import instagram as ig  # noqa: E402
 
 nome = sys.argv[1]
-HIST = RAIZ / "guias/postados.json"
+HIST = RAIZ / "guias/instagram/postados.json"
 hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {}
 if nome in hist:
     sys.exit(f"Este guia já foi postado: {hist[nome]}")
