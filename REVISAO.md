@@ -49,4 +49,7 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
      hotel nota 8 ou mais, ou marque `ativo` = false. Prefira voo direto e o menor preço.
    - Links `/trip/bundle/` da Decolar dão erro e o preço da lista de pacotes nem sempre bate: vale só o preço da página do pacote aberto.
    - Preço com mais de 2 dias sem conferência some sozinho do site.
+   - eSIM da Simbye (`esim.json`), no máximo uma vez por semana: numa aba em `https://simbye.com/pt`, `fetch(caminho + '.js')` de cada destino traz os planos
+     (`price` em centavos, moeda em `Shopify.currency.active`, que tem de ser USD). Regrave `gb1` (1 GB, 7 dias), `gb5` (5 GB, 30 dias) e `conferido`.
+     Não use o link da Awin para conferir. Preço com mais de 7 dias sem conferência some sozinho do card.
 8. Termine com um resumo curto: quantas conferidas, quantas mudaram de preço (título: antes → depois), cupons que acabaram ou apareceram, e quantas saíram.

@@ -6,7 +6,7 @@
    "id": "celulares",
    "titulo": "Celular novo em 2027",
    "gancho": "Do básico que aguenta o dia ao mais completo: 5 modelos, um para cada bolso.",
-   "botao": "Comparar os 5 celulares",
+   "botao": "Achar o meu em 1 toque",
    "foto": {
     "src": "https://images.pexels.com/photos/4910124/pexels-photo-4910124.jpeg?auto=compress&cs=tinysrgb&w=640&h=400&fit=crop",
     "pagina": "https://www.pexels.com/photo/4910124/",
@@ -16,29 +16,35 @@
     {
      "nome": "Samsung Galaxy A07 128 GB",
      "porque": "Entrada. Para WhatsApp, banco e vídeo: tela de 6,7 polegadas e bateria de 5.000 mAh. É 4G e não tem NFC para pagar por aproximação.",
-     "link": "https://www.amazon.com.br/dp/B0FPJ52LSR?tag=valeocupom-20"
+     "link": "https://www.amazon.com.br/dp/B0FPJ52LSR?tag=valeocupom-20",
+     "perfil": "Quero gastar pouco"
     },
     {
      "nome": "Samsung Galaxy A17 5G 128 GB",
      "porque": "Entrada com 5G. Paga por aproximação e a câmera de 50 MP tem estabilização, para foto menos tremida.",
-     "link": "https://www.amazon.com.br/dp/B0FPPQ5T37?tag=valeocupom-20"
+     "link": "https://www.amazon.com.br/dp/B0FPPQ5T37?tag=valeocupom-20",
+     "perfil": "5G e pagar por aproximação"
     },
     {
      "nome": "Motorola Moto G86 256 GB",
      "porque": "Intermediário. O dobro de espaço para fotos e vídeos, tela fluida de 120 Hz e resistência à água IP68 e IP69.",
-     "link": "https://www.amazon.com.br/dp/B0FCYPQ91Q?tag=valeocupom-20"
+     "link": "https://www.amazon.com.br/dp/B0FCYPQ91Q?tag=valeocupom-20",
+     "perfil": "Muita foto e vídeo"
     },
     {
      "nome": "Samsung Galaxy A57 5G 128 GB",
      "porque": "Intermediário. 8 GB de memória, resistência à água IP68 e até 6 atualizações de Android: para quem fica anos com o mesmo celular.",
-     "link": "https://www.amazon.com.br/dp/B0GVT7QXF7?tag=valeocupom-20"
+     "link": "https://www.amazon.com.br/dp/B0GVT7QXF7?tag=valeocupom-20",
+     "perfil": "Ficar anos com o mesmo"
     },
     {
      "nome": "Samsung Galaxy S26 5G 256 GB",
      "porque": "O mais completo. 12 GB de memória, câmera tripla com zoom e tela de 6,3 polegadas, que cabe bem na mão.",
-     "link": "https://www.amazon.com.br/dp/B0GKQTCXL8?tag=valeocupom-20"
+     "link": "https://www.amazon.com.br/dp/B0GKQTCXL8?tag=valeocupom-20",
+     "perfil": "Quero o mais completo"
     }
-   ]
+   ],
+   "pergunta": "Qual é o seu?"
   },
   {
    "id": "praia",
