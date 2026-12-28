@@ -450,6 +450,11 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .slip .por{flex:1;font:700 36px/36px var(--sans);font-stretch:70%}.slip .por .cifra{font-size:16px;margin-right:3px}.slip .por .cent{font-size:20px}
 .slip .go{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--y)}.slip:hover .go{background:var(--ac);color:#fff}
 .oferta.sp{background:var(--card)}
+.az-l{list-style:none;margin:0 0 16px;padding:0}.az-l li{border-top:1px dashed rgba(20,20,20,.28)}.az-l li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px;line-height:20px;font-weight:500;text-decoration:none;color:var(--ink)}.az-l li a:hover span{text-decoration:underline}.az-l li b{flex:none;font-size:13px;line-height:18px;font-weight:600;background:var(--y);color:var(--ink);padding:5px 9px;border-radius:7px}.az-l li p{margin:0 0 12px;font-size:14px;line-height:20px;color:var(--t2)}
+.pk.az{display:flex;flex-direction:column}.pk.az .az-l{flex:1;margin-left:16px;margin-right:16px}.pk.az .az-b{justify-content:center;text-align:center;box-sizing:border-box}.pk.az h3 a{color:inherit;text-decoration:none}.az-n{font-size:13px;line-height:18px;color:var(--t2);margin:18px 0 0}
+.az-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}.az-q b{width:100%}.az-q button{font:500 14px/20px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer}.az-q button[aria-pressed=true]{background:var(--ink);color:var(--y)}.az-l li[hidden]{display:none}
+.az-t{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:2px solid var(--ink);scroll-margin-top:80px}.az-f img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}.az-t h2{margin:0 0 6px}.az-t>div>p{margin:0 0 14px}
+@media(max-width:860px){.az-t{grid-template-columns:1fr;gap:16px}}
 .marca-sp{font:800 34px/34px var(--sans);font-stretch:70%;text-transform:uppercase;color:var(--ink);text-align:center;overflow-wrap:anywhere}.slip.sp .foto,.grade .slip.sp .foto,.b-g .slip.sp .foto{background:var(--y);aspect-ratio:16/9;text-decoration:none}.review .marca-sp{font-size:56px;line-height:56px}.sp-g{font-size:14px;line-height:20px;color:var(--t2);margin:0 0 14px;flex:1}.sp-b{width:100%;box-sizing:border-box;justify-content:center;text-align:center;font-size:14px;padding:12px 8px}
 .baratas{background:rgba(17,17,17,.06);border-radius:0;border-top:4px solid var(--ink);padding:20px 0 28px;background:none}
 .baratas h2{font-weight:700;font-stretch:70%;font-size:40px;line-height:40px;text-transform:uppercase}.b-g{gap:20px}
@@ -546,7 +551,8 @@ def marcar_cliques(html):
             ref = re.search(r"clickref=([^&]+)", href)
             nome, loja = "Viagem: " + (ref[1] if ref else "atalho"), "Simbye" if "awinmid=107814" in href else "Decolar"
         elif "amazon.com.br" in href:
-            nome, loja = "Vitrine da Amazon", "Amazon"
+            asin = re.search(r"/dp/(\w{10})", href)
+            nome, loja = next(("Amazon: " + x["nome"] for t in temas_amazon() for x in t["itens"] if asin and asin[1] in x["link"]), "Vitrine da Amazon"), "Amazon"
         else:
             return m[0]
         return m[0][:-1] + f' data-o="{e(nome[:100])}" data-l="{e(loja)}">'
@@ -693,6 +699,8 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     if AULAS_NO_AR and len(aulas()) >= 4:
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/volta-as-aulas/" class="{"on" if nicho_on == "aulas" else ""}">Volta às aulas</a>' + nav[i_:]
+    i_ = nav.index("</a>") + 4  # Amazon logo depois de "Todas": no celular o resto do menu fica escondido
+    nav = nav[:i_] + f'<a href="/cupom/amazon/" class="{"on" if nicho_on == "amazon" else ""}">Amazon</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return marcar_cliques(f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1008,14 +1016,42 @@ def baratas(ps, sem):
 <div class="b-g">{''.join(card(p) for p in bs)}</div></section>"""
 
 
-def faixa_amazon():
-    """Faixa "Achados na Amazon" (só na home): sem ela, os itens sem preço ficam depois de todas as outras ofertas."""
-    az = [p for p in sem_preco if p["loja"] == "Amazon"]
-    if len(az) < 3:
+# Amazon por tema (28/12): sem a API não dá para usar a foto do anúncio, então a foto é do tema (Pexels, livre para
+# uso comercial) e os produtos entram pelo nome, com o motivo. Nunca pôr a foto como se fosse do item, nem preço ou nota.
+def temas_amazon():
+    arq = BASE / "amazon.json"
+    return json.loads(arq.read_text(encoding="utf-8"))["temas"] if arq.exists() else []
+
+
+def foto_tema(t, pos):
+    return f'<img src="{e(t["foto"]["src"])}" alt="{e(t["foto"]["alt"])}" width="640" height="400" {"" if pos < 2 else 'loading="lazy" '}decoding="async">'
+
+
+def item_amazon(x, porque=False):
+    return f'<li><a href="{e(amz_link(x["link"]))}" target="_blank" rel="sponsored noopener"><span>{e(x["nome"])}</span><b>Ver preço</b></a>{"<p>" + e(x["porque"]) + "</p>" if porque else ""}</li>'
+
+
+def escolha_tema(t):
+    """Botões "Qual é o seu?": um toque deixa só o produto daquele perfil; tocar de novo mostra todos."""
+    ps = [x["perfil"] for x in t["itens"] if x.get("perfil")]
+    if not ps:
         return ""
-    k = date.today().toordinal() % len(az)  # gira um por dia, para todos aparecerem entre os 4
-    return f"""<section class="baratas"><div class="b-h"><h2>Achados na Amazon</h2><p>Marcas conhecidas para usar já neste verão. O preço de agora está na página da Amazon. <a href="/cupom/amazon/">Ver os {len(az)} escolhidos</a></p></div>
-<div class="b-g">{''.join(card(p) for p in (az[k:] + az[:k])[:4])}</div></section>"""
+    return f"""<div class="az-q" role="group" aria-label="{e(t["pergunta"])}"><b>{e(t["pergunta"])}</b>{"".join(f'<button type="button" aria-pressed="false">{e(p)}</button>' for p in ps)}</div>"""
+
+
+AZ_JS = """<script>document.querySelectorAll('.az-q').forEach(function(q){var b=[].slice.call(q.querySelectorAll('button')),l=q.parentNode.querySelectorAll('.az-l li');
+b.forEach(function(x,i){x.addEventListener('click',function(){var on=x.getAttribute('aria-pressed')!='true';b.forEach(function(y){y.setAttribute('aria-pressed',on&&y==x)});l.forEach(function(li,j){li.hidden=on&&j!=i})})})})</script>"""
+
+
+def faixa_amazon():
+    ts = temas_amazon()[:3]  # 3 por linha no computador; os outros ficam na página da Amazon
+    if not ts:
+        return ""
+    cards = "".join(f"""<article class="slip pk az" style="--tilt:{TILT[i % len(TILT)] / 2}deg"><a class="pk-f" href="/cupom/amazon/#{e(t["id"])}">{foto_tema(t, i)}</a>
+<h3><a href="/cupom/amazon/#{e(t["id"])}">{e(t["titulo"])}</a></h3><p>{e(t["gancho"])}</p><ul class="az-l">{"".join(item_amazon(x) for x in t["itens"][:3])}</ul>
+<a class="btn az-b" href="/cupom/amazon/#{e(t["id"])}">{e(t["botao"])}</a></article>""" for i, t in enumerate(ts))
+    return f"""<section class="baratas viagens amazon"><div class="b-h"><h2>Achados na Amazon</h2><p>Escolha pelo que você precisa. O preço de hoje e as fotos de cada produto estão na página da Amazon. <a href="/cupom/amazon/">Ver todos</a></p></div>
+<div class="pk-g">{cards}</div><p class="az-n">Fotos ilustrativas. Como associado da Amazon, ganho com compras qualificadas.</p></section>"""
 
 
 def faixa_verao(sem):
@@ -1237,7 +1273,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_amazon() + faixa_viagens() + faixa_esim("home")
+        topo += faixa_amazon() + faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_viagens() + faixa_esim("home")
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -1266,14 +1302,17 @@ def review_sp(p):
 
 def amazon_page():
     vit = "".join(f'<li><h2><a href="{e(amz_link(u))}" target="_blank" rel="sponsored noopener">{e(t)}</a></h2><p class="g-preco">{e(s)}</p></li>' for t, s, u in AMAZON_VITRINES)
-    itens = "".join(f'<li><h2><a href="/oferta/{e(p["slug"])}/">{e(p["titulo"])}</a></h2><p class="g-preco">{e(p.get("cat") or p["nicho"])} · escolhido {e(dm(p.get("data")))}</p><p>{e(p.get("desc"))}</p></li>' for p in sem_preco if p["loja"] == "Amazon")
-    escolhas = f'<h2 class="g-faq">Escolhidos na Amazon</h2><ol class="g-lista">{itens}</ol>' if itens else ""
+    ts = temas_amazon()
+    temas = "".join(f"""<section class="az-t" id="{e(t["id"])}"><div class="az-f">{foto_tema(t, i)}</div><div><h2>{e(t["titulo"])}</h2><p>{e(t["gancho"])}</p>{escolha_tema(t)}
+<ul class="az-l">{"".join(item_amazon(x, True) for x in t["itens"])}</ul></div></section>""" for i, t in enumerate(ts))
+    creditos = " · ".join(f'<a href="{e(t["foto"]["pagina"])}" target="_blank" rel="noopener">{e(t["titulo"])}</a>' for t in ts)
     corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">Amazon</span></div>
-<h1>Ofertas Amazon de {MES}</h1><p>Os produtos que escolhemos na Amazon e atalhos para as vitrines de ofertas de lá. O preço, o estoque e os cupons aparecem na própria página da Amazon.</p>
-{escolhas}<h2 class="g-faq">Vitrines de ofertas</h2><ol class="g-lista">{vit}</ol>
-<p class="nota">Como associado da Amazon, ganho com compras qualificadas. Você não paga nada a mais por isso</p></article>{lateral()}</main>"""
-    return pagina(f"Ofertas Amazon de {MES} | {NOME}", f"Ofertas do Dia, mais vendidos e produtos escolhidos na Amazon em {MES}.", "/cupom/amazon/", corpo, "cupom", busca=False,
+<h1>Achados na Amazon em {MES}</h1><p>Toque no produto para ver as fotos, o preço de hoje e o prazo de entrega na página da Amazon. Antes de fechar, confira quem vende.</p>
+{temas}<h2 class="g-faq">Mais ofertas da Amazon</h2><ol class="g-lista">{vit}</ol>
+<p class="nota">Como associado da Amazon, ganho com compras qualificadas. Você não paga nada a mais por isso. Fotos ilustrativas do Pexels, não são dos produtos: {creditos}</p></article>{lateral()}</main>{AZ_JS}"""
+    return pagina(f"Achados na Amazon em {MES} | {NOME}", f"Celulares, praia, livros e casa: produtos escolhidos na Amazon em {MES}, com o motivo de cada escolha.", "/cupom/amazon/", corpo, "amazon", busca=False,
                   extra_head=jsonld(migalhas([("Cupons", "/cupom/"), ("Amazon", "/cupom/amazon/")])))
+
 
 
 # Vídeos de terceiros mostrados na página da oferta (pedido do Marcelo em 24/12). Entram sozinhos em toda oferta da categoria
