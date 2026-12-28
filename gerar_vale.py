@@ -179,6 +179,15 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 @media(max-width:640px){.parec{grid-template-columns:1fr 1fr}.escolha{grid-template-columns:120px 1fr;gap:14px}.escolha img{height:120px}.tab table{min-width:0!important;font-size:13px!important}.tab th:nth-child(5),.tab td:nth-child(5){display:none}.tab th,.tab td{padding-right:8px!important}}
 .tab{overflow-x:auto;margin:16px 0 8px}.tab table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}.tab th,.tab td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}.tab th{border:0;font-weight:500;color:var(--t3)}.tab td:nth-child(2){white-space:nowrap}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
+.conta{margin:24px 0;padding:20px;background:#fff;border:2px solid var(--ink);border-radius:12px}.conta-t{font:13px/18px var(--mono)!important;color:var(--t3)!important;margin:0 0 12px;padding-bottom:12px;border-bottom:1.5px dashed rgba(17,17,17,.3)}
+.conta dl{margin:0}.conta dl div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:10px 0}.conta dt{font-weight:600;font-size:17px;line-height:24px}.conta dt small{display:block;font:12px/18px var(--mono);color:var(--t3)}.conta dd{margin:0;font-weight:700;font-stretch:78%;font-size:34px;line-height:38px;text-align:right;white-space:nowrap}
+.conta .pe{margin:8px 0 0;padding-top:12px;border-top:1.5px dashed rgba(17,17,17,.3)}
+.calc{margin:16px 0 24px}.calc-c{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}.calc label{display:block;font-size:14px;line-height:20px;font-weight:500}.calc-c input[type=text]{width:100%;box-sizing:border-box;margin-top:6px;height:44px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font:500 18px var(--mono);background:#fff;color:var(--ink)}.calc input[type=range]{width:100%;height:44px;margin-top:6px;accent-color:var(--ink)}
+.calc ul{list-style:none;margin:0;padding:0}.calc li{padding:10px 0;border-top:1px solid var(--line)}.calc li p{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:14px;line-height:20px;color:var(--t1)}.calc li b{white-space:nowrap;text-align:right}.calc li b small{display:block;font-weight:400;font-size:12px;line-height:16px;color:var(--t3)}
+.cbar{display:block;position:relative;height:18px;border-radius:4px;background:rgba(17,17,17,.06);overflow:hidden}.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px 0 0 4px}.cbar .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.cbar .g{background:#d7261e}.vento .cbar .g{background:#111}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:18px;color:var(--t2);margin:0 0 8px}.leg span{display:flex;align-items:center;gap:6px}.leg i{position:static;display:inline-block;width:18px;height:12px;border-radius:3px}.leg .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.leg .g{background:#d7261e}.leg .v{background:#111}
+.guia-l{padding-left:20px;margin:0 0 8px;color:var(--t2);font-size:15px;line-height:24px}.guia-l li{margin-bottom:6px}.guia-l a{color:inherit}.escolha .gas{font:13px/18px var(--mono);color:var(--t3);margin:-6px 0 10px}
+@media(max-width:480px){.calc-c{grid-template-columns:1fr}.conta{padding:16px}.conta dd{font-size:28px}}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
@@ -1141,7 +1150,7 @@ def faixa_verao(sem):
     escolha = frio[:1] + [p for p in ar if p not in frio and p["preco"] <= 400][:2] + [p for p in vs if p["cat"] == VERAO_CATS[1]][:1]
     if not VERAO_NO_AR or len(escolha) < 3:
         return ""
-    return f"""<section class="baratas"><div class="b-h"><h2>Verão</h2><p>Ar-condicionado, ventilador, piscina e praia. <a href="/verao/">Ver as {len(vs)} ofertas de verão</a></p></div>
+    return f"""<section class="baratas"><div class="b-h"><h2>Verão</h2><p>Ar-condicionado, ventilador, piscina e praia. <a href="/verao/">Ver as {len(vs)} ofertas de verão</a>{f' · <a href="/guia/{gc["slug"]}/">{e(gc["h1"])}</a>' if (gc := guia_da_cat(VERAO_CATS[0])) else ""}</p></div>
 <div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
 
 
@@ -1476,6 +1485,8 @@ def parecidas(p, n=4):
     itens = "".join(f"""<a href="/oferta/{e(q['slug'])}/">{foto_card(q, "")}<b>{_rs(q['preco'])}</b><span>{e(q['titulo'])}</span><small>{" · ".join(x for x in (f"{_pct(q)}% OFF" if _pct(q) else "", "com cupom" if q.get("cupom") else "") if x)}</small></a>""" for q in outras)
     guia = next((g for g in montar_guias() if g["cat"] == (p.get("cat") or p["nicho"])), None)
     links = [f'<a href="/guia/{g_aro["slug"]}/">Bicicleta aro 29: qual comprar</a>' for g_aro in [ARO29] if p in aro29()]
+    gc = guia_da_cat(p.get("cat"))
+    links += [f'<a href="/guia/{gc["slug"]}/">{e(gc["nome"])}</a>'] if gc else []
     links += [f'<a href="/guia/{guia["slug"]}/">Todas as ofertas de {e(lc(guia["cat"]))}</a>'] if guia else []
     return f'<div class="guia"><h2 class="g-faq">Ofertas parecidas</h2><div class="parec">{itens}</div><p class="rel">{"".join(links)}</p></div>'
 
@@ -1674,7 +1685,7 @@ def guia_page(g):
     perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
     resumo = f"Separamos {len(ps)} ofertas de {lc(g['cat'])} em {g['nicho'].lower()}, conferidas em {atualizado}. {'A lista começa pelas que têm cupom' + (f' ({ncup})' if ncup > 1 else '') + ' e depois segue pelo maior desconto.' if ncup else 'A lista começa pelo maior desconto.'}"
     corpo = f"""<main><article class="review guia"><div class="meta"><span>{e(g['nicho'])}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
-<h1>{e(titulo)}</h1><p>{e(resumo)}</p>{f'<p class="rel"><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></p>' if g["cat"] == "Bicicletas" and len(aro29()) >= 4 else ''}<ol class="g-lista">{itens}</ol>
+<h1>{e(titulo)}</h1><p>{e(resumo)}</p>{f'<p class="rel"><a href="/guia/{gc["slug"]}/">{e(gc["nome"])}</a></p>' if (gc := guia_da_cat(g["cat"])) else ""}{f'<p class="rel"><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></p>' if g["cat"] == "Bicicletas" and len(aro29()) >= 4 else ''}<ol class="g-lista">{itens}</ol>
 <h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
 <p class="nota">Preços vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     ld = jsonld(itemlist(ps), migalhas([("Guias", "/guia/"), (g["cat"], url)]),
@@ -1733,9 +1744,82 @@ def aro29_page():
                   url, corpo, BIKE, busca=False, extra_head=jsonld(itemlist(ps), migalhas([("Guias", "/guia/"), ("Bicicleta aro 29", url)])))
 
 
+# Guias com conta (série pedida pelo Marcelo em 27/12): um arquivo em guias/*.json por guia, publicado em /guia/<slug>/ e listado
+# no alto de /guia/. As listas automáticas por categoria continuam no mesmo endereço, logo abaixo.
+# calc.itens: "kwh_h" (consumo por hora), "kwh_ano" (etiqueta do ar-condicionado, 2.080 h) ou "kwh_mes" (aparelho sempre ligado,
+# como geladeira: as horas não mudam a conta). "max_w" é opcional e desenha até onde o gasto pode ir.
+HORAS_ANO_AR = 2080
+
+
+def guias_conta():
+    gs = [json.loads(a.read_text(encoding="utf-8")) for a in (BASE / "guias").glob("*.json")]
+    return sorted(gs, key=lambda g: (g["data"], g["slug"]), reverse=True)
+
+
+def guia_da_cat(cat):
+    """Guia com conta mais novo que fala dessa categoria."""
+    return next((g for g in guias_conta() if cat in g.get("cats", [])), None)
+
+
+def _kwh_h(x):
+    return x["kwh_h"] if "kwh_h" in x else x["kwh_ano"] / HORAS_ANO_AR if "kwh_ano" in x else 0
+
+
+def calc_html(c):
+    h, k = c["horas"], c["kwh"]
+    linhas = [(x, (x["kwh_mes"] if "kwh_mes" in x else _kwh_h(x) * h * 30) * k, x.get("max_w", 0) / 1000 * h * 30 * k) for x in c["itens"]]
+    topo = max(max(v, m) for _, v, m in linhas)
+    r = lambda v: "R$ " + f"{v:,.0f}".replace(",", ".")
+    li = "".join(f"""<li class="{e(x["tipo"])}" data-h="{_kwh_h(x):.5f}" data-mes="{x.get("kwh_mes", 0)}" data-max="{x.get("max_w", 0)}"><p><span>{e(x["nome"])}</span><b><span class="v">{r(v)}</span>{f'<small>até <span class="x">{r(m)}</span></small>' if m else ""}</b></p><span class="cbar" aria-hidden="true"><i class="m" style="width:{m / topo * 100:.1f}%"></i><i class="g" style="width:{v / topo * 100:.1f}%"></i></span></li>""" for x, v, m in linhas)
+    horas = "" if all("kwh_mes" in x for x in c["itens"]) else f"""<label>Horas por dia: <output id="c-ho">{h}</output><input id="c-h" type="range" min="1" max="24" value="{h}"></label>"""
+    maxi = f'<span><i class="m"></i>{e(c["legenda"][1])}</span>' if any(m for *_, m in linhas) else ""
+    vento = '<span><i class="v"></i>Ventilador</span>' if any(x["tipo"] == "vento" for x in c["itens"]) else ""
+    return f"""<h2 class="g-faq">{e(c["titulo"])}</h2><p>{e(c["intro"])}</p><div class="calc"><div class="calc-c">{horas}<label>Preço do kWh (R$)<input id="c-k" type="text" inputmode="decimal" autocomplete="off" value="{f"{k:.2f}".replace(".", ",")}"></label></div>
+<p class="leg">{vento}<span><i class="g"></i>{e(c["legenda"][0])}</span>{maxi}</p><ul id="c-l" aria-live="polite">{li}</ul><p class="nota">Valores por mês de 30 dias. {e(c.get("nota", ""))}</p></div>
+<script>(function(){{var h=document.getElementById('c-h'),k=document.getElementById('c-k'),L=[].slice.call(document.querySelectorAll('#c-l li')),r=function(v){{return 'R$ '+Math.round(v).toLocaleString('pt-BR')}};
+function f(){{var p=parseFloat(k.value.replace(',','.')),n=h?+h.value:0;if(!(p>0&&p<10))return;if(h)document.getElementById('c-ho').textContent=n;
+var a=L.map(function(l){{var d=l.dataset;return[(+d.mes||d.h*n*30)*p,d.max/1000*n*30*p]}}),t=Math.max.apply(0,a.map(function(x){{return Math.max(x[0],x[1])}}));
+L.forEach(function(l,i){{l.querySelector('.v').textContent=r(a[i][0]);var x=l.querySelector('.x');if(x)x.textContent=r(a[i][1]);l.querySelector('.g').style.width=a[i][0]/t*100+'%';l.querySelector('.m').style.width=a[i][1]/t*100+'%'}})}}
+if(h)h.addEventListener('input',f);k.addEventListener('input',f)}})();</script>"""
+
+
+def guia_conta_page(g):
+    url = f"/guia/{g['slug']}/"
+    rc = g["recibo"]
+    fx = lambda a, b: f"R$ {a}" if a == b else f"R$ {a} a {b}"
+    recibo = f"""<div class="conta"><p class="conta-t">{e(rc["titulo"])}</p><dl>{"".join(f'<div><dt>{e(x["nome"])}<small>{e(x["nota"])}</small></dt><dd>{fx(*x["faixa"])}</dd></div>' for x in rc["itens"])}</dl><p class="pe">{e(rc["pe"])}</p></div>"""
+    textos = "".join(f'<h2 class="g-faq">{e(t["h2"])}</h2>' + "".join(f"<p>{x}</p>" for x in t.get("p", []))
+                     + (f'<ul class="guia-l">{"".join(f"<li>{e(x)}</li>" for x in t["lista"])}</ul>' if t.get("lista") else "") for t in g["textos"])
+    of, blocos, usadas = g["ofertas"], "", []
+    for gr in of["grupos"]:
+        ps = sorted((p for p in produtos if p.get("cat") in g["cats"] and re.search(gr["inclui"], p["titulo"], re.I)), key=lambda p: p["preco"])[:gr["max"]]
+        if ps:
+            usadas += ps
+            blocos += f"<h3>{e(gr['nome'])}</h3>" + "".join(f"""<div class="escolha"><a href="/oferta/{e(p['slug'])}/">{foto_card(p, p["titulo"])}</a><div><p class="val">{_rs(p['preco'])}</p><p><a href="/oferta/{e(p['slug'])}/">{e(p['titulo'])}</a>{f" ({_pct(p)}% OFF)" if _pct(p) else ""}{", com cupom" if p.get("cupom") else ""}</p>{f'<p class="gas">{e(of["consumo"][p["id"]])}</p>' if p["id"] in of["consumo"] else ""}<a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a></div></div>""" for p in ps)
+    ofertas = f'<h2 class="g-faq" id="ofertas">{e(of["titulo"])}</h2><p>{e(of["intro"])}</p>{blocos}' if blocos else ""
+    verao_ = '<a href="/verao/">Todas as ofertas de verão</a>' if VERAO_NO_AR and verao() and set(g["cats"]) & set(VERAO_CATS) else ""
+    listas = "".join(f'<a href="/guia/{x["slug"]}/">Todas as ofertas de {e(lc(x["cat"]))}</a>' for x in montar_guias() if x["cat"] in g["cats"])
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in g["faq"])
+    fontes = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in g["fontes"])
+    dia = "/".join(reversed(g["data"].split("-")))
+    corpo = f"""<main><article class="review guia"><div class="meta"><span>Guias</span><span class="conf">{I_CHECK}publicado {dia}</span></div>
+<h1>{e(g["h1"])}</h1><p>{g["resposta"]}</p>{recibo}{'<p><a class="btn" href="#ofertas">Ver ofertas de hoje</a></p>' if blocos else ""}{calc_html(g["calc"])}{textos}{ofertas}<p class="rel">{verao_}{listas}</p>
+<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}<h2 class="g-faq">Como fizemos a conta</h2><p>{e(g["como"])}</p><ul class="guia-l">{fontes}</ul>
+<p class="nota">Preços das ofertas vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
+    org = {"@type": "Organization", "name": NOME, "url": SITE + "/"}
+    ld = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["descricao"], "image": [f"{SITE}/{g['imagem']}"], "inLanguage": "pt-BR",
+                 "datePublished": g["data"], "dateModified": g.get("revisado", g["data"]), "author": org, "publisher": org, "mainEntityOfPage": SITE + url},
+                migalhas([("Guias", "/guia/"), (g["nome"], url)]),
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in g["faq"]]},
+                *([itemlist(usadas)] if usadas else [])) + f'<meta property="og:image" content="{SITE}/{g["imagem"]}"><meta name="twitter:card" content="summary_large_image">'
+    return pagina(f"{g['title']} | {NOME}", g["descricao"][:160], url, corpo, "guia", busca=False, extra_head=ld)
+
+
 def guias_index(gs):
     itens = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">{e(g["cat"])} em promoção</a></h2><p class="g-preco">{len(g["ps"])} ofertas · a partir de {_rs(min(p["preco"] for p in g["ps"]))} · {e(g["nicho"])}</p></li>' for g in gs)
-    corpo = f"""<main><article class="review guia"><h1>Guias de compra</h1><p>Listas por categoria, atualizadas todos os dias com as ofertas conferidas do site.</p><ol class="g-lista">{f'<li><h2><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></h2><p class="g-preco">{len(aro29())} modelos lado a lado, por faixa de preço</p></li>' if len(aro29()) >= 4 else ''}{itens}</ol></article>{lateral()}</main>"""
+    contas = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">{e(g["h1"])}</a></h2><p>{e(g["chamada"])}</p></li>' for g in guias_conta())
+    contas = f'<p>Antes de comprar, a conta que ajuda a decidir.</p><ol class="g-lista">{contas}</ol>' if contas else ""
+    corpo = f"""<main><article class="review guia"><h1>Guias de compra</h1>{contas}<h2 class="g-faq">Listas por categoria</h2><p>Atualizadas todos os dias com as ofertas conferidas do site.</p><ol class="g-lista">{f'<li><h2><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></h2><p class="g-preco">{len(aro29())} modelos lado a lado, por faixa de preço</p></li>' if len(aro29()) >= 4 else ''}{itens}</ol></article>{lateral()}</main>"""
     return pagina(f"Guias de compra | {NOME}", f"Guias de compra por categoria com as ofertas e cupons conferidos em {atualizado}.", "/guia/", corpo, "guia", busca=False,
                   extra_head=jsonld(migalhas([("Guias", "/guia/")])))
 
@@ -1747,7 +1831,7 @@ def llms_txt(gs):
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
     linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): voos, hotéis, pacotes e carros na Decolar", f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil", f"- [Como conferimos]({SITE}/sobre/)"]
     linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord() if data_indexavel(d)]
-    linhas += ["", "## Guias de compra"] + ([f"- [Bicicleta aro 29: qual comprar]({SITE}/guia/{ARO29['slug']}/): {len(aro29())} modelos comparados"] if len(aro29()) >= 4 else []) + [f"- [Ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
+    linhas += ["", "## Guias de compra"] + [f"- [{g['h1']}]({SITE}/guia/{g['slug']}/): {g['chamada']}" for g in guias_conta()] + ([f"- [Bicicleta aro 29: qual comprar]({SITE}/guia/{ARO29['slug']}/): {len(aro29())} modelos comparados"] if len(aro29()) >= 4 else []) + [f"- [Ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
     linhas += [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): preço na {p['loja']}, {p['nicho']}" for p in sem_preco]
     if sem_preco or cfg.get("amazon"):
@@ -2044,6 +2128,10 @@ def main():
     for g in gs:
         (OUT / "guia" / g["slug"]).mkdir()
         (OUT / "guia" / g["slug"] / "index.html").write_text(guia_page(g), encoding="utf-8")
+        urls.append(f"/guia/{g['slug']}/")
+    for g in guias_conta():
+        (OUT / "guia" / g["slug"]).mkdir()
+        (OUT / "guia" / g["slug"] / "index.html").write_text(guia_conta_page(g), encoding="utf-8")
         urls.append(f"/guia/{g['slug']}/")
     if len(aro29()) >= 4:
         (OUT / "guia" / ARO29["slug"]).mkdir()
