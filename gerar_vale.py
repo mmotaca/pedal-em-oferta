@@ -543,7 +543,7 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .vfull .v-b{border:0;margin-top:4px;padding:0 16px;min-height:44px;background:var(--y);color:var(--ink);border-radius:22px}.slip.viagem.vfull:hover .v-b{background:#fff}
 .slip.viagem.vfull:hover .v-f img{animation-play-state:paused;transform:scale(1.14)}.v-f img{animation:vzoom 14s ease-in-out infinite alternate;transform-origin:50% 60%}.slip.viagem:nth-child(2n) .v-f img{animation-delay:-7s;transform-origin:30% 40%}
 @keyframes vzoom{from{transform:scale(1)}to{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.v-f img{animation:none}}
-.pk-o{margin-top:48px}.pk-sec{margin-top:40px}.pk-sec .pk-bar{margin-top:12px}.pk-sec .slip.pk[hidden]{display:none}.pk-pais{display:block;font:500 14px/20px var(--sans);font-stretch:100%;color:var(--t2);margin-top:2px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
+.pk-o{margin-top:48px}.pk-x{margin-bottom:56px}.pk-sec{margin-top:40px}.pk-sec .pk-bar{margin-top:12px}.pk-sec .slip.pk[hidden]{display:none}.pk-pais{display:block;font:500 14px/20px var(--sans);font-stretch:100%;color:var(--t2);margin-top:2px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
 .v-n{font-size:14px;line-height:21px;color:var(--t2);max-width:720px;margin:24px 0 0}
 @media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.slip.viagem.vfull{min-height:300px;padding:14px}.vfull h3{font-size:21px;line-height:23px}.vfull .v-t{font-size:13px;line-height:18px}.vfull .v-b{padding:0 12px;font-size:14px;white-space:nowrap;min-height:40px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
  .pk-g{grid-template-columns:1fr;gap:24px}.viagens .pk-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip.pk{flex:0 0 78%;padding:0 0 22px}
@@ -1372,7 +1372,7 @@ def viagens_page():
     if len(inter) < 3:
         inter = []
     pk = nac + inter
-    extras = f"""<section class="pk-o"><div class="b-h"><h2>Complete a viagem</h2><p>Carro, ingressos e passeios no destino, no Brasil ou fora</p></div><div class="v-g">{cards_extras()}</div></section>"""
+    extras = f"""<section class="pk-o pk-x"><div class="b-h"><h2>Complete a viagem</h2><p>Carro, ingressos e passeios no destino, no Brasil ou fora</p></div><div class="v-g">{cards_extras()}</div></section>"""
     if pk:
         conf = min(p["conferido"] for p in pk)
         menor = min(p["preco"] for p in pk)
