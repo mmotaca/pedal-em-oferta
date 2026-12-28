@@ -1436,16 +1436,6 @@ def atencao(p, li):
     return f'<div><h2 class="h3">Atenção</h2><ul>{itens}</ul></div>' if itens else ""
 
 
-def comparacao(p):
-    """Mesmo produto em outra loja. Só aparece enquanto o preço desta oferta for o menor dos dois."""
-    outros = [o for o in p.get("comparar") or [] if o["preco"] > p["preco"]]
-    if not outros:
-        return ""
-    lin = "".join(f'<li>{e(o["loja"])}: {brl(o["preco"])}, visto em {e(dm(o["data"]))}</li>' for o in outros)
-    return (f'<h2 class="h3">Comparamos as lojas</h2><ul><li><b>{e(p["loja"])}: {brl(p["preco"])}, o menor preço</b></li>{lin}</ul>'
-            '<p class="nota">Preços sem frete e sem cupons extras</p>')
-
-
 def iso_data(p):
     try:
         dd, mm, aa = (p.get("data") or "").split("/")
@@ -1506,7 +1496,7 @@ def review(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p, li)}</div>{e_bom(p)}{comparacao(p)}{video(p)}{parecidas(p)}
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p, li)}</div>{e_bom(p)}{video(p)}{parecidas(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
