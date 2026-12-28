@@ -60,6 +60,29 @@ def vitrine(ps):
 
 
 produtos = vitrine(produtos)
+
+
+def acertar_textos(p):
+    """O texto da oferta é escrito uma vez, mas o preço muda na revisão diária. Aqui o "40% mais barato" e o
+    "por menos de R$ 35" do texto passam a bater com o preço de hoje (página que se contradiz perde venda e Google)."""
+    pct = desconto(p)
+
+    def trecho(t):
+        t = re.sub(r"\b\d+%(?= mais barat| de desconto| abaixo d)", f"{pct}%", t)
+        t = re.sub(r"\b([Dd]esconto(?: pequeno,)? de )\d+%", rf"\g<1>{pct}%", t)
+        teto = re.search(r"por menos de R\$ (\d+(?:\.\d{3})*(?:,\d\d)?)(?! cada|[\d,.]*\d)", t)
+        if teto and p["preco"] >= float(teto[1].replace(".", "").replace(",", ".")):
+            t = t.replace(teto[0], f"por {brl(p['preco'])}")
+        return t
+    for campo in ("desc", "pros", "contras"):
+        linhas = (p.get(campo) or "").split("\n")
+        if not pct:  # sem preço anterior não há porcentagem a citar
+            linhas = [x for x in linhas if not re.search(r"\d+%(?= mais barat| de desconto| abaixo d)|[Dd]esconto(?: pequeno,)? de \d+%", x)]
+        p[campo] = "\n".join(trecho(x) for x in linhas)
+
+
+for _p in produtos:
+    acertar_textos(_p)
 AMAZON_TAG = "valeocupom-20"
 AMAZON_VITRINES = [("Ofertas do Dia da Amazon", "Descontos relâmpago e ofertas do dia", "https://www.amazon.com.br/deals"),
                    ("Mais vendidos em Esportes", "Ranking da Amazon, atualizado a cada hora", "https://www.amazon.com.br/gp/bestsellers/sports"),
@@ -151,6 +174,10 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .review p{color:var(--t2);font-size:15px;line-height:24px}
 .video{margin:24px 0}.yt{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;background:#141414;overflow:hidden}.yt img{width:100%;height:100%;object-fit:cover;display:block}.yt .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--y);display:flex;align-items:center;justify-content:center}.yt:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}h2.h3{font-size:1.17em;margin:1em 0}.pc h3,.pc h2{font-size:15px;font-weight:500;margin:0 0 8px}.pc ul{padding-left:18px;margin:0;color:var(--t2)}.pc li{margin-bottom:4px}
+.parec{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.parec a{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none;font-size:14px;line-height:20px}.parec img,.escolha img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:8px}.parec small{color:var(--t3)}.parec a:hover span{text-decoration:underline}
+.escolha{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;margin:12px 0}.escolha img{height:160px}.escolha p{margin:0 0 12px}.escolha .val{font-size:24px;font-weight:600;color:var(--t1,inherit);margin:0 0 4px}
+@media(max-width:640px){.parec{grid-template-columns:1fr 1fr}.escolha{grid-template-columns:120px 1fr;gap:14px}.escolha img{height:120px}.tab table{min-width:0!important;font-size:13px!important}.tab th:nth-child(5),.tab td:nth-child(5){display:none}.tab th,.tab td{padding-right:8px!important}}
+.tab{overflow-x:auto;margin:16px 0 8px}.tab table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}.tab th,.tab td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}.tab th{border:0;font-weight:500;color:var(--t3)}.tab td:nth-child(2){white-space:nowrap}
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
@@ -689,6 +716,8 @@ def sub_nav(url):
 
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
+    if len(titulo) > 60:  # o Google corta perto de 60 letras: melhor perder o nome do site do que o fim do título
+        titulo = titulo.removesuffix(f" | {NOME}")
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/viagens/" class="{"on" if nicho_on == "viagens" else ""}">Viagens</a><a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
@@ -714,7 +743,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
 <footer><div><p>Preços, estoque e cupons podem mudar a qualquer momento. Confira sempre na página da loja antes de comprar. Ofertas conferidas pela última vez em {e(atualizado)}.</p>
-<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a> · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/cookies/">Cookies</a></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
+<p>Somos afiliados: quando você compra pelos nossos links, podemos receber uma comissão da loja, sem custo extra para você. Como associado da Amazon, ganho com compras qualificadas. <a href="/cupom/">Cupons por loja</a> · <a href="/cupom/mercado-livre/">Cupom Mercado Livre</a>{' · <a href="/cupom/shopee/">Ofertas da Shopee</a>' if any(p["loja"] == "Shopee" for p in produtos) else ''}{' · <a href="/em-video/">Ofertas em vídeo</a>' if temas_video() else ''} · <a href="/guia/">Guias de compra</a> · <a href="/datas/">Calendário de promoções</a> · <a href="/sobre/">Como conferimos</a> · <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a> · <a href="{e(cfg.get('tele', ''))}" target="_blank" rel="noopener">Telegram</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/cookies/">Cookies</a></p></div></footer>{CK_HTML}{PWA_JS}{GA_JS}
 </body></html>""")
 
 
@@ -1333,7 +1362,17 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
                {"@context": "https://schema.org", "@type": "Organization", "name": NOME, "url": SITE + "/", "logo": SITE + "/icon-512-v2.png", "sameAs": [x for x in [cfg.get("tele"), INSTA, TIKTOK] if x]}]
     else:
         ld.append(migalhas(([(f"Ofertas de {nicho}", f"/{slug(nicho)}/")] if aba == "sub" else []) + [(titulo, url)]))
-    tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})" if url == "/" else f"Cupom de {lc(nicho)}: ofertas de {MES}" if nicho and aba != "sub" else titulo
+    tt = titulo
+    if url == "/":
+        tt = f"Cupons e ofertas de hoje: até {max(_pct(p) for p in ps)}% OFF ({MES})"
+    elif aba == "cupom":  # Shopee
+        tt = f"{titulo} hoje: {len(ps)} achados com até {max(_pct(p) for p in ps)}% OFF"
+    elif aba == "aulas":
+        tt = f"Mochila escolar e {lc(titulo)}: ofertas de hoje"
+    elif aba == "verao":
+        tt = "Ventilador, ar-condicionado e piscina: ofertas de verão"
+    elif nicho and aba != "sub":
+        tt = f"{'Cupom' if ncup else 'Ofertas'} de {lc(nicho)}: {'ofertas' if ncup else 'preços'} de {MES}"
     return pagina(f"{tt} | {NOME}", descricao[:160], url, corpo, nicho if aba == "sub" else aba or nicho, extra_head=extra_head + jsonld(*ld))
 
 
@@ -1407,15 +1446,54 @@ def comparacao(p):
             '<p class="nota">Preços sem frete e sem cupons extras</p>')
 
 
+def iso_data(p):
+    try:
+        dd, mm, aa = (p.get("data") or "").split("/")
+        return f"{aa}-{mm}-{dd}"
+    except ValueError:
+        return hoje
+
+
+def e_bom(p):
+    """Responde a busca "<produto> é bom?" só com o que está no anúncio e na nossa lista; não fingimos teste."""
+    pros = p.get("pros") or ""
+    nota = re.search(r"Nota (\d,\d)(?: na Shopee)?(?: com ([^\n;]*?avaliações))?", pros)
+    vend = re.search(r"((?:Mais de )?[\d.,]+(?: mil)? vendidos)", pros, re.I)
+    frases = []
+    if nota:
+        frases.append(f"Quem comprou deu nota {nota[1]} de 5" + (f", em {nota[2]}" if nota[2] else "") + ".")
+    if vend:
+        frases.append(f"O anúncio mostra {lc(vend[1])}.")
+    grupo = sorted((q["preco"] for q in produtos if (q.get("cat") or q["nicho"]) == (p.get("cat") or p["nicho"])))
+    if len(grupo) >= 3:
+        pos = grupo.index(p["preco"]) + 1
+        lugar = "a mais barata" if pos == 1 else "a mais cara" if pos == len(grupo) else f"a {pos}ª mais barata"
+        frases.append(f"Das {len(grupo)} ofertas de {lc(p.get('cat') or p['nicho'])} no site hoje, é {lugar}: os preços vão de {_rs(grupo[0])} a {_rs(grupo[-1])}.")
+    if not frases:
+        return ""
+    fonte = f" Não testamos o produto: a nota e as vendas são as do anúncio {'na' if p['loja'] == 'Shopee' else 'no'} {p['loja']}." if nota or vend else ""
+    return f'<h2 class="h3">{'É bom?' if nota or vend else 'O preço está bom?'}</h2><p>{e(" ".join(frases) + fonte)}</p>'
+
+
+def parecidas(p, n=4):
+    """Ofertas da mesma categoria, as de preço mais próximo primeiro; completa com o mesmo nicho."""
+    crianca = lambda q: bool(re.search(r"infantil|infantis|escolar|criança|sapatênis inf|bebê", q["titulo"], re.I))
+    outras = sorted((q for q in produtos if q["slug"] != p["slug"] and q["nicho"] == p["nicho"]),
+                    key=lambda q: ((q.get("cat") or q["nicho"]) != (p.get("cat") or p["nicho"]), crianca(q) != crianca(p), abs(q["preco"] - p["preco"])))[:n]
+    if not outras:
+        return ""
+    itens = "".join(f"""<a href="/oferta/{e(q['slug'])}/">{foto_card(q, "")}<b>{_rs(q['preco'])}</b><span>{e(q['titulo'])}</span><small>{" · ".join(x for x in (f"{_pct(q)}% OFF" if _pct(q) else "", "com cupom" if q.get("cupom") else "") if x)}</small></a>""" for q in outras)
+    guia = next((g for g in montar_guias() if g["cat"] == (p.get("cat") or p["nicho"])), None)
+    links = [f'<a href="/guia/{g_aro["slug"]}/">Bicicleta aro 29: qual comprar</a>' for g_aro in [ARO29] if p in aro29()]
+    links += [f'<a href="/guia/{guia["slug"]}/">Todas as ofertas de {e(lc(guia["cat"]))}</a>'] if guia else []
+    return f'<div class="guia"><h2 class="g-faq">Compare com ofertas parecidas</h2><div class="parec">{itens}</div><p class="rel">{"".join(links)}</p></div>'
+
+
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
     # O site é afiliado (não vende) e não tem avaliações próprias: marcamos a página como análise editorial
     # (Article) e não como Product/Offer, que o Google trata como loja e cobra devolução, frete, GTIN e notas.
-    try:
-        dd, mm, aa = (p.get("data") or "").split("/")
-        iso = f"{aa}-{mm}-{dd}"
-    except ValueError:
-        iso = hoje
+    iso = iso_data(p)
     prod = {"@context": "https://schema.org", "@type": "Article", "headline": f"{p['titulo']}: vale a pena?",
             "description": p.get("desc", ""), "image": [p.get("img")] if p.get("img") else [], "inLanguage": "pt-BR",
             "datePublished": iso, "dateModified": iso, "about": {"@type": "Thing", "name": p["titulo"]},
@@ -1427,7 +1505,7 @@ def review(p):
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
 <div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
-<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p, li)}</div>{comparacao(p)}{video(p)}
+<p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p, li)}</div>{e_bom(p)}{comparacao(p)}{video(p)}{parecidas(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
     _d = f"{p['titulo']} por {_r(p['preco'])}" + (" com cupom" if p.get("cupom") else "") + (f" (era {_r(p['antigo'])})" if p.get("antigo") and p["antigo"] > p["preco"] else "") + f". Preço conferido em {p.get('data','')}. Veja prós e contras."
@@ -1595,27 +1673,78 @@ def faq_guia(g):
 def guia_page(g):
     ps, faq = g["ps"], faq_guia(g)
     url = f"/guia/{g['slug']}/"
-    titulo = f"Melhores ofertas de {lc(g['cat'])} com cupom em {MES}"
+    ncup = sum(1 for p in ps if p.get("cupom"))
+    titulo = f"{g['cat']} em promoção: {len(ps)} ofertas a partir de {_rs(min(p['preco'] for p in ps))}"
     itens = ""
     for i, p in enumerate(ps, 1):
         det = f"{_rs(p['preco'])}" + (f", era {_rs(p['antigo'])} ({_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + (", frete grátis" if p.get("frete") else "")
         itens += f"""<li><h2><a href="/oferta/{e(p['slug'])}/">{i}. {e(p['titulo'])}</a></h2><p class="g-preco">{e(det)} · {e(p['loja'])} · conferido {e(dm(p.get('data')))}</p>
 <p>{e(p.get('desc'))}</p><p><a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a> <a class="g-rev" href="/oferta/{e(p['slug'])}/">Prós e contras</a></p></li>"""
     perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
-    resumo = f"Separamos {len(ps)} ofertas de {lc(g['cat'])} em {g['nicho'].lower()}, conferidas em {atualizado}. A lista começa pelas que têm cupom e maior desconto."
+    resumo = f"Separamos {len(ps)} ofertas de {lc(g['cat'])} em {g['nicho'].lower()}, conferidas em {atualizado}. {'A lista começa pelas que têm cupom' + (f' ({ncup})' if ncup > 1 else '') + ' e depois segue pelo maior desconto.' if ncup else 'A lista começa pelo maior desconto.'}"
     corpo = f"""<main><article class="review guia"><div class="meta"><span>{e(g['nicho'])}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
-<h1>{e(titulo)}</h1><p>{e(resumo)}</p><ol class="g-lista">{itens}</ol>
+<h1>{e(titulo)}</h1><p>{e(resumo)}</p>{f'<p class="rel"><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></p>' if g["cat"] == "Bicicletas" and len(aro29()) >= 4 else ''}<ol class="g-lista">{itens}</ol>
 <h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
 <p class="nota">Preços vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     ld = jsonld(itemlist(ps), migalhas([("Guias", "/guia/"), (g["cat"], url)]),
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
-    desc = f"{len(ps)} ofertas de {lc(g['cat'])} conferidas em {atualizado}, a partir de {_rs(min(p['preco'] for p in ps))}. Veja qual tem cupom e o maior desconto."
+    desc = f"{len(ps)} ofertas de {lc(g['cat'])} conferidas em {atualizado}, a partir de {_rs(min(p['preco'] for p in ps))}. Compare preço, {'cupom, ' if ncup else ''}desconto e prós e contras."
     return pagina(f"{titulo} | {NOME}", desc[:160], url, corpo, g["nicho"], busca=False, extra_head=ld)
 
 
+# Guia montado para a busca "melhor bicicleta aro 29 até 1000 / 1500 / custo-benefício" (sugestões do Google BR em 27/12/2026).
+ARO29 = {"slug": "bicicleta-aro-29"}
+ARO29_FAIXAS = [("Até R$ 1.000", 0, 1000, "Faixa de quem quer passear, ir ao trabalho e pegar estrada de terra leve."),
+                ("De R$ 1.000 a R$ 2.000", 1000, 2000, "Primeira faixa com bikes para começar em trilha."),
+                ("Acima de R$ 2.000", 2000, 10**9, "Para quem já pedala com frequência e vai usar as marchas e a suspensão em trilha.")]
+
+
+def aro29():
+    return sorted((p for p in produtos if p.get("cat") == "Bicicletas" and re.search(r"\baro 29\b", f"{p['titulo']} {p.get('desc')}", re.I)
+                   and not re.search(r"infantil|elétrica", p["titulo"], re.I)), key=lambda p: p["preco"])
+
+
+def aro29_dados(p):
+    """Marchas, freio e quadro tirados do texto conferido da oferta. O que não está lá fica "ver anúncio"."""
+    t = " ".join(p.get(k) or "" for k in ("titulo", "desc", "pros", "contras"))
+    m = re.search(r"(\d+) (?:marchas|velocidades)|\b(\d+)v\b", t)
+    freio = "hidráulico" if re.search(r"freio[^.;]{0,20}hidráulico", t, re.I) else "a disco" if re.search("freio a disco", t, re.I) else "ver anúncio"
+    q = re.search(r"(?:quadro|tamanho)(?: tamanho)? (\d{2}|[PMG]\b)", t, re.I)
+    return (m[1] or m[2]) if m else "ver anúncio", freio, q[1] if q else "ver anúncio"
+
+
+def aro29_page():
+    ps = aro29()
+    blocos = ""
+    for rot, lo, hi, txt in ARO29_FAIXAS:
+        grupo = [p for p in ps if lo <= p["preco"] < hi]
+        if not grupo:
+            continue
+        hid = [p for p in grupo if aro29_dados(p)[1] == "hidráulico"]
+        esc = (hid or grupo)[0]
+        motivo = "é a mais barata da faixa com freio hidráulico" if hid else "é a mais barata da faixa"
+        lin = "".join(f"""<tr><td><a href="/oferta/{e(p['slug'])}/">{e(p['titulo'])}</a></td><td><b>{_rs(p['preco'])}</b>{" com cupom" if p.get("cupom") and "à parte" not in (p.get("contras") or "") else ""}</td>{"".join(f"<td>{e(x)}</td>" for x in aro29_dados(p))}</tr>""" for p in grupo)
+        blocos += f"""<h2 class="g-faq">{rot}</h2><p>{txt}</p>
+<div class="escolha"><a href="/oferta/{e(esc['slug'])}/">{foto_card(esc, esc["titulo"])}</a><div><p class="val">{_rs(esc['preco'])}</p><p>Nossa escolha: <a href="/oferta/{e(esc['slug'])}/">{e(esc['titulo'])}</a>, porque {motivo}.</p><a class="btn" href="{e(esc['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a></div></div>
+<div class="tab"><table><thead><tr><th>Modelo</th><th>Preço</th><th>Marchas</th><th>Freio</th><th>Quadro</th></tr></thead><tbody>{lin}</tbody></table></div>"""
+    faq = [("Freio a disco mecânico ou hidráulico?", "O hidráulico pede menos força na mão e freia com mais controle em descida e na chuva. O mecânico é mais barato e mais simples de regular em casa."),
+           ("Mais marchas é melhor?", "Nem sempre. Bikes de 21 e 24 marchas usam três coroas na frente. As de 9 a 12 velocidades costumam usar uma coroa só: menos peças, menos regulagem e troca mais simples."),
+           ("Qual tamanho de quadro escolher?", "Depende da sua altura, e a medida muda de marca para marca. Confira a tabela do anúncio antes de comprar: quadro errado é o motivo mais chato de devolução."),
+           ("A bicicleta chega montada?", "Em geral vem parcialmente montada, em caixa. Conte com uma revisão em bicicletaria e leia no anúncio o que falta montar.")]
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    url = f"/guia/{ARO29['slug']}/"
+    corpo = f"""<main><article class="review guia"><div class="meta"><span>Bicicletas</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
+<h1>Bicicleta aro 29: qual comprar em cada faixa de preço</h1><p>São {len(ps)} modelos lado a lado, de {_rs(ps[0]['preco'])} a {_rs(ps[-1]['preco'])}, com preço conferido em {e(atualizado)}. Não testamos as bikes: comparamos preço, freio, marchas e quadro informados nos anúncios.</p>
+{blocos}<h2 class="g-faq">Antes de comprar</h2>{perguntas}
+<p class="rel"><a href="/guia/bicicletas/">Todas as ofertas de bicicletas</a><a href="/{slug(BIKE)}/acessorios/">Acessórios de bike</a></p>
+<p class="nota">Preços vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
+    return pagina(f"Melhor bicicleta aro 29 até R$ 1.000, R$ 2.000 e acima | {NOME}", f"{len(ps)} bicicletas aro 29 comparadas por preço, freio, marchas e quadro, a partir de {_rs(ps[0]['preco'])}. Preços conferidos em {atualizado}.",
+                  url, corpo, BIKE, busca=False, extra_head=jsonld(itemlist(ps), migalhas([("Guias", "/guia/"), ("Bicicleta aro 29", url)])))
+
+
 def guias_index(gs):
-    itens = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">Melhores ofertas de {e(lc(g["cat"]))}</a></h2><p class="g-preco">{len(g["ps"])} ofertas · a partir de {_rs(min(p["preco"] for p in g["ps"]))} · {e(g["nicho"])}</p></li>' for g in gs)
-    corpo = f"""<main><article class="review guia"><h1>Guias de compra com cupom</h1><p>Listas por categoria, atualizadas todos os dias com as ofertas conferidas do site.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>"""
+    itens = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">{e(g["cat"])} em promoção</a></h2><p class="g-preco">{len(g["ps"])} ofertas · a partir de {_rs(min(p["preco"] for p in g["ps"]))} · {e(g["nicho"])}</p></li>' for g in gs)
+    corpo = f"""<main><article class="review guia"><h1>Guias de compra</h1><p>Listas por categoria, atualizadas todos os dias com as ofertas conferidas do site.</p><ol class="g-lista">{f'<li><h2><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></h2><p class="g-preco">{len(aro29())} modelos lado a lado, por faixa de preço</p></li>' if len(aro29()) >= 4 else ''}{itens}</ol></article>{lateral()}</main>"""
     return pagina(f"Guias de compra | {NOME}", f"Guias de compra por categoria com as ofertas e cupons conferidos em {atualizado}.", "/guia/", corpo, "guia", busca=False,
                   extra_head=jsonld(migalhas([("Guias", "/guia/")])))
 
@@ -1626,8 +1755,8 @@ def llms_txt(gs):
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
     linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): voos, hotéis, pacotes e carros na Decolar", f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil", f"- [Como conferimos]({SITE}/sobre/)"]
-    linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord()]
-    linhas += ["", "## Guias de compra"] + [f"- [Melhores ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
+    linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord() if data_indexavel(d)]
+    linhas += ["", "## Guias de compra"] + ([f"- [Bicicleta aro 29: qual comprar]({SITE}/guia/{ARO29['slug']}/): {len(aro29())} modelos comparados"] if len(aro29()) >= 4 else []) + [f"- [Ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
     linhas += [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): preço na {p['loja']}, {p['nicho']}" for p in sem_preco]
     if sem_preco or cfg.get("amazon"):
@@ -1697,10 +1826,15 @@ def loja_page(loja, ps):
            (f"Os cupons do {loja} são de verdade?", f"Sim. Todos os cupons desta página aparecem no próprio anúncio do {loja}. Conferimos cada oferta logados na loja todos os dias e tiramos do ar a que perdeu o cupom ou o desconto."),
            ("Com que frequência a página é atualizada?", f"Todo dia. A última conferência foi em {atualizado}."),
            ("Quanto custa usar os cupons?", f"Nada. Somos afiliados: quando você compra pelo link, o {loja} pode nos pagar uma comissão, sem custo extra para você.")]
+    fretes = [p for p in cup if p.get("frete")]
+    faq[1:1] = [(f"Existe cupom do {loja} para qualquer produto?", f"Os desta página não: cada um vale para o anúncio indicado. O {loja} às vezes libera cupons gerais, com valor mínimo e prazo curto; eles aparecem na área de cupons da sua conta.")]
+    if fretes:
+        barato = min(fretes, key=lambda p: p["preco"])
+        faq[2:2] = [("Quais ofertas com cupom têm frete grátis hoje?", f"{len(fretes)} das {len(cup)} ofertas com cupom mostram frete grátis. A mais barata é {barato['titulo']}, por {_rs(barato['preco'])}. O frete pode mudar conforme o CEP.")]
     perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
     passos = f"<ol class='passos'><li>Escolha a oferta e toque em <b>Pegar cupom</b></li><li>Entre na sua conta do {e(loja)}</li><li>Na página do produto, toque em <b>ativar cupom</b></li><li>Confira o desconto no resumo antes de pagar</li></ol>"
     gs = montar_guias()
-    rel = "".join(f'<a href="/guia/{g["slug"]}/">Cupom de {e(lc(g["cat"]))}</a>' for g in gs) + "".join(f'<a href="/{slug(n)}/">Ofertas de {e(lc(n))}</a>' for n in nichos_usados)
+    rel = "".join(f'<a href="/guia/{g["slug"]}/">{'Cupom' if any(p.get('cupom') for p in g['ps']) else 'Ofertas'} de {e(lc(g["cat"]))}</a>' for g in gs) + "".join(f'<a href="/{slug(n)}/">Ofertas de {e(lc(n))}</a>' for n in nichos_usados)
     corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">{e(loja)}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
 <h1>{e(titulo_h1)}</h1><p>{e(f"Ofertas do {loja} com cupom ou desconto, conferidas logados na loja em {atualizado}. O preço mostrado já considera o cupom quando ele vem aplicado.")}</p>
 <div class="cont"><div><b>{len(cup)}</b><span>com cupom</span></div><div><b>{len(ps)}</b><span>ofertas ativas</span></div><div><b>{maior}%</b><span>maior desconto</span></div><div><b>{e(dm(atualizado))}</b><span>última conferência</span></div></div>
@@ -1713,7 +1847,7 @@ def loja_page(loja, ps):
 <p class="nota">Preços e cupons vistos em {e(atualizado)}. Podem mudar ou esgotar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     ld = jsonld(itemlist(cup + outras), migalhas([("Cupons", "/cupom/"), (loja, url)]),
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
-    title = f"Cupom {loja} {Mes.replace(' de ', ' ')}: {len(cup)} ofertas com cupom e até {maior}% OFF"
+    title = f"Cupom {loja} hoje: {len(cup)} ofertas com cupom ({MES})"
     desc = f"{len(cup)} ofertas do {loja} com cupom e até {maior}% de desconto, conferidas em {atualizado}. Veja como ativar o cupom e as regras."
     return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "cupom", busca=False, extra_head=ld)
 
@@ -1768,6 +1902,15 @@ def data_txt(d):
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+# Todas as páginas de data mostram a mesma lista de ofertas (93% a 97% de texto igual entre elas). Longe da data,
+# são cópias umas das outras: ficam no ar para quem navega, mas só pedem lugar no Google a 90 dias da data.
+DATA_INDEXA_DIAS = 90
+
+
+def data_indexavel(d):
+    return (d - date.today()).days <= DATA_INDEXA_DIAS
+
+
 def datas_ord():
     return sorted(((sl, nome, proxima(fn), pres, quem) for sl, nome, fn, pres, quem in DATAS), key=lambda x: x[2])
 
@@ -1809,15 +1952,24 @@ def data_page(sl, nome, d, pres, quem):
 <p class="nota">Preços e cupons vistos em {e(atualizado)}. Podem mudar ou esgotar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     ld = jsonld(itemlist(ps), migalhas([("Datas", "/datas/"), (nome, url)]),
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    if not data_indexavel(d):
+        ld += '<meta name="robots" content="noindex,follow">'
     desc = f"{h1}: {ncup} ofertas com cupom conferidas em {atualizado}, até {max(_pct(p) for p in ps)}% OFF. {nome} é em {data_txt(d)}."
     return pagina(f"{title} | {NOME}", desc[:160], url, corpo, "data-" + sl, busca=False, extra_head=ld)
 
 
 def datas_index():
-    itens = "".join(f'<li><h2><a href="/datas/{sl}/">{e(nome)} {d.year}</a></h2><p class="g-preco">{SEMANA[d.weekday()]}, {data_txt(d)} · faltam {(d - date.today()).days} dias</p></li>' for sl, nome, d, *_ in datas_ord())
-    corpo = f'<main><article class="review guia"><h1>Calendário de promoções {date.today().year}</h1><p>As principais datas de compras do ano, na ordem em que chegam. Cada página traz ofertas com cupom conferidas todo dia.</p><ol class="g-lista">{itens}</ol></article>{lateral()}</main>'
-    return pagina(f"Calendário de promoções e datas comemorativas | {NOME}", "Quando é Black Friday, Natal, Dia das Mães, Dia dos Pais e outras datas de promoção, com ofertas e cupons conferidos.", "/datas/", corpo, busca=False, extra_head=jsonld(migalhas([("Datas", "/datas/")])))
-
+    ds = datas_ord()
+    _, prox, dp, *_ = ds[0]
+    ano = dp.year
+    itens = "".join(f'<li><h2><a href="/datas/{sl}/">{e(nome)} {d.year}</a></h2><p class="g-preco">{SEMANA[d.weekday()]}, {data_txt(d)} · faltam {(d - date.today()).days} dias</p></li>' for sl, nome, d, *_ in ds)
+    faq = [("Qual é o próximo dia de promoção?", f"{prox}, {SEMANA[dp.weekday()]}, {data_txt(dp)}."),
+           ("O que são 11.11 e 12.12?", "São as datas duplas: dias em que o número do mês se repete (11 de novembro, 12 de dezembro) e as lojas online fazem campanha de um dia. Muitas repetem a ideia nos outros meses, como 2.2 e 3.3."),
+           ("Preciso esperar uma dessas datas para pagar menos?", f"Não. Hoje há {sum(1 for p in produtos if _pct(p) >= 30)} ofertas no site com 30% ou mais de desconto sobre o preço anterior mostrado pela loja.")]
+    perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    corpo = f"""<main><article class="review guia"><h1>Dias de promoção em {ano}: calendário das datas</h1><p>A próxima data é {e(prox)}, em {data_txt(dp)}. Abaixo estão as principais datas de compras, na ordem em que chegam.</p>
+<p><a class="btn" href="/">Ver ofertas de hoje{I_ARROW}</a></p><ol class="g-lista">{itens}</ol><h2 class="g-faq">Perguntas frequentes</h2>{perguntas}</article>{lateral()}</main>"""
+    return pagina(f"Dias de promoção {ano}: calendário das datas | {NOME}", f"Quando é cada dia de promoção em {ano}: {prox}, Dia das Mães, Black Friday, Natal e mais, com o dia da semana e quantos dias faltam."[:160], "/datas/", corpo, busca=False, extra_head=jsonld(migalhas([("Datas", "/datas/")])))
 
 
 def encerrada_page(p):
@@ -1847,7 +1999,7 @@ def main():
         ps = [p for p in produtos if p["nicho"] == n]
         nsp = sum(1 for p in sem_preco if p["nicho"] == n)
         (OUT / slug(n)).mkdir()
-        (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"Cupom de desconto em {lc(n)}: {len(ps) + nsp} ofertas conferidas em {atualizado}, até {max((_pct(p) for p in ps), default=0)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
+        (OUT / slug(n) / "index.html").write_text(lista(ps, f"Ofertas de {n}", f"{'Cupom de desconto' if any(p.get('cupom') for p in ps) else 'Desconto'} em {lc(n)}: {len(ps) + nsp} ofertas conferidas em {atualizado}, até {max((_pct(p) for p in ps), default=0)}% OFF.", f"/{slug(n)}/", n), encoding="utf-8")
         urls.append(f"/{slug(n)}/")
     for n, s, cats in SUBSECOES:
         ps = subsecao(cats)
@@ -1902,6 +2054,10 @@ def main():
         (OUT / "guia" / g["slug"]).mkdir()
         (OUT / "guia" / g["slug"] / "index.html").write_text(guia_page(g), encoding="utf-8")
         urls.append(f"/guia/{g['slug']}/")
+    if len(aro29()) >= 4:
+        (OUT / "guia" / ARO29["slug"]).mkdir()
+        (OUT / "guia" / ARO29["slug"] / "index.html").write_text(aro29_page(), encoding="utf-8")
+        urls.append(f"/guia/{ARO29['slug']}/")
     lojas = {}
     for p in produtos:
         lojas.setdefault(p["loja"], []).append(p)
@@ -1930,7 +2086,8 @@ def main():
     for sl, nome, d, pres, quem in datas_ord():
         (OUT / "datas" / sl).mkdir()
         (OUT / "datas" / sl / "index.html").write_text(data_page(sl, nome, d, pres, quem), encoding="utf-8")
-        urls.append(f"/datas/{sl}/")
+        if data_indexavel(d):
+            urls.append(f"/datas/{sl}/")
     (OUT / "llms.txt").write_text(llms_txt(gs), encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / "links").mkdir()
@@ -1939,8 +2096,13 @@ def main():
     (OUT / "cookies" / "index.html").write_text(pagina(f"Como usamos cookies | {NOME}", "O que os cookies do Vale o Cupom registram e como desligar.", "/cookies/", COOKIES.format(lat=lateral()), busca=False, extra_head='<meta name="robots" content="noindex">'), encoding="utf-8")
     (OUT / "privacidade").mkdir()
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
+    # lastmod só onde a data é verdadeira: ofertas (dia da conferência) e listas que mudam com elas. Páginas fixas ficam sem.
+    mods = {f"/oferta/{p['slug']}/": iso_data(p) for p in produtos + sem_preco}
+    ultima = max(mods.values(), default=hoje)
+    fixas = ("/privacidade/", "/sobre/", "/app/")
+    mod = lambda u: "" if u in fixas else f"<lastmod>{mods.get(u, ultima)}</lastmod>"
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                     + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
+                                     + "".join(f"<url><loc>{SITE}{u}</loc>{mod(u)}</url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "favicon-v2.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
     if (BASE / "ig" / "thumb").exists():
         (OUT / "ig").mkdir(exist_ok=True)
