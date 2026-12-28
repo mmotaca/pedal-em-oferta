@@ -1192,7 +1192,7 @@ def bloco_amazon(home=False):
 <div class="pk-g">{"".join(item_amazon(x) for x in xs)}</div><p class="az-n">Como associado da Amazon, ganho com compras qualificadas. {"" if not home else YT_NOTA}</p></section>{SELO_JS}{YT_JS}"""
 
 
-# Topo da home (pedido do Marcelo em 28/12): 1) verão com preço campeão, 2) recordistas de desconto, 3) o resto como já era.
+# Topo da home (pedido do Marcelo em 28/12): 1) O cupom tá na nota, 2) recordistas de desconto, 3) verão com preço campeão, 4) o resto como já era.
 # As duas faixas saem sempre dos dados do dia: "campeão" e "recorde" são as maiores quedas de preço do site, nunca escolha à mão.
 def campeas_verao(sem):
     vs = [p for p in verao() if desconto(p) and p["id"] not in sem]
@@ -1520,8 +1520,8 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
         vs = campeas_verao(ja)
         rs = recordistas(ps, ja)
         ja |= {p["id"] for p in vs + rs}
-        # Amazon primeiro enquanto a conta precisa das 3 vendas do prazo; sem selo no prazo, a faixa não existe.
-        topo = bloco_amazon(True) + faixa_verao(vs) + faixa_recordes(rs) + topo + faixa_video() + faixa_aulas(ja) + baratas(ps, ja) + faixa_viagens() + faixa_esim("home")
+        # Ordem do Marcelo (28/12). A Amazon abre o verão enquanto a conta precisa das 3 vendas; sem selo no prazo, a faixa não existe.
+        topo = topo + faixa_recordes(rs) + bloco_amazon(True) + faixa_verao(vs) + faixa_video() + faixa_aulas(ja) + baratas(ps, ja) + faixa_viagens() + faixa_esim("home")
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
