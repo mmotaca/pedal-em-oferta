@@ -36,6 +36,6 @@ jobs:
         run: |
           git config user.name "pedal-bot"
           git config user.email "pedal-bot@users.noreply.github.com"
-          [ -f guias/postados.json ] && git add guias/postados.json
+          [ -f guias/instagram/postados.json ] && git add guias/instagram/postados.json
           git diff --cached --quiet || git commit -m "Guia postado no Instagram [skip ci]"
           git pull --rebase && git push
