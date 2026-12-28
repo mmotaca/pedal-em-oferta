@@ -580,7 +580,7 @@
    "data": "28/12/2026",
    "criado": 1797017173649,
    "ativo": true,
-   "preco_sem_cupom": 769,
+   "preco_sem_cupom": 769.0,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-spinning-romantic-crown-preto-roda-inercia-13kg/p/MLB62816576"
@@ -682,7 +682,7 @@
    "slug": "bicicleta-aro-29-mtb-ksw-21-marchas-shimano-freio-hidraulico",
    "link": "https://meli.la/2gCxYL9",
    "titulo": "Bicicleta aro 29 MTB KSW, 21 marchas Shimano, freio hidráulico",
-   "preco": 1182.57,
+   "preco": 1139.0,
    "antigo": 1824.46,
    "cat": "Bicicletas",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_869809-MLB117948617486_102026-E.webp",
@@ -694,12 +694,12 @@
    "data": "28/12/2026",
    "criado": 1797428936159,
    "ativo": true,
-   "preco_ref": 1182.57,
+   "preco_ref": 1139.0,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3338152221-bicicleta-aro-29-mtb-ksw-21v-shimano-com-freios-hidraulico-_JM",
-   "preco_sem_cupom": 1182.57
+   "preco_sem_cupom": 1139.0
   },
   {
    "id": "ml27",
@@ -723,7 +723,7 @@
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/p/MLB53624671",
-   "preco_sem_cupom": 2899
+   "preco_sem_cupom": 2899.0
   },
   {
    "id": "ml28",
@@ -1146,7 +1146,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/lego-speed-champions-mercedes-amg-f1-w15-77244-brinquedo-de-construcao-de-carro-de-corrida-inclui-minifigura-de-piloto-modelo-colecionavel-de-formula-1-presente-de-natal-10/p/MLB46014518",
    "origem": "marca: LEGO",
-   "preco_sem_cupom": 168.9
+   "preco_sem_cupom": 168.9,
+   "conferir": "sem login apareceu R$ 185,00"
   },
   {
    "id": "ml45",
@@ -1490,7 +1491,7 @@
    "data": "28/12/2026",
    "criado": 1797620021074,
    "ativo": true,
-   "preco_ref": 3029.0,
+   "preco_ref": 3029.55,
    "nicho": "Casa",
    "loja": "Mercado Livre",
    "frete": false,
@@ -1571,7 +1572,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/piscina-estrutural-bestway-deluxe-6473l-circular-com-filtro-e-capa/p/MLB53348340",
    "origem": "ganhos extras: verão",
-   "preco_sem_cupom": 1599
+   "preco_sem_cupom": 1599.0
   },
   {
    "id": "ml62",
@@ -1615,7 +1616,7 @@
    "data": "28/12/2026",
    "criado": 1797620021079,
    "ativo": true,
-   "preco_ref": 78.84,
+   "preco_ref": 78.25,
    "nicho": "Beleza",
    "loja": "Mercado Livre",
    "frete": false,
@@ -1915,7 +1916,7 @@
    "data": "28/12/2026",
    "criado": 1798136819978,
    "ativo": true,
-   "preco_ref": 3449.0,
+   "preco_ref": 3449.25,
    "nicho": "Casa",
    "loja": "Mercado Livre",
    "frete": true,
@@ -2071,7 +2072,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/ventilador-coluna-silencioso-180w-50-cm-wap-flow-turbo/p/MLB77867409",
    "origem": "busca: verão",
-   "preco_sem_cupom": 230.72
+   "preco_sem_cupom": 230.72,
+   "conferir": "sem login apareceu R$ 250,00"
   },
   {
    "id": "ml82",
@@ -2446,7 +2448,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-de-equilibrio-4-rodas-infantil-rosa-buba/p/MLB22433464",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 181.29
+   "preco_sem_cupom": 181.29,
+   "conferir": "sem login apareceu R$ 183,03"
   },
   {
    "id": "ml98",
@@ -2496,7 +2499,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-absolute-nero-6-12v-freio-hidraulico-trava/up/MLBU5511507054",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 1824.23
+   "preco_sem_cupom": 1824.0
   },
   {
    "id": "ml100",
@@ -2540,7 +2543,7 @@
    "data": "28/12/2026",
    "criado": 1798140327217,
    "ativo": true,
-   "preco_ref": 2734.0,
+   "preco_ref": 2734.55,
    "nicho": "Esporte e ciclismo",
    "loja": "Mercado Livre",
    "frete": true,
@@ -2571,7 +2574,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-mtb-sense-impact-pro-2025-aro-29-shimano-cues-11v-azul-m-17-171-a-177cm/p/MLB70093425",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 5889.0
+   "preco_sem_cupom": 5889.0,
+   "conferir": "sem login apareceu R$ 6.199,00"
   },
   {
    "id": "ml103",
@@ -2621,7 +2625,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-mtb-29-caloi-explorer-sport-9v-2026-cor-preto-rose-tamanho-do-quadro-m-17/p/MLB62061651",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 2799.99
+   "preco_sem_cupom": 2799.0
   },
   {
    "id": "ml105",
@@ -2696,7 +2700,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-caloi-explorer-pro-sl-12-velocidades-shimano-deore-suspensao-rockshox-judy-silver-freio-hidraulico-shimano-mt200-cor-cinza-quadro-17-m/p/MLB70240650",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 5858.07
+   "preco_sem_cupom": 5858.07,
+   "conferir": "sem login apareceu R$ 5.399,00"
   },
   {
    "id": "ml108",
@@ -2871,7 +2876,7 @@
    "frete": false,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-aro-29-ksw-mwza-24-marchas-cambios-shimano-freio-a-disco-cor-pretopinkazul-tamanho-do-quadro-15/p/MLB35964422",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 929
+   "preco_sem_cupom": 929.0
   },
   {
    "id": "ml115",
@@ -3426,7 +3431,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/farol-monster-5-led-tg3-lanterna-bike-20000-lumens-forte-potente-barra-recarregavel-usb-bicicleta-patinete/p/MLB47820796",
    "origem": "pedido: acessórios de bike",
-   "preco_sem_cupom": 83.9
+   "preco_sem_cupom": 83.9,
+   "conferir": "sem login apareceu R$ 74,95"
   },
   {
    "id": "ml137",
@@ -4311,7 +4317,7 @@
    "slug": "tenis-infantil-feminino-bibi-roller-2-0-calce-facil",
    "link": "https://meli.la/1E9r1ep",
    "titulo": "Tênis infantil feminino Bibi Roller 2.0 calce fácil",
-   "preco": 171.38,
+   "preco": 177.65,
    "antigo": 209,
    "cat": "Tênis",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_885206-MLB115673784741_082026-AB-tnis-infantil-feminino-bibi-roller-20-calce-facil-escolar.webp",
@@ -4323,13 +4329,13 @@
    "data": "28/12/2026",
    "criado": 1798221205471,
    "ativo": true,
-   "preco_ref": 171.38,
+   "preco_ref": 177.65,
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-4926955064-tnis-infantil-feminino-bibi-roller-20-calce-facil-escolar-_JM",
    "origem": "ganhos extras",
-   "preco_sem_cupom": 171.38,
+   "preco_sem_cupom": 177.65,
    "aulas": true
   },
   {
@@ -4337,25 +4343,25 @@
    "slug": "sapatenis-infantil-molekinho-do-27-ao-36",
    "link": "https://meli.la/2BMaX4y",
    "titulo": "Sapatênis infantil Molekinho, do 27 ao 36",
-   "preco": 120.89,
+   "preco": 113.64,
    "antigo": 129.99,
    "cat": "Tênis",
    "img": "https://http2.mlstatic.com/D_Q_NP_2X_746177-MLB111195952964_052026-AB-sapatenis-infantil-molekinho-juvenil-menino-casual-social.webp",
    "desc": "Sapatênis de marca conhecida que vai da escola ao passeio, com numeração até o 36.",
    "pros": "Nota 4,9 com 1.375 avaliações\nMais de 1.000 vendidos\nSola antiderrapante",
-   "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 117. O desconto é pequeno (7%): vale pela marca e pela nota. Escolha a cor e o tamanho antes de comprar.",
+   "contras": "Cupom à parte: siga a loja no anúncio e o preço cai mais um pouco. Escolha a cor e o tamanho antes de comprar.",
    "cupom": "ative no anúncio",
    "dest": false,
    "data": "28/12/2026",
    "criado": 1798221205472,
    "ativo": true,
-   "preco_ref": 120.89,
+   "preco_ref": 113.64,
    "nicho": "Calçados e roupas",
    "loja": "Mercado Livre",
    "frete": true,
    "url_ml": "https://produto.mercadolivre.com.br/MLB-3609972789-sapatenis-infantil-molekinho-juvenil-menino-casual-social-_JM",
    "origem": "ganhos extras",
-   "preco_sem_cupom": 120.89,
+   "preco_sem_cupom": 113.64,
    "aulas": true
   },
   {
@@ -4682,7 +4688,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/piscina-estrutural-infantil-mor-retangular-1000-l/p/MLB8971159",
    "origem": "busca: verão",
-   "preco_sem_cupom": 251.93
+   "preco_sem_cupom": 251.93,
+   "conferir": "sem login apareceu R$ 236,00"
   },
   {
    "id": "ml165",
@@ -4882,7 +4889,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/tenis-de-corrida-masculino-questar-3-adidas/p/MLB68202896",
    "origem": "marca: adidas",
-   "preco_sem_cupom": 376.99
+   "preco_sem_cupom": 376.99,
+   "conferir": "sem login apareceu R$ 388,99"
   },
   {
    "id": "ml173",
@@ -5008,7 +5016,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/perfume-feminino-kaiak-tradicional-100ml-natura/p/MLB22403274",
    "origem": "ganhos extras",
-   "preco_sem_cupom": 129.9
+   "preco_sem_cupom": 129.9,
+   "conferir": "sem login apareceu R$ 124,43"
   },
   {
    "id": "ml178",
@@ -5083,7 +5092,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/mochila-escolar-denlex-preta-alca-reforcada-poliester-25l-ziper/p/MLB19695164",
    "origem": "ganhos extras: volta às aulas",
-   "preco_sem_cupom": 66
+   "preco_sem_cupom": 66.0
   },
   {
    "id": "ml181",
@@ -5134,7 +5143,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/kit-com-5-carrinhos-sortidos-hot-wheels-coloridos-mattel/p/MLB43344829",
    "origem": "marca: Hot Wheels",
-   "preco_sem_cupom": 66.06
+   "preco_sem_cupom": 66.06,
+   "conferir": "sem login apareceu R$ 63,22"
   },
   {
    "id": "az1",
@@ -5273,7 +5283,7 @@
    "data": "28/12/2026",
    "criado": 1798419968150,
    "ativo": true,
-   "preco_ref": 1059.0,
+   "preco_ref": 1059.9,
    "nicho": "Eletrônicos",
    "loja": "Mercado Livre",
    "frete": true,
@@ -5298,7 +5308,7 @@
    "data": "28/12/2026",
    "criado": 1798419968151,
    "ativo": true,
-   "preco_ref": 1920.0,
+   "preco_ref": 1920.18,
    "nicho": "Eletrônicos",
    "loja": "Mercado Livre",
    "frete": true,
@@ -5329,7 +5339,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/p/MLB68213520",
    "origem": "marca: Samsung",
-   "preco_sem_cupom": 1998.9
+   "preco_sem_cupom": 1998.9,
+   "conferir": "sem login apareceu R$ 1.969,00"
   },
   {
    "id": "ml186",
@@ -5374,7 +5385,7 @@
    "data": "28/12/2026",
    "criado": 1798419968154,
    "ativo": true,
-   "preco_ref": 105.2,
+   "preco_ref": 104.42,
    "nicho": "Beleza",
    "loja": "Mercado Livre",
    "frete": true,
@@ -5430,7 +5441,8 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/p/MLB19255048",
    "origem": "marca: Bertrand Brasil",
-   "preco_sem_cupom": 41.62
+   "preco_sem_cupom": 41.62,
+   "conferir": "sem login apareceu R$ 40,00"
   },
   {
    "id": "ml190",
