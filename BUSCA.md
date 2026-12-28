@@ -73,7 +73,10 @@ Ofertas da Shopee (`loja` "Shopee", id `sp...`) entram e saem sozinhas pelo `sho
 ## Amazon (loja "Amazon", tag valeocupom-20)
 **PAUSADA desde 27/12/2026 (decisão do Marcelo): produto da Amazon só entra com foto. Pule esta seção até existir `cfg.amazon_api`.**
 Os 5 primeiros (az1 a az5) estão em `ofertas.json` com `ativo` false: com a API, preencha `preco` e `img` por ela e volte `ativo` para true.
-Enquanto isso, a Amazon aparece por tema (`amazon.json`): foto ilustrativa do Pexels e produtos pelo nome, sem preço. Não mexa nele na busca diária.
+Enquanto isso, a Amazon aparece pelo `amazon.json`: só produto com vídeo oficial da marca E com selo no prazo. O selo ("Menor preço que achamos hoje")
+só vale quando o Marcelo disse o preço da Amazon no dia e ele era o menor para o MESMO modelo: `selo_ate` = hora em que ele disse + 24 h. Passou disso, o card some sozinho.
+Nunca escrever o preço da Amazon no site, nem comparar com o Mercado Livre na tela (termos do ML, 5.3; políticas do Associados). Não mexa nele na busca diária.
+Ofertas do ML com vídeo ficam no `videos.json` (preço e link vêm de `ofertas.json`).
 O texto abaixo é de antes da pausa.
 Faça junto com a busca do ML, pelo mesmo Chrome (a Amazon não abre pelo servidor nem pelo navegador do app). Não precisa estar logado.
 - Até 2 por dia (máximo 12 ativas da Amazon), nos nichos do site. Fontes, nesta ordem:

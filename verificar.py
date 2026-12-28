@@ -72,6 +72,8 @@ def aplicar(p, c):
     ref = float(p.setdefault("preco_ref", p.get("preco") or c["preco"]))
     atual = float(p.get("preco") or c["preco"])
     mud = []
+    if p.get("preco_plano"):  # o card mostra o preço de um plano de troca, não o da compra normal: quem confere é a revisão logada
+        return "ativo (preço conferido só na revisão logada)"
     if c["preco"] < atual - 0.009:  # ficou mais barato que o anunciado: atualiza
         mud.append(f"baixou para {brl(c['preco'])}")
         p["preco"] = c["preco"]

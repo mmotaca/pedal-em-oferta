@@ -5,7 +5,7 @@ import html
 import json
 import re
 import shutil
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from postar import brl, desconto, ordenar
@@ -450,11 +450,13 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .slip .por{flex:1;font:700 36px/36px var(--sans);font-stretch:70%}.slip .por .cifra{font-size:16px;margin-right:3px}.slip .por .cent{font-size:20px}
 .slip .go{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--y)}.slip:hover .go{background:var(--ac);color:#fff}
 .oferta.sp{background:var(--card)}
-.az-l{list-style:none;margin:0 0 16px;padding:0}.az-l li{border-top:1px dashed rgba(20,20,20,.28)}.az-l li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px;line-height:20px;font-weight:500;text-decoration:none;color:var(--ink)}.az-l li a:hover span{text-decoration:underline}.az-l li b{flex:none;font-size:13px;line-height:18px;font-weight:600;background:var(--y);color:var(--ink);padding:5px 9px;border-radius:7px}.az-l li p{margin:0 0 12px;font-size:14px;line-height:20px;color:var(--t2)}
-.pk.az{display:flex;flex-direction:column}.pk.az .az-l{flex:1;margin-left:16px;margin-right:16px}.pk.az .az-b{justify-content:center;text-align:center;box-sizing:border-box}.pk.az h3 a{color:inherit;text-decoration:none}.az-n{font-size:13px;line-height:18px;color:var(--t2);margin:18px 0 0}
-.az-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}.az-q b{width:100%}.az-q button{font:500 14px/20px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer}.az-q button[aria-pressed=true]{background:var(--ink);color:var(--y)}.az-l li[hidden]{display:none}
-.az-t{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:2px solid var(--ink);scroll-margin-top:80px}.az-f img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}.az-t h2{margin:0 0 6px}.az-t>div>p{margin:0 0 14px}
-@media(max-width:860px){.az-t{grid-template-columns:1fr;gap:16px}}
+.slip.pk.az{min-width:0;display:flex;flex-direction:column;transform:none}.pk.az h3{font-size:26px;line-height:27px}.pk.az h3 a{color:inherit;text-decoration:none}.pk.az h3 a:hover{text-decoration:underline}.pk.az .az-pq{flex:1;margin-bottom:14px}.pk.az .az-b{justify-content:center;text-align:center}.az-c[hidden]{display:none!important}
+.pk>.az-v{margin:0}.az-v .yt{min-height:200px}.az-v .yt img{position:absolute;left:0;top:50%;height:133.4%;transform:translateY(-50%)}.pk.az .az-cr{font-size:12px;line-height:18px;margin-top:8px;margin-bottom:10px}.az-v .yt .play{inset:auto auto 12px 12px;margin:0;width:52px;height:52px}.yt:hover .play{background:var(--ac);color:#fff}
+.az-t .slip.pk.az>*{margin-left:0;margin-right:0}.az-t .slip.pk.az h3{margin-top:0;margin-bottom:6px}
+.az-p{border-top:2px dashed var(--line);padding-top:12px}.az-de{display:flex;gap:10px;align-items:center;font-size:15px;line-height:22px;color:var(--t2)}.az-de b{background:var(--ac);color:#fff;font-weight:600;font-size:14px;padding:0 8px}.az-p small{display:block;font-size:13px;line-height:18px;color:var(--t2);margin-top:4px}.pk.az .az-b{margin-top:14px;background:var(--ac);color:#fff}.pk.az .az-s{align-self:flex-start;background:var(--y);color:var(--ink);font-weight:600;font-size:15px;line-height:28px;padding:0 10px}
+.az-n{font-size:13px;line-height:18px;color:var(--t2);margin:18px 0 0}.az-m{margin:24px 0 0;text-align:center}
+.az-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 4px}.az-q b{width:100%}.az-q button{font:500 14px/20px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer}.az-q button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.az-t{padding:28px 0;border-top:2px solid var(--ink);scroll-margin-top:80px}.az-t>h2{margin:0 0 6px}.az-t>p{margin:0 0 14px}
 .marca-sp{font:800 34px/34px var(--sans);font-stretch:70%;text-transform:uppercase;color:var(--ink);text-align:center;overflow-wrap:anywhere}.slip.sp .foto,.grade .slip.sp .foto,.b-g .slip.sp .foto{background:var(--y);aspect-ratio:16/9;text-decoration:none}.review .marca-sp{font-size:56px;line-height:56px}.sp-g{font-size:14px;line-height:20px;color:var(--t2);margin:0 0 14px;flex:1}.sp-b{width:100%;box-sizing:border-box;justify-content:center;text-align:center;font-size:14px;padding:12px 8px}
 .baratas{background:rgba(17,17,17,.06);border-radius:0;border-top:4px solid var(--ink);padding:20px 0 28px;background:none}
 .baratas h2{font-weight:700;font-stretch:70%;font-size:40px;line-height:40px;text-transform:uppercase}.b-g{gap:20px}
@@ -552,7 +554,7 @@ def marcar_cliques(html):
             nome, loja = "Viagem: " + (ref[1] if ref else "atalho"), "Simbye" if "awinmid=107814" in href else "Decolar"
         elif "amazon.com.br" in href:
             asin = re.search(r"/dp/(\w{10})", href)
-            nome, loja = next(("Amazon: " + x["nome"] for t in temas_amazon() for x in t["itens"] if asin and asin[1] in x["link"]), "Vitrine da Amazon"), "Amazon"
+            nome, loja = next(("Amazon: " + x["nome"] for x in _json("amazon.json", "itens") if asin and asin[1] in x["link"]), "Vitrine da Amazon"), "Amazon"
         else:
             return m[0]
         return m[0][:-1] + f' data-o="{e(nome[:100])}" data-l="{e(loja)}">'
@@ -1016,42 +1018,90 @@ def baratas(ps, sem):
 <div class="b-g">{''.join(card(p) for p in bs)}</div></section>"""
 
 
-# Amazon por tema (28/12): sem a API não dá para usar a foto do anúncio, então a foto é do tema (Pexels, livre para
-# uso comercial) e os produtos entram pelo nome, com o motivo. Nunca pôr a foto como se fosse do item, nem preço ou nota.
-def temas_amazon():
-    arq = BASE / "amazon.json"
-    return json.loads(arq.read_text(encoding="utf-8"))["temas"] if arq.exists() else []
+# Vitrine em vídeo (28/12, pedido do Marcelo: vídeo e preço em todo card). Cada produto se mostra no vídeo oficial da marca,
+# pelo player do YouTube, que só carrega no toque.
+def _json(nome, chave):
+    arq = BASE / nome
+    return json.loads(arq.read_text(encoding="utf-8"))[chave] if arq.exists() else []
 
 
-def foto_tema(t, pos):
-    return f'<img src="{e(t["foto"]["src"])}" alt="{e(t["foto"]["alt"])}" width="640" height="400" {"" if pos < 2 else 'loading="lazy" '}decoding="async">'
+def temas_video():
+    """videos.json: ofertas do Mercado Livre com vídeo. Preço e link vêm de ofertas.json; oferta inativa ou sem preço sai."""
+    por_id = {p["id"]: p for p in produtos}
+    ts = [{**t, "itens": [{**x, "p": por_id[x["oferta"]]} for x in t["itens"] if x.get("video") and x["oferta"] in por_id]} for t in _json("videos.json", "temas")]
+    return [t for t in ts if t["itens"]]
 
 
-def item_amazon(x, porque=False):
-    return f'<li><a href="{e(amz_link(x["link"]))}" target="_blank" rel="sponsored noopener"><span>{e(x["nome"])}</span><b>Ver preço</b></a>{"<p>" + e(x["porque"]) + "</p>" if porque else ""}</li>'
+def itens_amazon():
+    """amazon.json: só com selo dentro do prazo. Sem a API não há preço nem foto da Amazon aqui, nunca."""
+    agora = datetime.now(timezone.utc)
+    return [x for x in _json("amazon.json", "itens") if x.get("video") and x.get("selo_ate") and datetime.fromisoformat(x["selo_ate"]) > agora]
+
+
+def fachada(x, pos):
+    v = x["video"]
+    return f"""<div class="az-v"><a class="yt" data-yt="{e(v["id"])}" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(x["nome"])}"><img src="https://i.ytimg.com/vi/{e(v["id"])}/{e(v.get("capa", "sddefault"))}.jpg" alt="" width="640" height="480" {"" if pos < 2 else 'loading="lazy" '}decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
+<p class="az-cr">Vídeo oficial {e(v["de"])} ({e(v["tempo"])})</p>"""
+
+
+def item_video(x, pos=9):
+    p = x["p"]
+    d, link = desconto(p), e(p["link"])
+    pix = " no Pix" if (p.get("contras") or "").startswith("Preço no Pix") else ""
+    de = f'<div class="az-de"><s>{brl(p["antigo"])}</s><b>−{d}%</b></div>' if d else ""
+    notas = " · ".join([f"Preço{pix} visto em {dm(p.get('data'))}"] + (["frete grátis"] if p.get("frete") else []) + (["tem cupom no anúncio"] if p.get("cupom") else []))
+    return f"""<article class="slip pk az az-c">{fachada(x, pos)}
+<h3><a href="/oferta/{e(p["slug"])}/">{e(x["nome"])}</a></h3><p class="az-pq">{e(x["porque"])}</p>
+<div class="az-p">{de}<div class="por">{preco_html(p["preco"])}</div><small>{e(notas)}</small></div>
+<a class="btn az-b" href="{link}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(x["nome"])}">Pegar no {e(p["loja"])}{I_ARROW}</a></article>"""
+
+
+def item_amazon(x, pos=9):
+    link = e(amz_link(x["link"]))
+    return f"""<article class="slip pk az az-c" data-ate="{e(x["selo_ate"])}" hidden>{fachada(x, pos)}<p class="az-s">Menor preço que achamos hoje</p>
+<h3><a href="{link}" target="_blank" rel="sponsored noopener">{e(x["nome"])}</a></h3><p class="az-pq">{e(x["porque"])}</p>
+<a class="btn az-b" href="{link}" target="_blank" rel="sponsored noopener">Ver o preço na Amazon{I_ARROW}</a></article>"""
+
+
+# O site só é gerado quando algo muda: quem decide se o selo ainda vale é o relógio na hora da visita (nasce escondido).
+SELO_JS = """<script>document.querySelectorAll('.amazon').forEach(function(s){var n=0;s.querySelectorAll('[data-ate]').forEach(function(c){if(Date.parse(c.dataset.ate)>Date.now()){c.hidden=false;n++}else c.remove()});if(n)s.hidden=false;else s.remove()})</script>"""
 
 
 def escolha_tema(t):
     """Botões "Qual é o seu?": um toque deixa só o produto daquele perfil; tocar de novo mostra todos."""
     ps = [x["perfil"] for x in t["itens"] if x.get("perfil")]
-    if not ps:
+    if not ps or not t.get("pergunta"):
         return ""
     return f"""<div class="az-q" role="group" aria-label="{e(t["pergunta"])}"><b>{e(t["pergunta"])}</b>{"".join(f'<button type="button" aria-pressed="false">{e(p)}</button>' for p in ps)}</div>"""
 
 
-AZ_JS = """<script>document.querySelectorAll('.az-q').forEach(function(q){var b=[].slice.call(q.querySelectorAll('button')),l=q.parentNode.querySelectorAll('.az-l li');
-b.forEach(function(x,i){x.addEventListener('click',function(){var on=x.getAttribute('aria-pressed')!='true';b.forEach(function(y){y.setAttribute('aria-pressed',on&&y==x)});l.forEach(function(li,j){li.hidden=on&&j!=i})})})})</script>"""
+AZ_JS = """<script>document.querySelectorAll('.az-q').forEach(function(q){var b=[].slice.call(q.querySelectorAll('button')),l=q.parentNode.querySelectorAll('.az-c');
+b.forEach(function(x,i){x.addEventListener('click',function(){var on=x.getAttribute('aria-pressed')!='true';b.forEach(function(y){y.setAttribute('aria-pressed',on&&y==x)});l.forEach(function(c,j){c.hidden=on&&j!=i})})})})</script>"""
+
+# Um toque troca a capa pelo player; abrir outro vídeo fecha o anterior (nunca dois tocando).
+YT_JS = """<script>(function(){let at=null;document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();if(at)at.f.replaceWith(at.a);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);at={a:a,f:f};f.focus()}))})()</script>"""
+
+YT_NOTA = f"""Os vídeos são dos canais das marcas no YouTube, que não têm ligação com o {NOME}, e seguem os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">termos do YouTube</a>. Alguns são em inglês ou espanhol. Cor, tamanho e versão podem mudar: confira no anúncio."""
 
 
-def faixa_amazon():
-    ts = temas_amazon()[:3]  # 3 por linha no computador; os outros ficam na página da Amazon
-    if not ts:
+def faixa_video():
+    ts = temas_video()
+    xs = sorted((x for t in ts for x in t["itens"] if x.get("home")), key=lambda x: x["home"])[:6]
+    if len(xs) < 3:
         return ""
-    cards = "".join(f"""<article class="slip pk az" style="--tilt:{TILT[i % len(TILT)] / 2}deg"><a class="pk-f" href="/cupom/amazon/#{e(t["id"])}">{foto_tema(t, i)}</a>
-<h3><a href="/cupom/amazon/#{e(t["id"])}">{e(t["titulo"])}</a></h3><p>{e(t["gancho"])}</p><ul class="az-l">{"".join(item_amazon(x) for x in t["itens"][:3])}</ul>
-<a class="btn az-b" href="/cupom/amazon/#{e(t["id"])}">{e(t["botao"])}</a></article>""" for i, t in enumerate(ts))
-    return f"""<section class="baratas viagens amazon"><div class="b-h"><h2>Achados na Amazon</h2><p>Escolha pelo que você precisa. O preço de hoje e as fotos de cada produto estão na página da Amazon. <a href="/cupom/amazon/">Ver todos</a></p></div>
-<div class="pk-g">{cards}</div><p class="az-n">Fotos ilustrativas. Como associado da Amazon, ganho com compras qualificadas.</p></section>"""
+    n, m = sum(len(t["itens"]) for t in ts), max(desconto(x["p"]) or 0 for x in xs)
+    return f"""<section class="baratas viagens em-video"><div class="b-h"><h2>Até {m}% OFF, com vídeo</h2><p>Toque e veja o produto funcionando antes de comprar.</p></div>
+<div class="pk-g">{"".join(item_video(x) for x in xs)}</div><p class="az-m"><a class="btn" href="/em-video/">Ver as {n} ofertas em vídeo</a></p><p class="az-n">{YT_NOTA}</p></section>{YT_JS}"""
+
+
+def bloco_amazon(home=False):
+    """Fica longe das ofertas do Mercado Livre: os termos de lá proíbem comparar com outra loja."""
+    xs = itens_amazon()
+    if not xs:
+        return ""
+    tit = "Bom preço hoje na Amazon"
+    return f"""<section class="{"baratas viagens " if home else "az-t "}amazon" hidden><div class="b-h"><h2>{tit}</h2><p>Preço de Amazon muda rápido: esta lista vale por 24 horas.</p></div>
+<div class="pk-g">{"".join(item_amazon(x) for x in xs)}</div><p class="az-n">Como associado da Amazon, ganho com compras qualificadas. {"" if not home else YT_NOTA}</p></section>{SELO_JS}{YT_JS}"""
 
 
 def faixa_verao(sem):
@@ -1273,7 +1323,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     topo, depois = "", ""
     if url == "/":
         p_ach, topo = achado(ps)
-        topo += faixa_amazon() + faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + faixa_viagens() + faixa_esim("home")
+        topo += faixa_video() + faixa_verao(p_ach) + faixa_aulas(p_ach) + baratas(ps, p_ach) + bloco_amazon(True) + faixa_viagens() + faixa_esim("home")
         depois = COMO
     corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
@@ -1300,19 +1350,25 @@ def review_sp(p):
                   f"/oferta/{p['slug']}/", corpo, p["nicho"], busca=False, extra_head=ld)
 
 
+def video_page():
+    ts = temas_video()
+    n = sum(len(t["itens"]) for t in ts)
+    temas = "".join(f"""<section class="az-t" id="{e(t["id"])}"><h2>{e(t["titulo"])}</h2><p>{e(t["gancho"])}</p>{escolha_tema(t)}
+<div class="pk-g">{"".join(item_video(x, i + j) for j, x in enumerate(t["itens"]))}</div></section>""" for i, t in enumerate(ts))
+    corpo = f"""<main><article class="review guia"><h1>Ofertas em vídeo</h1><p>{n} ofertas com preço conferido todo dia. Toque no vídeo para ver o produto funcionando; se gostou, o botão leva ao anúncio.</p>
+{temas}<p class="nota">Você não paga nada a mais por comprar pelos nossos links. {YT_NOTA}</p></article>{lateral()}</main>{AZ_JS}{YT_JS}"""
+    return pagina(f"Ofertas em vídeo de {MES}: celulares e mais | {NOME}", f"{n} ofertas de {MES} com preço conferido e o vídeo oficial da marca, para ver o produto funcionando antes de comprar.", "/em-video/", corpo, "", busca=False,
+                  extra_head=jsonld(migalhas([("Ofertas em vídeo", "/em-video/")])))
+
+
 def amazon_page():
     vit = "".join(f'<li><h2><a href="{e(amz_link(u))}" target="_blank" rel="sponsored noopener">{e(t)}</a></h2><p class="g-preco">{e(s)}</p></li>' for t, s, u in AMAZON_VITRINES)
-    ts = temas_amazon()
-    temas = "".join(f"""<section class="az-t" id="{e(t["id"])}"><div class="az-f">{foto_tema(t, i)}</div><div><h2>{e(t["titulo"])}</h2><p>{e(t["gancho"])}</p>{escolha_tema(t)}
-<ul class="az-l">{"".join(item_amazon(x, True) for x in t["itens"])}</ul></div></section>""" for i, t in enumerate(ts))
-    creditos = " · ".join(f'<a href="{e(t["foto"]["pagina"])}" target="_blank" rel="noopener">{e(t["titulo"])}</a>' for t in ts)
     corpo = f"""<main><article class="review guia"><div class="meta"><span class="loja">Amazon</span></div>
-<h1>Achados na Amazon em {MES}</h1><p>Toque no produto para ver as fotos, o preço de hoje e o prazo de entrega na página da Amazon. Antes de fechar, confira quem vende.</p>
-{temas}<h2 class="g-faq">Mais ofertas da Amazon</h2><ol class="g-lista">{vit}</ol>
-<p class="nota">Como associado da Amazon, ganho com compras qualificadas. Você não paga nada a mais por isso. Fotos ilustrativas do Pexels, não são dos produtos: {creditos}</p></article>{lateral()}</main>{AZ_JS}"""
-    return pagina(f"Achados na Amazon em {MES} | {NOME}", f"Celulares, praia, livros e casa: produtos escolhidos na Amazon em {MES}, com o motivo de cada escolha.", "/cupom/amazon/", corpo, "amazon", busca=False,
+<h1>Ofertas da Amazon em {MES}</h1><p>Atalhos para as ofertas do dia e os mais vendidos. Antes de fechar, confira quem vende e o prazo de entrega.</p>
+{bloco_amazon()}<ol class="g-lista">{vit}</ol>
+<p class="nota">Você não paga nada a mais por comprar pelos nossos links. Como associado da Amazon, ganho com compras qualificadas. {YT_NOTA if itens_amazon() else ""}</p></article>{lateral()}</main>"""
+    return pagina(f"Ofertas da Amazon em {MES} | {NOME}", f"Ofertas do dia e mais vendidos da Amazon em {MES}, com atalhos por categoria.", "/cupom/amazon/", corpo, "amazon", busca=False,
                   extra_head=jsonld(migalhas([("Cupons", "/cupom/"), ("Amazon", "/cupom/amazon/")])))
-
 
 
 # Vídeos de terceiros mostrados na página da oferta (pedido do Marcelo em 24/12). Entram sozinhos em toda oferta da categoria
@@ -1324,13 +1380,15 @@ VIDEOS = [{"marca": "TCL", "cat": "Ar e ventilação", "id": "Yn0fqVNgHDA", "tit
 
 def video(p):
     """O vídeo só carrega do YouTube depois do clique (página leve e sem cookies antes disso)."""
+    x = next((x for t in temas_video() for x in t["itens"] if x["oferta"] == p["id"]), None)
+    if x:
+        return f"""<section class="video"><h2 class="h3">Veja funcionando</h2>{fachada({**x, "nome": p["titulo"]}, 9)}<p class="nota">{YT_NOTA}</p></section>{YT_JS}"""
     v = next((v for v in VIDEOS if v["cat"] == p.get("cat") and re.search(rf"\b{v['marca']}\b", p["titulo"], re.I)), None)
     if not v:
         return ""
     return f"""<section class="video"><h2 class="h3">Vídeo: {e(v['titulo'])}</h2>
 <a class="yt" data-yt="{v['id']}" href="https://www.youtube.com/watch?v={v['id']}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(v['titulo'])}"><img src="https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a>
-<p>{e(v['nota'])}</p><p class="nota">Vídeo do canal {e(v['canal'])}, no YouTube. O canal não tem ligação com o {NOME}</p></section>
-<script>document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',ev=>{{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='yt';a.replaceWith(f);f.focus()}}))</script>"""
+<p>{e(v['nota'])}</p><p class="nota">Vídeo do canal {e(v['canal'])}, no YouTube. O canal não tem ligação com o {NOME}</p></section>{YT_JS}"""
 
 
 def atencao(p, li):
@@ -1849,6 +1907,10 @@ def main():
         lojas.setdefault(p["loja"], []).append(p)
     (OUT / "cupom").mkdir()
     (OUT / "cupom" / "index.html").write_text(cupom_index(lojas), encoding="utf-8")
+    if temas_video():
+        (OUT / "em-video").mkdir()
+        (OUT / "em-video" / "index.html").write_text(video_page(), encoding="utf-8")
+        urls.append("/em-video/")
     if sem_preco or cfg.get("amazon"):
         (OUT / "cupom" / "amazon").mkdir()
         (OUT / "cupom" / "amazon" / "index.html").write_text(amazon_page(), encoding="utf-8")
