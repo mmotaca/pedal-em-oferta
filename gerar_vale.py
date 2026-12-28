@@ -507,6 +507,7 @@ header{background:var(--bg);color:var(--t1);border-bottom:2px solid var(--ink)}
 .baratas{background:rgba(17,17,17,.06);border-radius:0;border-top:4px solid var(--ink);padding:20px 0 28px;background:none}
 .baratas h2{font-weight:700;font-stretch:70%;font-size:40px;line-height:40px;text-transform:uppercase}.b-g{gap:20px}
 .baratas.campea,.baratas.amazon{border-top:0;padding-top:0}.campea .b-h h2{font-size:56px;line-height:52px}
+html{overflow-x:clip}
 /* recordistas: faixa preta de lado a lado e moldura de ouro com um reflexo que passa */
 .recordes{background:var(--ink);color:#fff;margin:0 calc(50% - 50vw) 40px;padding:36px max(24px,calc(50vw - 536px)) 44px}
 .recordes .b-h{display:flex;align-items:center;gap:16px;margin-bottom:24px}.recordes .b-h>.trofeu{width:68px;height:68px;flex:none}
