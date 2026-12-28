@@ -37,9 +37,11 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
    - Se o preço final subiu 30% ou mais em relação ao `preco_ref` anterior e o desconto ficou abaixo de 10%, `ativo` = false (deixou de ser oferta).
    - Quando algo mudou, `data` = hoje (dd/mm/aaaa).
    - Oferta com `preco_plano` true (Galaxy S26): o card do meli.la mostra o preço do plano de troca. Leia o preço da compra normal na página do produto (`url_ml`).
+   - Comece pelas ofertas com o campo `conferir`: a conferência sem login achou outro preço nelas. Depois de conferir, apague o campo.
    - As ofertas de `videos.json` abrem a página inicial: confira essas primeiro. Se o preço é no Pix, `contras` começa com "Preço no Pix." e traz o valor parcelado de hoje.
      Não edite `videos.json` nem `amazon.json` na revisão: oferta inativa some da vitrine sozinha, e o selo da Amazon vence sozinho.
-4. Não mexa em `dest`, `titulo`, `desc`, `pros`, `img`, `slug`, `id`, `nicho`, `loja`.
+4. Se o preço mudou, rode `acertar_textos(p)` do `verificar.py` em cada oferta alterada: ele deixa a porcentagem e o "por menos de R$"
+   de `desc`, `pros` e `contras` iguais ao preço novo. Fora isso, não mexa em `dest`, `titulo`, `desc`, `pros`, `img`, `slug`, `id`, `nicho`, `loja`.
 5. Rode `python3 gerar_vale.py` para conferir que não quebrou (não commite a pasta `vale/`).
 6. Sempre grave `cfg.ultima_revisao` = hoje (aaaa-mm-dd) em `ofertas.json`, mesmo sem outras mudanças (o vigia das 21h30 confere isso).
    Depois `git pull --rebase`, commit e push em `main` com a mensagem "Revisão de preços dd/mm".

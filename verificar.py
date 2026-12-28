@@ -70,10 +70,12 @@ def acertar_textos(p):
 
     for campo in ("desc", "pros", "contras"):
         t = p.get(campo) or ""
+        if d >= DESCONTO_MINIMO:
+            t = re.sub(r" ?(?:Desconto|O desconto é) pequeno[^.]*\.", "", t).strip()
         if d:
             t = re.sub(r"\b\d+%(?= (?:de desconto|mais barat|abaixo do preço))", f"{d}%", t)
             t = re.sub(r"(\b[Dd]esconto(?: é)?(?: pequeno,?)? (?:de |\())\d+%", lambda m: f"{m[1]}{d}%", t)
-        t = re.sub(r"(por menos de R\$ )(\d[\d.]*(?:,\d\d)?)(?! cada)", teto, t)
+        t = re.sub(r"(por menos de R\$ )(\d+(?:\.\d{3})*(?:,\d\d)?)(?![\d.,]*\d| cada)", teto, t)
         if t != (p.get(campo) or ""):
             p[campo] = t
 
@@ -91,8 +93,11 @@ def tirar_valores_velhos(p):
 def aplicar(p, c):
     """Atualiza o produto p com o resultado c. Devolve texto do que mudou.
 
-    O preço do site acompanha o do anúncio para cima e para baixo. A exceção é "Preço com cupom": a página pública
-    não mostra cupom (só aparece logado), então quem confere esse valor é a revisão logada (REVISAO.md).
+    O preço do site acompanha o do anúncio para cima e para baixo, com duas exceções que ficam para a revisão logada
+    (REVISAO.md), marcadas com p["conferir"]:
+    - "Preço com cupom": a página pública não mostra cupom.
+    - Página de catálogo (/p/MLB...): tem vários vendedores, e quem aparece muda com o CEP. O GitHub não tem CEP e às vezes
+      vê um vendedor mais caro (28/12: LEGO a R$ 185 aqui e R$ 168,90 para quem compra do Brasil).
     """
     if c is None:
         return "não conferido (página não carregou)"
@@ -108,18 +113,26 @@ def aplicar(p, c):
         return "ativo (preço conferido só na revisão logada)"
     p["ativo"] = True
     # o preço divulgado já inclui o cupom: o público só serve para baixar, ou para avisar que o anúncio mudou
-    com_cupom = p.get("cupom") and sem_cupom_antes and atual < float(sem_cupom_antes) - 0.009
+    com_cupom = p.get("cupom") and sem_cupom_antes and atual < float(sem_cupom_antes) - 0.99
     if com_cupom and c["preco"] >= atual - 0.009:
-        if abs(c["preco"] - float(sem_cupom_antes)) > 0.009:
+        if abs(c["preco"] - float(sem_cupom_antes)) > 1:
+            p["conferir"] = f"sem cupom, o anúncio foi de {brl(sem_cupom_antes)} para {brl(c['preco'])}"
             return f"CONFERIR LOGADO: sem cupom foi de {brl(sem_cupom_antes)} para {brl(c['preco'])}"
         return f"ok com cupom {brl(atual)} (sem cupom: {brl(c['preco'])})"
     tinha_antigo = p.get("antigo")
-    if abs(c["preco"] - atual) > 0.009:
+    catalogo = "/p/MLB" in p.get("url_ml", "")
+    if catalogo and (abs(c["preco"] - atual) >= 1 or bool(tinha_antigo) != bool(c["antigo"])):
+        p["preco_sem_cupom"] = sem_cupom_antes
+        p["conferir"] = f"sem login apareceu {brl(c['preco'])}"
+        return f"CONFERIR LOGADO: no site {brl(atual)}, sem login {brl(c['preco'])}"
+    p.pop("conferir", None)
+    # sem login, valores acima de mil vêm sem os centavos: diferença menor que R$ 1 não é mudança
+    if abs(c["preco"] - atual) >= 1:
         mud.append(f"{'baixou' if c['preco'] < atual else 'SUBIU'} de {brl(atual)} para {brl(c['preco'])}")
         p["preco"] = c["preco"]
         tirar_valores_velhos(p)
     antigo = c["antigo"] if c["antigo"] and c["antigo"] > c["preco"] else None
-    if antigo != tinha_antigo:
+    if bool(antigo) != bool(tinha_antigo) or (antigo and abs(antigo - tinha_antigo) >= 1):
         mud.append(f"preço riscado: {brl(tinha_antigo) if tinha_antigo else 'nenhum'} para {brl(antigo) if antigo else 'nenhum'}")
         p["antigo"] = antigo
     if tinha_antigo and not antigo and not p.get("cupom"):

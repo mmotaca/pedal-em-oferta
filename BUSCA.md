@@ -57,7 +57,7 @@ Ofertas da Shopee (`loja` "Shopee", id `sp...`) entram e saem sozinhas pelo `sho
 5. Para cada um, acrescente em `produtos` no `ofertas.json`, no mesmo formato dos existentes:
    `id` (ml + próximo número livre), `slug`, `link` (meli.la), `titulo` (curto, em português),
    `preco` (preço com desconto), `antigo` (preço riscado), `preco_ref` (= preco), `cat` (uma de `cfg.cats`),
-   `img` (URL da foto do card, mlstatic), `desc` (1 frase), `pros` (2-3 linhas separadas por \n),
+   `img` (URL da foto do card, mlstatic), `desc` (1 frase), `pros` (2-3 linhas separadas por \n; em `desc` e `pros` não escreva preço nem porcentagem: o card já mostra, e o texto envelhece),
    `contras` ("Preço com cupom: ative o cupom na página do anúncio antes de comprar." se tiver cupom, senão ""),
    `cupom` ("ative no anúncio" se tiver cupom, senão ""), `dest` false, `data` (dd/mm/aaaa de hoje),
    `criado` (timestamp ms), `ativo` true, `nicho` ("Esporte e ciclismo", "Calçados e roupas", "Beleza", "Casa" ou "Bebês e brinquedos"), `loja` "Mercado Livre",
