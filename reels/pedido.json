@@ -1,86 +1,85 @@
 {
- "data": "2026-12-27",
+ "data": "2026-12-28",
  "tipo": "unico",
  "pronto": true,
- "categoria": "Ventilador e climatizador",
+ "categoria": "Praia até R$ 90",
  "ids": [
-  "ml64",
-  "ml80",
-  "ml78",
-  "ml82"
+  "ml66",
+  "ml86",
+  "ml145",
+  "ml29"
  ],
  "tetos": {
-  "ml64": 300,
-  "ml80": 300,
-  "ml78": 320,
-  "ml82": 550
+  "ml86": 90,
+  "ml145": 60,
+  "ml29": 50,
+  "ml66": 70
  },
  "cenas": [
   {
-   "id": "ml64",
+   "id": "ml66",
    "linhas": [
-    "Dormiu suando",
-    "de novo?"
+    "Vai pra praia?",
+    "Leva de casa"
    ],
-   "sub": "4 jeitos de fugir do calor"
+   "sub": "4 itens por menos de R$ 90 cada"
   },
   {
-   "id": "ml64",
+   "id": "ml66",
    "num": 1,
    "linhas": [
-    "Ventilador de",
-    "parede Britânia"
+    "Chinelo",
+    "Havaianas"
    ],
-   "sub": "57 cm e 6 pás, menos de R$ 300"
+   "sub": "menos de R$ 70"
   },
   {
-   "id": "ml80",
+   "id": "ml86",
    "num": 2,
    "linhas": [
-    "Ventilador de teto",
-    "com luz"
+    "Caixa térmica",
+    "de 26 litros"
    ],
-   "sub": "com controle, menos de R$ 300"
+   "sub": "menos de R$ 90"
   },
   {
-   "id": "ml78",
+   "id": "ml145",
    "num": 3,
    "linhas": [
-    "Arno Ultra Silence",
-    "com Bluetooth"
+    "Protetor Sallve",
+    "FPS 50"
    ],
-   "sub": "menos de R$ 320"
+   "sub": "menos de R$ 60"
   },
   {
-   "id": "ml82",
+   "id": "ml29",
    "num": 4,
    "linhas": [
-    "Climatizador",
-    "de 7 litros"
+    "Óculos com",
+    "proteção UV400"
    ],
-   "sub": "menos de R$ 550"
+   "sub": "menos de R$ 50"
   },
   {
    "tipo": "final",
-   "titulo": "Qual é o seu?",
+   "titulo": "Faltou alguma coisa?",
    "linhas": [
-    "Qual aguenta o",
-    "calor da sua casa?"
+    "Qual não pode",
+    "faltar na praia?"
    ],
    "votos": 4
   }
  ],
  "falas": [
-  "Dormiu suando de novo? Olha esses quatro jeitos de fugir do calor.",
-  "Um: ventilador de parede da Britânia, grandão, com seis pás. Não ocupa espaço no chão.",
-  "Dois: ventilador de teto que já vem com luz e controle remoto.",
-  "Três: esse da Arno, que tem até Bluetooth.",
-  "E quatro: climatizador portátil, de sete litros. Refresca, mas não gela igual ar-condicionado.",
-  "Qual aguenta o calor da sua casa? Comenta o número."
+  "Vai pra praia no fim do ano? Então leva essas coisas de casa.",
+  "Um: chinelo Havaianas, que é mais confortável e não pode faltar.",
+  "Dois: caixa térmica de vinte e seis litros, pra bebida da turma toda.",
+  "Três: protetor pro rosto, de toque seco, fator cinquenta.",
+  "E quatro: óculos com proteção contra o sol, por menos de cinquenta.",
+  "O que nunca pode faltar na sua bolsa de praia? Comenta aí."
  ],
- "legenda": "Dormiu suando de novo? Escolha o seu: 1, 2, 3 ou 4 🥵",
- "texto": "Confira a voltagem no anúncio antes de comprar.",
- "tags": "#calor #ventilador #climatizador #verao #casa #mercadolivre #ofertas",
- "postar": true,
- "tentativa": 2
+ "legenda": "O que nunca pode faltar na sua bolsa de praia? 🏖️",
+ "texto": "Tudo por menos de R$ 90 cada.",
+ "tags": "#praia #verao #ferias #achadinhos #mercadolivre #ofertas",
+ "postar": true
 }
