@@ -10,6 +10,7 @@ Roda no GitHub Actions (.github/workflows/facebook.yml).
   automático (--agenda); disparo manual posta na hora.
 - "diaria" no facebook.json: 1 oferta todo dia, inclusive nos de folga, só com itens da "origem" indicada (menos os ids em
   "fora"). Ela ocupa o horário da noite; as outras ofertas não usam esses itens.
+- "fonte": "viagens" no facebook.json: as ofertas saem de viagens.json e esim.json (viagens_fb.py), não de ofertas.json.
 - O link vai no texto do post: o Facebook recusa comentário do robô (pede pages_read_user_content, 24/12/2026).
 Segredo: FB_TOKEN (usuário do sistema, com pages_show_list, pages_read_engagement e pages_manage_posts).
 A página é achada pelo nome; se o nome mudar, atualize facebook.json (ou ponha o "id").
@@ -77,7 +78,8 @@ def legenda(p, provas=False):
 
 
 def texto_da_dica(post):
-    fim = f"\n\n👉 Ofertas que a gente conferiu: {post['link']}" if post["link"] else ""
+    rotulo = "Internet para a viagem" if "/esim/" in post["link"] else "Pacotes de viagem" if "/viagens/" in post["link"] else "Ofertas que a gente conferiu"
+    fim = f"\n\n👉 {rotulo}: {post['link']}" if post["link"] else ""
     return f"{post['titulo']}\n\n{post['texto']}{fim}"
 
 
@@ -249,6 +251,23 @@ def postar_oferta(cfg, produtos, estados, pid, token, diaria=False):
     salvar(estados)
 
 
+def postar_viagem(cfg, estados, pid, token):
+    import arte
+    import viagens_fb
+
+    estado = estados[cfg["chave"]]
+    for x in viagens_fb.fila(estado, hoje()):
+        foto = arte.foto_produto({"img": x["foto"]["src"]})
+        if foto is not None:
+            break
+    else:
+        raise RuntimeError("Nenhum pacote ou eSIM conferido há pouco (a revisão das 19h rodou?): nada postado.")
+    publicar(pid, token, arte.viagem(x, foto, cfg["nome"]), viagens_fb.legenda(x), estado)
+    estado["postados"][x["id"]] = hoje().isoformat()
+    estado["ofertas"] = estado.get("ofertas", 0) + 1
+    salvar(estados)
+
+
 def texto_do_video(ped, p):
     d = desconto(p)
     preco = f"{p['titulo']}: " + (f"de {brl(p['antigo'])} por {brl(p['preco'])} ({d}% off)" if d else brl(p["preco"]))
@@ -291,6 +310,8 @@ def postar_na_pagina(cfg, produtos, estados, paginas, dica=False, diaria=False):
     posts, n = posts_do_calendario(cfg), estado.get("dicas", 0)
     if dica and n < len(posts):
         postar_dica(cfg, posts[n], estados, pid, token)
+    elif cfg.get("fonte") == "viagens":
+        postar_viagem(cfg, estados, pid, token)
     else:
         postar_oferta(cfg, produtos, estados, pid, token, diaria)
 
@@ -343,6 +364,11 @@ def main():
             est = estados.get(cfg["chave"], {})
             for x in posts_do_calendario(cfg)[est.get("dicas", 0):][:3]:
                 print(texto_da_dica(x), end="\n" + "-" * 40 + "\n")
+            if cfg.get("fonte") == "viagens":
+                import viagens_fb
+                for x in viagens_fb.fila(est, hoje())[:3]:
+                    print(viagens_fb.legenda(x), "\n" + "-" * 40)
+                continue
             for p in fila_comum(cfg, produtos, est, hoje())[:3]:
                 print(legenda(p), "\n" + "-" * 40)
             if cfg.get("diaria"):
@@ -361,6 +387,11 @@ def main():
     for cfg in cfgs:
         try:
             if "--teste" in sys.argv:
+                if cfg.get("fonte") == "viagens":
+                    import arte
+                    import viagens_fb
+                    for x in viagens_fb.fila({}, hoje()):
+                        print("  foto", "ok" if arte.foto_produto({"img": x["foto"]["src"]}) else "FALHOU", x["id"])
                 print("Página ok:", cfg["nome"], achar(cfg, paginas)[0])
             elif "--video" in sys.argv:
                 postar_video_pronto(cfg, produtos, estados, paginas)

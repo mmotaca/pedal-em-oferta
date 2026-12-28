@@ -67,7 +67,8 @@ def ticket(img, x, y, s):
 def foto_produto(p):
     try:
         import requests
-        r = requests.get(p["img"], timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+        ua = "ValeOCupomBot/1.0 (+https://valeocupom.com.br)" if "wikimedia.org" in p["img"] else "Mozilla/5.0"  # a Wikimedia pede robô identificado
+        r = requests.get(p["img"], timeout=30, headers={"User-Agent": ua})
         r.raise_for_status()
         return Image.open(io.BytesIO(r.content)).convert("RGB")
     except Exception as e:
@@ -177,6 +178,58 @@ def dica(titulo, itens, marca):
     for x in range(x0 + 50, x1 - 50, 20):
         d.line([x, base - 108, x + 11, base - 108], fill=PRETO, width=4)
     d.text((x0 + 50, base - 56), marca, font=fonte(800, 40, 88), fill=VERM, anchor="lm")
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=92, optimize=True)
+    return out.getvalue()
+
+
+def viagem(x, foto, marca):
+    """Arte de pacote ou eSIM: foto grande do destino, preço em destaque e recibo no estilo do site (viagens_fb.py)."""
+    from viagens_fb import periodo, reais, usd
+
+    AM, PAPEL, PRETO, VERM = "#ffd21f", "#fffdf6", "#111111", "#d7261e"
+    pacote, alt = x["tipo"] == "pacote", 790
+    img = Image.new("RGB", (W, H), AM)
+    k = max(W / foto.width, alt / foto.height)
+    f = foto.resize((round(foto.width * k) + 1, round(foto.height * k) + 1), Image.LANCZOS)
+    x0, y0 = (f.width - W) // 2, (f.height - alt) // 2
+    img.paste(f.crop((x0, y0, x0 + W, y0 + alt)), (0, 0))
+    d = ImageDraw.Draw(img)
+    selo, fs = ("Voo + hotel" if pacote else "Internet no exterior"), fonte(800, 46, 80)
+    d.rounded_rectangle([56, 56, 56 + d.textlength(selo, font=fs) + 56, 136], radius=16, fill=AM)
+    d.text((84, 96), selo, font=fs, fill=PRETO, anchor="lm")
+    # recibo por cima da foto
+    d.rounded_rectangle([40, 640, W - 40, 696], radius=28, fill=PRETO)
+    dentes, a, b, base = 24, 72, W - 72, H - 62
+    passo = (b - a) / dentes
+    d.polygon([(a, 668), (b, 668), (b, base)] + [(b - i * passo, base + (24 if i % 2 else 0)) for i in range(1, dentes)] + [(a, base)], fill=PAPEL)
+    d.rectangle([a, 668, b, 696], fill=PRETO)
+    nome, tam = x["destino"] if pacote else x["nome"], 118
+    while d.textlength(nome, font=fonte(800, tam, 78)) > b - a - 100:
+        tam -= 2
+    d.text((a + 48, 780), nome, font=fonte(800, tam, 78), fill=PRETO, anchor="lm")
+    fm = lambda t: ImageFont.truetype(str(BASE / "fontes" / "IBMPlexMono-Medium.ttf"), t)
+    linhas = ([f"{x['noites']} noites, {periodo(x)}", "Saindo de São Paulo", "Com café da manhã" if x.get("cafe") else f"Hotel nota {str(x['nota']).replace('.', ',')}"]
+              if pacote else ["eSIM: sem trocar de chip", "Instale antes de viajar", f"5 GB por 30 dias: {usd(x['gb5'])}"])
+    y = 884
+    for t in linhas:
+        d.text((a + 48, y), t, font=fm(40), fill=PRETO, anchor="lm")
+        y += 56
+    for z in range(a + 48, b - 48, 20):
+        d.line([z, 1034, z + 11, 1034], fill=PRETO, width=4)
+    cifra, valor = ("R$", reais(x["preco"])[3:]) if pacote else ("US$", usd(x["gb1"])[4:])
+    d.text((a + 48, 1180), cifra, font=fonte(700, 54, 80), fill=VERM, anchor="ls")
+    z = a + 48 + d.textlength(cifra, font=fonte(700, 54, 80)) + 12
+    d.text((z, 1180), valor, font=fonte(800, 160, 72), fill=VERM, anchor="ls")
+    z += d.textlength(valor, font=fonte(800, 160, 72)) + 30
+    if pacote and x.get("antigo") and x["antigo"] > x["preco"]:
+        fa, t = fonte(500, 42, 88), reais(x["antigo"])
+        d.text((z, 1080), t, font=fa, fill=T2, anchor="lm")
+        d.line([z, 1081, z + d.textlength(t, font=fa), 1081], fill=T2, width=3)
+    d.text((z, 1128), "por pessoa," if pacote else "1 GB", font=fonte(600, 38, 88), fill=PRETO, anchor="lm")
+    d.text((z, 1168), "mais taxas" if pacote else "por 7 dias", font=fonte(600, 38, 88), fill=PRETO, anchor="lm")
+    d.text((a + 48, 1246), marca, font=fonte(800, 36, 84), fill=PRETO, anchor="lm")
+    d.text((b - 48, 1246), "Link no texto do post", font=fonte(600, 32, 88), fill=PRETO, anchor="rm")
     out = io.BytesIO()
     img.save(out, "JPEG", quality=92, optimize=True)
     return out.getvalue()
