@@ -1,173 +1,57 @@
 {
- "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só entra produto com vídeo do canal oficial da marca no YouTube, do modelo certo e com incorporação liberada: sem vídeo, fica fora (pedido do Marcelo em 27/12). Nunca foto do anúncio da Amazon, preço, nota ou % (regra do Associados até a API liberar). Links sempre /dp/ASIN?tag=valeocupom-20. home = ordem na página inicial.",
- "conferido": "2026-12-28",
- "temas": [
+ "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só aparece item com vídeo oficial E com \"selo_ate\" no futuro. selo_ate = hora em que o Marcelo disse o preço da Amazon + 24 h (ex.: \"2026-12-29T10:00:00-03:00\"), e só quando esse preço era o menor que achamos para o MESMO modelo. Depois disso o card some sozinho. Nunca pôr aqui preço, foto do anúncio, nota, % ou o nome de outra loja. Links sempre /dp/ASIN?tag=valeocupom-20.",
+ "itens": [
   {
-   "id": "celulares",
-   "titulo": "Celular novo em 2027",
-   "gancho": "Do básico que aguenta o dia ao mais completo: 5 modelos, um para cada bolso.",
-   "pergunta": "Qual é o seu?",
-   "itens": [
-    {
-     "nome": "Samsung Galaxy A07 128 GB",
-     "porque": "Entrada. Para WhatsApp, banco e vídeo: tela de 6,7 polegadas e bateria de 5.000 mAh. É 4G e não tem NFC para pagar por aproximação.",
-     "link": "https://www.amazon.com.br/dp/B0FPJ52LSR?tag=valeocupom-20",
-     "perfil": "Quero gastar pouco",
-     "video": {
-      "id": "LIjrglr2q_Y",
-      "canal": "Samsung Ghana",
-      "tempo": "0:15",
-      "lingua": "em inglês",
-      "de": "da Samsung"
-     },
-     "home": 1
-    },
-    {
-     "nome": "Samsung Galaxy A17 5G 128 GB",
-     "porque": "Entrada com 5G. Paga por aproximação e a câmera de 50 MP tem estabilização, para foto menos tremida.",
-     "link": "https://www.amazon.com.br/dp/B0FPPQ5T37?tag=valeocupom-20",
-     "perfil": "5G e pagar por aproximação",
-     "video": {
-      "id": "lxC0rjhyO3I",
-      "canal": "Samsung India",
-      "tempo": "1:11",
-      "lingua": "em inglês",
-      "de": "da Samsung"
-     }
-    },
-    {
-     "nome": "Motorola Moto G86 256 GB",
-     "porque": "Intermediário. O dobro de espaço para fotos e vídeos, tela fluida de 120 Hz e resistência à água IP68 e IP69.",
-     "link": "https://www.amazon.com.br/dp/B0FCYPQ91Q?tag=valeocupom-20",
-     "perfil": "Muita foto e vídeo",
-     "video": {
-      "id": "O5uzUN77fl4",
-      "canal": "Motorola Colombia",
-      "tempo": "0:31",
-      "lingua": "em espanhol",
-      "de": "da Motorola"
-     },
-     "home": 5
-    },
-    {
-     "nome": "Samsung Galaxy A57 5G 128 GB",
-     "porque": "Intermediário. 8 GB de memória, resistência à água IP68 e até 6 atualizações de Android: para quem fica anos com o mesmo celular.",
-     "link": "https://www.amazon.com.br/dp/B0GVT7QXF7?tag=valeocupom-20",
-     "perfil": "Ficar anos com o mesmo",
-     "video": {
-      "id": "Tz3My4lUF9I",
-      "canal": "Samsung India",
-      "tempo": "1:30",
-      "lingua": "em inglês",
-      "de": "da Samsung"
-     }
-    },
-    {
-     "nome": "Samsung Galaxy S26 5G 256 GB",
-     "porque": "O mais completo. 12 GB de memória, câmera tripla com zoom e tela de 6,3 polegadas, que cabe bem na mão. O vídeo mostra a linha S26 inteira; este é o menor.",
-     "link": "https://www.amazon.com.br/dp/B0GKQTCXL8?tag=valeocupom-20",
-     "perfil": "Quero o mais completo",
-     "video": {
-      "id": "9paI0L4ezrQ",
-      "canal": "Samsung",
-      "tempo": "2:06",
-      "lingua": "em inglês",
-      "de": "da Samsung",
-      "capa": "sd3"
-     }
-    }
-   ]
+   "nome": "Echo Pop com Alexa",
+   "porque": "Música, timer, alarme e previsão do tempo sem pegar o celular. Precisa de tomada e Wi-Fi.",
+   "link": "https://www.amazon.com.br/dp/B09ZXN77L2?tag=valeocupom-20",
+   "video": {
+    "id": "JTIO7rKxicI",
+    "canal": "Amazon Alexa",
+    "tempo": "0:36",
+    "lingua": "em inglês",
+    "de": "da Amazon"
+   },
+   "selo_ate": null
   },
   {
-   "id": "praia",
-   "titulo": "Mala de praia pronta",
-   "gancho": "O que faz falta quando você já está na areia, e o que salva a pele na volta.",
-   "itens": [
-    {
-     "nome": "Copo térmico Stanley Quencher 887 ml",
-     "porque": "Quase 900 ml de água gelada, com alça e canudo.",
-     "link": "https://www.amazon.com.br/dp/B0BTHRMZV4?tag=valeocupom-20",
-     "video": {
-      "id": "dJxt7IQRoq0",
-      "canal": "Stanley 1913",
-      "tempo": "0:30",
-      "lingua": "em inglês",
-      "de": "da Stanley",
-      "capa": "sd3"
-     },
-     "home": 2
-    },
-    {
-     "nome": "Caixa de som JBL Go 4 preta",
-     "porque": "Cabe na mão e aguenta água, areia e poeira. Vai na mochila e toca por até 7 horas.",
-     "link": "https://www.amazon.com.br/dp/B0CX5C6WP3?tag=valeocupom-20",
-     "video": {
-      "id": "Lp9GsbSQy8E",
-      "canal": "JBL",
-      "tempo": "0:30",
-      "lingua": "em inglês",
-      "de": "da JBL"
-     },
-     "home": 3
-    },
-    {
-     "nome": "Creme hidratante CeraVe 454 g",
-     "porque": "Para a pele que repuxa depois de sol e piscina: ceramidas e ácido hialurônico em pote grande.",
-     "link": "https://www.amazon.com.br/dp/B07XP8K162?tag=valeocupom-20",
-     "video": {
-      "id": "g9eAEXwCS8s",
-      "canal": "CeraVe",
-      "tempo": "0:27",
-      "lingua": "em inglês",
-      "de": "da CeraVe"
-     },
-     "home": 6
-    }
-   ]
+   "nome": "Caixa de som JBL Go 4 preta",
+   "porque": "Cabe na mão e aguenta água, areia e poeira. Vai na mochila e toca por até 7 horas.",
+   "link": "https://www.amazon.com.br/dp/B0CX5C6WP3?tag=valeocupom-20",
+   "video": {
+    "id": "Lp9GsbSQy8E",
+    "canal": "JBL",
+    "tempo": "0:30",
+    "lingua": "em inglês",
+    "de": "da JBL"
+   },
+   "selo_ate": null
   },
   {
-   "id": "casa",
-   "titulo": "Para curtir em casa",
-   "gancho": "Uma caixinha que obedece à voz, a lâmpada que ela acende e um romance para as férias.",
-   "itens": [
-    {
-     "nome": "Echo Pop com Alexa",
-     "porque": "Música, timer, alarme e previsão do tempo sem pegar o celular. Precisa de tomada e Wi-Fi.",
-     "link": "https://www.amazon.com.br/dp/B09ZXN77L2?tag=valeocupom-20",
-     "video": {
-      "id": "JTIO7rKxicI",
-      "canal": "Amazon Alexa",
-      "tempo": "0:36",
-      "lingua": "em inglês",
-      "de": "da Amazon"
-     },
-     "home": 4
-    },
-    {
-     "nome": "Lâmpada inteligente Positivo Wi-Fi 7 W",
-     "porque": "Luz branca, bivolt e compatível com Alexa: acende e apaga por voz.",
-     "link": "https://www.amazon.com.br/dp/B09WF3CH36?tag=valeocupom-20",
-     "video": {
-      "id": "4uFpzMH6iaE",
-      "canal": "Positivo Casa Inteligente",
-      "tempo": "4:21",
-      "lingua": "em português",
-      "de": "da Positivo"
-     }
-    },
-    {
-     "nome": "A Biblioteca da Meia-Noite, de Matt Haig",
-     "porque": "Romance sobre as vidas que a gente poderia ter vivido.",
-     "link": "https://www.amazon.com.br/dp/6558380544?tag=valeocupom-20",
-     "video": {
-      "id": "Io1d900zRK4",
-      "canal": "Grupo Editorial Record",
-      "tempo": "1:31",
-      "lingua": "em português",
-      "de": "da editora Record"
-     }
-    }
-   ]
+   "nome": "Lâmpada inteligente Positivo Wi-Fi 7 W",
+   "porque": "Luz branca, bivolt e compatível com Alexa: acende e apaga por voz.",
+   "link": "https://www.amazon.com.br/dp/B09WF3CH36?tag=valeocupom-20",
+   "video": {
+    "id": "4uFpzMH6iaE",
+    "canal": "Positivo Casa Inteligente",
+    "tempo": "4:21",
+    "lingua": "em português",
+    "de": "da Positivo"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Samsung Galaxy A07 128 GB",
+   "porque": "Entrada. Para WhatsApp, banco e vídeo: tela de 6,7 polegadas e bateria de 5.000 mAh. É 4G e não tem NFC para pagar por aproximação.",
+   "link": "https://www.amazon.com.br/dp/B0FPJ52LSR?tag=valeocupom-20",
+   "video": {
+    "id": "LIjrglr2q_Y",
+    "canal": "Samsung Ghana",
+    "tempo": "0:15",
+    "lingua": "em inglês",
+    "de": "da Samsung"
+   },
+   "selo_ate": null
   }
  ]
 }

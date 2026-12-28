@@ -31,11 +31,14 @@ Não busca ofertas novas (isso é o BUSCA.md, todo dia às 20h).
    - Anúncio encerrado, pausado ou sem estoque: `ativo` = false (não apague; o BUSCA.md apaga depois de 60 dias).
    - Tem cupom: `cupom` = "ative no anúncio", `preco` = preço com cupom (se a página mostrar; senão o preço atual),
      `contras` = "Preço com cupom: ative o cupom na página do anúncio antes de comprar."
-   - Cupom acabou: `cupom` = "", `contras` = "", `preco` = preço atual.
+   - Cupom acabou: `cupom` = "", `contras` = "" (ou só a parte do Pix), `preco` = preço atual.
    - `antigo` = preço riscado. Sem preço riscado e sem cupom: deixou de ser oferta, `ativo` = false.
    - `preco_sem_cupom` = preço atual sem cupom. `preco_ref` = `preco`.
    - Se o preço final subiu 30% ou mais em relação ao `preco_ref` anterior e o desconto ficou abaixo de 10%, `ativo` = false (deixou de ser oferta).
    - Quando algo mudou, `data` = hoje (dd/mm/aaaa).
+   - Oferta com `preco_plano` true (Galaxy S26): o card do meli.la mostra o preço do plano de troca. Leia o preço da compra normal na página do produto (`url_ml`).
+   - As ofertas de `videos.json` abrem a página inicial: confira essas primeiro. Se o preço é no Pix, `contras` começa com "Preço no Pix." e traz o valor parcelado de hoje.
+     Não edite `videos.json` nem `amazon.json` na revisão: oferta inativa some da vitrine sozinha, e o selo da Amazon vence sozinho.
 4. Não mexa em `dest`, `titulo`, `desc`, `pros`, `img`, `slug`, `id`, `nicho`, `loja`.
 5. Rode `python3 gerar_vale.py` para conferir que não quebrou (não commite a pasta `vale/`).
 6. Sempre grave `cfg.ultima_revisao` = hoje (aaaa-mm-dd) em `ofertas.json`, mesmo sem outras mudanças (o vigia das 21h30 confere isso).
