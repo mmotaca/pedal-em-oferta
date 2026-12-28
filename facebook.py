@@ -31,7 +31,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from postar import brl, desconto, ordenar
+from postar import brl, com_preco_seguro, desconto, dia_de_post, ordenar
 
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
@@ -50,11 +50,6 @@ TENTATIVAS = 8  # quantas ofertas conferir até achar uma com preço confirmado
 
 def hoje():
     return datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-
-
-def dia_de_post():
-    """O dia do horário programado: o GitHub atrasa horas, e o post das 20h pode rodar depois da meia-noite."""
-    return (datetime.now(ZoneInfo("America/Sao_Paulo")) - timedelta(hours=5)).date()
 
 
 def dia_de_folga(cfg, estado, dia):
@@ -338,7 +333,8 @@ def vigia(cfgs, estados, produtos):
 
 
 def main():
-    produtos = json.loads(OFERTAS.read_text(encoding="utf-8"))["produtos"]
+    db = json.loads(OFERTAS.read_text(encoding="utf-8"))
+    produtos = db["produtos"] if "--vigia" in sys.argv or "--video" in sys.argv else com_preco_seguro(db)
     cfgs = json.loads(CONFIG.read_text(encoding="utf-8"))["paginas"]
     estados = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     if "--previa" in sys.argv:

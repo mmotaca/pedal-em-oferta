@@ -1,0 +1,116 @@
+{
+ "_leia": "Ofertas do Mercado Livre com vídeo do canal oficial da marca (faixa da página inicial, /em-video/ e a página da oferta). \"oferta\" é o id em ofertas.json: preço, desconto e link vêm sempre de lá, e a revisão das 19h mantém em dia. Oferta inativa some daqui sozinha. O vídeo tem de ser do modelo da oferta. Nada de Amazon neste arquivo (termos do ML, 5.3: não comparar com outra loja).",
+ "temas": [
+  {
+   "id": "celulares",
+   "titulo": "Celular novo em 2027",
+   "gancho": "Do 5G que cabe no bolso ao mais completo. Toque no que combina com você.",
+   "pergunta": "Qual é o seu?",
+   "itens": [
+    {
+     "oferta": "ml183",
+     "nome": "Samsung Galaxy A17 5G 128 GB",
+     "porque": "Entrada com 5G. Paga por aproximação e a câmera de 50 MP tem estabilização, para foto menos tremida.",
+     "perfil": "Quero gastar pouco",
+     "video": {
+      "id": "lxC0rjhyO3I",
+      "canal": "Samsung India",
+      "tempo": "1:11",
+      "lingua": "em inglês",
+      "de": "da Samsung"
+     },
+     "home": 1
+    },
+    {
+     "oferta": "ml184",
+     "nome": "Motorola Moto G86 256 GB",
+     "porque": "Intermediário. O dobro de espaço para fotos e vídeos, tela fluida de 120 Hz e resistência à água IP68 e IP69.",
+     "perfil": "Muita foto e vídeo",
+     "video": {
+      "id": "O5uzUN77fl4",
+      "canal": "Motorola Colombia",
+      "tempo": "0:31",
+      "lingua": "em espanhol",
+      "de": "da Motorola"
+     },
+     "home": 3
+    },
+    {
+     "oferta": "ml185",
+     "nome": "Samsung Galaxy A57 5G 128 GB",
+     "porque": "Intermediário. 8 GB de memória, resistência à água IP68 e até 6 atualizações de Android: para quem fica anos com o mesmo celular.",
+     "perfil": "Ficar anos com o mesmo",
+     "video": {
+      "id": "Tz3My4lUF9I",
+      "canal": "Samsung India",
+      "tempo": "1:30",
+      "lingua": "em inglês",
+      "de": "da Samsung"
+     },
+     "home": 5
+    },
+    {
+     "oferta": "ml186",
+     "nome": "Samsung Galaxy S26 5G 256 GB",
+     "porque": "O mais completo. 12 GB de memória, câmera tripla com zoom e tela de 6,3 polegadas, que cabe bem na mão. O vídeo mostra a linha S26 inteira; este é o menor.",
+     "perfil": "Quero o mais completo",
+     "video": {
+      "id": "9paI0L4ezrQ",
+      "canal": "Samsung",
+      "tempo": "2:06",
+      "lingua": "em inglês",
+      "de": "da Samsung",
+      "capa": "sd3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verao",
+   "titulo": "Para o verão e as férias",
+   "gancho": "Água gelada, pele cuidada e um romance para ler na rede.",
+   "itens": [
+    {
+     "oferta": "ml188",
+     "nome": "Copo térmico Stanley Quencher 887 ml",
+     "porque": "Quase 900 ml de água gelada, com alça e canudo.",
+     "video": {
+      "id": "dJxt7IQRoq0",
+      "canal": "Stanley 1913",
+      "tempo": "0:30",
+      "lingua": "em inglês",
+      "de": "da Stanley",
+      "capa": "sd3"
+     },
+     "home": 2
+    },
+    {
+     "oferta": "ml187",
+     "nome": "Creme hidratante CeraVe 454 g",
+     "porque": "Para a pele que repuxa depois de sol e piscina: ceramidas e ácido hialurônico em pote grande.",
+     "video": {
+      "id": "g9eAEXwCS8s",
+      "canal": "CeraVe",
+      "tempo": "0:27",
+      "lingua": "em inglês",
+      "de": "da CeraVe"
+     },
+     "home": 4
+    },
+    {
+     "oferta": "ml189",
+     "nome": "A Biblioteca da Meia-Noite, de Matt Haig",
+     "porque": "Romance sobre as vidas que a gente poderia ter vivido.",
+     "video": {
+      "id": "Io1d900zRK4",
+      "canal": "Grupo Editorial Record",
+      "tempo": "1:31",
+      "lingua": "em português",
+      "de": "da editora Record"
+     },
+     "home": 6
+    }
+   ]
+  }
+ ]
+}

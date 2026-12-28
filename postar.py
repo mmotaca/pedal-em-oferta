@@ -4,6 +4,7 @@ Roda no GitHub Actions nos horários do arquivo .github/workflows/postar.yml.
 Prioridade: ofertas com cupom primeiro, depois maior desconto, depois destaques.
 Variedade: não repete o nicho nem a categoria da oferta anterior quando há outra opção.
 Quando todas já foram postadas, começa um novo ciclo.
+Cupom do Mercado Livre só é visto na revisão logada das 19h: se ela atrasar, essas ofertas esperam (com_preco_seguro).
 
 Variáveis: TELEGRAM_TOKEN (segredo), TELEGRAM_CANAL (ex.: @valeocupom), SITE_URL (opcional).
 Uso local para conferir o texto sem postar:  python3 postar.py --previa
@@ -13,7 +14,9 @@ import io
 import json
 import os
 import sys
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
@@ -44,6 +47,26 @@ def ordenar(produtos):
         produtos,
         key=lambda p: (0 if p.get("cupom") else 1, -desconto(p), 0 if p.get("dest") else 1),
     )
+
+
+def dia_de_post():
+    """O dia do horário programado: o GitHub atrasa horas, e o post da noite pode rodar depois da meia-noite."""
+    return (datetime.now(ZoneInfo("America/Sao_Paulo")) - timedelta(hours=5)).date()
+
+
+def com_preco_seguro(db):
+    """Produtos cujo preço dá para garantir hoje.
+
+    Sem a revisão logada de ontem (ou de hoje), o cupom do Mercado Livre pode ter vencido: essas ofertas ficam de fora."""
+    try:
+        em_dia = date.fromisoformat(db["cfg"].get("ultima_revisao", "")) >= dia_de_post() - timedelta(days=1)
+    except ValueError:
+        em_dia = False
+    if em_dia:
+        return db["produtos"]
+    ps = [p for p in db["produtos"] if not p.get("cupom") or p.get("loja") in ("Shopee", "Amazon")]
+    print(f"::warning::Revisão logada atrasada: {len(db['produtos']) - len(ps)} ofertas com cupom ficam de fora.")
+    return ps
 
 
 def link(p):
@@ -137,6 +160,8 @@ def main():
     if not pendentes:
         estado.update({"postados": [], "ciclo": estado.get("ciclo", 1) + 1})
         pendentes = produtos
+    seguros = {p["id"] for p in com_preco_seguro(db)}  # depois do ciclo: oferta com cupom que espera não reinicia a lista
+    pendentes = [p for p in pendentes if p["id"] in seguros]
     # variedade: primeiro outro nicho; dentro do mesmo nicho, outra categoria (nunca 2 iguais seguidas se houver opção)
     ult = estado.get("ultimo_nicho", "")
     ult_cat = estado.get("ultima_cat")

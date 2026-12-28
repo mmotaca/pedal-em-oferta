@@ -1,0 +1,57 @@
+{
+ "_leia": "Produtos da Amazon (faixa da página inicial e /cupom/amazon/). Só aparece item com vídeo oficial E com \"selo_ate\" no futuro. selo_ate = hora em que o Marcelo disse o preço da Amazon + 24 h (ex.: \"2026-12-29T10:00:00-03:00\"), e só quando esse preço era o menor que achamos para o MESMO modelo. Depois disso o card some sozinho. Nunca pôr aqui preço, foto do anúncio, nota, % ou o nome de outra loja. Links sempre /dp/ASIN?tag=valeocupom-20.",
+ "itens": [
+  {
+   "nome": "Echo Pop com Alexa",
+   "porque": "Música, timer, alarme e previsão do tempo sem pegar o celular. Precisa de tomada e Wi-Fi.",
+   "link": "https://www.amazon.com.br/dp/B09ZXN77L2?tag=valeocupom-20",
+   "video": {
+    "id": "JTIO7rKxicI",
+    "canal": "Amazon Alexa",
+    "tempo": "0:36",
+    "lingua": "em inglês",
+    "de": "da Amazon"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Caixa de som JBL Go 4 preta",
+   "porque": "Cabe na mão e aguenta água, areia e poeira. Vai na mochila e toca por até 7 horas.",
+   "link": "https://www.amazon.com.br/dp/B0CX5C6WP3?tag=valeocupom-20",
+   "video": {
+    "id": "Lp9GsbSQy8E",
+    "canal": "JBL",
+    "tempo": "0:30",
+    "lingua": "em inglês",
+    "de": "da JBL"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Lâmpada inteligente Positivo Wi-Fi 7 W",
+   "porque": "Luz branca, bivolt e compatível com Alexa: acende e apaga por voz.",
+   "link": "https://www.amazon.com.br/dp/B09WF3CH36?tag=valeocupom-20",
+   "video": {
+    "id": "4uFpzMH6iaE",
+    "canal": "Positivo Casa Inteligente",
+    "tempo": "4:21",
+    "lingua": "em português",
+    "de": "da Positivo"
+   },
+   "selo_ate": null
+  },
+  {
+   "nome": "Samsung Galaxy A07 128 GB",
+   "porque": "Entrada. Para WhatsApp, banco e vídeo: tela de 6,7 polegadas e bateria de 5.000 mAh. É 4G e não tem NFC para pagar por aproximação.",
+   "link": "https://www.amazon.com.br/dp/B0FPJ52LSR?tag=valeocupom-20",
+   "video": {
+    "id": "LIjrglr2q_Y",
+    "canal": "Samsung Ghana",
+    "tempo": "0:15",
+    "lingua": "em inglês",
+    "de": "da Samsung"
+   },
+   "selo_ate": null
+  }
+ ]
+}

@@ -67,7 +67,9 @@
   "ml91",
   "ml134",
   "ml93",
-  "ml99"
+  "ml99",
+  "ml172",
+  "ml110"
  ],
  "ciclo": 1,
  "ultimo_nicho": "Esporte e ciclismo",
@@ -100,7 +102,6 @@
   "Casa"
  ],
  "ig_feed": [
-  "ml65.jpg",
   "ml61.jpg",
   "ml21.jpg",
   "top5-2026-12-20.jpg",
@@ -111,7 +112,8 @@
   "ml127.jpg",
   "ml96.jpg",
   "ml82.jpg",
-  "ml119.jpg"
+  "ml119.jpg",
+  "top5-2026-12-27.jpg"
  ],
  "ultima_cat": "Bicicletas"
 }

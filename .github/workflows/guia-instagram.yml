@@ -1,0 +1,41 @@
+name: Guia no Instagram
+
+# Só roda à mão: posta o carrossel de um guia já aprovado.
+on:
+  workflow_dispatch:
+    inputs:
+      guia:
+        description: "Nome do JSON em guias/, sem extensão"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postar
+  cancel-in-progress: false
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Postar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841480766677512' }}
+          GUIA: ${{ inputs.guia }}
+        run: python3 guias/postar_ig.py "$GUIA"
+      - name: Salvar histórico
+        if: always()
+        run: |
+          git config user.name "pedal-bot"
+          git config user.email "pedal-bot@users.noreply.github.com"
+          [ -f guias/postados.json ] && git add guias/postados.json
+          git diff --cached --quiet || git commit -m "Guia postado no Instagram [skip ci]"
+          git pull --rebase && git push
