@@ -57,15 +57,17 @@ def dia_de_post():
 def com_preco_seguro(db):
     """Produtos cujo preço dá para garantir hoje.
 
+    Preço que mudou no anúncio e espera a revisão logada ("conferir") fica de fora.
     Sem a revisão logada de ontem (ou de hoje), o cupom do Mercado Livre pode ter vencido: essas ofertas ficam de fora."""
     try:
         em_dia = date.fromisoformat(db["cfg"].get("ultima_revisao", "")) >= dia_de_post() - timedelta(days=1)
     except ValueError:
         em_dia = False
+    certos = [p for p in db["produtos"] if not p.get("conferir")]
     if em_dia:
-        return db["produtos"]
-    ps = [p for p in db["produtos"] if not p.get("cupom") or p.get("loja") in ("Shopee", "Amazon")]
-    print(f"::warning::Revisão logada atrasada: {len(db['produtos']) - len(ps)} ofertas com cupom ficam de fora.")
+        return certos
+    ps = [p for p in certos if not p.get("cupom") or p.get("loja") in ("Shopee", "Amazon")]
+    print(f"::warning::Revisão logada atrasada: {len(certos) - len(ps)} ofertas com cupom ficam de fora.")
     return ps
 
 
@@ -189,6 +191,8 @@ def main():
             print("Conferindo:", p["titulo"], "->", conferir(p))
         else:
             print("Conferindo:", p["titulo"], "->", aplicar(p, checar(p["link"])))
+        if p.get("conferir"):  # o preço mudou agora: espera a revisão logada
+            continue
         if p.get("ativo", True):
             escolhido = p
             break

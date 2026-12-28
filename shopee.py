@@ -27,6 +27,8 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from verificar import acertar_textos
+
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
 API = os.environ.get("SHOPEE_API", "https://open-api.affiliate.shopee.com.br/graphql")
@@ -300,6 +302,7 @@ def conferir(p, c=None):
         p["contras"] = AVISO_PRECO
     mud = "ok" if abs(preco - num(p.get("preco"))) < 0.01 else f"preço {num(p.get('preco')):.2f} -> {preco:.2f}"
     p["preco"], p["antigo"], p["ativo"], p["data"] = preco, antigo, True, hoje()
+    acertar_textos(p)
     return mud
 
 
