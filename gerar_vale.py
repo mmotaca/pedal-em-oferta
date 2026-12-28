@@ -1028,7 +1028,7 @@ def temas_amazon():
 
 def item_amazon(x, pos=9, h="h3"):
     v, link = x["video"], e(amz_link(x["link"]))
-    return f"""<article class="slip pk az az-c"><div class="az-v"><a class="yt" data-yt="{e(v["id"])}" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(x["nome"])}"><img src="https://i.ytimg.com/vi/{e(v["id"])}/sddefault.jpg" alt="" width="640" height="480" {"" if pos < 2 else 'loading="lazy" '}decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
+    return f"""<article class="slip pk az az-c"><div class="az-v"><a class="yt" data-yt="{e(v["id"])}" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: {e(x["nome"])}"><img src="https://i.ytimg.com/vi/{e(v["id"])}/{e(v.get("capa", "sddefault"))}.jpg" alt="" width="640" height="480" {"" if pos < 2 else 'loading="lazy" '}decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a></div>
 <p class="az-cr">Vídeo oficial {e(v["de"])} ({e(v["tempo"])})</p>
 <{h}><a href="{link}" target="_blank" rel="sponsored noopener">{e(x["nome"])}</a></{h}><p class="az-pq">{e(x["porque"])}</p>
 <a class="btn az-b" href="{link}" target="_blank" rel="sponsored noopener">Ver preço na Amazon</a></article>"""

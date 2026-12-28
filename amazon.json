@@ -64,7 +64,7 @@
     },
     {
      "nome": "Samsung Galaxy S26 5G 256 GB",
-     "porque": "O mais completo. 12 GB de memória, câmera tripla com zoom e tela de 6,3 polegadas, que cabe bem na mão.",
+     "porque": "O mais completo. 12 GB de memória, câmera tripla com zoom e tela de 6,3 polegadas, que cabe bem na mão. O vídeo mostra a linha S26 inteira; este é o menor.",
      "link": "https://www.amazon.com.br/dp/B0GKQTCXL8?tag=valeocupom-20",
      "perfil": "Quero o mais completo",
      "video": {
@@ -72,7 +72,8 @@
       "canal": "Samsung",
       "tempo": "2:06",
       "lingua": "em inglês",
-      "de": "da Samsung"
+      "de": "da Samsung",
+      "capa": "sd3"
      }
     }
    ]
@@ -91,7 +92,8 @@
       "canal": "Stanley 1913",
       "tempo": "0:30",
       "lingua": "em inglês",
-      "de": "da Stanley"
+      "de": "da Stanley",
+      "capa": "sd3"
      },
      "home": 2
     },
