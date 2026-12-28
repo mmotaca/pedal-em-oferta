@@ -518,6 +518,7 @@ html{overflow-x:clip}
 @keyframes reluz{0%,55%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(330%) skewX(-18deg)}}
 .ouro-t{position:relative;display:flex;align-items:center;gap:8px;margin:0;padding:8px 6px;color:#1c1300;font-weight:600;font-size:15px;line-height:20px}.ouro-t .trofeu{width:26px;height:26px;flex:none}.ouro-t b{margin-left:auto;font-weight:700;font-stretch:70%;font-size:32px;line-height:30px}
 .ouro-t .trofeu [fill="#f2b81f"]{fill:#1c1300}.ouro-t .trofeu [fill="#c98a12"]{fill:#1c1300}.ouro-t .trofeu g{stroke:#1c1300}
+.b-g .slip .foto img{aspect-ratio:1/1;min-width:0;min-height:0}
 .recordes .ouro .slip{position:relative;flex:1;color:var(--t1);transform:none}
 @media(max-width:860px){.campea .ln.off{display:flex}.campea .b-g .slip{flex-basis:58%}.campea .b-h h2{font-size:42px;line-height:40px}.recordes{padding:28px 16px 32px}.recordes .b-h h2{font-size:36px;line-height:35px}.recordes .b-h>.trofeu{width:52px;height:52px}.recordes .ouro{flex:0 0 62%;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.ouro:before{animation:none;opacity:0}}
