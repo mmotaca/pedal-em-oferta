@@ -24,7 +24,9 @@
     "autor": "Donatas Dabravolskas",
     "licenca": "CC BY-SA 4.0"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 2,
@@ -49,7 +51,9 @@
     "autor": "Mariordo (Mario Roberto Durán Ortiz)",
     "licenca": "CC BY-SA 4.0"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 4,
@@ -74,7 +78,9 @@
     "autor": "Portal da Copa/ME",
     "licenca": "CC BY 3.0 BR"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 5,
@@ -99,7 +105,9 @@
     "autor": "Paul R. Burley",
     "licenca": "CC BY-SA 4.0"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 6,
@@ -124,7 +132,9 @@
     "autor": "Jade Queiroz/MTur",
     "licenca": "domínio público"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 7,
@@ -149,7 +159,9 @@
     "autor": "Matti Blume",
     "licenca": "CC BY-SA 4.0"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 8,
@@ -174,7 +186,9 @@
     "autor": "HVL",
     "licenca": "CC BY 3.0"
    },
-   "parcelas": 12
+   "parcelas": 12,
+   "tipo": "nacional",
+   "saida": "São Paulo"
   },
   {
    "rank": 9,
@@ -199,7 +213,145 @@
     "autor": "Zelma Brito",
     "licenca": "CC BY-SA 3.0"
    },
-   "parcelas": 16
+   "parcelas": 16,
+   "tipo": "nacional",
+   "saida": "São Paulo"
+  },
+  {
+   "rank": 1,
+   "destino": "Buenos Aires",
+   "pais": "Argentina",
+   "ida": "2027-03-08",
+   "volta": "2027-03-13",
+   "noites": 5,
+   "hotel": "Broadway Hotel & Suites",
+   "nota": 8.7,
+   "onde": "perto do Obelisco",
+   "cafe": false,
+   "voo": "Voo direto por Guarulhos. Chega em Ezeiza e volta por Aeroparque",
+   "preco": 2221,
+   "antigo": 2620,
+   "caminho": "/trip/start/FH/CIT_6574/CIT_982/2027-03-08/2027-03-13/CIT_982/2027-03-08/2027-03-13/2",
+   "parcelas": 12,
+   "foto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Obelisco_de_Buenos_Aires_at_sunset.jpg/960px-Obelisco_de_Buenos_Aires_at_sunset.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_at_sunset.jpg",
+    "autor": "Dpalma01",
+    "licenca": "CC BY-SA 4.0"
+   },
+   "tipo": "internacional",
+   "saida": "São Paulo",
+   "conferido": "2026-12-28",
+   "ativo": true
+  },
+  {
+   "rank": 2,
+   "destino": "Santiago",
+   "pais": "Chile",
+   "ida": "2027-03-08",
+   "volta": "2027-03-13",
+   "noites": 5,
+   "hotel": "Icon Hotel",
+   "nota": 8.8,
+   "onde": "perto do Parque Arauco",
+   "cafe": false,
+   "voo": "Voo direto por Guarulhos. Chega às 17h10 e volta às 7h45",
+   "preco": 3609,
+   "antigo": 4197,
+   "caminho": "/trip/start/FH/CIT_6574/CIT_6624/2027-03-08/2027-03-13/CIT_6624/2027-03-08/2027-03-13/2",
+   "parcelas": 12,
+   "foto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Santiago_desde_telef%C3%A9rico_Pedro_de_Valdivia.jpg/960px-Santiago_desde_telef%C3%A9rico_Pedro_de_Valdivia.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Santiago_desde_telef%C3%A9rico_Pedro_de_Valdivia.jpg",
+    "autor": "Nbendersky",
+    "licenca": "CC BY-SA 4.0"
+   },
+   "tipo": "internacional",
+   "saida": "São Paulo",
+   "conferido": "2026-12-28",
+   "ativo": true
+  },
+  {
+   "rank": 3,
+   "destino": "Orlando",
+   "pais": "Estados Unidos",
+   "ida": "2027-03-08",
+   "volta": "2027-03-15",
+   "noites": 7,
+   "hotel": "Rosen Inn Lake Buena Vista",
+   "nota": 8.6,
+   "onde": "perto do Disney Springs",
+   "cafe": false,
+   "voo": "Voo direto. Ida por Guarulhos, chega às 15h40. Volta para Campinas, às 20h",
+   "preco": 4515,
+   "antigo": null,
+   "caminho": "/trip/start/FH/CIT_6574/CIT_5419/2027-03-08/2027-03-15/CIT_5419/2027-03-08/2027-03-15/2",
+   "parcelas": 12,
+   "foto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Lake_Eola_and_Orlando_Skyline_seen_in_2024.jpg/960px-Lake_Eola_and_Orlando_Skyline_seen_in_2024.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Lake_Eola_and_Orlando_Skyline_seen_in_2024.jpg",
+    "autor": "JER3L1337",
+    "licenca": "CC BY 4.0"
+   },
+   "tipo": "internacional",
+   "saida": "São Paulo",
+   "conferido": "2026-12-28",
+   "ativo": true
+  },
+  {
+   "rank": 4,
+   "destino": "Lisboa",
+   "pais": "Portugal",
+   "ida": "2027-03-08",
+   "volta": "2027-03-15",
+   "noites": 6,
+   "hotel": "easyHotel Lisbon",
+   "nota": 8.8,
+   "onde": "perto da Praça Marquês de Pombal",
+   "cafe": false,
+   "voo": "Voo direto por Guarulhos. Sai às 17h55 e chega às 6h20 do dia seguinte. Volta às 8h50",
+   "preco": 4866,
+   "antigo": null,
+   "caminho": "/trip/start/FH/CIT_6574/CIT_4093/2027-03-08/2027-03-15/CIT_4093/2027-03-08/2027-03-15/2",
+   "parcelas": 12,
+   "foto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Alfama_Lisboa.JPG/960px-Alfama_Lisboa.JPG",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Alfama_Lisboa.JPG",
+    "autor": "Yelkrokoyade",
+    "licenca": "CC BY-SA 3.0"
+   },
+   "tipo": "internacional",
+   "saida": "São Paulo",
+   "conferido": "2026-12-28",
+   "ativo": true
+  },
+  {
+   "rank": 7,
+   "destino": "Cancún",
+   "pais": "México",
+   "ida": "2027-03-08",
+   "volta": "2027-03-15",
+   "noites": 6,
+   "hotel": "Emporio Cancún",
+   "nota": 8.1,
+   "onde": "de frente para o mar",
+   "cafe": false,
+   "voo": "Ida com 1 parada, por Guarulhos, chega às 10h22 do dia seguinte. Volta com 1 parada, às 7h45",
+   "preco": 4855,
+   "antigo": null,
+   "caminho": "/trip/start/FH/CIT_6574/CIT_1569/2027-03-08/2027-03-15/CIT_1569/2027-03-08/2027-03-15/2",
+   "parcelas": 16,
+   "foto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22179809191).jpg",
+    "autor": "dronepicr",
+    "licenca": "CC BY 2.0"
+   },
+   "tipo": "internacional",
+   "saida": "São Paulo",
+   "conferido": "2026-12-28",
+   "ativo": true
   }
- ]
+ ],
+ "ranking_internacional": "Destinos internacionais mais buscados na Decolar para janeiro de 2027, divulgado em 15/12/2026"
 }

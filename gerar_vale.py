@@ -535,7 +535,7 @@ footer{background:var(--ink);border-top:0}footer div{color:#9a9a9a}footer a{colo
 .pk p{margin-top:0;margin-bottom:10px;font-size:14px;line-height:20px;color:var(--t2)}.pk p b{color:var(--t1);font-weight:600;font-size:15px}
 .pk-p{display:flex;align-items:flex-end;margin-top:auto;border-top:2px dashed var(--line);padding-top:12px}.pk-p s{font-size:14px;color:var(--t2)}.pk-p small{font-size:13px;color:var(--t2)}.slip.pk .por{font-size:42px;line-height:42px}
 .btn.pk-b{margin-top:12px;justify-content:center;background:var(--ac);color:#fff}.pk:hover .pk-b{background:var(--ac2)}
-.pk-o{margin-top:48px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
+.pk-o{margin-top:48px}.pk-sec{margin-top:40px}.pk-sec .pk-bar{margin-top:12px}.pk-sec .slip.pk[hidden]{display:none}.pk-pais{display:block;font:500 14px/20px var(--sans);font-stretch:100%;color:var(--t2);margin-top:2px}.pk-c,.pk-c a{font-size:12px;line-height:18px}
 .v-n{font-size:14px;line-height:21px;color:var(--t2);max-width:720px;margin:24px 0 0}
 @media(max-width:860px){.v-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.v-ico{height:88px}.v-ico svg{width:52px;height:52px}.viagem h3{font-size:19px;line-height:21px}.v-g .slip:first-child:nth-last-child(odd){grid-column:1/-1}
  .pk-g{grid-template-columns:1fr;gap:24px}.viagens .pk-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.viagens .slip.pk{flex:0 0 78%;padding:0 0 22px}
@@ -1175,11 +1175,11 @@ def faixa_aulas(sem):
 <div class="b-g">{''.join(card(p) for p in escolha)}</div></section>"""
 
 
-def cards_viagem(origem):
+def cards_viagem(origem, sem_carro=False):
     """origem ("home" ou "pagina") entra no código do clique, para a Awin mostrar de onde veio a venda."""
     return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(decolar_link(c, origem + "-" + ref))}" target="_blank" rel="sponsored noopener">
 <span class="sl-h"><span>DECOLAR</span><span></span></span><span class="v-ico">{ico}</span><h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
-                   for i, (n, t, b, c, ref, ico) in enumerate(viagens()))
+                   for i, (n, t, b, c, ref, ico) in enumerate(v for v in viagens() if not (sem_carro and v[4] == "carros")))
 
 
 def _periodo(p):
@@ -1197,9 +1197,10 @@ def card_pacote(p, origem, pos):
     par = f'<br>em até {p["parcelas"]}x sem juros' if p.get("parcelas") else ""
     de = f'<s>R$ {_reais(p["antigo"])}</s>' if p.get("antigo") and p["antigo"] > p["preco"] else ""
     ate = (date.fromisoformat(p["conferido"]) + timedelta(days=PACOTE_DIAS)).isoformat()
-    return f'''<a class="slip pk" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(decolar_link(p["caminho"], origem + "-" + slug(p["destino"])))}" target="_blank" rel="sponsored noopener">
+    dc = round(100 * (1 - p["preco"] / p["antigo"])) if p.get("antigo") and p["antigo"] > p["preco"] else 0
+    return f'''<a class="slip pk" data-rank="{p["rank"]}" data-preco="{p["preco"]}" data-desc="{dc}" data-saida="{e(p.get("saida", "São Paulo"))}" style="--tilt:{TILT[pos % len(TILT)] / 2}deg" href="{e(decolar_link(p["caminho"], origem + "-" + slug(p["destino"])))}" target="_blank" rel="sponsored noopener">
 <span class="pk-f"><img src="{e(foto["src"])}" alt="{e(p["destino"])}" width="640" height="400" {"" if pos < 2 and origem != "home" else 'loading="lazy" '}decoding="async"><b>{p["rank"]}º mais buscado</b></span>
-<h3>{e(p["destino"])}</h3><p class="pk-d"><b>{p["noites"]} noites, voo e hotel{" com café" if p.get("cafe") else ""}</b><br>{_periodo(p)}</p>
+<h3>{e(p["destino"])}{f'<small class="pk-pais">{e(p["pais"])}</small>' if p.get("pais") else ""}</h3><p class="pk-d"><b>{p["noites"]} noites, voo e hotel{" com café" if p.get("cafe") else ""}</b><br>{_periodo(p)}</p>
 <p class="pk-h">{e(p["hotel"])}, nota {str(p["nota"]).replace(".", ",")}<br>{e(p["onde"][0].upper() + p["onde"][1:])}</p><p class="pk-v">{e(p["voo"])}</p>
 <div class="pk-p" data-ate="{ate}"><div>{de}<div class="por"><span class="cifra">R$</span>{_reais(p["preco"])}</div><small>por pessoa, mais taxas{par}</small></div></div><span class="btn pk-b">Ver este pacote{I_ARROW}</span></a>'''
 
@@ -1210,7 +1211,7 @@ PK_JS = """<script>(function(){var h=new Date(Date.now()-108e5).toISOString().sl
 
 def faixa_viagens():
     """Faixa "Viagens" (só na home): os 4 pacotes mais baratos; sem pacote conferido, os atalhos."""
-    pk = sorted(pacotes(), key=lambda p: p["preco"])[:4]
+    pk = sorted([p for p in pacotes() if p.get("tipo", "nacional") == "nacional"], key=lambda p: p["preco"])[:4]
     if not pk:
         return f"""<section class="baratas viagens"><div class="b-h"><h2>Viagens</h2><p>Voo, hotel, pacote e carro na Decolar. <a href="/viagens/">Ver a página de viagens</a></p></div>
 <div class="v-g">{cards_viagem("home")}</div></section>"""
@@ -1278,29 +1279,99 @@ def esim_page():
                   "/viagens/esim/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/"), ("eSIM internacional", "/viagens/esim/")])))
 
 
+# Travelpayouts (conta 824329, projeto Valeocupom 619277). Links gerados pelo Marcelo no painel em 28/12/2026; são
+# os programas que o painel liberou para o projeto. O script Drive (TRAVELPAYOUTS, no <head>) também converte links.
+TP_EXTRAS = [  # nome, texto, botão, link, loja, ícone
+    ("Aluguel de carro", "Compare locadoras no aeroporto ou na cidade, no Brasil e fora", "Buscar carros", "https://economybookings.tpx.lu/4GL62MB1", "ECONOMYBOOKINGS",
+     _ico('<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2zM5 17v2M19 17v2M7 14h.01M17 14h.01"/>')),
+    ("Ingressos para atrações", "Museus, parques e mirantes com entrada comprada antes, sem fila na bilheteria", "Ver ingressos", "https://tiqets.tpx.lu/IQU3DmBS", "TIQETS",
+     _ico('<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>')),
+    ("Passeios e traslados", "Passeios de um dia, city tour e transporte do aeroporto ao hotel", "Ver passeios", "https://klook.tpx.lu/xjeormpL", "KLOOK",
+     _ico('<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/>'))]
+
+
+def cards_extras():
+    return "".join(f'''<a class="slip viagem" style="--tilt:{TILT[i % len(TILT)]}deg" href="{e(u)}" target="_blank" rel="sponsored noopener">
+<span class="sl-h"><span>{loja}</span><span></span></span><span class="v-ico">{ico}</span><h3>{e(n)}</h3><span class="v-t">{e(t)}</span><span class="v-b">{e(b)}{I_ARROW}</span></a>'''
+                   for i, (n, t, b, u, loja, ico) in enumerate(TP_EXTRAS))
+
+
+# Faixas de preço do filtro "Até quanto", por tipo de viagem
+PK_FAIXAS = {"nacional": (1500, 2000, 2500), "internacional": (3000, 4000, 5000)}
+
+
+def barra_pk(tipo, pk):
+    saidas = sorted({p.get("saida", "São Paulo") for p in pk})
+    ordem = "".join(f'<button type="button" data-ord="{o}" aria-pressed="{"true" if o == "rank" else "false"}">{n}</button>'
+                    for o, n in (("rank", "Mais procurados"), ("preco", "Menor preço"), ("desc", "Maior desconto")))
+    faixas = [f for f in PK_FAIXAS[tipo] if any(p["preco"] <= f for p in pk) and not all(p["preco"] <= f for p in pk)]
+    teto = '<button type="button" data-ate="" aria-pressed="true">Qualquer preço</button>' + "".join(
+        f'<button type="button" data-ate="{f}" aria-pressed="false">Até R$ {_reais(f)}</button>' for f in faixas)
+    sai = ("".join(f'<button type="button" data-sai="{e(x)}" aria-pressed="false">{e(x)}</button>' for x in saidas)
+           if len(saidas) > 1 else "")
+    return (f'<div class="subs pk-bar" role="group" aria-label="Ordenar">{ordem}</div>'
+            f'<div class="subs tipos pk-bar" role="group" aria-label="Até quanto por pessoa">{teto}</div>'
+            + (f'<div class="subs tipos pk-bar" role="group" aria-label="Saindo de">{sai}</div>' if sai else ""))
+
+
+PK_ORD_JS = """<script>(function(){document.querySelectorAll('.pk-sec').forEach(function(sec){var g=sec.querySelector('.pk-g'),cs=[].slice.call(g.children),ord='rank',ate='',sai='',vz=sec.querySelector('.pk-vazio');
+function ap(){cs.slice().sort(function(a,b){var x=+a.dataset[ord],y=+b.dataset[ord];return ord=='desc'?y-x:x-y}).forEach(function(c){g.appendChild(c)});var n=0;
+cs.forEach(function(c){var ok=(!ate||+c.dataset.preco<=+ate)&&(!sai||c.dataset.saida==sai);c.hidden=!ok;if(ok)n++});if(vz)vz.hidden=n>0}
+sec.querySelectorAll('.pk-bar button').forEach(function(b){b.addEventListener('click',function(){var grp=b.parentNode;grp.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',o===b&&!(b.dataset.sai!==undefined&&b.getAttribute('aria-pressed')=='true')?'true':'false')});
+if(b.dataset.ord!==undefined)ord=b.dataset.ord;if(b.dataset.ate!==undefined)ate=b.dataset.ate;if(b.dataset.sai!==undefined)sai=b.getAttribute('aria-pressed')=='true'?b.dataset.sai:'';ap()})})})})()</script>"""
+
+
+def sec_pacotes(tipo, pk, h2, sub):
+    if len(pk) < 3:
+        return ""
+    menor = min(p["preco"] for p in pk)
+    saidas = sorted({p.get("saida", "São Paulo") for p in pk})
+    de = f"Saindo de {saidas[0]}" if len(saidas) == 1 else "Escolha a cidade de saída"
+    return f"""<section class="pk-sec" id="{tipo}"><div class="b-h"><h2>{h2}</h2><p>{sub}. {de}<span class="pk-m">, a partir de R$ {_reais(menor)} por pessoa, mais taxas</span></p></div>
+{barra_pk(tipo, pk)}<div class="pk-g">{"".join(card_pacote(p, tipo, i) for i, p in enumerate(pk))}</div>
+<p class="v-n pk-vazio" hidden>Nenhum pacote nessa faixa de preço. Escolha outro valor.</p></section>"""
+
+
 def viagens_page():
     pk = pacotes()
+    nac = [p for p in pk if p.get("tipo", "nacional") == "nacional"]
+    inter = [p for p in pk if p.get("tipo") == "internacional"]
+    if len(nac) < 3:
+        nac = []
+    if len(inter) < 3:
+        inter = []
+    pk = nac + inter
+    extras = f"""<section class="pk-o"><div class="b-h"><h2>Complete a viagem</h2><p>Carro, ingressos e passeios no destino, no Brasil ou fora</p></div><div class="v-g">{cards_extras()}</div></section>"""
     if pk:
-        menor, conf = min(p["preco"] for p in pk), min(p["conferido"] for p in pk)
-        cab = f"""<h1>Praia com voo e hotel</h1><p>Pacotes para os destinos mais buscados do Brasil, saindo de São Paulo<span class="pk-m">, a partir de R$ {_reais(menor)} por pessoa, mais taxas. Preços vistos em {conf[8:]}/{conf[5:7]}</span></p>"""
+        conf = min(p["conferido"] for p in pk)
+        menor = min(p["preco"] for p in pk)
+        atalho = '<nav class="subs" aria-label="Tipo de viagem">' + "".join(f'<a href="#{t}">{n}</a>' for t, n, l in (("nacional", "Viagens nacionais", nac), ("internacional", "Viagens internacionais", inter)) if l) + "</nav>"
+        cab = f"""<h1>Pacotes de viagem com voo e hotel</h1><p>Os destinos mais buscados do Brasil e de fora<span class="pk-m">, a partir de R$ {_reais(menor)} por pessoa, mais taxas. Preços vistos em {conf[8:]}/{conf[5:7]}</span></p>{atalho}"""
         creditos = " · ".join(f'<a href="{e(p["foto"]["pagina"])}" target="_blank" rel="noopener">{e(p["destino"])}</a>: {e(p["foto"]["autor"])}, {e(p["foto"]["licenca"])}' for p in pk)
-        lista_pk = f"""<div class="pk-g">{"".join(card_pacote(p, "pagina", i) for i, p in enumerate(pk))}</div>{PK_JS}
-<p class="v-n">Preço por pessoa, em quarto para duas pessoas, sem taxas e impostos, que a Decolar mostra antes do pagamento. O valor e as vagas mudam durante o dia: vale o que aparecer lá.</p>
-<div class="b-h pk-o"><h2>Outra cidade ou outra data?</h2><p>Monte a sua viagem direto na Decolar</p></div>"""
-        rodape = f'<p class="v-n">A ordem segue o ranking de destinos mais buscados na Decolar para janeiro de 2027, divulgado em 15/12/2026. São Paulo ficou de fora por ser a cidade de saída.</p><p class="v-n pk-c">Fotos dos destinos, não dos hotéis (Wikimedia Commons, recortadas). {creditos}</p>'
-        titulo = "Pacotes de praia com voo e hotel saindo de São Paulo"
-        desc = f"{', '.join(p['destino'] for p in pk[:4])} e mais: pacotes com voo e hotel saindo de São Paulo, com preço, datas e nota do hotel."
+        lista_pk = (sec_pacotes("nacional", nac, "Viagens nacionais", "Praia com voo e hotel")
+                    + sec_pacotes("internacional", inter, "Viagens internacionais", "América do Sul, Estados Unidos, Europa e Caribe")
+                    + PK_JS + PK_ORD_JS
+                    + '<p class="v-n">Preço por pessoa, em quarto para duas pessoas, sem taxas e impostos, que a Decolar mostra antes do pagamento. O valor e as vagas mudam durante o dia: vale o que aparecer lá.</p>')
+        fontes = []
+        if nac:
+            fontes.append("No Brasil, a ordem segue o ranking de destinos mais buscados na Decolar para janeiro de 2027, divulgado em 15/12/2026; São Paulo ficou de fora por ser a cidade de saída.")
+        if inter:
+            fontes.append("Fora do Brasil, segue o ranking internacional da mesma pesquisa.")
+        rodape = f'<p class="v-n">{" ".join(fontes)}</p><p class="v-n pk-c">Fotos dos destinos, não dos hotéis (Wikimedia Commons, recortadas). {creditos}</p>'
+        titulo = "Pacotes de viagem nacionais e internacionais com voo e hotel"
+        desc = f"{', '.join(p['destino'] for p in (nac[:3] + inter[:3]))} e mais: pacotes com voo e hotel saindo de São Paulo, com preço, datas e nota do hotel."
     else:
-        cab = "<h1>Viagens</h1><p>Voo, hotel, pacote e carro na Decolar. Os preços e a disponibilidade aparecem lá, na hora da busca</p>"
+        cab = "<h1>Viagens</h1><p>Voo, hotel e pacote na Decolar, mais carro, ingressos e passeios. Os preços e a disponibilidade aparecem lá, na hora da busca</p>"
         lista_pk = rodape = ""
-        titulo, desc = "Viagens: voos, hotéis, pacotes e carros", "Atalhos para buscar passagens aéreas, hotéis, pacotes e aluguel de carro na Decolar, com dicas para comparar o valor final antes de comprar."
+        titulo, desc = "Viagens: voos, hotéis, pacotes e carros", "Atalhos para buscar passagens aéreas, hotéis, pacotes, aluguel de carro, ingressos e passeios, com dicas para comparar o valor final antes de comprar."
     corpo = f"""<main class="cheia"><section><div class="titulo"><div>{cab}</div></div>
-{lista_pk}<div class="v-g">{cards_viagem("pagina")}</div>
+{lista_pk}<div class="b-h pk-o"><h2>Outra cidade ou outra data?</h2><p>Monte a sua viagem direto na Decolar</p></div><div class="v-g">{cards_viagem("pagina", sem_carro=True)}</div>
+{extras}
 {faixa_esim("viagens")}
 <section class="como"><div><h2>Compare o pacote com a compra separada</h2><p>Some o voo e o hotel comprados à parte, nas mesmas datas, antes de fechar o pacote</p></div>
 <div><h2>Olhe o valor final</h2><p>Confira taxas e bagagem despachada. A tarifa mais baixa pode não incluir a mala</p></div>
 <div><h2>Leia a regra de cancelamento</h2><p>Ela muda de uma tarifa para outra. Veja a multa e o prazo antes de pagar</p></div></section>
-<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar ou na Simbye depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela loja.</p>{rodape}{redes()}</section></main>"""
+<p class="v-n">Os links desta página são de afiliado: se você comprar na Decolar, Economybookings, Tiqets, Klook ou Simbye depois de clicar, podemos receber uma comissão, sem custo extra para você. A compra, o pagamento e o atendimento são feitos pela loja.</p>{rodape}{redes()}</section></main>"""
     return pagina(f"{titulo} | {NOME}", desc[:160], "/viagens/", corpo, "viagens", busca=False, extra_head=jsonld(migalhas([("Viagens", "/viagens/")])))
 
 
@@ -1839,7 +1910,7 @@ def llms_txt(gs):
               "Os links de compra são links de afiliado. Preço, estoque e cupom podem mudar; o valor final é sempre o da loja.", "",
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
-    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): voos, hotéis, pacotes e carros na Decolar", f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil", f"- [Como conferimos]({SITE}/sobre/)"]
+    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): pacotes nacionais e internacionais com voo e hotel, carro, ingressos e passeios", f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil", f"- [Como conferimos]({SITE}/sobre/)"]
     linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord() if data_indexavel(d)]
     linhas += ["", "## Guias de compra"] + [f"- [{g['h1']}]({SITE}/guia/{g['slug']}/): {g['chamada']}" for g in guias_conta()] + ([f"- [Bicicleta aro 29: qual comprar]({SITE}/guia/{ARO29['slug']}/): {len(aro29())} modelos comparados"] if len(aro29()) >= 4 else []) + [f"- [Ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
     linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
