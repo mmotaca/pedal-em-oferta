@@ -232,6 +232,11 @@ def main():
         print("IG_TOKEN ainda não configurado: nada postado.")
         return
     escolher_api()
+    if "--teste" in sys.argv:  # só leitura: confere token, conta e cota de publicação
+        conta = conta_ig()
+        print("Cota:", api("GET", f"{conta}/content_publishing_limit", fields="quota_usage,config").get("data"))
+        print("Instagram ok: nada postado.")
+        return
     renovar_token()
     from datetime import date
     hoje = date.today()

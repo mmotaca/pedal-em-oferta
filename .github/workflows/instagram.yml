@@ -5,7 +5,13 @@ on:
     # Horário de Brasília = UTC - 3. Posta às 10h e 19h (pode atrasar alguns minutos).
     - cron: "13 13 * * *"
     - cron: "13 22 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "O que fazer (teste só confere o acesso, sem postar)"
+        type: choice
+        options: [teste, postar]
+        default: teste
 
 permissions:
   contents: write
@@ -28,7 +34,9 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID || '17841480766677512' }}
+          ACAO: ${{ inputs.acao || 'postar' }}
         run: |
+          if [ "$ACAO" = teste ]; then python3 instagram.py --teste; exit; fi
           git config user.name "pedal-bot"
           git config user.email "pedal-bot@users.noreply.github.com"
           python3 instagram.py
@@ -40,6 +48,7 @@ jobs:
           if [ -f .ig_token_novo ] && [ -n "$GH_TOKEN" ]; then gh secret set IG_TOKEN < .ig_token_novo && echo "Token salvo."; fi
           rm -f .ig_token_novo
       - name: Salvar o que já foi postado
+        if: inputs.acao != 'teste'
         run: |
           git add estado.json
           git diff --cached --quiet || git commit -m "Instagram postado [skip ci]"
