@@ -686,7 +686,7 @@ def sub_nav(url):
 
 
 def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head="", canonico=True):
-    nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a><a href="/cupom/amazon/" class="{"on" if nicho_on == "amazon" else ""}">Amazon</a>' + "".join(
+    nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/viagens/" class="{"on" if nicho_on == "viagens" else ""}">Viagens</a><a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
     if sl_ and (d_ - date.today()).days <= 40:
@@ -698,6 +698,8 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     if AULAS_NO_AR and len(aulas()) >= 4:
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/volta-as-aulas/" class="{"on" if nicho_on == "aulas" else ""}">Volta às aulas</a>' + nav[i_:]
+    i_ = nav.index("</a>") + 4  # Amazon logo depois de "Todas": no celular o resto do menu fica escondido
+    nav = nav[:i_] + f'<a href="/cupom/amazon/" class="{"on" if nicho_on == "amazon" else ""}">Amazon</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return marcar_cliques(f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
