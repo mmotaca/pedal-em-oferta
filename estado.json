@@ -71,10 +71,11 @@
   "ml172",
   "ml110",
   "ml142",
-  "ml141"
+  "ml141",
+  "ml148"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Esporte e ciclismo",
+ "ultimo_nicho": "Calçados e roupas",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -117,5 +118,5 @@
   "ml119.jpg",
   "top5-2026-12-27.jpg"
  ],
- "ultima_cat": "Capacetes e proteção"
+ "ultima_cat": "Bolsas e mochilas"
 }
