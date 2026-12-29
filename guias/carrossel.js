@@ -28,7 +28,7 @@ function slide(s) {
     valor: () => `${marca}<div class="f" style="flex:1">${foto(s.foto)}</div><div class="so">${s.sobre}</div><div class="vl">${s.valor}<small>${s.unidade}</small></div><p>${s.sub}</p>`,
     barras: () => {
       const m = Math.max(...s.itens.flatMap(i => [i[1], i[2]]));
-      return `${marca}${h(s.linhas)}<div class="bs">${s.itens.map(([n, v, x], k) => `<div><div class="n"><span>${n}</span><span>R$ ${v}${x ? ` a ${x}` : ''}</span></div><div class="b"><i class="m" style="width:${x / m * 100}%"></i><i class="${x ? 'g' : 'k'}" style="width:${v / m * 100}%"></i></div></div>`).join('')}<div class="lg"><span><i class="g"></i>${s.legenda[0]}</span><span><i class="m"></i>${s.legenda[1]}</span></div></div><p>${s.sub}</p>`;
+      return `${marca}${h(s.linhas)}<div class="bs">${s.itens.map(([n, v, x, cor], k) => `<div><div class="n"><span>${n}</span><span>R$ ${v}${x ? ` a ${x}` : ''}</span></div><div class="b"><i class="m" style="width:${x / m * 100}%"></i><i class="${cor || (x ? 'g' : 'k')}" style="width:${v / m * 100}%"></i></div></div>`).join('')}${s.legenda ? `<div class="lg"><span><i class="g"></i>${s.legenda[0]}</span><span><i class="m"></i>${s.legenda[1]}</span></div>` : ''}</div><p>${s.sub}</p>`;
     },
     compra: () => `${marca}${h(s.linhas)}${s.itens.map(i => `<div class="cp"><div class="f">${foto(i.foto)}</div><div><p>${i.t}</p><b>${i.r}</b><p>${i.s}</p></div></div>`).join('')}`,
     final: () => `${marca}<div style="flex:.6"></div>${h(s.linhas)}<p>${s.sub}</p><div class="et">${s.etiqueta}</div><div style="flex:1"></div><div class="so">${s.pergunta}</div>`,
