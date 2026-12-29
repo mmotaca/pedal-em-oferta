@@ -73,10 +73,11 @@
   "ml142",
   "ml141",
   "ml148",
-  "sp14"
+  "sp14",
+  "ml117"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Casa",
+ "ultimo_nicho": "Calçados e roupas",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -119,5 +120,5 @@
   "ml119.jpg",
   "top5-2026-12-27.jpg"
  ],
- "ultima_cat": "Banho e decoração"
+ "ultima_cat": "Roupas"
 }
