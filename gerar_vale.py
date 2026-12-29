@@ -191,14 +191,14 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .g-lista{list-style:none;padding:0;margin:24px 0}.g-lista li{border-top:1px solid var(--line);padding:20px 0}.g-lista h2{font-size:18px;font-weight:500;margin:0 0 4px}.g-lista h2 a{color:inherit;text-decoration:none}.g-preco{font:13px/20px var(--mono)!important;color:var(--t3)!important;margin:0 0 8px}.g-lista h3{font-size:16px;font-weight:500;margin:0 0 4px}.g-lista h3 a{color:inherit;text-decoration:none}.g-lista li p{margin:0 0 8px}.g-lista li p:last-child{margin:0}.g-rev{margin-left:12px;font-size:14px;color:var(--t2)}.g-faq{font-size:20px;font-weight:500;margin:32px 0 8px}.guia h3{font-size:16px;font-weight:500;margin:20px 0 4px}
 .conta{margin:24px 0;padding:20px;background:#fff;border:2px solid var(--ink);border-radius:12px}.conta-t{font:13px/18px var(--mono)!important;color:var(--t3)!important;margin:0 0 12px;padding-bottom:12px;border-bottom:1.5px dashed rgba(17,17,17,.3)}
 .conta dl{margin:0}.conta dl div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:10px 0}.conta dt{font-weight:600;font-size:17px;line-height:24px}.conta dt small{display:block;font:12px/18px var(--mono);color:var(--t3)}.conta dd{margin:0;font-weight:700;font-stretch:78%;font-size:34px;line-height:38px;text-align:right;white-space:nowrap}
-.conta dl .cf{grid-template-columns:64px 1fr auto;align-items:center}.conta .fto{line-height:0}.conta .fto img{width:64px;height:80px;object-fit:contain}
+.conta dl .cf{align-items:center}.conta .cf dt{position:relative;min-height:80px;padding-left:80px;display:flex;flex-direction:column;justify-content:center}.conta .cf img{position:absolute;left:0;top:0;width:64px;height:80px;object-fit:contain}
 .conta .pe{margin:8px 0 0;padding-top:12px;border-top:1.5px dashed rgba(17,17,17,.3)}
 .calc{margin:16px 0 24px}.calc-c{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}.calc label{display:block;font-size:14px;line-height:20px;font-weight:500}.calc-c input[type=text]{width:100%;box-sizing:border-box;margin-top:6px;height:44px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font:500 18px var(--mono);background:#fff;color:var(--ink)}.calc input[type=range]{width:100%;height:44px;margin-top:6px;accent-color:var(--ink)}
 .calc ul{list-style:none;margin:0;padding:0}.calc li{padding:10px 0;border-top:1px solid var(--line)}.calc li p{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:14px;line-height:20px;color:var(--t1)}.calc li b{white-space:nowrap;text-align:right}.calc li b small{display:block;font-weight:400;font-size:12px;line-height:16px;color:var(--t3)}
 .cbar{display:block;position:relative;height:18px;border-radius:4px;background:rgba(17,17,17,.06);overflow:hidden}.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px 0 0 4px}.cbar .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.cbar .g{background:#d7261e}.vento .cbar .g{background:#111}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:18px;color:var(--t2);margin:0 0 8px}.leg span{display:flex;align-items:center;gap:6px}.leg i{position:static;display:inline-block;width:18px;height:12px;border-radius:3px}.leg .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.leg .g{background:#d7261e}.leg .v{background:#111}
 .guia-l{padding-left:20px;margin:0 0 8px;color:var(--t2);font-size:15px;line-height:24px}.guia-l li{margin-bottom:6px}.guia-l a{color:inherit}.escolha .gas{font:13px/18px var(--mono);color:var(--t3);margin:-6px 0 10px}
-@media(max-width:480px){.calc-c{grid-template-columns:1fr}.conta{padding:16px}.conta dd{font-size:28px}}
+@media(max-width:480px){.calc-c{grid-template-columns:1fr}.conta{padding:16px}.conta dd{font-size:28px}.conta .cf dt{padding-left:58px;min-height:64px}.conta .cf img{width:48px;height:64px}}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
@@ -1946,14 +1946,14 @@ if(h)h.addEventListener('input',f);k.addEventListener('input',f)}})();</script>"
 
 
 def _recibo_foto(x):
-    return f'<dd class="fto"><img src="/{e(x["foto"])}" alt="" width="64" height="80"></dd>' if x.get("foto") else ""
+    return f'<img src="/{e(x["foto"])}" alt="" width="64" height="80">' if x.get("foto") else ""
 
 
 def guia_conta_page(g):
     url = f"/guia/{g['slug']}/"
     rc = g["recibo"]
     fx = lambda a, b: f"R$ {a}" if a == b else f"R$ {a} a {b}"
-    recibo = f"""<div class="conta"><p class="conta-t">{e(rc["titulo"])}</p><dl>{"".join(f'<div{" class=cf" if x.get("foto") else ""}>{_recibo_foto(x)}<dt>{e(x["nome"])}<small>{e(x["nota"])}</small></dt><dd>{fx(*x["faixa"])}</dd></div>' for x in rc["itens"])}</dl><p class="pe">{e(rc["pe"])}</p></div>"""
+    recibo = f"""<div class="conta"><p class="conta-t">{e(rc["titulo"])}</p><dl>{"".join(f'<div{" class=cf" if x.get("foto") else ""}><dt>{_recibo_foto(x)}{e(x["nome"])}<small>{e(x["nota"])}</small></dt><dd>{fx(*x["faixa"])}</dd></div>' for x in rc["itens"])}</dl><p class="pe">{e(rc["pe"])}</p></div>"""
     textos = "".join(f'<h2 class="g-faq">{e(t["h2"])}</h2>' + "".join(f"<p>{x}</p>" for x in t.get("p", []))
                      + (f'<ul class="guia-l">{"".join(f"<li>{e(x)}</li>" for x in t["lista"])}</ul>' if t.get("lista") else "") for t in g["textos"])
     of, blocos, usadas = g["ofertas"], "", []
@@ -1969,7 +1969,7 @@ def guia_conta_page(g):
     fontes = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in g["fontes"])
     dia = "/".join(reversed(g["data"].split("-")))
     corpo = f"""<main><article class="review guia"><div class="meta"><span>Guias</span><span class="conf">{I_CHECK}publicado {dia}</span></div>
-<h1>{e(g["h1"])}</h1><p>{g["resposta"]}</p>{recibo}{'<p><a class="btn" href="#ofertas">Ver ofertas de hoje</a></p>' if blocos else ""}{calc_html(g["calc"])}{textos}{ofertas}<p class="rel">{verao_}{listas}</p>
+<h1>{e(g["h1"])}</h1><p>{g["resposta"]}</p>{recibo}{f'<p><a class="btn" href="#ofertas">{"Ver ofertas" if len(usadas) > 1 else "Ver oferta"} de hoje</a></p>' if blocos else ""}{calc_html(g["calc"])}{textos}{ofertas}<p class="rel">{verao_}{listas}</p>
 <h2 class="g-faq">Perguntas frequentes</h2>{perguntas}<h2 class="g-faq">Como fizemos a conta</h2><p>{e(g["como"])}</p><ul class="guia-l">{fontes}</ul>
 <p class="nota">Preços das ofertas vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     org = {"@type": "Organization", "name": NOME, "url": SITE + "/"}

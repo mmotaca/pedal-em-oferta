@@ -35,12 +35,12 @@
     "foto": "guia-geladeira-1-porta-velha-v1.webp"
    },
    {
-    "nome": "Duplex nova, frost free",
+    "nome": "Duplex nova",
     "faixa": [
      25,
      40
     ],
-    "nota": "377 a 393 litros, inverter",
+    "nota": "frost free inverter, 377 a 393 litros",
     "foto": "guia-geladeira-nova-v1.webp"
    }
   ],
@@ -147,7 +147,7 @@
  ],
  "ofertas": {
   "titulo": "Oferta de hoje",
-  "intro": "Preço conferido no anúncio. É a única geladeira que passou na nossa conferência até agora; quando entrar outra, ela aparece aqui.",
+  "intro": "Preço conferido no anúncio. Quando outra geladeira passar na conferência, ela aparece aqui.",
   "grupos": [
    {
     "nome": "Geladeira",
