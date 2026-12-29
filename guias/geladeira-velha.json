@@ -1,0 +1,326 @@
+{
+ "slug": "geladeira-velha-gasta-quanto-vale-trocar",
+ "data": "2026-12-29",
+ "nome": "Geladeira velha: quanto gasta e quando vale trocar",
+ "h1": "Geladeira velha gasta quanto? A conta de quando vale trocar",
+ "title": "Geladeira velha gasta quanto por mês? Vale a pena trocar?",
+ "descricao": "Duplex antiga passa de R$ 90 por mês de luz; uma nova fica entre R$ 25 e R$ 40. Veja em quanto tempo a troca se paga e quando é melhor esperar.",
+ "chamada": "Consumo medido em laboratório, de 1 porta e duplex, e em quanto tempo uma nova se paga",
+ "nicho": "Casa",
+ "cats": [
+  "Eletrodomésticos"
+ ],
+ "so": "geladeira|refrigerador|freezer|frigobar",
+ "imagem": "guia-geladeira-velha-v1.jpg",
+ "resposta": "<b>Se a sua é uma duplex com mais de 20 anos, trocar costuma valer.</b> As duas que achamos com medição de laboratório gastavam R$ 92 e R$ 134 de luz por mês. Uma duplex nova gasta de R$ 25 a R$ 40. Já a geladeira antiga de 1 porta gasta bem menos do que a fama: se ainda gela bem, a conta manda esperar.",
+ "recibo": {
+  "titulo": "1 mês ligada, kWh a R$ 1",
+  "itens": [
+   {
+    "nome": "Duplex velha",
+    "faixa": [
+     92,
+     134
+    ],
+    "nota": "24 e 26 anos de uso",
+    "foto": "guia-geladeira-duplex-velha-v1.webp"
+   },
+   {
+    "nome": "1 porta velha",
+    "faixa": [
+     35,
+     79
+    ],
+    "nota": "11 a 37 anos de uso",
+    "foto": "guia-geladeira-1-porta-velha-v1.webp"
+   },
+   {
+    "nome": "Duplex nova, frost free",
+    "faixa": [
+     25,
+     40
+    ],
+    "nota": "377 a 393 litros, inverter",
+    "foto": "guia-geladeira-nova-v1.webp"
+   }
+  ],
+  "pe": "O teste da etiqueta mudou desde que as velhas foram medidas. Leia a diferença como estimativa, não como promessa."
+ },
+ "calc": {
+  "horas": 24,
+  "kwh": 1.0,
+  "titulo": "Calcule com a sua conta de luz",
+  "intro": "Geladeira fica ligada o dia todo, então só falta o preço do kWh que está na sua conta.",
+  "legenda": [
+   "Geladeira antiga",
+   ""
+  ],
+  "preta": "Geladeira nova",
+  "itens": [
+   {
+    "nome": "Brastemp duplex, 26 anos",
+    "tipo": "velha",
+    "kwh_mes": 133.7
+   },
+   {
+    "nome": "Brastemp duplex, 24 anos",
+    "tipo": "velha",
+    "kwh_mes": 92.4
+   },
+   {
+    "nome": "Brastemp 1 porta, 23 anos",
+    "tipo": "velha",
+    "kwh_mes": 79.2
+   },
+   {
+    "nome": "Consul 1 porta, 13 anos",
+    "tipo": "velha",
+    "kwh_mes": 65.7
+   },
+   {
+    "nome": "Consul 1 porta, 11 anos",
+    "tipo": "velha",
+    "kwh_mes": 35.4
+   },
+   {
+    "nome": "Electrolux IF43 nova, 390 litros",
+    "tipo": "vento",
+    "kwh_mes": 39.7
+   },
+   {
+    "nome": "Samsung RT38 nova, 393 litros",
+    "tipo": "vento",
+    "kwh_mes": 28
+   },
+   {
+    "nome": "Consul CRM44 nova, 377 litros",
+    "tipo": "vento",
+    "kwh_mes": 24.9
+   }
+  ],
+  "nota": "Antigas medidas em laboratório; novas pelo consumo informado na ficha."
+ },
+ "textos": [
+  {
+   "h2": "Em quanto tempo a nova se paga",
+   "p": [
+    "Fizemos a conta com uma geladeira de R$ 3.000 que gasta 25 kWh por mês, só pela economia de luz:"
+   ],
+   "lista": [
+    "No lugar da duplex de 26 anos: 2 anos e 4 meses.",
+    "No lugar da duplex de 24 anos: 3 anos e 8 meses.",
+    "No lugar de uma antiga de 1 porta, na média das dez medidas (53 kWh por mês): quase 9 anos."
+   ]
+  },
+  {
+   "h2": "O que aconteceu em quem trocou de verdade",
+   "p": [
+    "No Rio, a Light trocou geladeiras de famílias em comunidades e verificou a economia por medição: 523 kWh por ano em cada troca, ou uns R$ 44 por mês com o kWh a R$ 1. Nesse ritmo, uma de R$ 3.000 se paga em quase 6 anos."
+   ]
+  },
+  {
+   "h2": "Troque sem dó se",
+   "lista": [
+    "É uma duplex com mais de 20 anos.",
+    "O motor quase não para, mesmo com a porta fechada.",
+    "Já pediu conserto caro, como motor ou gás.",
+    "Forma gelo demais ou a comida estraga antes da hora."
+   ]
+  },
+  {
+   "h2": "Espere mais um pouco se",
+   "lista": [
+    "É de 1 porta, gela bem e a borracha está inteira.",
+    "O problema é só a borracha: feche a porta numa folha de papel e puxe. Se sair fácil, troque a borracha antes de pensar em geladeira nova.",
+    "Ela está colada na parede, ao lado do fogão ou no sol. Mudar de lugar não custa nada."
+   ]
+  },
+  {
+   "h2": "Como escolher a nova",
+   "p": [
+    "<b>Olhe o kWh por mês, não só a letra.</b> Desde janeiro de 2026 a etiqueta tem só A, B e C. Ainda pode haver geladeira com a etiqueta antiga, de A+++ para baixo, e as duas não se comparam direto.",
+    "<b>Compre o tamanho que você usa.</b> Geladeira maior custa mais e tende a gastar mais.",
+    "<b>Frost free não é vilã.</b> As três novas da nossa conta são frost free e gastam menos que quase todas as antigas de 1 porta que foram medidas.",
+    "<b>Não deixe a velha ligada na área.</b> Com as duas na tomada, a conta sobe em vez de cair."
+   ]
+  }
+ ],
+ "ofertas": {
+  "titulo": "Oferta de hoje",
+  "intro": "Preço conferido no anúncio. É a única geladeira que passou na nossa conferência até agora; quando entrar outra, ela aparece aqui.",
+  "grupos": [
+   {
+    "nome": "Geladeira",
+    "inclui": "^(geladeira|refrigerador)",
+    "max": 4
+   }
+  ],
+  "consumo": {
+   "ml58": "24,9 kWh por mês: cerca de R$ 25 de luz"
+  }
+ },
+ "faq": [
+  [
+   "Quanto uma geladeira gasta por mês?",
+   "Uma duplex frost free nova, de 377 a 393 litros, gasta de 25 a 40 kWh por mês. Com o kWh a R$ 1, são R$ 25 a R$ 40. As antigas medidas em laboratório foram de 35 a 134 kWh por mês."
+  ],
+  [
+   "Geladeira velha gasta mais energia?",
+   "Em geral, sim, mas depende do tipo. Nas medições que usamos, as duplex com mais de 20 anos gastaram 92 e 134 kWh por mês, e uma de 1 porta com 11 anos gastou 35."
+  ],
+  [
+   "Como saber quanto a minha gasta?",
+   "Um medidor de tomada (wattímetro) mostra o kWh. Deixe por uma semana, divida por 7 e multiplique por 30."
+  ],
+  [
+   "Vale a pena desligar a geladeira à noite?",
+   "Não. Ela esquenta, a comida corre risco e o motor trabalha mais para gelar tudo de novo."
+  ],
+  [
+   "Dá para trocar de graça?",
+   "Algumas distribuidoras de energia trocam geladeiras antigas de famílias de baixa renda. Pergunte na sua, porque as regras e as datas mudam."
+  ]
+ ],
+ "como": "O consumo das antigas vem de uma dissertação da Universidade Federal de Itajubá, que reúne 12 geladeiras usadas testadas em laboratório: duas duplex e dez de 1 porta. É uma amostra pequena. O das novas é o informado pelo fabricante ou pela loja. Multiplicamos os kWh do mês pelo preço do kWh; usamos R$ 1 porque a tarifa residencial média é de cerca de R$ 0,83 sem impostos. O tempo para se pagar é o preço dividido pela economia do mês, sem contar juros. Não testamos os aparelhos. As geladeiras antigas das imagens são ilustrações.",
+ "fontes": [
+  [
+   "UNIFEI, dissertação de Emerson Salvador (2013), medições de geladeiras usadas",
+   "https://repositorio.unifei.edu.br/jspui/bitstream/123456789/831/1/dissertacao_salvador_2013.pdf"
+  ],
+  [
+   "PUC-Rio, trocas de geladeira da Light, economia de 523 kWh por ano",
+   "https://www.maxwell.vrac.puc-rio.br/35064/35064_5.PDF"
+  ],
+  [
+   "Casas Bahia, ficha da Consul CRM44MK",
+   "https://www.casasbahia.com.br/geladeira-consul-crm44mk-duplex-inverter-377l-frost-free-inox/p/55070757"
+  ],
+  [
+   "Samsung, ficha da RT38 de 393 litros",
+   "https://www.samsung.com/br/refrigerators/top-mount-freezer/rt6300d-top-mount-freezer-ai-energy-mode-391l-silver-rt38dg6120s9fz"
+  ],
+  [
+   "Casas Bahia, ficha da Electrolux IF43",
+   "https://www.casasbahia.com.br/geladeira-electrolux-frost-free-duplex-efficient-com-autosense-390l-if43/p/1564667123"
+  ],
+  [
+   "Electrolux, mudança na etiqueta de eficiência",
+   "https://loja.electrolux.com.br/inspira/blog/mudanca-na-etiqueta-de-eficiencia-energetica"
+  ],
+  [
+   "Band, etiqueta de geladeira com três classes em 2026",
+   "https://www.band.com.br/ciencia-e-tecnologia/noticias/inmetro-aperta-regra-para-refrigeradores-em-2026-e-pode-baixar-gasto-de-luz-202512301445"
+  ],
+  [
+   "Calculadora de Energia, tarifas da ANEEL em 25/12/2026",
+   "https://calculadoraenergia.com.br/tarifa/light"
+  ]
+ ],
+ "carrossel": {
+  "fotos": [
+   "duplex-velha",
+   "ml58"
+  ],
+  "og": {
+   "linhas": [
+    "Geladeira velha",
+    "gasta quanto?"
+   ],
+   "etiqueta": "Fizemos a conta"
+  },
+  "slides": [
+   {
+    "tipo": "capa",
+    "linhas": [
+     "Sua geladeira",
+     "velha gasta",
+     "quanto por mês?"
+    ],
+    "etiqueta": "Fizemos a conta",
+    "gancho": "E em quanto tempo uma nova se paga"
+   },
+   {
+    "tipo": "valor",
+    "foto": "duplex-velha",
+    "sobre": "Duplex de 24 e 26 anos",
+    "valor": "R$ 92 a 134",
+    "unidade": "por mês",
+    "sub": "Só de luz. Medido em laboratório, com o kWh a R$ 1"
+   },
+   {
+    "tipo": "valor",
+    "foto": "ml58",
+    "sobre": "Duplex nova, frost free",
+    "valor": "R$ 25 a 40",
+    "unidade": "por mês",
+    "sub": "Modelos inverter de 377 a 393 litros, pelo consumo da ficha"
+   },
+   {
+    "tipo": "barras",
+    "linhas": [
+     "Mas nem toda",
+     "velha é vilã"
+    ],
+    "itens": [
+     [
+      "Duplex, 26 anos",
+      134,
+      0,
+      "g"
+     ],
+     [
+      "1 porta, 23 anos",
+      79,
+      0,
+      "g"
+     ],
+     [
+      "1 porta, 11 anos",
+      35,
+      0,
+      "g"
+     ],
+     [
+      "Duplex nova",
+      25,
+      0,
+      "k"
+     ]
+    ],
+    "sub": "Gasto de luz por mês, kWh a R$ 1"
+   },
+   {
+    "tipo": "compra",
+    "linhas": [
+     "Vale trocar?"
+    ],
+    "itens": [
+     {
+      "foto": "duplex-velha",
+      "t": "Duplex com mais de 20 anos",
+      "r": "Vale",
+      "s": "Uma nova de R$ 3.000 se paga em 2 a 4 anos"
+     },
+     {
+      "foto": "1-porta-velha",
+      "t": "1 porta que ainda gela bem",
+      "r": "Espere",
+      "s": "Só pela luz, leva quase 9 anos para se pagar"
+     }
+    ]
+   },
+   {
+    "tipo": "final",
+    "linhas": [
+     "Quantos anos",
+     "tem a sua?"
+    ],
+    "sub": "No site tem a conta completa e uma oferta de geladeira conferida",
+    "etiqueta": "valeocupom.com.br",
+    "pergunta": "Conta aqui nos comentários"
+   }
+  ],
+  "legenda": "Sua geladeira velha gasta quanto por mês? Duplex com mais de 20 anos passou de R$ 90 só de luz. Já a de 1 porta gasta menos do que a fama. A conta de quando vale trocar está no link da bio. Quantos anos tem a sua? #geladeira #contadeluz #economia #casa #eletrodomesticos"
+ },
+ "facebook": "Sua geladeira velha gasta quanto por mês? Fizemos a conta com medições de laboratório e kWh a R$ 1:\n\nDuplex de 24 e 26 anos: R$ 92 e R$ 134 por mês\n1 porta, de 11 a 37 anos: R$ 35 a R$ 79 por mês\nDuplex nova, frost free: R$ 25 a R$ 40 por mês\n\nNa duplex velha, uma nova de R$ 3.000 se paga em 2 a 4 anos. Na de 1 porta que ainda gela bem, leva quase 9, então dá para esperar.\n\nA conta completa está aqui: https://valeocupom.com.br/guia/geladeira-velha-gasta-quanto-vale-trocar/\n\nQuantos anos tem a sua?"
+}

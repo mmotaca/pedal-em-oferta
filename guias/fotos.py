@@ -9,6 +9,8 @@ ofertas = {p["id"]: p for p in json.loads((AQUI.parent / "ofertas.json").read_te
 (AQUI / "fotos").mkdir(exist_ok=True)
 for arq in AQUI.glob("*.json"):
     for i in json.loads(arq.read_text(encoding="utf-8")).get("carrossel", {}).get("fotos", []):
+        if i not in ofertas:  # ilustração feita à mão, já está em guias/fotos/
+            continue
         r = requests.get(ofertas[i]["img"], timeout=30, headers={"User-Agent": "Mozilla/5.0"})
         r.raise_for_status()
         (AQUI / "fotos" / f"{i}.webp").write_bytes(r.content)
