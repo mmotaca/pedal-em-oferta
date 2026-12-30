@@ -377,7 +377,7 @@ def garantir_cfg(db, c):
 
 def teste(termo):
     for n in offers(keyword=termo, sortType=int(os.environ.get("SORT", "2")), isAMSOffer=True, page=1, limit=50):
-        print(f"{n.get('itemId')} | extra {num(n.get('sellerCommissionRate')):.0%} | total {num(n.get('commissionRate')):.0%} | "
+        print(f"{n.get('shopId')}.{n.get('itemId')} | extra {num(n.get('sellerCommissionRate')):.0%} | total {num(n.get('commissionRate')):.0%} | "
               f"R$ {n.get('priceMin')} | -{n.get('priceDiscountRate')}% | nota {n.get('ratingStar')} | {n.get('sales')} vendas | "
               f"fim {datetime.fromtimestamp(int(num(n.get('periodEndTime'))), BRT):%d/%m/%Y} | {n.get('productName', '')[:60]}"
               f" | {motivo_recusa(n, PADRAO, set()) or 'SERVE'}")
