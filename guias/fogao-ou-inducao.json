@@ -12,12 +12,12 @@
  ],
  "so": "fog[ãa]o|cooktop",
  "imagem": "guia-fogao-inducao-v1.jpg",
- "resposta": "<b>Só pela conta do mês, a indução empata com o gás ou ganha dele.</b> O que um botijão de R$ 116 faz no fogão custa de R$ 63 a R$ 124 de luz na indução, com o kWh a R$ 1. Quanto mais chama escapa pelos lados da sua panela, mais a indução ganha. Mas o cooktop, as panelas e a instalação custam caro: se o seu fogão funciona bem, trocar só para economizar demora anos para se pagar.",
+ "resposta": "<b>Com o kWh perto de R$ 1, a indução quase empata com o gás ou gasta menos.</b> O que um botijão de R$ 116 faz no fogão custa de R$ 63 a R$ 124 de luz na indução. Quanto mais chama escapa pelos lados da sua panela, mais a indução ganha. Mas o cooktop, as panelas e a instalação custam caro: se o seu fogão funciona bem, trocar só para economizar demora anos para se pagar.",
  "recibo": {
   "titulo": "O serviço de 1 botijão, kWh a R$ 1",
   "itens": [
    {
-    "nome": "Fogão a gás",
+    "nome": "Fogão ou cooktop a gás",
     "faixa": [
      116,
      116
@@ -31,7 +31,7 @@
      63,
      124
     ],
-    "nota": "63 kWh se escapa muita chama no gás, 124 se escapa pouca",
+    "nota": "depende da chama que escapa da panela",
     "foto": "guia-fogao-inducao-v1.webp"
    }
   ],
@@ -181,6 +181,9 @@
   ]
  ],
  "carrossel": {
+  "extra": [
+   "sp23"
+  ],
   "fotos": [
    "sp22",
    "sp24"
@@ -207,7 +210,7 @@
    {
     "tipo": "valor",
     "foto": "sp22",
-    "sobre": "Fogão a gás",
+    "sobre": "Fogão ou cooktop a gás",
     "valor": "R$ 116",
     "unidade": "por botijão",
     "sub": "Preço médio no país em dezembro. Dura uns 60 dias para três pessoas"

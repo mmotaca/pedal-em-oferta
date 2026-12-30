@@ -8,7 +8,8 @@ AQUI = Path(__file__).resolve().parent
 ofertas = {p["id"]: p for p in json.loads((AQUI.parent / "ofertas.json").read_text(encoding="utf-8"))["produtos"]}
 (AQUI / "fotos").mkdir(exist_ok=True)
 for arq in AQUI.glob("*.json"):
-    for i in json.loads(arq.read_text(encoding="utf-8")).get("carrossel", {}).get("fotos", []):
+    c = json.loads(arq.read_text(encoding="utf-8")).get("carrossel", {})
+    for i in c.get("fotos", []) + c.get("extra", []):  # extra: só para conferir a foto da oferta, não entra no carrossel
         if i not in ofertas:  # ilustração feita à mão, já está em guias/fotos/
             continue
         r = requests.get(ofertas[i]["img"], timeout=30, headers={"User-Agent": "Mozilla/5.0"})
