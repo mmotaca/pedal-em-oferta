@@ -76,10 +76,11 @@
   "sp14",
   "ml117",
   "sp6",
-  "sp2"
+  "sp2",
+  "sp21"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Beleza",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -122,5 +123,5 @@
   "ml119.jpg",
   "top5-2026-12-27.jpg"
  ],
- "ultima_cat": "Sapatos e sandálias"
+ "ultima_cat": "Pele e skincare"
 }
