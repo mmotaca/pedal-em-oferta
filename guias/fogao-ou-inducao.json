@@ -26,12 +26,12 @@
     "foto": "guia-fogao-gas-v1.webp"
    },
    {
-    "nome": "Cooktop de indução",
+    "nome": "Indução",
     "faixa": [
      63,
      124
     ],
-    "nota": "depende da chama que escapa da panela",
+    "nota": "conforme a chama que escapa",
     "foto": "guia-fogao-inducao-v1.webp"
    }
   ],
