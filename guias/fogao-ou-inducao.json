@@ -1,0 +1,285 @@
+{
+ "slug": "fogao-a-gas-ou-cooktop-de-inducao-qual-gasta-menos",
+ "data": "2026-12-30",
+ "nome": "Fogão a gás ou cooktop de indução: qual gasta menos",
+ "h1": "Fogão a gás ou cooktop de indução: qual gasta menos por mês?",
+ "title": "Fogão a gás ou indução: qual gasta menos por mês?",
+ "descricao": "O serviço de um botijão de R$ 116 sai por R$ 63 a R$ 124 de luz na indução. Veja a conta, calcule com os seus preços e saiba quando vale trocar o fogão.",
+ "chamada": "Quanto custa na luz o serviço de um botijão, e em quanto tempo o cooktop se paga",
+ "nicho": "Casa",
+ "cats": [
+  "Eletrodomésticos"
+ ],
+ "so": "fog[ãa]o|cooktop",
+ "imagem": "guia-fogao-inducao-v1.jpg",
+ "resposta": "<b>Só pela conta do mês, a indução empata com o gás ou ganha dele.</b> O que um botijão de R$ 116 faz no fogão custa de R$ 63 a R$ 124 de luz na indução, com o kWh a R$ 1. Quanto mais chama escapa pelos lados da sua panela, mais a indução ganha. Mas o cooktop, as panelas e a instalação custam caro: se o seu fogão funciona bem, trocar só para economizar demora anos para se pagar.",
+ "recibo": {
+  "titulo": "O serviço de 1 botijão, kWh a R$ 1",
+  "itens": [
+   {
+    "nome": "Fogão a gás",
+    "faixa": [
+     116,
+     116
+    ],
+    "nota": "botijão de 13 kg, preço médio no país",
+    "foto": "guia-fogao-gas-v1.webp"
+   },
+   {
+    "nome": "Cooktop de indução",
+    "faixa": [
+     63,
+     124
+    ],
+    "nota": "63 kWh se escapa muita chama no gás, 124 se escapa pouca",
+    "foto": "guia-fogao-inducao-v1.webp"
+   }
+  ],
+  "pe": "A faixa é larga porque os testes não concordam sobre o gás: o da etiqueta brasileira dá 63% ou mais de aproveitamento na nota A, e a Energy Star, dos Estados Unidos, fala em 32%."
+ },
+ "calc": {
+  "tipo": "gas",
+  "dias": 60,
+  "botijao": 116,
+  "kwh": 1.0,
+  "kwh_botijao": [
+   63.2,
+   124.4
+  ],
+  "nota_d": 0.905,
+  "titulo": "Calcule com o seu botijão e a sua luz",
+  "intro": "Marque quantos dias dura o botijão na sua casa. Em média, são uns 60 dias para três pessoas."
+ },
+ "textos": [
+  {
+   "h2": "Uma regra rápida",
+   "p": [
+    "Divida o preço do seu botijão por 124. Com o botijão a R$ 116, dá R$ 0,94. Se o seu kWh, já com impostos, custa menos que isso, a indução gasta menos até na melhor hipótese do gás. Se custa um pouco mais, ela ainda ganha quando a panela é pequena e a chama sobra dos lados."
+   ]
+  },
+  {
+   "h2": "Em quanto tempo a indução se paga",
+   "p": [
+    "Com o botijão durando 60 dias, o gás sai por R$ 58 por mês. Na melhor hipótese, a indução economiza R$ 26 por mês. Um cooktop de 4 bocas de R$ 1.170 leva 3 anos e 8 meses para se pagar, sem contar instalação e panelas. Na pior hipótese, a luz sai R$ 4 mais cara por mês que o gás, e ele não se paga."
+   ]
+  },
+  {
+   "h2": "Vá de indução se",
+   "lista": [
+    "Vai montar ou reformar a cozinha e ainda não comprou fogão.",
+    "Seu kWh é barato, ou você tem energia solar sobrando.",
+    "Quer cozinhar sem chama, sem botijão e com um vidro liso para limpar.",
+    "A casa tem 220 V e a instalação aguenta. Um cooktop de 4 bocas da Brastemp, por exemplo, puxa 7.200 W."
+   ]
+  },
+  {
+   "h2": "Fique no gás se",
+   "lista": [
+    "O seu fogão funciona bem e a ideia é só economizar.",
+    "Você usa muito o forno: o cooktop não tem, e o forno elétrico é outra compra.",
+    "Falta luz com frequência na sua rua.",
+    "Suas panelas são de alumínio e você não quer trocar."
+   ]
+  },
+  {
+   "h2": "O teste do ímã",
+   "p": [
+    "Encoste um ímã de geladeira no fundo da panela. Se grudar, ela deve funcionar na indução. Ferro e inox com fundo magnético funcionam. Alumínio, cobre, vidro e cerâmica só com um disco magnético no fundo."
+   ]
+  },
+  {
+   "h2": "Vai comprar a gás? Olhe a nota da mesa",
+   "p": [
+    "<b>A etiqueta vai de A a E.</b> Na nota A, a mesa aproveita 63% ou mais do gás. Na D, 57%.",
+    "<b>A diferença cabe no bolso.</b> O que custa R$ 116 de gás num fogão A custa R$ 128 num D. Com um botijão a cada 60 dias, são uns R$ 74 por ano.",
+    "<b>Panela maior que a chama.</b> Chama que passa do fundo esquenta a cozinha, não a comida."
+   ]
+  },
+  {
+   "h2": "Antes de instalar a indução",
+   "p": [
+    "Cooktop de 4 bocas pede circuito só dele, 220 V, com cabo e disjuntor na medida do manual. É serviço de eletricista, sem extensão nem adaptador. O portátil de 1 boca é um jeito barato de testar antes de mudar a cozinha."
+   ]
+  }
+ ],
+ "ofertas": {
+  "titulo": "Ofertas de hoje",
+  "intro": "Preço sem cupom, conferido na Shopee. Confira a voltagem antes de pagar.",
+  "grupos": [
+   {
+    "nome": "Para testar a indução ou trocar de vez",
+    "inclui": "cooktop de indu[cç][aã]o",
+    "max": 3
+   },
+   {
+    "nome": "Para ficar no gás",
+    "inclui": "^(fog[aã]o|cooktop a g[aá]s)",
+    "max": 3
+   }
+  ],
+  "consumo": {
+   "sp22": "Bivolt: a energia é só para acender",
+   "sp23": "127 V, 1 boca, para testar antes da reforma",
+   "sp24": "220 V, 4 bocas, com eletricista"
+  }
+ },
+ "faq": [
+  [
+   "Cooktop de indução gasta muita luz?",
+   "Para fazer o serviço de um botijão inteiro, ele gasta de 63 a 124 kWh. Se o seu botijão dura 60 dias, são de 32 a 62 kWh por mês, ou R$ 32 a R$ 62 com o kWh a R$ 1."
+  ],
+  [
+   "Quanto dura um botijão de 13 kg?",
+   "O Sindigás fala em 60 dias, em média, numa casa com três pessoas. Muda com o tamanho da família e o uso do forno."
+  ],
+  [
+   "Indução funciona com qualquer panela?",
+   "Não. O fundo precisa ser magnético. Se um ímã gruda, a panela deve funcionar."
+  ],
+  [
+   "Cooktop de indução de 4 bocas funciona em 127 V?",
+   "Os dois modelos de 4 bocas que olhamos são 220 V. Em 127 V, o mais comum é o portátil de 1 boca."
+  ],
+  [
+   "Cooktop a gás gasta menos que fogão?",
+   "Não por ser cooktop. O que conta é a nota da etiqueta: na tabela do Inmetro de 2024 há cooktop com nota B e fogão com nota A."
+  ]
+ ],
+ "como": "Um botijão tem 13 kg de gás, e cada quilo tem 11.100 kcal, segundo a ANP: são 168 kWh de calor. Na indução, usamos 85% de aproveitamento, da Energy Star. No gás, usamos dois números: 63%, o mínimo da nota A na etiqueta brasileira, e 32%, da Energy Star. Os métodos de teste são diferentes, por isso mostramos a faixa e não um valor só. O preço do botijão é a média nacional da ANP na semana de 13 a 19 de dezembro de 2026, R$ 116,06. O kWh a R$ 1 parte da tarifa residencial média de cerca de R$ 0,83 sem impostos. A conta trata todo o gás como se fosse usado nas bocas; o que vai para o forno a indução não substitui. Não testamos os aparelhos.",
+ "fontes": [
+  [
+   "ANP, fatores de conversão 2026, poder calorífico do GLP",
+   "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2026/outras-pecas-documentais/fatores-de-conversao-2026.pdf"
+  ],
+  [
+   "Times Brasil, preço médio do botijão na ANP, 13 a 19/12/2026",
+   "https://timesbrasil.com.br/brasil/gasolina-recua-015-e-diesel-cai-084-gas-de-cozinha-encarece/"
+  ],
+  [
+   "Inmetro, tabela de fogões e fornos a gás, 2024",
+   "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/fogoes-e-fornos-domesticos-a-gas/tabela-pbe-fogoes-2024.pdf"
+  ],
+  [
+   "Energy Star, aproveitamento da indução e do gás",
+   "https://www.energystar.gov/about/2021_residential_induction_cooking_tops"
+  ],
+  [
+   "Sindigás, duração do botijão, dezembro de 2024",
+   "https://sindigas.org.br/Download/PANORAMAS/NOVO%20GLP%20EM%20MOVIMENTO_DEZ_2024-%20REV%202.pdf"
+  ],
+  [
+   "Brastemp, ficha do cooktop de indução BDJ77AB",
+   "https://www.brastemp.com.br/cooktop-4-bocas-de-inducao-brastemp-com-flexizone-branco-bdj77ab-326125610/p"
+  ],
+  [
+   "uGreen, instalação elétrica e panelas para indução",
+   "https://www.ugreen.com.br/fogao-de-inducao-ou-fogao-a-gas-qualidade-do-ar-eficiencia-instalacao-eletrica-panelas-e-quando-trocar-vale-a-pena/"
+  ],
+  [
+   "Calculadora de Energia, tarifas da ANEEL em 25/12/2026",
+   "https://calculadoraenergia.com.br/tarifa/light"
+  ]
+ ],
+ "carrossel": {
+  "fotos": [
+   "sp22",
+   "sp24"
+  ],
+  "og": {
+   "linhas": [
+    "Gás ou indução:",
+    "qual gasta",
+    "menos?"
+   ],
+   "etiqueta": "Fizemos a conta"
+  },
+  "slides": [
+   {
+    "tipo": "capa",
+    "linhas": [
+     "Gás ou indução:",
+     "qual gasta",
+     "menos?"
+    ],
+    "etiqueta": "Fizemos a conta",
+    "gancho": "O resultado muda com o tamanho da sua panela"
+   },
+   {
+    "tipo": "valor",
+    "foto": "sp22",
+    "sobre": "Fogão a gás",
+    "valor": "R$ 116",
+    "unidade": "por botijão",
+    "sub": "Preço médio no país em dezembro. Dura uns 60 dias para três pessoas"
+   },
+   {
+    "tipo": "valor",
+    "foto": "sp24",
+    "sobre": "Indução, mesmo serviço",
+    "valor": "R$ 63 a 124",
+    "unidade": "de luz",
+    "sub": "Com o kWh a R$ 1. Quanto mais chama escapa da panela no gás, mais a indução ganha"
+   },
+   {
+    "tipo": "barras",
+    "linhas": [
+     "No mês, com um",
+     "botijão a cada",
+     "60 dias"
+    ],
+    "itens": [
+     [
+      "Gás, fogão nota A",
+      58,
+      0,
+      "k"
+     ],
+     [
+      "Indução",
+      32,
+      62,
+      ""
+     ]
+    ],
+    "legenda": [
+     "Escapa muita chama no gás",
+     "Escapa pouca"
+    ],
+    "sub": "Botijão a R$ 116 e kWh a R$ 1"
+   },
+   {
+    "tipo": "compra",
+    "linhas": [
+     "Vale trocar?"
+    ],
+    "itens": [
+     {
+      "foto": "sp24",
+      "t": "Vai montar a cozinha agora",
+      "r": "Indução",
+      "s": "Se tem 220 V e um ímã gruda no fundo das panelas"
+     },
+     {
+      "foto": "sp22",
+      "t": "O fogão a gás funciona bem",
+      "r": "Espere",
+      "s": "Um cooktop de R$ 1.170 leva mais de 3 anos para se pagar"
+     }
+    ]
+   },
+   {
+    "tipo": "final",
+    "linhas": [
+     "Quantos dias",
+     "dura o botijão",
+     "na sua casa?"
+    ],
+    "sub": "No site você põe os seus preços e vê quem ganha",
+    "etiqueta": "valeocupom.com.br",
+    "pergunta": "Conta aqui nos comentários"
+   }
+  ],
+  "legenda": "Gás ou indução: qual gasta menos? O que um botijão de R$ 116 faz no fogão custa de R$ 63 a R$ 124 de luz na indução. Se a chama sobra dos lados da panela, a indução ganha. A calculadora está no link da bio. Quantos dias dura o botijão aí? #fogao #cooktop #inducao #gasdecozinha #economia"
+ },
+ "facebook": "Gás ou indução: qual gasta menos? Fizemos a conta com o botijão a R$ 116 e o kWh a R$ 1:\n\nFogão a gás: R$ 116 por botijão\nIndução, para o mesmo serviço: R$ 63 a R$ 124 de luz\n\nQuanto mais chama escapa pelos lados da panela, mais a indução ganha. Mas um cooktop de 4 bocas de R$ 1.170 leva mais de 3 anos para se pagar, então quem tem fogão bom pode esperar.\n\nDá para calcular com os seus preços aqui: https://valeocupom.com.br/guia/fogao-a-gas-ou-cooktop-de-inducao-qual-gasta-menos/\n\nQuantos dias dura o botijão na sua casa?"
+}

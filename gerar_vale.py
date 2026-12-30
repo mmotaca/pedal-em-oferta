@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .calc ul{list-style:none;margin:0;padding:0}.calc li{padding:10px 0;border-top:1px solid var(--line)}.calc li p{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:14px;line-height:20px;color:var(--t1)}.calc li b{white-space:nowrap;text-align:right}.calc li b small{display:block;font-weight:400;font-size:12px;line-height:16px;color:var(--t3)}
 .cbar{display:block;position:relative;height:18px;border-radius:4px;background:rgba(17,17,17,.06);overflow:hidden}.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px 0 0 4px}.cbar .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.cbar .g{background:#d7261e}.vento .cbar .g{background:#111}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:18px;color:var(--t2);margin:0 0 8px}.leg span{display:flex;align-items:center;gap:6px}.leg i{position:static;display:inline-block;width:18px;height:12px;border-radius:3px}.leg .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.leg .g{background:#d7261e}.leg .v{background:#111}
-.guia-l{padding-left:20px;margin:0 0 8px;color:var(--t2);font-size:15px;line-height:24px}.guia-l li{margin-bottom:6px}.guia-l a{color:inherit}.escolha .gas{font:13px/18px var(--mono);color:var(--t3);margin:-6px 0 10px}
+.calc-c .todo{grid-column:1/-1}.calc .calc-r{margin:0 0 12px;font-weight:600;font-size:17px;line-height:24px;color:var(--t1)}.guia-l{padding-left:20px;margin:0 0 8px;color:var(--t2);font-size:15px;line-height:24px}.guia-l li{margin-bottom:6px}.guia-l a{color:inherit}.escolha .gas{font:13px/18px var(--mono);color:var(--t3);margin:-6px 0 10px}
 @media(max-width:480px){.calc-c{grid-template-columns:1fr}.conta{padding:16px}.conta dd{font-size:28px}.conta .cf dt{padding-left:58px;min-height:64px}.conta .cf img{width:48px;height:64px}}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
@@ -1908,7 +1908,7 @@ def aro29_page():
 # Guias com conta (série pedida pelo Marcelo em 27/12): um arquivo em guias/*.json por guia, publicado em /guia/<slug>/ e listado
 # no alto de /guia/. As listas automáticas por categoria continuam no mesmo endereço, logo abaixo.
 # calc.itens: "kwh_h" (consumo por hora), "kwh_ano" (etiqueta do ar-condicionado, 2.080 h) ou "kwh_mes" (aparelho sempre ligado,
-# como geladeira: as horas não mudam a conta). "max_w" é opcional e desenha até onde o gasto pode ir.
+# como geladeira: as horas não mudam a conta). calc.tipo "gas" troca tudo por calc_gas_html (botijão x kWh). "max_w" é opcional e desenha até onde o gasto pode ir.
 HORAS_ANO_AR = 2080
 
 
@@ -1927,7 +1927,26 @@ def _kwh_h(x):
     return x["kwh_h"] if "kwh_h" in x else x["kwh_ano"] / HORAS_ANO_AR if "kwh_ano" in x else 0
 
 
+def calc_gas_html(c):
+    """Gás x indução. "kwh_botijao" é quanto a indução gasta, no mínimo e no máximo, para fazer o serviço de um botijão;
+    "nota_d" é o que um fogão nota A gasta de gás comparado a um nota D (57/63)."""
+    br = lambda v: f"{v:.2f}".replace(".", ",")
+    campo = lambda i, t, v: f'<label>{t}<input id="{i}" type="text" inputmode="decimal" autocomplete="off" value="{br(v)}"></label>'
+    linha = lambda cl, i, t: f'<li class="{cl}" id="{i}"><p><span>{t}</span><b><span class="v"></span></b></p><span class="cbar" aria-hidden="true"><i class="m"></i><i class="g"></i></span></li>'
+    a, b = c["kwh_botijao"]
+    return f"""<h2 class="g-faq">{e(c["titulo"])}</h2><p>{e(c["intro"])}</p><div class="calc"><div class="calc-c"><label class="todo">O botijão dura: <output id="g-do">{c["dias"]}</output> dias<input id="g-d" type="range" min="15" max="150" step="5" value="{c["dias"]}"></label>{campo("g-b", "Preço do botijão (R$)", c["botijao"])}{campo("g-k", "Preço do kWh (R$)", c["kwh"])}</div>
+<p class="calc-r" id="g-r" aria-live="polite"></p><ul>{linha("vento", "g-1", "Seu fogão a gás hoje")}{linha("", "g-2", "Cooktop de indução")}{linha("vento", "g-3", "Fogão nota A, se o seu for nota D")}</ul>
+<p class="leg"><span><i class="g"></i>Indução, se escapa muita chama no gás</span><span><i class="m"></i>Se escapa pouca</span></p><p class="nota">Valores por mês de 30 dias, só de gás ou de luz.</p></div>
+<script>(function(){{var $=function(i){{return document.getElementById(i)}},n=function(i){{return parseFloat($(i).value.replace(',','.'))}},r=function(v){{return 'R$ '+Math.round(v).toLocaleString('pt-BR')}};
+function f(){{var d=+$('g-d').value,b=n('g-b'),k=n('g-k');$('g-do').textContent=d;if(!(b>0&&b<1000&&k>0&&k<10))return;var m=30/d,g=b*m,x={a}*m*k,y={b}*m*k,t=Math.max(g,y);
+[['g-1',g,0],['g-2',x,y],['g-3',g*{c["nota_d"]},0]].forEach(function(l){{var q=$(l[0]);q.querySelector('.v').textContent=r(l[1])+(l[2]?' a '+r(l[2]):'');q.querySelector('.g').style.width=l[1]/t*100+'%';q.querySelector('.m').style.width=l[2]/t*100+'%'}});
+$('g-r').textContent=y<=g?'Com esses preços, a indução gasta menos: de '+r(g-y)+' a '+r(g-x)+' por mês.':x>=g?'Com esses preços, o gás gasta menos: de '+r(x-g)+' a '+r(y-g)+' por mês.':'Depende da panela: a indução pode economizar até '+r(g-x)+' ou custar até '+r(y-g)+' a mais por mês.'}}
+['g-d','g-b','g-k'].forEach(function(i){{$(i).addEventListener('input',f)}});f()}})();</script>"""
+
+
 def calc_html(c):
+    if c.get("tipo") == "gas":
+        return calc_gas_html(c)
     h, k = c["horas"], c["kwh"]
     linhas = [(x, (x["kwh_mes"] if "kwh_mes" in x else _kwh_h(x) * h * 30) * k, x.get("max_w", 0) / 1000 * h * 30 * k) for x in c["itens"]]
     topo = max(max(v, m) for _, v, m in linhas)
