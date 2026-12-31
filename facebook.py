@@ -31,7 +31,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from postar import brl, com_preco_seguro, desconto, dia_de_post, ordenar
+from postar import brl, com_preco_seguro, desconto, dia_de_post, ordenar, url_campanha
 
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
@@ -58,7 +58,7 @@ def dia_de_folga(cfg, estado, dia):
 
 
 def link(p):
-    return f"{SITE}/oferta/{p['slug']}/"
+    return url_campanha(f"{SITE}/oferta/{p['slug']}/", "facebook", conteudo=p["slug"])
 
 
 def legenda(p, provas=False):
@@ -77,7 +77,8 @@ def legenda(p, provas=False):
 
 
 def texto_da_dica(post):
-    fim = f"\n\n👉 Ofertas que a gente conferiu: {post['link']}" if post["link"] else ""
+    url = url_campanha(post['link'], 'facebook', campanha='dicas') if post['link'] else ''
+    fim = f"\n\n👉 Ofertas que a gente conferiu: {url}" if url else ""
     return f"{post['titulo']}\n\n{post['texto']}{fim}"
 
 

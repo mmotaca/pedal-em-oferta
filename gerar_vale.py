@@ -1,12 +1,14 @@
 """Gera o site Vale o Cupom (pasta vale/) a partir de ofertas.json.
 O Cloudflare Pages roda: python3 gerar_vale.py  (pasta de saída: vale)
 Cada oferta pode ter "nicho" e "loja"; sem isso, entra em "Esporte e ciclismo" / "Mercado Livre"."""
+import hashlib
 import html
 import json
 import re
 import shutil
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from postar import brl, desconto, ordenar
 
@@ -89,8 +91,24 @@ AMAZON_VITRINES = [("Ofertas do Dia da Amazon", "Descontos relâmpago e ofertas 
                    ("Mais vendidos em Beleza", "Ranking da Amazon, atualizado a cada hora", "https://www.amazon.com.br/gp/bestsellers/beauty"),
                    ("Mais vendidos em Moda", "Tênis, roupas e acessórios", "https://www.amazon.com.br/gp/bestsellers/fashion")]
 e = lambda s: html.escape(str(s or ""), quote=True)
-hoje = date.today().isoformat()
-atualizado = max((p.get("data", "") for p in produtos), default="")
+# O site informa datas de Brasília; ordenar DD/MM/AAAA como texto dá erro na virada do mês.
+HOJE_BR = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+
+
+def data_conferencia(p):
+    """Data documentada de conferência, sem inventar a data de hoje se faltar."""
+    try:
+        return datetime.strptime(p.get("data") or "", "%d/%m/%Y").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def ultima_conferencia(ps):
+    datas = [d for p in ps if (d := data_conferencia(p)) is not None]
+    return max(datas).strftime("%d/%m/%Y") if datas else ""
+
+
+atualizado = ultima_conferencia(produtos)
 INSTA = cfg.get("insta") or "https://www.instagram.com/valeocupom/"
 TIKTOK = cfg.get("tiktok") or "https://www.tiktok.com/@valeocupom"
 nichos_usados = [n for n in NICHOS if any(p["nicho"] == n for p in produtos + sem_preco)]
@@ -584,6 +602,23 @@ CK_CSS = """
 
 @media(max-width:560px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px}}
 """
+# Mesmo CSS em todas as páginas, com nome por conteúdo: o navegador baixa uma vez
+# e o reaproveita sem servir estilos antigos depois de uma atualização.
+# CTA explícito de compra, inclusive no celular (a regra anterior escondia .go).
+CONVERSAO_CSS = """
+.slip .sl-p{flex-wrap:wrap;align-items:baseline}
+.slip .sl-p .por{min-width:0;overflow-wrap:anywhere}
+.slip .sl-p .go{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;flex:0 0 100%;width:100%;min-height:44px;height:auto;padding:8px 6px;border-radius:9px;text-align:center;font:600 14px/18px var(--sans);white-space:normal;text-decoration:none}
+.slip .sl-p .go:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.slip .sl-p .go .ic{width:16px;height:16px;flex:none}
+.compra-atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.compra-atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--t1);font-size:14px;font-weight:600;text-decoration:none}
+.compra-atalhos a:hover,.compra-atalhos a:focus-visible{border-color:var(--ink);text-decoration:underline}
+.compartilhar-oferta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.compartilhar-oferta .btn2{margin:0;min-height:44px}.compartilhar-oferta button[hidden]{display:none}.compartilhar-oferta [role=status]{color:var(--t2);font-size:13px}
+"""
+CSS_COMPLETO = FONT_FACE + CSS + CK_CSS + CONVERSAO_CSS
+CSS_ARQUIVO = "vale-" + hashlib.sha256(CSS_COMPLETO.encode("utf-8")).hexdigest()[:12] + ".css"
 CK_HTML = """<section class="ck" id="ck" aria-label="Aviso de cookies" hidden><p>Usamos cookies para saber quais ofertas fazem mais sucesso e melhorar o site. <a href="/cookies/">Saiba mais</a></p>
 <button type="button" id="ck-ok">OK</button></section>"""
 GA_JS = """<script>
@@ -603,7 +638,8 @@ function mudar(v){gravar(v);b.hidden=true;v=='1'?ligar():desligar();rot();var m=
 d.getElementById('ck-ok').addEventListener('click',function(){mudar('1')});rot();
 if(t)t.addEventListener('click',function(){mudar(ler()=='0'?'1':'0')});
 function clique(e){if(!on||w['ga-disable-'+G]||(e.type=='auxclick'&&e.button!=1))return;var a=e.target.closest('a[data-o]');if(!a)return;
-gtag('event','clique_oferta',{oferta:a.dataset.o,loja:a.dataset.l,pagina:location.pathname,transport_type:'beacon'})}
+var pos=a.classList.contains('go')?'card':a.closest('.hero')?'destaque':a.closest('.vitrine')?'pagina_oferta':'outros';
+gtag('event','clique_oferta',{oferta:a.dataset.o,loja:a.dataset.l,pagina:location.pathname,posicao:pos,transport_type:'beacon'})}
 d.addEventListener('click',clique);d.addEventListener('auxclick',clique)})();
 </script>""".replace("__ID__", GA_ID)
 
@@ -651,16 +687,16 @@ MANIFEST = {"name": "Vale o Cupom", "short_name": "Vale o Cupom", "description":
                       {"src": "/icon-maskable-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 
 SW = """const C='vc-v2';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/icon-192-v2.png'])))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/icon-192-v2.png','/__CSS__'])))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
 e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});
-"""
+""".replace("__CSS__", CSS_ARQUIVO)
 
 
 # Verão (pedido do Marcelo em 24/12): de dezembro a março, aba "Verão", página /verao/ e faixa no alto da home.
 VERAO_CATS = ("Ar e ventilação", "Verão e piscina")
-VERAO_NO_AR = date.today().month in (12, 1, 2, 3)
+VERAO_NO_AR = HOJE_BR.month in (12, 1, 2, 3)
 
 
 def verao():
@@ -674,8 +710,8 @@ def verao():
 AULAS_CATS = ("Bolsas e mochilas", "Tênis", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
 AULAS_SEMPRE = ("Bolsas e mochilas", "Lancheiras e garrafas", "Material escolar", "Mesa de estudo")
 AULAS_MARCAS = ("nike", "adidas", "puma", "olympikus", "bibi", "molekinho", "faber-castell", "stanley")
-AULAS_NO_AR = date.today().month in (12, 1, 2)
-AULAS_ANO = date.today().year + (date.today().month == 12)
+AULAS_NO_AR = HOJE_BR.month in (12, 1, 2)
+AULAS_ANO = HOJE_BR.year + (HOJE_BR.month == 12)
 
 
 def aulas():
@@ -733,8 +769,8 @@ def pacotes():
     arq = BASE / "viagens.json"
     if not arq.exists():
         return []
-    ps = [p for p in json.loads(arq.read_text(encoding="utf-8"))["pacotes"] if p.get("ativo") and (date.today() - date.fromisoformat(p["conferido"])).days <= PACOTE_DIAS
-          and (date.fromisoformat(p["ida"]) - date.today()).days >= 5]
+    ps = [p for p in json.loads(arq.read_text(encoding="utf-8"))["pacotes"] if p.get("ativo") and (HOJE_BR - date.fromisoformat(p["conferido"])).days <= PACOTE_DIAS
+          and (date.fromisoformat(p["ida"]) - HOJE_BR).days >= 5]
     return sorted(ps, key=lambda p: p["rank"]) if len(ps) >= 3 else []
 
 
@@ -780,7 +816,7 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     nav = f'<a href="/" class="{"on" if not nicho_on else ""}">Todas</a>' + "".join(
         f'<a href="/{slug(n)}/" class="{"on" if n == nicho_on else ""}">{e(n)}</a>' for n in nichos_usados) + f'<a href="/viagens/" class="{"on" if nicho_on == "viagens" else ""}">Viagens</a><a href="/cupom/mercado-livre/" class="{"on" if nicho_on == "cupom" else ""}">Cupom Mercado Livre</a><a href="/guia/" class="{"on" if nicho_on == "guia" else ""}">Guias</a>'
     sl_, nome_, d_ = next(((a, b, c) for a, b, c, *_ in datas_ord()), (None, None, None))
-    if sl_ and (d_ - date.today()).days <= 40:
+    if sl_ and (d_ - HOJE_BR).days <= 40:
         i_ = nav.index("</a>") + 4
         nav = nav[:i_] + f'<a href="/datas/{sl_}/" class="{"on" if nicho_on == "data-" + sl_ else ""}">{e(nome_)}</a>' + nav[i_:]
     if VERAO_NO_AR and verao():
@@ -793,11 +829,11 @@ def pagina(titulo, descricao, url, corpo, nicho_on="", busca=True, extra_head=""
     nav = nav[:i_] + f'<a href="/cupom/amazon/" class="{"on" if nicho_on == "amazon" else ""}">Amazon</a>' + nav[i_:]
     caixa = f'<label class="busca">{I_SEARCH}<input id="busca" type="search" placeholder="Buscar" aria-label="Buscar ofertas"></label>' if busca else ''
     return marcar_cliques(f"""<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">{TRAVELPAYOUTS}<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{TRAVELPAYOUTS}
 <title>{e(titulo)}</title><meta name="msvalidate.01" content="9380DB78DC8487B758C58494EA070B9E"><meta name="description" content="{e(descricao)}">{f'<link rel="canonical" href="{SITE}{url}">' if canonico else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}"><meta property="og:url" content="{SITE}{url}">
 <link rel="icon" href="/favicon-v2.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffd21f"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><meta name="apple-mobile-web-app-title" content="Vale o Cupom">{FONTES}{extra_head}
-<style>{FONT_FACE}{CSS}{CK_CSS}</style></head><body>
+<link rel="stylesheet" href="/{CSS_ARQUIVO}"></head><body>
 <header><div class="top"><a class="logo" href="/" aria-label="Vale o Cupom, página inicial">{TICKET}<b>Vale o Cupom</b></a>{caixa}<a class="hdr-app" href="/app/" aria-label="Instalar app">{I_PHONE}<span>Instalar app</span></a></div>
 <nav class="nichos" aria-label="Nichos">{nav}</nav></header>
 {corpo}
@@ -917,7 +953,7 @@ def card(p, pos=99, foto=None):
 <a class="foto" href="{url}">{foto_card(p, p['titulo'], pos if foto is None else foto)}{stamp}</a>
 <h2><a href="{url}">{e(p['titulo'])}</a></h2>{loja}{de}
 <div class="sl-p"><span class="pl">Por</span><span class="por">{preco_html(p["preco"])}</span>
-<a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Pegar oferta: {e(p['titulo'])}">{I_ARROW}</a></div>{fre}</article>"""
+<a class="go" href="{e(p["link"])}" target="_blank" rel="sponsored noopener" aria-label="Ver oferta na loja: {e(p['titulo'])}">Ver oferta{I_ARROW}</a></div>{fre}</article>"""
 
 
 I_INSTA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>'
@@ -1055,6 +1091,17 @@ def _destaque_fixo(ps):
     return next((p for p in vale if p["id"] == fixo.get("id")), None) or max(mesmo_tipo, key=desconto, default=None)
 
 
+def atalhos_compra():
+    itens = []
+    if AULAS_NO_AR and len(aulas()) >= 4:
+        itens.append(("/volta-as-aulas/", "Volta às aulas"))
+    if VERAO_NO_AR and verao():
+        itens.append(("/verao/", "Ofertas de verão"))
+    if any(p.get("loja") == "Mercado Livre" for p in produtos):
+        itens.append(("/cupom/mercado-livre/", "Cupons Mercado Livre"))
+    return '<nav class="compra-atalhos" aria-label="Encontre ofertas por tema">' + "".join(f'<a href="{e(u)}">{e(t)}</a>' for u, t in itens) + '</nav>' if itens else ""
+
+
 def achado(ps):
     """Topo da home: título + Achado do dia como cupom fiscal que se imprime.
     Achado = marca de vitrine ou cosmético com bom desconto."""
@@ -1066,7 +1113,7 @@ def achado(ps):
     if not cand:
         return None, ""
     top = sorted(cand, key=desconto, reverse=True)[:3]
-    p = _destaque_fixo(ps) or top[date.today().toordinal() % len(top)]
+    p = _destaque_fixo(ps) or top[HOJE_BR.toordinal() % len(top)]
     d = desconto(p)
     url = f"/oferta/{e(p['slug'])}/"
     ncup = sum(1 for q in ps if q.get("cupom"))
@@ -1077,7 +1124,7 @@ def achado(ps):
     return p, f"""<section class="hero"><div>
 <p class="h-t" aria-hidden="true">O cupom<span>tá na nota</span></p>
 <p class="lead">Cada oferta aqui foi aberta com login na loja, porque o cupom só aparece assim. Somando as {len(ps)} ofertas do site, a economia passa de <b>{brl(eco)}</b></p>
-<div class="acts"><a class="btn grande" href="#lista">Ver as ofertas{I_ARROW}</a><a class="btn2 grande" href="/sobre/">Como conferimos</a></div>
+<div class="acts"><a class="btn grande" href="#lista">Ver as ofertas{I_ARROW}</a><a class="btn2 grande" href="/sobre/">Como conferimos</a></div>{atalhos_compra()}
 <div class="stats"><div><b>{len(ps)}</b><span>ofertas no ar</span></div><div><b>{ncup}</b><span>com cupom</span></div><div><b>{e(dm(atualizado))}</b><span>última conferência</span></div></div></div>
 <div class="rec"><div class="slot"></div><div class="paper">
 <div class="p-c"><b>VALE O CUPOM</b><br>ACHADO DO DIA<br>conferido {e(dm(p.get('data')))}</div><div class="hr"></div>
@@ -1318,7 +1365,7 @@ def _usd(v):
 
 def card_esim(d, origem, pos):
     foto, ate = d["foto"], date.fromisoformat(d["conferido"]) + timedelta(days=ESIM_DIAS)
-    if date.today() <= ate:
+    if HOJE_BR <= ate:
         preco = f'''<div class="pk-p" data-l="Simbye" data-ate="{ate.isoformat()}"><div><div class="por"><span class="cifra">US$</span>{_usd(d["gb1"])}</div><small>1 GB por 7 dias<br>5 GB por 30 dias: US$ {_usd(d["gb5"])}</small></div></div>'''
     else:
         preco = '<div class="pk-p"><b>Veja o preço de hoje na Simbye</b></div>'
@@ -1465,7 +1512,8 @@ def lateral():
 
 JS = """<script>
 const L=document.getElementById('lista'),q=document.getElementById('busca'),cs=[...L.querySelectorAll('.oferta')],F={cat:'',x:'',c:0,f:0};
-function f(){const t=(q.value||'').trim().toLowerCase();let n=0;cs.forEach(c=>{const d=c.dataset,ok=d.b.includes(t)&&(!F.cat||d.cat==F.cat)&&(!F.x||d.x==F.x)&&(!F.c||d.c=='1')&&(!F.f||d.f=='1');c.hidden=!ok;if(ok)n++});
+function normaliza(t){return t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}
+function f(){const termos=normaliza(q.value||'').trim().split(/\\s+/).filter(Boolean);let n=0;cs.forEach(c=>{const d=c.dataset,ok=termos.every(t=>normaliza(d.b).includes(t))&&(!F.cat||d.cat==F.cat)&&(!F.x||d.x==F.x)&&(!F.c||d.c=='1')&&(!F.f||d.f=='1');c.hidden=!ok;if(ok)n++});
 document.getElementById('vazio').hidden=!!n;document.getElementById('n').textContent=n+(n==1?' oferta':' ofertas')}
 // buscando: some com o que fica acima da lista, senão o resultado aparece milhares de px abaixo e parece que nada aconteceu
 const ac=[];for(let e=L;e&&e!==document.body;e=e.parentElement)for(let s=e.previousElementSibling;s;s=s.previousElementSibling)if(!s.contains(q)&&!s.querySelector('#n,#ord,#vazio')&&!s.matches('#n,#ord,#vazio,script,style'))ac.push(s);
@@ -1496,6 +1544,27 @@ def migalhas(itens):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(itens)]}
 
 
+def guias_relacionados(ps, url):
+    """Links HTML para guias úteis: não dependem de filtros em JavaScript."""
+    if url == "/":
+        return ""
+    cats = {p.get("cat") or p["nicho"] for p in ps}
+    links = []
+    for g in guias_conta():
+        if any(p.get("cat") in g.get("cats", []) and re.search(g.get("so", ""), p["titulo"], re.I) for p in ps):
+            links.append((f"/guia/{g['slug']}/", g["h1"]))
+    if len(aro29()) >= 4 and "Bicicletas" in cats:
+        links.append((f"/guia/{ARO29['slug']}/", "Qual bicicleta aro 29 comprar?"))
+    grupos = sorted((g for g in montar_guias() if g["cat"] in cats),
+                    key=lambda g: (-sum((p.get("cat") or p["nicho"]) == g["cat"] for p in ps), g["cat"]))
+    limite = 5 if url == "/volta-as-aulas/" else 4
+    links += [(f"/guia/{g['slug']}/", "Ofertas de " + lc(g["cat"])) for g in grupos]
+    if not links:
+        return ""
+    return '<nav class="rel" aria-label="Guias relacionados">' + "".join(
+        f'<a href="{e(u)}">{e(t)}</a>' for u, t in links[:limite]) + '</nav>'
+
+
 def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
     sps = [p for p in sem_preco if not aba and (not nicho or p["nicho"] == nicho)]
     ncup = sum(1 for p in ps if p.get("cupom"))
@@ -1524,7 +1593,7 @@ def lista(ps, titulo, descricao, url, nicho="", extra_head="", aba=""):
         # Ordem do Marcelo (28/12). A Amazon vem antes dos recordistas enquanto a conta precisa das 3 vendas; sem selo no prazo, a faixa não existe.
         topo = topo + bloco_amazon(True) + faixa_recordes(rs) + faixa_verao(vs) + faixa_video() + faixa_aulas(ja) + baratas(ps, ja) + faixa_viagens() + faixa_esim("home")
         depois = COMO
-    corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
+    corpo = f"""{faixa_corre(ps) if url == "/" else ""}<main class="cheia"><section>{APPBAR}{topo}<div class="titulo"><div><h1>{e(titulo)}</h1><p>{sub}</p></div>{faixa_canal}</div>{sub_nav(url)}{guias_relacionados(ps, url)}{filtros}<div id="lista" class="grade">{''.join(card(p, i) for i, p in enumerate(ps + sps))}</div>
 <p id="vazio" class="vazio" hidden>Nenhuma oferta com esses filtros</p>{redes()}{depois}</section></main>{JS}"""
     ld = [itemlist(ps + sps)]
     if url == "/":
@@ -1607,11 +1676,8 @@ def atencao(p, li):
 
 
 def iso_data(p):
-    try:
-        dd, mm, aa = (p.get("data") or "").split("/")
-        return f"{aa}-{mm}-{dd}"
-    except ValueError:
-        return hoje
+    d = data_conferencia(p)
+    return d.isoformat() if d else None
 
 
 def e_bom(p):
@@ -1652,6 +1718,14 @@ def parecidas(p, n=4):
     return f'<div class="guia"><h2 class="g-faq">Ofertas parecidas</h2><div class="parec">{itens}</div><p class="rel">{"".join(links)}</p></div>'
 
 
+def compartilhar_oferta(p):
+    url = f"{SITE}/oferta/{p['slug']}/?utm_source=compartilhamento&utm_medium=referral&utm_campaign=ofertas"
+    return f'''<div class="compartilhar-oferta"><button type="button" class="btn2" data-url="{e(url)}" data-titulo="{e(p['titulo'])}" id="compartilhar" hidden>Compartilhar oferta</button><span id="compartilhar-msg" role="status"></span></div><script>(function(){{
+var b=document.getElementById('compartilhar'),m=document.getElementById('compartilhar-msg');
+if(!navigator.share&&!navigator.clipboard)return;b.hidden=false;b.addEventListener('click',async function(){{
+try{{if(navigator.share)await navigator.share({{title:b.dataset.titulo,url:b.dataset.url}});else{{await navigator.clipboard.writeText(b.dataset.url);m.textContent='Link copiado!'}}}}catch(e){{if(e.name!=='AbortError')m.textContent='Não foi possível compartilhar agora.'}}}}) }})();</script>'''
+
+
 def review(p):
     li = lambda t: "".join(f"<li>{e(x)}</li>" for x in (t or "").split("\n") if x.strip())
     # O site é afiliado (não vende) e não tem avaliações próprias: marcamos a página como análise editorial
@@ -1659,15 +1733,18 @@ def review(p):
     iso = iso_data(p)
     prod = {"@context": "https://schema.org", "@type": "Article", "headline": f"{p['titulo']}: vale a pena?",
             "description": p.get("desc", ""), "image": [p.get("img")] if p.get("img") else [], "inLanguage": "pt-BR",
-            "datePublished": iso, "dateModified": iso, "about": {"@type": "Thing", "name": p["titulo"]},
+            # A data do anúncio conferido é uma revisão, não a primeira publicação.
+            "about": {"@type": "Thing", "name": p["titulo"]},
             "author": {"@type": "Organization", "name": NOME, "url": SITE + "/"},
             "publisher": {"@type": "Organization", "name": NOME, "logo": {"@type": "ImageObject", "url": SITE + "/icon-512-v2.png"}},
             "mainEntityOfPage": f"{SITE}/oferta/{p['slug']}/"}
+    if iso:
+        prod["dateModified"] = iso
     ld = jsonld(prod, migalhas([(p["nicho"], f"/{slug(p['nicho'])}/"), (p["titulo"], f"/oferta/{p['slug']}/")])) + f'<meta property="og:image" content="{e(p.get("img"))}">'
-    botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ir para {e(p["loja"])}{I_ARROW}</a>'
+    botao = f'<a class="btn" href="{e(p["link"])}" target="_blank" rel="sponsored noopener">Ver preço na {e(p["loja"])}{I_ARROW}</a>'
     corpo = f"""<main><article class="review"><div class="meta"><span class="loja">{e(p['loja'])}</span><span>{e(p.get('cat') or p['nicho'])}</span><span class="conf">{I_CHECK}conferido {e(dm(p.get('data')))}</span></div>
 <h1>{e(p['titulo'])}: vale a pena?</h1>
-<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div>
+<div class="vitrine"><div class="img"><img src="{e(p.get('img'))}" alt="{e(p['titulo'])}" fetchpriority="high" width="260" height="260"></div>{canhoto(p, botao)}</div><p class="nota">{'Ative o cupom no anúncio, se disponível. ' if p.get("cupom") else ''}Confira preço e frete na loja. Podemos receber comissão sem custo extra para você.</p>{compartilhar_oferta(p)}
 <p>{e(p.get('desc'))}</p><div class="pc"><div><h2 class="h3">Pontos fortes</h2><ul>{li(p.get('pros'))}</ul></div>{atencao(p, li)}</div>{e_bom(p)}{video(p)}{parecidas(p)}
 <p class="nota">Preço visto em {e(p.get('data'))}. Pode mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     _r = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
@@ -1693,7 +1770,7 @@ PRIV = """<main><article class="review"><h1>Política de privacidade</h1>
 <h3>Hospedagem</h3><p>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento, conforme a política dela. Não usamos esses dados para identificar você. Para ter o total de visitas usamos também o Cloudflare Web Analytics, que não usa cookies e não rastreia visitantes individualmente.</p>
 <h3>Parceiro de viagens</h3><p>O site carrega um script do Travelpayouts, programa de afiliados de viagens. Ele pode transformar links de passagens, hotéis e passeios em links de afiliado e gravar cookies para registrar a origem da visita, conforme a política de privacidade dele. Ele não nos dá acesso a dados pessoais seus.</p>\n<h3>Vídeos do YouTube</h3><p>Algumas ofertas mostram um vídeo do YouTube. A imagem de capa vem dos servidores do YouTube, e o vídeo só carrega se você clicar nele; a partir daí vale a política de privacidade do Google.</p>\n<h3>Canais de ofertas</h3><p>Se você seguir nossos canais no Telegram, Instagram ou TikTok, seus dados ficam com essas plataformas. Não temos acesso ao seu número.</p>
 <h3>Mudanças</h3><p>Se um dia passarmos a coletar outro dado (por exemplo, e-mail para receber ofertas), vamos pedir seu consentimento antes e atualizar esta página.</p>
-<p>Última atualização: """ + date.today().strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
+<p>Última atualização: """ + HOJE_BR.strftime("%d/%m/%Y") + """.</p></article>""" + "{lat}</main>"
 
 
 I_SHARE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>'
@@ -1799,7 +1876,7 @@ def links_page():
     return pagina(f"Links | {NOME}", "Ofertas com cupom de hoje, canal no Telegram e app do Vale o Cupom.", "/links/", corpo, busca=False)
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
-MES = f"{MESES[date.today().month - 1]} de {date.today().year}"
+MES = f"{MESES[HOJE_BR.month - 1]} de {HOJE_BR.year}"
 INDEXNOW_KEY = "d5d7e1cdd5297c51802ec314560c571c"
 _rs = lambda v: "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".").replace(",00", "")
 lc = lambda t: t[:1].lower() + t[1:]
@@ -1833,6 +1910,22 @@ def faq_guia(g):
     return q
 
 
+# Critérios de escolha independentes do preço e do estoque. As ofertas e seus valores
+# continuam vindo do banco existente; não inferimos medidas nem garantias do anúncio.
+ORIENTACOES_GUIA = {
+    "Bolsas e mochilas": ("Como escolher uma mochila escolar ou para notebook",
+        "Para a escola, confira as dimensões dos cadernos e pastas, o peso da mochila vazia, as alças acolchoadas e o ajuste ao corpo. Para notebook, confirme a medida interna do compartimento, não apenas os litros anunciados. Se usa transporte público ou anda na chuva, confira se o tecido é resistente à água ou realmente impermeável."),
+    "Lancheiras e garrafas": ("O que observar antes de comprar uma lancheira ou garrafa",
+        "Confira as medidas internas da lancheira e se cabem os potes que você já usa. Prefira um modelo fácil de limpar e, se for térmico, verifique a indicação do fabricante sobre conservação da temperatura. Para garrafas escolares, confira a vedação da tampa, a capacidade e se a criança consegue abrir e fechar sozinha."),
+    "Material escolar": ("Como economizar na lista de material escolar",
+        "Separe primeiro os itens obrigatórios da lista da escola. Compare a quantidade de folhas, cores ou unidades do kit, e não só o valor da embalagem. Divida o preço final pela quantidade útil e inclua o frete no orçamento; comprar um kit maior só compensa quando os itens serão utilizados."),
+    "Tênis": ("Como escolher um tênis para escola, caminhada ou treino",
+        "Separe as opções pelo uso: para a escola, observe facilidade de calçar e regras do uniforme; para caminhada e treino, confira a indicação do modelo e a tabela de medidas do fabricante. Compare preços somente entre tamanhos e versões equivalentes, pois o desconto pode valer apenas para uma numeração."),
+    "Mesa de estudo": ("O que conferir para montar a mesa de estudo",
+        "Meça o espaço disponível e a profundidade necessária para cadernos e computador. Confira o limite de carga, a altura do tampo e as condições de montagem. Na iluminação, procure uma posição que não faça sombra sobre o material e verifique o tipo de alimentação da luminária."),
+}
+
+
 def guia_page(g):
     ps, faq = g["ps"], faq_guia(g)
     url = f"/guia/{g['slug']}/"
@@ -1844,10 +1937,12 @@ def guia_page(g):
         itens += f"""<li><h2><a href="/oferta/{e(p['slug'])}/">{i}. {e(p['titulo'])}</a></h2><p class="g-preco">{e(det)} · {e(p['loja'])} · conferido {e(dm(p.get('data')))}</p>
 <p>{e(p.get('desc'))}</p><p><a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a> <a class="g-rev" href="/oferta/{e(p['slug'])}/">Prós e contras</a></p></li>"""
     perguntas = "".join(f"<h3>{e(a)}</h3><p>{e(b)}</p>" for a, b in faq)
+    criterio = ORIENTACOES_GUIA.get(g["cat"])
+    orientacao = f'<h2 class="g-faq">{e(criterio[0])}</h2><p>{e(criterio[1])}</p>' if criterio else ""
     resumo = f"Separamos {len(ps)} ofertas de {lc(g['cat'])} em {g['nicho'].lower()}, conferidas em {atualizado}. {'A lista começa pelas que têm cupom' + (f' ({ncup})' if ncup > 1 else '') + ' e depois segue pelo maior desconto.' if ncup else 'A lista começa pelo maior desconto.'}"
     corpo = f"""<main><article class="review guia"><div class="meta"><span>{e(g['nicho'])}</span><span class="conf">{I_CHECK}atualizado {e(dm(atualizado))}</span></div>
 <h1>{e(titulo)}</h1><p>{e(resumo)}</p>{f'<p class="rel"><a href="/guia/{gc["slug"]}/">{e(gc["nome"])}</a></p>' if (gc := guia_da_cat(g["cat"])) else ""}{f'<p class="rel"><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></p>' if g["cat"] == "Bicicletas" and len(aro29()) >= 4 else ''}<ol class="g-lista">{itens}</ol>
-<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
+{orientacao}<h2 class="g-faq">Perguntas frequentes</h2>{perguntas}
 <p class="nota">Preços vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     ld = jsonld(itemlist(ps), migalhas([("Guias", "/guia/"), (g["cat"], url)]),
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
@@ -1974,7 +2069,7 @@ def guia_conta_page(g):
 <p class="nota">Preços das ofertas vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     org = {"@type": "Organization", "name": NOME, "url": SITE + "/"}
     ld = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["descricao"], "image": [f"{SITE}/{g['imagem']}"], "inLanguage": "pt-BR",
-                 "datePublished": g["data"], "dateModified": g.get("revisado", g["data"]), "author": org, "publisher": org, "mainEntityOfPage": SITE + url},
+                 "datePublished": g["data"], "dateModified": max([g.get("revisado", g["data"])] + [d for p in usadas if (d := iso_data(p))]), "author": org, "publisher": org, "mainEntityOfPage": SITE + url},
                 migalhas([("Guias", "/guia/"), (g["nome"], url)]),
                 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in g["faq"]]},
                 *([itemlist(usadas)] if usadas else [])) + f'<meta property="og:image" content="{SITE}/{g["imagem"]}"><meta name="twitter:card" content="summary_large_image">'
@@ -2134,7 +2229,7 @@ SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sext
 
 
 def proxima(fn):
-    h = date.today()
+    h = HOJE_BR
     d = fn(h.year)
     return d if d >= h else fn(h.year + 1)
 
@@ -2149,7 +2244,7 @@ DATA_INDEXA_DIAS = 90
 
 
 def data_indexavel(d):
-    return (d - date.today()).days <= DATA_INDEXA_DIAS
+    return (d - HOJE_BR).days <= DATA_INDEXA_DIAS
 
 
 def datas_ord():
@@ -2158,7 +2253,7 @@ def datas_ord():
 
 def data_page(sl, nome, d, pres, quem):
     url = f"/datas/{sl}/"
-    faltam = (d - date.today()).days
+    faltam = (d - HOJE_BR).days
     ps = sorted(produtos, key=lambda p: (not p.get("cupom"), -_pct(p)))
     ncup = sum(1 for p in ps if p.get("cupom"))
     if pres:
@@ -2203,7 +2298,7 @@ def datas_index():
     ds = datas_ord()
     _, prox, dp, *_ = ds[0]
     ano = dp.year
-    itens = "".join(f'<li><h2><a href="/datas/{sl}/">{e(nome)} {d.year}</a></h2><p class="g-preco">{SEMANA[d.weekday()]}, {data_txt(d)} · faltam {(d - date.today()).days} dias</p></li>' for sl, nome, d, *_ in ds)
+    itens = "".join(f'<li><h2><a href="/datas/{sl}/">{e(nome)} {d.year}</a></h2><p class="g-preco">{SEMANA[d.weekday()]}, {data_txt(d)} · faltam {(d - HOJE_BR).days} dias</p></li>' for sl, nome, d, *_ in ds)
     faq = [("Qual é o próximo dia de promoção?", f"{prox}, {SEMANA[dp.weekday()]}, {data_txt(dp)}."),
            ("O que são 11.11 e 12.12?", "São as datas duplas: dias em que o número do mês se repete (11 de novembro, 12 de dezembro) e as lojas online fazem campanha de um dia. Muitas repetem a ideia nos outros meses, como 2.2 e 3.3."),
            ("Preciso esperar uma dessas datas para pagar menos?", f"Não. Hoje há {sum(1 for p in produtos if _pct(p) >= 30)} ofertas no site com 30% ou mais de desconto sobre o preço anterior mostrado pela loja.")]
@@ -2343,9 +2438,20 @@ def main():
     (OUT / "privacidade" / "index.html").write_text(pagina(f"Política de privacidade | {NOME}", "Como o Vale o Cupom trata seus dados.", "/privacidade/", PRIV.format(lat=lateral()), busca=False), encoding="utf-8")
     # lastmod só onde a data é verdadeira: ofertas (dia da conferência) e listas que mudam com elas. Páginas fixas ficam sem.
     mods = {f"/oferta/{p['slug']}/": iso_data(p) for p in produtos + sem_preco}
-    ultima = max(mods.values(), default=hoje)
+    ultima = max((d for d in mods.values() if d), default=None)
+    for g in gs:
+        mods[f"/guia/{g['slug']}/"] = max((d for p in g["ps"] if (d := iso_data(p))), default=None)
+    for g in guias_conta():
+        usadas = [p for gr in g["ofertas"]["grupos"] for p in sorted(
+            (p for p in produtos if p.get("cat") in g["cats"] and re.search(gr["inclui"], p["titulo"], re.I)),
+            key=lambda p: p["preco"])[:gr["max"]]]
+        mods[f"/guia/{g['slug']}/"] = max([g.get("revisado", g["data"])] + [d for p in usadas if (d := iso_data(p))])
+    if len(aro29()) >= 4:
+        mods[f"/guia/{ARO29['slug']}/"] = max((d for p in aro29() if (d := iso_data(p))), default=None)
     fixas = ("/privacidade/", "/sobre/", "/app/")
-    mod = lambda u: "" if u in fixas else f"<lastmod>{mods.get(u, ultima)}</lastmod>"
+    def mod(u):
+        d = mods.get(u, ultima)
+        return f"<lastmod>{d}</lastmod>" if d and u not in fixas else ""
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE}{u}</loc>{mod(u)}</url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "favicon-v2.svg").write_text(TICKET.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), encoding="utf-8")
@@ -2362,7 +2468,9 @@ def main():
     for rede in ("tiktok", "instagram", "facebook", "telegram"):
         redir += "".join(f"/{rede}{b} /?utm_source={rede}&utm_medium=social&utm_campaign=bio 302\n" for b in ("", "/"))
     (OUT / "_redirects").write_text(redir, encoding="utf-8")
-    (OUT / "_headers").write_text("/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
+    (OUT / CSS_ARQUIVO).write_text(CSS_COMPLETO, encoding="utf-8")
+    (OUT / "_headers").write_text(f"/{CSS_ARQUIVO}\n  Cache-Control: public, max-age=31536000, immutable\n"
+                                  "/font-*\n  Cache-Control: public, max-age=31536000, immutable\n"
                                   "/icon-*\n  Cache-Control: public, max-age=604800\n"
                                   "/apple-touch-icon-v2.png\n  Cache-Control: public, max-age=604800\n"
                                   "/favicon-v2.svg\n  Cache-Control: public, max-age=604800\n"
