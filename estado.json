@@ -82,10 +82,11 @@
   "ml135",
   "ml174",
   "ml104",
-  "ml120"
+  "ml120",
+  "ml162"
  ],
  "ciclo": 1,
- "ultimo_nicho": "Calçados e roupas",
+ "ultimo_nicho": "Casa",
  "ig_postados": {
   "ml31": "2026-12-17",
   "ml25": "2026-12-17",
@@ -128,5 +129,5 @@
   "ml119.jpg",
   "top5-2026-12-27.jpg"
  ],
- "ultima_cat": "Tênis"
+ "ultima_cat": "Mesa de estudo"
 }
