@@ -24,11 +24,11 @@ p{font-size:44px;line-height:1.3;font-weight:500}.fs{display:flex;gap:28px;width
 .og{width:1200px;height:630px;display:grid;grid-template-columns:660px 1fr;gap:36px;padding:48px;align-items:stretch}.og .x{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}.og h1{font-size:76px}.og .fs{flex-direction:column;gap:20px;height:534px}.og .f{padding:18px}`;
 function slide(s) {
   const T = {
-    capa: () => `${marca}<div class="fs">${c.fotos.map(i => `<div class="f">${foto(i)}</div>`).join('')}</div>${h(s.linhas)}<div class="et">${s.etiqueta}</div><p>${s.gancho}</p>`,
+    capa: () => `${marca}<div class="fs">${(c.capa || c.fotos).map(i => `<div class="f">${foto(i)}</div>`).join('')}</div>${h(s.linhas)}<div class="et">${s.etiqueta}</div><p>${s.gancho}</p>`,
     valor: () => `${marca}<div class="f" style="flex:1">${foto(s.foto)}</div><div class="so">${s.sobre}</div><div class="vl">${s.valor}<small>${s.unidade}</small></div><p>${s.sub}</p>`,
     barras: () => {
       const m = Math.max(...s.itens.flatMap(i => [i[1], i[2]]));
-      return `${marca}${h(s.linhas)}<div class="bs">${s.itens.map(([n, v, x, cor], k) => `<div><div class="n"><span>${n}</span><span>R$ ${v}${x ? ` a ${x}` : ''}</span></div><div class="b"><i class="m" style="width:${x / m * 100}%"></i><i class="${cor || (x ? 'g' : 'k')}" style="width:${v / m * 100}%"></i></div></div>`).join('')}${s.legenda ? `<div class="lg"><span><i class="g"></i>${s.legenda[0]}</span><span><i class="m"></i>${s.legenda[1]}</span></div>` : ''}</div><p>${s.sub}</p>`;
+      return `${marca}${h(s.linhas)}<div class="bs">${s.itens.map(([n, v, x, cor], k) => `<div><div class="n"><span>${n}</span><span>${s.un ? '' : 'R$ '}${String(v).replace('.', ',')}${x ? ` a ${x}` : ''}${s.un ? ' ' + s.un : ''}</span></div><div class="b"><i class="m" style="width:${x / m * 100}%"></i><i class="${cor || (x ? 'g' : 'k')}" style="width:${v / m * 100}%"></i></div></div>`).join('')}${s.legenda ? `<div class="lg"><span><i class="g"></i>${s.legenda[0]}</span><span><i class="m"></i>${s.legenda[1]}</span></div>` : ''}</div><p>${s.sub}</p>`;
     },
     compra: () => `${marca}${h(s.linhas)}${s.itens.map(i => `<div class="cp"><div class="f">${foto(i.foto)}</div><div><p>${i.t}</p><b>${i.r}</b><p>${i.s}</p></div></div>`).join('')}`,
     final: () => `${marca}<div style="flex:.6"></div>${h(s.linhas)}<p>${s.sub}</p><div class="et">${s.etiqueta}</div><div style="flex:1"></div><div class="so">${s.pergunta}</div>`,
@@ -51,7 +51,7 @@ function slide(s) {
     await foto_(slide(s), 1080, 1920, `${out}/tiktok/foto-${n + 1}.jpg`, '--h:1920px;--t:150px;--b:360px;--f:150px');
     await foto_(slide(s), 1080, 1350, `${out}/instagram/foto-${n + 1}.jpg`, '--h:1350px;--t:56px;--b:64px;--f:116px');
   }
-  await foto_(`<div class="og"><div class="x">${marca}${h(c.og.linhas)}<div class="et">${c.og.etiqueta}</div></div><div class="fs">${c.fotos.map(i => `<div class="f">${foto(i)}</div>`).join('')}</div></div>`, 1200, 630, path.join(R, 'vale_static', g.imagem), '--h:630px');
+  await foto_(`<div class="og"><div class="x">${marca}${h(c.og.linhas)}<div class="et">${c.og.etiqueta}</div></div><div class="fs">${(c.capa || c.fotos).map(i => `<div class="f">${foto(i)}</div>`).join('')}</div></div>`, 1200, 630, path.join(R, 'vale_static', g.imagem), '--h:630px');
   fs.writeFileSync(`${out}/legenda.txt`, c.legenda + '\n'); fs.writeFileSync(`${out}/facebook.txt`, g.facebook + '\n');
   await b.close();
 })();

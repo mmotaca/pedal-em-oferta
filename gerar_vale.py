@@ -216,6 +216,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .cbar{display:block;position:relative;height:18px;border-radius:4px;background:rgba(17,17,17,.06);overflow:hidden}.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px 0 0 4px}.cbar .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.cbar .g{background:#d7261e}.vento .cbar .g{background:#111}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:18px;color:var(--t2);margin:0 0 8px}.leg span{display:flex;align-items:center;gap:6px}.leg i{position:static;display:inline-block;width:18px;height:12px;border-radius:3px}.leg .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.leg .g{background:#d7261e}.leg .v{background:#111}
 .guia-l{padding-left:20px;margin:0 0 8px;color:var(--t2);font-size:15px;line-height:24px}.guia-l li{margin-bottom:6px}.guia-l a{color:inherit}.escolha .gas{font:13px/18px var(--mono);color:var(--t3);margin:-6px 0 10px}
+.p-res{font-weight:600;font-size:17px;line-height:24px;color:var(--t1);margin:0 0 12px}.calc .p-bar{display:flex;height:28px;border-radius:6px;overflow:hidden;background:rgba(17,17,17,.06);margin-bottom:12px}.p-bar i{display:block;height:100%}.p-bar .k,.p-leg .k{background:#111}.p-bar .a,.p-leg .a{background:#8a8a84}.p-bar .s,.p-leg .s{background:#d7261e}
 @media(max-width:480px){.calc-c{grid-template-columns:1fr}.conta{padding:16px}.conta dd{font-size:28px}.conta .cf dt{padding-left:58px;min-height:64px}.conta .cf img{width:48px;height:64px}}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
@@ -2042,6 +2043,21 @@ L.forEach(function(l,i){{l.querySelector('.v').textContent=r(a[i][0]);var x=l.qu
 if(h)h.addEventListener('input',f);k.addEventListener('input',f)}})();</script>"""
 
 
+def calc_peso_html(c):
+    """Peso da mochila: 10% do peso da criança, menos a mochila vazia e a água, é o que sobra para o material."""
+    br = lambda v: f"{v:g}".replace(".", ",")
+    ops = "".join(f'<option value="{p}"{" selected" if int(i) == c["idade"] else ""}>{i} anos</option>' for i, p in c["pesos"].items())
+    campo = lambda i, t, v: f'<label>{t}<input id="{i}" type="text" inputmode="decimal" autocomplete="off" value="{v}"></label>'
+    return f"""<h2 class="g-faq">{e(c["titulo"])}</h2><p>{e(c["intro"])}</p><div class="calc"><div class="calc-c"><label>Idade<select id="p-i">{ops}</select></label>{campo("p-p", "Peso da criança (kg)", c["pesos"][str(c["idade"])])}{campo("p-m", "Mochila vazia (kg)", br(c["mochila"]))}{campo("p-a", "Água (ml)", c["agua"])}</div>
+<p class="p-res" id="p-r" aria-live="polite"></p><span class="p-bar" aria-hidden="true"><i class="k"></i><i class="a"></i><i class="s"></i></span>
+<p class="leg p-leg"><span><i class="k"></i>Mochila vazia</span><span><i class="a"></i>Água</span><span><i class="s"></i>Sobra para o material</span></p><p class="nota">{e(c["nota"])}</p></div>
+<script>(function(){{var $=function(i){{return document.getElementById(i)}},n=function(i){{return parseFloat($(i).value.replace(',','.'))}},k=function(v){{return v.toLocaleString('pt-BR',{{minimumFractionDigits:1,maximumFractionDigits:1}})+' kg'}};
+function f(){{var p=n('p-p'),m=n('p-m'),a=n('p-a')/1000;if(!(p>=10&&p<=150&&m>=0&&m<15&&a>=0&&a<5))return;var l=Math.round(p*10)/100,s=l-m-a,t=Math.max(l,m+a);
+$('p-r').textContent=s>=.05?'Limite de '+k(l)+'. Sobra '+k(s)+' para livros, cadernos e lanche.':'Limite de '+k(l)+'. Só a mochila e a água já ocupam tudo.';
+[m,a,Math.max(s,0)].forEach(function(v,i){{document.querySelectorAll('.p-bar i')[i].style.width=v/t*100+'%'}})}}
+$('p-i').addEventListener('change',function(){{$('p-p').value=this.value;f()}});['p-p','p-m','p-a'].forEach(function(i){{$(i).addEventListener('input',f)}});f()}})();</script>"""
+
+
 def _recibo_foto(x):
     return f'<img src="/{e(x["foto"])}" alt="" width="64" height="80">' if x.get("foto") else ""
 
@@ -2049,7 +2065,8 @@ def _recibo_foto(x):
 def guia_conta_page(g):
     url = f"/guia/{g['slug']}/"
     rc = g["recibo"]
-    fx = lambda a, b: f"R$ {a}" if a == b else f"R$ {a} a {b}"
+    un = rc.get("un")  # sem "un", os valores são em reais
+    fx = lambda a, b: (f"{a} {un}" if un else f"R$ {a}") if a == b else f"{a} a {b} {un}" if un else f"R$ {a} a {b}"
     recibo = f"""<div class="conta"><p class="conta-t">{e(rc["titulo"])}</p><dl>{"".join(f'<div{" class=cf" if x.get("foto") else ""}><dt>{_recibo_foto(x)}{e(x["nome"])}<small>{e(x["nota"])}</small></dt><dd>{fx(*x["faixa"])}</dd></div>' for x in rc["itens"])}</dl><p class="pe">{e(rc["pe"])}</p></div>"""
     textos = "".join(f'<h2 class="g-faq">{e(t["h2"])}</h2>' + "".join(f"<p>{x}</p>" for x in t.get("p", []))
                      + (f'<ul class="guia-l">{"".join(f"<li>{e(x)}</li>" for x in t["lista"])}</ul>' if t.get("lista") else "") for t in g["textos"])
@@ -2066,7 +2083,7 @@ def guia_conta_page(g):
     fontes = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in g["fontes"])
     dia = "/".join(reversed(g["data"].split("-")))
     corpo = f"""<main><article class="review guia"><div class="meta"><span>Guias</span><span class="conf">{I_CHECK}publicado {dia}</span></div>
-<h1>{e(g["h1"])}</h1><p>{g["resposta"]}</p>{recibo}{f'<p><a class="btn" href="#ofertas">{"Ver ofertas" if len(usadas) > 1 else "Ver oferta"} de hoje</a></p>' if blocos else ""}{calc_html(g["calc"])}{textos}{ofertas}<p class="rel">{verao_}{listas}</p>
+<h1>{e(g["h1"])}</h1><p>{g["resposta"]}</p>{recibo}{f'<p><a class="btn" href="#ofertas">{"Ver ofertas" if len(usadas) > 1 else "Ver oferta"} de hoje</a></p>' if blocos else ""}{(calc_peso_html if g["calc"].get("tipo") == "peso" else calc_html)(g["calc"])}{textos}{ofertas}<p class="rel">{verao_}{listas}</p>
 <h2 class="g-faq">Perguntas frequentes</h2>{perguntas}<h2 class="g-faq">Como fizemos a conta</h2><p>{e(g["como"])}</p><ul class="guia-l">{fontes}</ul>
 <p class="nota">Preços das ofertas vistos em {e(atualizado)}. Podem mudar a qualquer momento, o valor final é o da loja</p></article>{lateral()}</main>"""
     org = {"@type": "Organization", "name": NOME, "url": SITE + "/"}
