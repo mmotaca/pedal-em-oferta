@@ -107,7 +107,7 @@
    {"tipo": "capa", "linhas": ["A mochila do", "seu filho está", "pesada demais?"], "etiqueta": "O limite por idade", "gancho": "Dá para conferir na balança do banheiro"},
    {"tipo": "valor", "foto": "ml171", "sobre": "O máximo, com tudo dentro", "valor": "10%", "unidade": "do peso da criança", "sub": "É a orientação da Sociedade Brasileira de Ortopedia e Traumatologia"},
    {"tipo": "barras", "un": "kg", "linhas": ["O limite em", "cada idade"], "itens": [["6 anos", 2, 0, "k"], ["8 anos", 2.5, 0, "k"], ["10 anos", 3.2, 0, "k"], ["14 anos", 5.1, 0, "k"]], "sub": "Pelo peso mediano de cada idade"},
-   {"tipo": "valor", "foto": "ml180", "sobre": "Aos 8 anos, sobra para o material", "valor": "1,2 kg", "unidade": "e só", "sub": "Se a mochila vazia tiver 0,8 kg e a garrafa, 500 ml"},
+   {"tipo": "valor", "foto": "ml180", "sobre": "Aos 8 anos, sobra para o material", "valor": "1,2 kg", "unidade": "e só", "sub": "Com mochila de 0,8 kg e garrafa de 500 ml"},
    {"tipo": "compra", "linhas": ["Qual comprar?"], "itens": [
     {"foto": "ml180", "t": "Tem escada, ônibus ou calçada ruim", "r": "De costas", "s": "Procure duas alças largas e acolchoadas"},
     {"foto": "ml148", "t": "Trajeto liso e curto", "r": "Rodinhas", "s": "Veja o peso vazia. O Idec cita uma de 2 kg"}
