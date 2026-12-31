@@ -1557,6 +1557,8 @@ def guias_relacionados(ps, url):
         links.append((f"/guia/{ARO29['slug']}/", "Qual bicicleta aro 29 comprar?"))
     grupos = sorted((g for g in montar_guias() if g["cat"] in cats),
                     key=lambda g: (-sum((p.get("cat") or p["nicho"]) == g["cat"] for p in ps), g["cat"]))
+    if url == "/volta-as-aulas/":
+        links.insert(0, (GUIA_ESCOLAR, "Quanto custa montar um kit escolar?"))
     limite = 5 if url == "/volta-as-aulas/" else 4
     links += [(f"/guia/{g['slug']}/", "Ofertas de " + lc(g["cat"])) for g in grupos]
     if not links:
@@ -2076,24 +2078,83 @@ def guia_conta_page(g):
     return pagina(f"{g['title']} | {NOME}", g["descricao"][:160], url, corpo, "guia", busca=False, extra_head=ld)
 
 
+GUIA_ESCOLAR = "/guia/quanto-custa-kit-escolar/"
+GUIA_ESCOLAR_PUBLICADO = "2026-12-31"
+ESCOLAR_TIPOS = (
+    ("Mochila escolar", "Bolsas e mochilas", r"\bmochila escolar\b"),
+    ("Lancheira", "Lancheiras e garrafas", r"\blancheira\b"),
+    ("Caderno", "Material escolar", r"\bcadernos?\b"),
+    ("Lápis de cor", "Material escolar", r"\blápis de cor\b"),
+    ("Tênis infantil (opcional)", "Tênis", r"\b(?:tênis infantil|sapatênis infantil)\b"),
+)
+
+
+def itens_kit_escolar(ps=None, hoje=None):
+    """Uma oferta por item, da mesma loja, sem supor preço que não consta do catálogo."""
+    hoje = hoje or HOJE_BR
+    ps = aulas() if ps is None else ps
+    def em_dia(p):
+        d = iso_data(p)
+        return bool(d and 0 <= (hoje - date.fromisoformat(d)).days <= 2)
+    ativos = [p for p in ps if p.get("loja") == "Mercado Livre" and p.get("ativo", True)
+              and not p.get("conferir") and (p.get("preco") or 0) > 0 and em_dia(p)]
+    return [(rotulo, min((p for p in ativos if p.get("cat") == cat and re.search(rx, p["titulo"], re.I)),
+                          key=lambda p: (p["preco"], p["slug"]), default=None)) for rotulo, cat, rx in ESCOLAR_TIPOS]
+
+
+def total_kit(itens):
+    """Soma em centavos; não anuncia total se faltou um componente."""
+    return sum(round(p["preco"] * 100) for _, p in itens) / 100 if itens and all(p for _, p in itens) else None
+
+
+def guia_escolar_page():
+    itens = itens_kit_escolar()
+    basico, completo = total_kit(itens[:4]), total_kit(itens)
+    if basico is not None:
+        resumo = f"Na nossa amostra de ofertas do Mercado Livre, a soma de uma mochila escolar, uma lancheira, um caderno e uma caixa de lápis de cor fica em {brl(basico)} (um anúncio por item, antes do frete)."
+        if completo is not None:
+            resumo += f" Com um tênis infantil, a soma fica em {brl(completo)}."
+    else:
+        resumo = "Não temos todos os quatro componentes com preço conferido recentemente. Por isso, não mostramos um total incompleto."
+    linhas = "".join(f'<li><h3>{e(rotulo)}</h3><p><a href="/oferta/{e(p["slug"])}/">{e(p["titulo"])}</a></p><p class="g-preco">{brl(p["preco"])} · {e(p["loja"])} · conferido {e(p["data"])}{" · com cupom" if p.get("cupom") else ""}</p></li>' if p else f'<li><h3>{e(rotulo)}</h3><p class="g-preco">Sem oferta com preço confirmado nos últimos dois dias.</p></li>' for rotulo, p in itens)
+    voltar = '<p><a class="btn" href="/volta-as-aulas/">Ver todas as ofertas de volta às aulas</a></p>' if AULAS_NO_AR and len(aulas()) >= 4 else '<p><a class="btn" href="/">Ver ofertas atuais</a></p>'
+    corpo = f'''<main><article class="review guia"><h1>Quanto custa montar um kit escolar básico?</h1><p>{e(resumo)}</p>
+<h2 class="g-faq">Orçamento por item: preços que encontramos</h2><ul class="g-lista">{linhas}</ul>{voltar}
+<h2 class="g-faq">Como calculamos</h2><p>Selecionamos o menor preço entre as ofertas ativas do nosso próprio catálogo do Mercado Livre que correspondem aos cinco tipos acima. Só usamos preços conferidos nos últimos dois dias e sem pendência de revisão. A soma considera um anúncio de cada tipo, sem frete, sem garantia de estoque e sem combinar cupons que talvez não possam ser usados juntos. Não é uma pesquisa de todas as lojas nem uma lista completa de material escolar.</p>
+<h2 class="g-faq">Como adaptar o orçamento à lista da escola</h2><ol><li>Confirme as quantidades e especificações solicitadas antes de escolher marcas ou comprar kits.</li><li>Para cadernos e lápis, compare a quantidade de folhas ou cores; vá além do preço da embalagem.</li><li>Verifique o tamanho e o ajuste da mochila e a numeração do tênis na loja.</li><li>Some o frete e confira o preço final com os cupons ativados no carrinho. Se já tiver mochila ou lancheira em bom estado, subtraia esse gasto.</li></ol>
+<p>Veja também nossos <a href="/guia/">guias de compra</a> e <a href="/sobre/">como conferimos os preços</a>. Podemos receber comissão por compras feitas pelos nossos links, sem custo extra para o comprador.</p></article>{lateral()}</main>'''
+    datas = [iso_data(p) for _, p in itens if p]
+    org = {"@type": "Organization", "name": NOME, "url": SITE + "/"}
+    descricao = "Veja quanto custa montar um kit escolar básico com mochila, lancheira, caderno e lápis de cor. Soma de ofertas conferidas e critérios para economizar."
+    ld = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": "Quanto custa montar um kit escolar básico?", "description": descricao, "datePublished": GUIA_ESCOLAR_PUBLICADO, "dateModified": max([GUIA_ESCOLAR_PUBLICADO] + datas), "author": org, "publisher": org, "inLanguage": "pt-BR", "mainEntityOfPage": SITE + GUIA_ESCOLAR}, migalhas([("Guias", "/guia/"), ("Kit escolar", GUIA_ESCOLAR)]))
+    return pagina(f"Quanto custa um kit escolar básico? | {NOME}", descricao, GUIA_ESCOLAR, corpo, "guia", busca=False, extra_head=ld)
+
+
 def guias_index(gs):
     itens = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">{e(g["cat"])} em promoção</a></h2><p class="g-preco">{len(g["ps"])} ofertas · a partir de {_rs(min(p["preco"] for p in g["ps"]))} · {e(g["nicho"])}</p></li>' for g in gs)
     contas = "".join(f'<li><h2><a href="/guia/{g["slug"]}/">{e(g["h1"])}</a></h2><p>{e(g["chamada"])}</p></li>' for g in guias_conta())
-    contas = f'<p>Antes de comprar, a conta que ajuda a decidir.</p><ol class="g-lista">{contas}</ol>' if contas else ""
+    contas = f'<p>Antes de comprar, a conta que ajuda a decidir.</p><ol class="g-lista"><li><h2><a href="{GUIA_ESCOLAR}">Quanto custa um kit escolar básico?</a></h2><p>Some quatro itens essenciais com preços do nosso catálogo.</p></li>{contas}</ol>'
     corpo = f"""<main><article class="review guia"><h1>Guias de compra</h1>{contas}<h2 class="g-faq">Listas por categoria</h2><p>Atualizadas todos os dias com as ofertas conferidas do site.</p><ol class="g-lista">{f'<li><h2><a href="/guia/{ARO29["slug"]}/">Bicicleta aro 29: qual comprar</a></h2><p class="g-preco">{len(aro29())} modelos lado a lado, por faixa de preço</p></li>' if len(aro29()) >= 4 else ''}{itens}</ol></article>{lateral()}</main>"""
     return pagina(f"Guias de compra | {NOME}", f"Guias de compra por categoria com as ofertas e cupons conferidos em {atualizado}.", "/guia/", corpo, "guia", busca=False,
                   extra_head=jsonld(migalhas([("Guias", "/guia/")])))
 
 
 def llms_txt(gs):
-    linhas = [f"# {NOME}", "", f"> Site brasileiro de ofertas com cupom de desconto, conferidas todos os dias. Nichos: {', '.join(nichos_usados)}. Cada oferta tem preço, cupom, data da conferência e prós e contras.", "",
+    linhas = [f"# {NOME}", "", f"> Site brasileiro de ofertas com cupom de desconto, conferidas todos os dias. Nichos: {', '.join(nichos_usados)}. As ofertas com preço indicam loja, data da conferência e eventual cupom. A análise é editorial; não são testes físicos dos produtos.", "",
               "Os links de compra são links de afiliado. Preço, estoque e cupom podem mudar; o valor final é sempre o da loja.", "",
               "## Seções", f"- [Todas as ofertas]({SITE}/): {len(produtos)} ofertas ativas, atualizado em {atualizado}"]
     linhas += [f"- [{n}]({SITE}/{slug(n)}/)" for n in nichos_usados]
-    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): pacotes nacionais e internacionais com voo e hotel, carro, ingressos e passeios", f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil", f"- [Como conferimos]({SITE}/sobre/)"]
+    linhas += [f"- [Cupom Mercado Livre]({SITE}/cupom/mercado-livre/): ofertas com cupom e como ativar", f"- [Viagens]({SITE}/viagens/): pacotes nacionais e internacionais com voo e hotel, carro, ingressos e passeios", f"- [Como conferimos]({SITE}/sobre/)"]
+    if esims():
+        linhas += [f"- [eSIM internacional]({SITE}/viagens/esim/): internet para viagem fora do Brasil"]
     linhas += [f"- [Calendário de promoções]({SITE}/datas/)"] + [f"- [{nome} {d.year}]({SITE}/datas/{sl}/): {data_txt(d)}" for sl, nome, d, *_ in datas_ord() if data_indexavel(d)]
     linhas += ["", "## Guias de compra"] + [f"- [{g['h1']}]({SITE}/guia/{g['slug']}/): {g['chamada']}" for g in guias_conta()] + ([f"- [Bicicleta aro 29: qual comprar]({SITE}/guia/{ARO29['slug']}/): {len(aro29())} modelos comparados"] if len(aro29()) >= 4 else []) + [f"- [Ofertas de {lc(g['cat'])}]({SITE}/guia/{g['slug']}/): {len(g['ps'])} ofertas" for g in gs]
-    linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
+    linhas += [f"- [Quanto custa um kit escolar básico?]({SITE}{GUIA_ESCOLAR}): orçamento calculado a partir de ofertas recentes do mesmo marketplace"]
+    if AULAS_NO_AR and len(aulas()) >= 4:
+        linhas += [f"- [Volta às aulas {AULAS_ANO}]({SITE}/volta-as-aulas/): ofertas escolares"]
+    if VERAO_NO_AR and verao():
+        linhas += [f"- [Ofertas de verão]({SITE}/verao/)"]
+    linhas += ["", "## Ofertas"] + [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): {_rs(p['preco'])}" + (f" (era {_rs(p['antigo'])}, {_pct(p)}% off)" if _pct(p) else "") + (", com cupom" if p.get("cupom") else "") + f", {p['loja']}, {p['nicho']}, conferido em {p.get('data', '')}" for p in produtos]
     linhas += [f"- [{p['titulo']}]({SITE}/oferta/{p['slug']}/): preço na {p['loja']}, {p['nicho']}" for p in sem_preco]
     if sem_preco or cfg.get("amazon"):
         linhas += [f"- [Ofertas Amazon]({SITE}/cupom/amazon/): vitrines de ofertas e produtos escolhidos na Amazon"]
@@ -2200,8 +2261,9 @@ SOBRE = """<main><article class="review"><h1>Como conferimos as ofertas</h1>
 <p>O Vale o Cupom reúne ofertas com cupom, desconto de verdade ou bom preço. Não inventamos código e não publicamos oferta que não abrimos.</p>
 <h2 class="h3">Antes de publicar</h2><p>Abrimos cada anúncio numa conta logada da loja, porque o cupom e o preço com cupom só aparecem para quem está logado. Entra oferta com cupom ativo ou preço anterior riscado pela própria loja, e sem anúncio patrocinado. Quando escolhemos um produto só pelo bom preço, sem desconto, a página avisa. Na Shopee, conferimos preço, desconto e validade da oferta todos os dias pelo sistema oficial de afiliados da loja, e só entram produtos com nota alta e muitas vendas.</p>
 <h2 class="h3">Todo dia</h2><p>Uma conferência automática checa se o anúncio continua no ar. Depois, uma revisão logada confere preço e cupom de cada oferta. Sai do site a oferta que perdeu o cupom, o desconto ou o estoque. A data de conferência aparece em cada oferta.</p>
-<h2 class="h3">Prós e contras</h2><p>Cada oferta tem uma análise curta com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete.</p>
-<h2 class="h3">Como ganhamos dinheiro</h2><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. Isso não muda a ordem das ofertas: cupom e maior desconto vêm primeiro.</p>
+<h2 class="h3">Prós e contras</h2><p>Cada oferta tem uma análise editorial do anúncio, com pontos fortes e pontos de atenção, como cupom à parte, valor mínimo ou frete. Não afirmamos ter usado ou testado fisicamente os produtos. As notas e quantidades vendidas que mostramos pertencem à loja, não são avaliações próprias.</p>
+<h2 class="h3">O que significam os preços</h2><p>Quando exibimos um desconto, a comparação é com o preço anterior informado no anúncio, e não um histórico próprio de todo o mercado. Mostramos a data da conferência; preço, frete, disponibilidade e elegibilidade de cupom podem mudar por conta, região e horário. Na Amazon, ofertas sem dados de preço disponibilizados pela API remetem à página da loja.</p>
+<h2 class="h3">Como ganhamos dinheiro</h2><p>Somos afiliados. Quando você compra por um link daqui, a loja pode nos pagar uma comissão, sem custo extra para você. A seleção e a ordem podem considerar desconto, cupom, variedade, marcas, datas sazonais e campanhas de comissão adicional. Nos guias que calculam um orçamento, usamos os critérios de seleção e as fontes indicados na própria página.</p>
 <h2 class="h3">Onde nos seguir</h2><p>{redes}</p></article>{lat}</main>"""
 
 
@@ -2386,6 +2448,9 @@ def main():
     (OUT / "guia").mkdir()
     (OUT / "guia" / "index.html").write_text(guias_index(gs), encoding="utf-8")
     urls.append("/guia/")
+    (OUT / GUIA_ESCOLAR.strip("/")).mkdir()
+    (OUT / GUIA_ESCOLAR.strip("/") / "index.html").write_text(guia_escolar_page(), encoding="utf-8")
+    urls.append(GUIA_ESCOLAR)
     for g in gs:
         (OUT / "guia" / g["slug"]).mkdir()
         (OUT / "guia" / g["slug"] / "index.html").write_text(guia_page(g), encoding="utf-8")
@@ -2448,7 +2513,9 @@ def main():
         mods[f"/guia/{g['slug']}/"] = max([g.get("revisado", g["data"])] + [d for p in usadas if (d := iso_data(p))])
     if len(aro29()) >= 4:
         mods[f"/guia/{ARO29['slug']}/"] = max((d for p in aro29() if (d := iso_data(p))), default=None)
-    fixas = ("/privacidade/", "/sobre/", "/app/")
+    mods[GUIA_ESCOLAR] = max([GUIA_ESCOLAR_PUBLICADO] + [iso_data(p) for _, p in itens_kit_escolar() if p])
+    fixas = ("/privacidade/", "/app/")
+    mods["/sobre/"] = GUIA_ESCOLAR_PUBLICADO
     def mod(u):
         d = mods.get(u, ultima)
         return f"<lastmod>{d}</lastmod>" if d and u not in fixas else ""
