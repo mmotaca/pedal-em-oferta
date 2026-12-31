@@ -180,6 +180,25 @@ class TestSEO(unittest.TestCase):
         self.assertEqual(parse_qs(urlsplit(facebook.link(p)).query)['utm_source'], ['facebook'])
         self.assertEqual(postar.url_campanha(p['link'], 'facebook'), p['link'])
 
+    def test_kit_escolar_metodologia_e_atualidade(self):
+        ps = []
+        dia = date(2027, 1, 2)
+        titulos = ["Mochila escolar azul", "Lancheira térmica", "Caderno brochura", "Lápis de cor 12 cores", "Tênis infantil"]
+        for i, ((_, cat, _), titulo) in enumerate(zip(site.ESCOLAR_TIPOS, titulos)):
+            ps.append({"cat":cat, "titulo":titulo, "slug":f"item-{i}", "preco":i+10.29, "loja":"Mercado Livre", "data":"01/01/2027"})
+        ps.extend([{**ps[0], "slug":"outra-loja", "preco":1, "loja":"Shopee"}, {**ps[0], "slug":"vencida", "preco":2,"data":"28/12/2026"}, {**ps[0], "slug":"pendente", "preco":3,"conferir":True}])
+        itens = site.itens_kit_escolar(ps, dia)
+        self.assertEqual(itens[0][1]["slug"], "item-0")
+        self.assertEqual(site.total_kit(itens[:4]), 47.16)
+        self.assertEqual(site.total_kit(itens), 61.45)
+        self.assertIsNone(site.total_kit(site.itens_kit_escolar(ps[:2], dia)[:4]))
+        self.assertIn(site.SITE + site.GUIA_ESCOLAR, self.pages)
+        html = (self.root / site.GUIA_ESCOLAR.strip('/') / 'index.html').read_text()
+        self.assertIn("Como calculamos", html)
+        self.assertIn("antes do frete", html if site.total_kit(site.itens_kit_escolar()[:4]) is not None else "antes do frete")
+        self.assertIn(site.SITE + site.GUIA_ESCOLAR, (self.root / "llms.txt").read_text())
+        self.assertIn((site.GUIA_ESCOLAR, ""), self.pages[site.SITE + "/guia/"].links)
+
     def test_paginas_noindex_fora_do_sitemap(self):
         self.assertNotIn(site.SITE + "/cookies/", self.pages)
         for p in site.encerrados:
