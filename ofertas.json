@@ -2612,7 +2612,7 @@
    "contras": "Cupom à parte: siga a loja no anúncio e o preço cai para cerca de R$ 2.719. Quadro M (17). Entrega em meados de janeiro.",
    "cupom": "ative no anúncio",
    "dest": false,
-   "data": "30/12/2026",
+   "data": "31/12/2026",
    "criado": 1798140327220,
    "ativo": true,
    "preco_ref": 2799.99,
@@ -2621,7 +2621,7 @@
    "frete": true,
    "url_ml": "https://www.mercadolivre.com.br/bicicleta-mtb-29-caloi-explorer-sport-9v-2026-cor-preto-rose-tamanho-do-quadro-m-17/p/MLB62061651",
    "origem": "perfil: bikeproclub",
-   "preco_sem_cupom": 2799.99
+   "preco_sem_cupom": 2799.0
   },
   {
    "id": "ml105",
