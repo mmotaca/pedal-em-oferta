@@ -18,7 +18,7 @@
    {"nome": "6 anos", "faixa": ["2,0", "2,0"], "nota": "criança de 20 kg", "foto": "guia-mochila-6-anos-v1.webp"},
    {"nome": "8 anos", "faixa": ["2,5", "2,5"], "nota": "criança de 25 kg", "foto": "guia-mochila-8-anos-v1.webp"},
    {"nome": "10 anos", "faixa": ["3,2", "3,2"], "nota": "criança de 32 kg", "foto": "guia-mochila-10-anos-v1.webp"},
-   {"nome": "14 anos", "faixa": ["5,0", "5,0"], "nota": "adolescente de 50 kg", "foto": "guia-mochila-14-anos-v1.webp"}
+   {"nome": "14 anos", "faixa": ["5,1", "5,1"], "nota": "adolescente de 51 kg", "foto": "guia-mochila-14-anos-v1.webp"}
   ],
   "pe": "Usamos o peso mediano de cada idade. Se o seu filho pesa mais ou menos que isso, calcule com o peso dele."
  },
@@ -27,10 +27,10 @@
   "titulo": "Calcule para o seu filho",
   "intro": "Escolha a idade ou ponha o peso real, que é melhor. A conta mostra quanto sobra para o material.",
   "idade": 8,
-  "pesos": {"6": 20, "7": 22, "8": 25, "9": 28, "10": 32, "11": 36, "12": 41, "13": 46, "14": 50, "15": 55},
+  "pesos": {"6": 20, "7": 22, "8": 25, "9": 28, "10": 32, "11": 36, "12": 41, "13": 46, "14": 51, "15": 55},
   "mochila": 0.8,
   "agua": 500,
-  "nota": "A mochila de 0,8 kg é uma das ofertas desta página. Cada 100 ml de água pesam 100 g."
+  "nota": "0,8 kg é o peso de uma das mochilas de notebook desta página. Troque pelo da sua. Cada 100 ml de água pesam 100 g."
  },
  "textos": [
   {
@@ -52,7 +52,7 @@
    "h2": "De costas ou de rodinhas?",
    "p": [
     "<b>De costas</b> serve para a maioria, se o peso estiver no limite. Também é a melhor para quem pega escada, ônibus ou calçada ruim.",
-    "<b>De rodinhas</b> tira o peso das costas em trajeto liso e curto. Só que ela já sai de casa mais pesada: o Idec pesou uma vazia e deu 2 kg, quando o limite daquele aluno de 10 anos era 3,4 kg. E o limite de 10% vale também para puxar, segundo o Idec."
+    "<b>De rodinhas</b> tira o peso das costas em trajeto liso e curto. Só que ela já sai de casa mais pesada: o Idec mostra o caso de um aluno de 10 anos com limite de 3,4 kg e uma mochila que, vazia, já tinha 2 kg. E o limite de 10% vale também para puxar, segundo o Idec."
    ]
   },
   {
@@ -100,17 +100,17 @@
   ["Sociedade Brasileira de Pediatria, valores de referência de peso por idade", "https://www.sbp.com.br/fileadmin/user_upload/img/documentos/valores_referencia.pdf"]
  ],
  "carrossel": {
-  "fotos": ["ml171", "ml180", "ml148", "ml147", "ml149"],
+  "fotos": ["ml171", "ml180", "ml148", "ml147", "ml149", "ml146", "ml48"],
   "capa": ["ml171", "ml180"],
   "og": {"linhas": ["Quanto pode pesar", "a mochila escolar?"], "etiqueta": "O limite por idade"},
   "slides": [
    {"tipo": "capa", "linhas": ["A mochila do", "seu filho está", "pesada demais?"], "etiqueta": "O limite por idade", "gancho": "Dá para conferir na balança do banheiro"},
    {"tipo": "valor", "foto": "ml171", "sobre": "O máximo, com tudo dentro", "valor": "10%", "unidade": "do peso da criança", "sub": "É a orientação da Sociedade Brasileira de Ortopedia e Traumatologia"},
-   {"tipo": "barras", "un": "kg", "linhas": ["O limite em", "cada idade"], "itens": [["6 anos", 2, 0, "k"], ["8 anos", 2.5, 0, "k"], ["10 anos", 3.2, 0, "k"], ["14 anos", 5, 0, "k"]], "sub": "Pelo peso mediano da idade. O peso real do seu filho vale mais"},
-   {"tipo": "valor", "foto": "ml147", "sobre": "Aos 8 anos, sobra para o material", "valor": "1,2 kg", "unidade": "e só", "sub": "Limite de 2,5 kg, menos uma mochila de 0,8 kg e 500 ml de água"},
+   {"tipo": "barras", "un": "kg", "linhas": ["O limite em", "cada idade"], "itens": [["6 anos", 2, 0, "k"], ["8 anos", 2.5, 0, "k"], ["10 anos", 3.2, 0, "k"], ["14 anos", 5.1, 0, "k"]], "sub": "Pelo peso mediano de cada idade"},
+   {"tipo": "valor", "foto": "ml180", "sobre": "Aos 8 anos, sobra para o material", "valor": "1,2 kg", "unidade": "e só", "sub": "Se a mochila vazia tiver 0,8 kg e a garrafa, 500 ml"},
    {"tipo": "compra", "linhas": ["Qual comprar?"], "itens": [
-    {"foto": "ml180", "t": "Tem escada, ônibus ou calçada ruim", "r": "De costas", "s": "Leve, com duas alças largas e acolchoadas"},
-    {"foto": "ml148", "t": "Trajeto liso e curto", "r": "Rodinhas", "s": "Confira o peso vazia: uma testada tinha 2 kg"}
+    {"foto": "ml180", "t": "Tem escada, ônibus ou calçada ruim", "r": "De costas", "s": "Procure duas alças largas e acolchoadas"},
+    {"foto": "ml148", "t": "Trajeto liso e curto", "r": "Rodinhas", "s": "Veja o peso vazia. O Idec cita uma de 2 kg"}
    ]},
    {"tipo": "final", "linhas": ["Quanto pesa a", "do seu filho?"], "sub": "No site tem a calculadora do limite e mochilas em oferta com preço conferido", "etiqueta": "valeocupom.com.br", "pergunta": "Conta aqui nos comentários"}
   ],
