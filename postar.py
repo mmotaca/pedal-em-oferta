@@ -17,6 +17,7 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, quote
 
 BASE = Path(__file__).resolve().parent
 OFERTAS = BASE / "ofertas.json"
@@ -106,11 +107,28 @@ def legenda(p):
     return "\n".join(linhas)
 
 
+def url_campanha(url, fonte, campanha="ofertas", conteudo=""):
+    """UTMs só nas páginas do Vale o Cupom, nunca no link de afiliado da loja."""
+    partes = urlsplit(url)
+    if partes.scheme != 'https' or partes.hostname not in ('valeocupom.com.br', 'www.valeocupom.com.br'):
+        return url
+    dados = dict(parse_qsl(partes.query, keep_blank_values=True))
+    dados.update(utm_source=fonte, utm_medium='social', utm_campaign=campanha)
+    if conteudo:
+        dados['utm_content'] = conteudo
+    return urlunsplit(partes._replace(query=urlencode(dados)))
+
+
 def botoes(p):
     linhas = [[{"text": "🛒 Ver oferta", "url": link(p)}]]
     site = os.environ.get("SITE_URL", "").strip()
     if site:
-        linhas.append([{"text": "📋 Todas as ofertas", "url": site}])
+        # A compra direta continua no primeiro botão; a análise é opcional.
+        partes = urlsplit(site)
+        if partes.scheme == 'https' and partes.hostname in ('valeocupom.com.br', 'www.valeocupom.com.br') and p.get('slug'):
+            analise = urlunsplit((partes.scheme, partes.netloc, '/oferta/' + quote(p['slug'], safe='') + '/', '', ''))
+            linhas.append([{"text": "🔎 Ver análise da oferta", "url": url_campanha(analise, 'telegram', conteudo=p['slug'])}])
+        linhas.append([{"text": "📋 Todas as ofertas", "url": url_campanha(site, 'telegram', conteudo='vitrine')}])
     return json.dumps({"inline_keyboard": linhas})
 
 
