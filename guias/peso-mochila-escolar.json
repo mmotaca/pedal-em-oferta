@@ -1,0 +1,120 @@
+{
+ "slug": "peso-da-mochila-escolar-por-idade",
+ "data": "2026-12-31",
+ "nome": "Mochila escolar: quanto pode pesar em cada idade",
+ "h1": "Quanto pode pesar a mochila escolar em cada idade",
+ "title": "Peso da mochila escolar por idade: qual o limite?",
+ "descricao": "A regra dos ortopedistas é 10% do peso da criança: uns 2 kg aos 6 anos e 3,2 kg aos 10. Calcule o limite do seu filho e veja que mochila comprar.",
+ "chamada": "O limite por idade, uma calculadora e o que olhar antes de comprar a mochila",
+ "nicho": "Casa",
+ "cats": ["Bolsas e mochilas"],
+ "so": "mochila",
+ "imagem": "guia-peso-mochila-v1.jpg",
+ "resposta": "<b>No máximo 10% do peso da criança, já contando a própria mochila.</b> É o que orienta a Sociedade Brasileira de Ortopedia e Traumatologia. Aos 8 anos, isso dá uns 2,5 kg. Tire a mochila vazia e uma garrafa de água e sobra pouco mais de 1 kg para livros e cadernos. Por isso, mochila leve faz diferença.",
+ "recibo": {
+  "titulo": "Limite com tudo dentro",
+  "un": "kg",
+  "itens": [
+   {"nome": "6 anos", "faixa": ["2,0", "2,0"], "nota": "criança de 20 kg", "foto": "guia-mochila-6-anos-v1.webp"},
+   {"nome": "8 anos", "faixa": ["2,5", "2,5"], "nota": "criança de 25 kg", "foto": "guia-mochila-8-anos-v1.webp"},
+   {"nome": "10 anos", "faixa": ["3,2", "3,2"], "nota": "criança de 32 kg", "foto": "guia-mochila-10-anos-v1.webp"},
+   {"nome": "14 anos", "faixa": ["5,1", "5,1"], "nota": "adolescente de 51 kg", "foto": "guia-mochila-14-anos-v1.webp"}
+  ],
+  "pe": "Usamos o peso mediano de cada idade. Se o seu filho pesa mais ou menos que isso, calcule com o peso dele."
+ },
+ "calc": {
+  "tipo": "peso",
+  "titulo": "Calcule para o seu filho",
+  "intro": "Escolha a idade ou ponha o peso real, que é melhor. A conta mostra quanto sobra para o material.",
+  "idade": 8,
+  "pesos": {"6": 20, "7": 22, "8": 25, "9": 28, "10": 32, "11": 36, "12": 41, "13": 46, "14": 51, "15": 55},
+  "mochila": 0.8,
+  "agua": 500,
+  "nota": "0,8 kg é o peso de uma das mochilas de notebook desta página. Troque pelo da sua. Cada 100 ml de água pesam 100 g."
+ },
+ "textos": [
+  {
+   "h2": "Muita criança passa do limite",
+   "p": [
+    "Em uma escola pública de Petrolina (PE), pesquisadores pesaram as mochilas de 191 alunos do 1º ao 5º ano: 47,7% levavam mais de 10% do próprio peso. No 2º ano, a mochila tinha em média 2,9 kg.",
+    "Não é assim em toda escola. Em outra, em Dois Irmãos (RS), com 58 alunos do 2º, 5º e 9º ano, 20% passavam do limite. Vale pesar a do seu filho."
+   ]
+  },
+  {
+   "h2": "Como pesar em casa",
+   "lista": [
+    "Suba na balança do banheiro sem nada e anote.",
+    "Suba de novo segurando a mochila pronta para a aula.",
+    "A diferença é o peso da mochila. Compare com 10% do peso da criança."
+   ]
+  },
+  {
+   "h2": "De costas ou de rodinhas?",
+   "p": [
+    "<b>De costas</b> serve para a maioria, se o peso estiver no limite. Também é a melhor para quem pega escada, ônibus ou calçada ruim.",
+    "<b>De rodinhas</b> tira o peso das costas em trajeto liso e curto. Só que ela já sai de casa mais pesada: o Idec mostra o caso de um aluno de 10 anos com limite de 3,4 kg e uma mochila que, vazia, já tinha 2 kg. E o limite de 10% vale também para puxar, segundo o Idec."
+   ]
+  },
+  {
+   "h2": "O que olhar antes de comprar",
+   "lista": [
+    "Peso vazia. Se o anúncio não informar, pergunte ao vendedor.",
+    "Duas alças acolchoadas, com pelo menos 4 cm de largura.",
+    "Altura: com as alças ajustadas, ela deve ficar na altura da cintura, sem cair para baixo.",
+    "Tamanho sem exagero. Mochila grande demais convida a encher.",
+    "Vários bolsos, para dividir o peso. As duas alças sempre nos ombros."
+   ]
+  }
+ ],
+ "ofertas": {
+  "titulo": "Mochilas em oferta hoje",
+  "intro": "Preços conferidos no anúncio. Quando o peso vazia aparece, é o informado pelo vendedor.",
+  "grupos": [
+   {"nome": "Escolar, para levar nas costas", "inclui": "^mochila escolar", "max": 3},
+   {"nome": "Com rodinhas", "inclui": "rodinhas", "max": 2},
+   {"nome": "Para adolescente e notebook", "inclui": "^mochila (para notebook|adidas|nike)", "max": 3}
+  ],
+  "consumo": {
+   "ml149": "30 litros, 5 bolsos",
+   "ml180": "25 litros, alça reforçada",
+   "ml171": "5 bolsos, cabe notebook de até 16 polegadas",
+   "ml148": "A base com rodinhas sai e vira mochila de costas",
+   "ml147": "0,8 kg vazia, 43 x 28 x 17 cm",
+   "ml146": "20 litros, bolso separado para notebook"
+  }
+ },
+ "faq": [
+  ["Qual o peso máximo da mochila escolar?", "10% do peso da criança, com tudo dentro. Uma criança de 30 kg deve levar até 3 kg. É a orientação da Sociedade Brasileira de Ortopedia e Traumatologia."],
+  ["Quanto a mochila pode pesar aos 6 anos?", "Cerca de 2 kg, considerando uma criança de 20 kg. Se ela pesar menos, o limite também cai."],
+  ["Mochila de rodinhas é melhor para a coluna?", "Ajuda em trajeto liso, porque a criança puxa em vez de carregar. Com escada ou muito desnível, atrapalha. E costuma ser mais pesada vazia."],
+  ["Pode usar a mochila em um ombro só?", "Não é indicado. Com as duas alças o peso se divide entre os ombros."],
+  ["O que fazer se a mochila passar do limite?", "Leve só o material do dia, deixe na escola o que puder e encha a garrafa quando chegar lá. Se ainda pesar, converse com a escola. Se a criança reclamar de dor, procure o pediatra."]
+ ],
+ "como": "O limite é 10% do peso. Para as idades, usamos o peso mediano de meninos e meninas da tabela NCHS publicada pela Sociedade Brasileira de Pediatria, fizemos a média dos dois e arredondamos. É uma referência antiga e serve de estimativa: o peso real do seu filho vale mais. Os dois estudos citados são de uma escola cada um, então não representam o Brasil todo. Não testamos as mochilas. Este guia não substitui a orientação do pediatra ou do ortopedista.",
+ "fontes": [
+  ["Jornal do Brasil, orientação da Sociedade Brasileira de Ortopedia e Traumatologia", "https://www.jb.com.br/ciencia-e-tecnologia/noticias/2016/02/27/amp/peso-da-mochila-nao-deve-ultrapassar-10-do-peso-das-criancas-e-adolescentes.html"],
+  ["Idec, peso das mochilas e das de rodinhas", "https://idec.org.br/print/24321"],
+  ["Estado de Minas, ortopedista explica a regra dos 10%", "https://www.em.com.br/saude/2025/08/7215854-ortopedista-explica-a-regra-dos-10-para-o-peso-da-mochila-escolar.html"],
+  ["Fisioterapia e Pesquisa (2016), 191 alunos de Petrolina", "https://scielo.br/j/fp/a/FcvtCYPt8cpKq6JsbDLkgXt/?lang=en"],
+  ["Revista Paulista de Pediatria (2012), 58 alunos de Dois Irmãos", "https://scielo.br/j/rpp/a/JFtX5PNCQRywv5fZ8pqdM4k/?lang=en"],
+  ["Sociedade Brasileira de Pediatria, valores de referência de peso por idade", "https://www.sbp.com.br/fileadmin/user_upload/img/documentos/valores_referencia.pdf"]
+ ],
+ "carrossel": {
+  "fotos": ["ml171", "ml180", "ml148", "ml147", "ml149", "ml146", "ml48"],
+  "capa": ["ml171", "ml180"],
+  "og": {"linhas": ["Quanto pode pesar", "a mochila escolar?"], "etiqueta": "O limite por idade"},
+  "slides": [
+   {"tipo": "capa", "linhas": ["A mochila do", "seu filho está", "pesada demais?"], "etiqueta": "O limite por idade", "gancho": "Dá para conferir na balança do banheiro"},
+   {"tipo": "valor", "foto": "ml171", "sobre": "O máximo, com tudo dentro", "valor": "10%", "unidade": "do peso da criança", "sub": "É a orientação da Sociedade Brasileira de Ortopedia e Traumatologia"},
+   {"tipo": "barras", "un": "kg", "linhas": ["O limite em", "cada idade"], "itens": [["6 anos", 2, 0, "k"], ["8 anos", 2.5, 0, "k"], ["10 anos", 3.2, 0, "k"], ["14 anos", 5.1, 0, "k"]], "sub": "Pelo peso mediano de cada idade"},
+   {"tipo": "valor", "foto": "ml180", "sobre": "Aos 8 anos, sobra para o material", "valor": "1,2 kg", "unidade": "e só", "sub": "Com mochila de 0,8 kg e garrafa de 500 ml"},
+   {"tipo": "compra", "linhas": ["Qual comprar?"], "itens": [
+    {"foto": "ml180", "t": "Tem escada, ônibus ou calçada ruim", "r": "De costas", "s": "Procure duas alças largas e acolchoadas"},
+    {"foto": "ml148", "t": "Trajeto liso e curto", "r": "Rodinhas", "s": "Veja o peso vazia. O Idec cita uma de 2 kg"}
+   ]},
+   {"tipo": "final", "linhas": ["Quanto pesa a", "do seu filho?"], "sub": "No site tem a calculadora do limite e mochilas em oferta com preço conferido", "etiqueta": "valeocupom.com.br", "pergunta": "Conta aqui nos comentários"}
+  ],
+  "legenda": "A mochila do seu filho está pesada demais? O limite é 10% do peso dele, com tudo dentro: uns 2 kg aos 6 anos e 3,2 kg aos 10. A calculadora e as mochilas em oferta estão no link da bio. Quanto pesa a do seu filho? #voltaasaulas #mochilaescolar #materialescolar #maes #escola"
+ },
+ "facebook": "A mochila do seu filho está pesada demais? A orientação dos ortopedistas é no máximo 10% do peso da criança, com tudo dentro:\n\n6 anos: uns 2 kg\n8 anos: uns 2,5 kg\n10 anos: uns 3,2 kg\n14 anos: uns 5 kg\n\nPara conferir, suba na balança com e sem a mochila. A diferença é o peso dela.\n\nA calculadora e as mochilas em oferta estão aqui: https://valeocupom.com.br/guia/peso-da-mochila-escolar-por-idade/\n\nQuanto pesa a do seu filho?"
+}
