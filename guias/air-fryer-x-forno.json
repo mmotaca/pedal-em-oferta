@@ -1,0 +1,234 @@
+{
+ "slug": "air-fryer-gasta-muita-energia",
+ "data": "2027-01-01",
+ "nome": "Air fryer gasta muita energia? A conta contra o forno",
+ "h1": "Air fryer gasta muita energia? A conta contra o forno",
+ "title": "Air fryer gasta muita energia? Comparação com o forno",
+ "descricao": "Meio quilo de frango custa R$ 0,33 de luz na air fryer e R$ 0,77 no forno elétrico. Veja a conta por receita, calcule a sua e saiba quando o forno encosta.",
+ "chamada": "Quanto custa cada receita na air fryer e no forno, com consumo medido em teste",
+ "nicho": "Casa",
+ "cats": [
+  "Eletrodomésticos"
+ ],
+ "so": "air ?fryer|fritadeira",
+ "imagem": "guia-air-fryer-forno-v1.jpg",
+ "resposta": "<b>Não: para porção pequena, ela gasta menos da metade do forno elétrico.</b> Meio quilo de coxa de frango custou R$ 0,33 de luz na air fryer e R$ 0,77 no forno, com o kWh a R$ 1. Usando todo dia, são uns R$ 10 por mês contra R$ 23. Só que o cesto é pequeno: se você precisa de três rodadas para servir a família, a economia pode sumir.",
+ "recibo": {
+  "titulo": "Meio quilo de frango, kWh a R$ 1",
+  "itens": [
+   {
+    "nome": "Air fryer",
+    "faixa": ["0,33", "0,33"],
+    "nota": "22 minutos",
+    "foto": "guia-air-fryer-v1.webp"
+   },
+   {
+    "nome": "Forno elétrico",
+    "faixa": ["0,77", "0,77"],
+    "nota": "32 minutos",
+    "foto": "guia-forno-eletrico-v1.webp"
+   },
+   {
+    "nome": "Forno a gás",
+    "faixa": ["1,06", "1,06"],
+    "nota": "no máximo, estimativa nossa",
+    "foto": "guia-forno-gas-v1.webp"
+   }
+  ],
+  "pe": "Air fryer e forno elétrico: medição da DECO PROteste, associação de consumidores de Portugal. O do gás é um teto, com a chama alta do começo ao fim: na prática, sai por menos."
+ },
+ "calc": {
+  "horas": 7,
+  "max": 14,
+  "rotulo": "Vezes por semana",
+  "kwh": 1.0,
+  "titulo": "Calcule para a sua cozinha",
+  "intro": "Ponha quantas vezes por semana você faz a receita e o preço do kWh que está na sua conta de luz.",
+  "legenda": ["Forno elétrico", ""],
+  "preta": "Air fryer",
+  "itens": [
+   {"nome": "Batata congelada, 250 g, na air fryer", "tipo": "vento", "kwh_uso": 0.225},
+   {"nome": "Batata congelada, 250 g, no forno", "tipo": "forno", "kwh_uso": 0.68},
+   {"nome": "Coxa de frango, 500 g, na air fryer", "tipo": "vento", "kwh_uso": 0.33},
+   {"nome": "Coxa de frango, 500 g, no forno", "tipo": "forno", "kwh_uso": 0.773},
+   {"nome": "Frango inteiro de 1,3 kg, na air fryer", "tipo": "vento", "kwh_uso": 0.54},
+   {"nome": "Frango inteiro de 1,3 kg, no forno", "tipo": "forno", "kwh_uso": 1.157}
+  ],
+  "nota": "Cada linha é uma receita só. O frango inteiro da air fryer era um pouco menor, para caber no cesto."
+ },
+ "textos": [
+  {
+   "h2": "Por que 1.500 W não quer dizer conta alta",
+   "p": [
+    "A potência assusta, mas a resistência liga e desliga para manter a temperatura, e o tempo é curto. Num teste do Canaltech, uma Mondial de 3,5 litros gastou 0,2 kWh em 20 minutos a 200 °C. Com o kWh a R$ 1, são R$ 0,20."
+   ]
+  },
+  {
+   "h2": "Quando o forno encosta",
+   "p": [
+    "O forno assa tudo de uma vez. A air fryer gasta de novo a cada rodada:"
+   ],
+   "lista": [
+    "1 rodada de frango na air fryer: R$ 0,33. Ganha do forno.",
+    "2 rodadas: R$ 0,66. Ainda ganha, por pouco.",
+    "3 rodadas: R$ 0,99. Uma assadeira de 500 g no forno custa R$ 0,77. Com 1,5 kg ele gasta mais que isso, e não achamos teste que diga quanto. É aqui que os dois se aproximam."
+   ]
+  },
+  {
+   "h2": "E contra o forno a gás?",
+   "p": [
+    "Não achamos um teste com a mesma comida no gás, então a conta é nossa. O forno de um fogão de 4 bocas tem de 1.780 a 2.100 W. Com 12 minutos para aquecer, mais os 32 do frango, tudo na chama máxima, são R$ 0,90 a R$ 1,06 de gás, com o botijão a R$ 116. Na prática a chama baixa e custa menos, mas ela teria de cair para cerca de um terço do máximo para empatar com a air fryer."
+   ]
+  },
+  {
+   "h2": "Ela se paga?",
+   "p": [
+    "Só pela luz, demora. Uma air fryer de R$ 240 usada todo dia no lugar do forno elétrico economiza uns R$ 13 por mês e se paga em cerca de um ano e meio. Usada três vezes por semana, leva uns três anos e meio. Compre pela rapidez e pela praticidade; a economia vem de brinde."
+   ]
+  },
+  {
+   "h2": "Vale comprar se",
+   "lista": [
+    "Você cozinha para uma ou duas pessoas.",
+    "Usa muito o forno para porção pequena, pão de queijo ou congelado.",
+    "Quer jantar mais rápido: o frango ficou pronto em 22 minutos, contra 32 no forno."
+   ]
+  },
+  {
+   "h2": "Pense duas vezes se",
+   "lista": [
+    "São quatro ou mais pessoas e você vai fazer várias rodadas. Procure um cesto maior.",
+    "Você assa mais bolo grande, lasanha ou assado de domingo.",
+    "Não há tomada livre na cozinha. Ligue direto na parede, sem extensão nem adaptador."
+   ]
+  },
+  {
+   "h2": "Como gastar menos com a que você já tem",
+   "lista": [
+    "Espalhe a comida numa camada só e sacuda o cesto na metade do tempo.",
+    "Comece com menos tempo do que a receita de forno pede. Dá para pôr mais, não dá para tirar.",
+    "Vai fazer duas rodadas? Emende uma na outra, com o cesto ainda quente.",
+    "Para só esquentar um prato, o micro-ondas costuma bastar."
+   ]
+  }
+ ],
+ "ofertas": {
+  "titulo": "Oferta de hoje",
+  "intro": "Preço conferido no anúncio. Escolha a voltagem da sua casa antes de pagar.",
+  "so_conferida": true,
+  "grupos": [
+   {
+    "nome": "Air fryer",
+    "inclui": "air ?fryer|fritadeira",
+    "max": 4
+   }
+  ],
+  "consumo": {
+   "ml59": "4 litros, 1.700 W no modelo 127 V",
+   "ml60": "3,6 litros, 1.500 W: para 1 ou 2 pessoas"
+  }
+ },
+ "faq": [
+  [
+   "Quanto a air fryer gasta por mês?",
+   "Fazendo meio quilo de frango todo dia, cerca de 10 kWh por mês, ou R$ 10 com o kWh a R$ 1. Com uma porção de batata congelada por dia, uns R$ 7."
+  ],
+  [
+   "Quanto custa usar a air fryer por 20 minutos?",
+   "Perto de R$ 0,20 a R$ 0,30 nos testes que usamos, com o kWh a R$ 1. Pela potência cheia de um modelo de 1.500 W, sem a resistência desligar, seriam no máximo R$ 0,50."
+  ],
+  [
+   "Air fryer gasta mais que o forno elétrico?",
+   "Para a mesma porção pequena, não. Nos seis pratos medidos que consultamos, ela gastou de 53% a 69% menos."
+  ],
+  [
+   "Air fryer de 220 V gasta menos que a de 127 V?",
+   "A voltagem sozinha não muda a conta. O que conta é a potência e o tempo. Compre a da voltagem da sua tomada."
+  ],
+  [
+   "Que tamanho de air fryer comprar?",
+   "Para uma ou duas pessoas, de 3 a 4 litros costuma bastar. Para quatro, um cesto maior evita a segunda rodada, que come boa parte da economia."
+  ]
+ ],
+ "como": "O consumo da air fryer e do forno elétrico vem de dois testes de associações de consumidores: o da DECO PROteste, de Portugal (batata de 250 g e coxa de frango de 500 g), e o da Which?, do Reino Unido (frango inteiro, batata congelada de 320 g, batata assada e bolo). No da Which?, o aquecimento está incluído, e o frango e o bolo da air fryer eram menores. São aparelhos vendidos na Europa, então o seu pode gastar mais ou menos. Multiplicamos os kWh pelo preço do kWh; usamos R$ 1 porque a tarifa residencial média é de cerca de R$ 0,83 sem impostos. O mês tem 30 dias. O forno a gás é estimativa nossa: potência da ficha de dois fogões, 44 minutos na chama máxima, botijão de 13 kg com 168 kWh de calor a R$ 116, média da ANP de 13 a 19 de dezembro. O número de rodadas é uma conta simples, não um teste. Não testamos os aparelhos. Os fornos das imagens são ilustrações.",
+ "fontes": [
+  ["DECO PROteste, consumo medido na air fryer e no forno", "https://www.deco.proteste.pt/eletrodomesticos/air-fryer/dicas/cozinhar-air-fryer-forno-quando-compensa"],
+  ["Which?, air fryer contra forno, teste com quatro receitas (em inglês)", "https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5"],
+  ["Energy Saving Trust, air fryer para uma ou duas pessoas (em inglês)", "https://energysavingtrust.org.uk/air-fryer-oven-microwave-hob-slow-cooker-cheaper-cooking/"],
+  ["Canaltech, teste da Mondial New Pratic 3,5 litros", "https://canaltech.com.br/fritadeiras/analise/review-mondial-new-pratic-3-5l-boa-airfryer-custo-beneficio/"],
+  ["Electrolux, manual de fogões com forno de 2.100 W", "https://gazin-marketplace.s3.amazonaws.com/midias/manuais/fogao-electrolux-4-bocas-52lbr-automatico-mesa-de-inox-forno-70l-112107401954.pdf"],
+  ["Magazine Luiza, ficha do Atlas Tropical, forno de 1,78 kW", "https://www.magazineluiza.com.br/fogao-de-piso-4-bocas-atlas-tropical-top-glass-mesa-vidro-acendimento-automatico-forno-48l-bivolt/p/kc7ebag93k/ed/fg4b/"],
+  ["ANP, calor do gás de botijão (fatores de conversão 2026)", "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2026/outras-pecas-documentais/fatores-de-conversao-2026.pdf"],
+  ["Times Brasil, preço médio do botijão na ANP, 13 a 19/12/2026", "https://timesbrasil.com.br/brasil/gasolina-recua-015-e-diesel-cai-084-gas-de-cozinha-encarece/"],
+  ["Calculadora de Energia, tarifas da ANEEL em 25/12/2026", "https://calculadoraenergia.com.br/tarifa/light"]
+ ],
+ "carrossel": {
+  "fotos": ["ml60", "forno-eletrico"],
+  "og": {
+   "linhas": ["Air fryer gasta", "muita energia?"],
+   "etiqueta": "Fizemos a conta"
+  },
+  "slides": [
+   {
+    "tipo": "capa",
+    "linhas": ["Air fryer gasta", "mais luz que", "o forno?"],
+    "etiqueta": "Fizemos a conta",
+    "gancho": "E quando essa vantagem pode sumir"
+   },
+   {
+    "tipo": "valor",
+    "foto": "ml60",
+    "sobre": "Meio quilo de frango na air fryer",
+    "valor": "R$ 0,33",
+    "unidade": "de luz",
+    "sub": "Pronto em 22 minutos. Consumo medido em teste, com o kWh a R$ 1"
+   },
+   {
+    "tipo": "valor",
+    "foto": "forno-eletrico",
+    "sobre": "O mesmo frango no forno elétrico",
+    "valor": "R$ 0,77",
+    "unidade": "de luz",
+    "sub": "Levou 32 minutos e gastou mais que o dobro"
+   },
+   {
+    "tipo": "barras",
+    "linhas": ["Fazendo todo", "dia, no mês"],
+    "itens": [
+     ["Batata congelada, air fryer", 7, 0, "k"],
+     ["Batata congelada, forno", 20, 0, "g"],
+     ["Frango, air fryer", 10, 0, "k"],
+     ["Frango, forno", 23, 0, "g"]
+    ],
+    "sub": "Uma porção por dia, forno elétrico, kWh a R$ 1"
+   },
+   {
+    "tipo": "compra",
+    "linhas": ["Qual usar hoje?"],
+    "itens": [
+     {
+      "foto": "ml60",
+      "t": "1 ou 2 pessoas",
+      "r": "Air fryer",
+      "s": "Até duas rodadas, ela ainda gasta menos"
+     },
+     {
+      "foto": "forno-eletrico",
+      "t": "Família grande",
+      "r": "Forno",
+      "s": "Da terceira rodada em diante a economia pode sumir, e ele assa tudo junto"
+     }
+    ]
+   },
+   {
+    "tipo": "final",
+    "linhas": ["O que você mais", "faz na sua", "air fryer?"],
+    "sub": "No site tem a calculadora e uma air fryer com preço conferido",
+    "etiqueta": "valeocupom.com.br",
+    "pergunta": "Conta aqui nos comentários"
+   }
+  ],
+  "legenda": "Air fryer gasta mais luz que o forno? Meio quilo de frango custou R$ 0,33 na air fryer e R$ 0,77 no forno elétrico, com o kWh a R$ 1. Mas, da terceira rodada em diante, a economia pode sumir. A conta completa está no link da bio. O que você mais faz na sua? #airfryer #contadeluz #economia #cozinha #casa"
+ },
+ "facebook": "Air fryer gasta muita luz? Fizemos a conta com consumo medido em teste e kWh a R$ 1:\n\nMeio quilo de frango na air fryer: R$ 0,33\nO mesmo frango no forno elétrico: R$ 0,77\nPorção de batata congelada: R$ 0,23 contra R$ 0,68\n\nPara uma ou duas pessoas, ela ganha fácil. Se precisar de três rodadas para servir todo mundo, a economia pode sumir.\n\nDá para calcular com o preço do seu kWh aqui: https://valeocupom.com.br/guia/air-fryer-gasta-muita-energia/\n\nO que você mais faz na sua air fryer?"
+}
