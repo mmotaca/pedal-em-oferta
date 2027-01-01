@@ -4,7 +4,7 @@
  "nome": "Air fryer gasta muita energia? A conta contra o forno",
  "h1": "Air fryer gasta muita energia? A conta contra o forno",
  "title": "Air fryer gasta muita energia? Comparação com o forno",
- "descricao": "Meio quilo de frango custa R$ 0,33 de luz na air fryer e R$ 0,77 no forno elétrico. Veja a conta por receita, calcule a sua e saiba quando o forno ganha.",
+ "descricao": "Meio quilo de frango custa R$ 0,33 de luz na air fryer e R$ 0,77 no forno elétrico. Veja a conta por receita, calcule a sua e saiba quando o forno encosta.",
  "chamada": "Quanto custa cada receita na air fryer e no forno, com consumo medido em teste",
  "nicho": "Casa",
  "cats": [
@@ -12,7 +12,7 @@
  ],
  "so": "air ?fryer|fritadeira",
  "imagem": "guia-air-fryer-forno-v1.jpg",
- "resposta": "<b>Não: para porção pequena, ela gasta menos da metade do forno elétrico.</b> Meio quilo de coxa de frango custou R$ 0,33 de luz na air fryer e R$ 0,77 no forno, com o kWh a R$ 1. Usando todo dia, são uns R$ 10 por mês contra R$ 23. Só que o cesto é pequeno: se você precisa de três rodadas para servir a família, o forno tende a empatar ou ganhar.",
+ "resposta": "<b>Não: para porção pequena, ela gasta menos da metade do forno elétrico.</b> Meio quilo de coxa de frango custou R$ 0,33 de luz na air fryer e R$ 0,77 no forno, com o kWh a R$ 1. Usando todo dia, são uns R$ 10 por mês contra R$ 23. Só que o cesto é pequeno: se você precisa de três rodadas para servir a família, a economia pode sumir.",
  "recibo": {
   "titulo": "Meio quilo de frango, kWh a R$ 1",
   "itens": [
@@ -30,12 +30,12 @@
    },
    {
     "nome": "Forno a gás",
-    "faixa": ["0,90", "1,06"],
-    "nota": "estimativa nossa, com a chama no máximo",
+    "faixa": ["1,06", "1,06"],
+    "nota": "no máximo, estimativa nossa",
     "foto": "guia-forno-gas-v1.webp"
    }
   ],
-  "pe": "Air fryer e forno elétrico: medição da DECO PROteste, associação de consumidores de Portugal. O do gás é um teto: com a chama mais baixa, sai por menos."
+  "pe": "Air fryer e forno elétrico: medição da DECO PROteste, associação de consumidores de Portugal. O do gás é um teto, com a chama alta do começo ao fim: na prática, sai por menos."
  },
  "calc": {
   "horas": 7,
@@ -54,7 +54,7 @@
    {"nome": "Frango inteiro de 1,3 kg, na air fryer", "tipo": "vento", "kwh_uso": 0.54},
    {"nome": "Frango inteiro de 1,3 kg, no forno", "tipo": "forno", "kwh_uso": 1.157}
   ],
-  "nota": "Cada linha é uma receita feita uma vez por vez. O frango inteiro da air fryer era um pouco menor, para caber no cesto."
+  "nota": "Cada linha é uma receita só. O frango inteiro da air fryer era um pouco menor, para caber no cesto."
  },
  "textos": [
   {
@@ -64,14 +64,14 @@
    ]
   },
   {
-   "h2": "Quando o forno ganha",
+   "h2": "Quando o forno encosta",
    "p": [
-    "O forno gasta quase o mesmo cheio ou pela metade. A air fryer gasta de novo a cada rodada:"
+    "O forno assa tudo de uma vez. A air fryer gasta de novo a cada rodada:"
    ],
    "lista": [
     "1 rodada de frango na air fryer: R$ 0,33. Ganha do forno.",
     "2 rodadas: R$ 0,66. Ainda ganha, por pouco.",
-    "3 rodadas: R$ 0,99. Uma assadeira de 500 g no forno custa R$ 0,77. Com 1,5 kg ele gasta mais que isso, mas faz tudo de uma vez."
+    "3 rodadas: R$ 0,99. Uma assadeira de 500 g no forno custa R$ 0,77. Com 1,5 kg ele gasta mais que isso, e não achamos teste que diga quanto. É aqui que os dois se aproximam."
    ]
   },
   {
@@ -147,7 +147,7 @@
   ],
   [
    "Que tamanho de air fryer comprar?",
-   "Para uma ou duas pessoas, de 3 a 4 litros costuma bastar. Para quatro, um cesto maior evita a segunda rodada, que é onde a economia some."
+   "Para uma ou duas pessoas, de 3 a 4 litros costuma bastar. Para quatro, um cesto maior evita a segunda rodada, que come boa parte da economia."
   ]
  ],
  "como": "O consumo da air fryer e do forno elétrico vem de dois testes de associações de consumidores: o da DECO PROteste, de Portugal (batata de 250 g e coxa de frango de 500 g), e o da Which?, do Reino Unido (frango inteiro, batata congelada de 320 g, batata assada e bolo). No da Which?, o aquecimento está incluído, e o frango e o bolo da air fryer eram menores. São aparelhos vendidos na Europa, então o seu pode gastar mais ou menos. Multiplicamos os kWh pelo preço do kWh; usamos R$ 1 porque a tarifa residencial média é de cerca de R$ 0,83 sem impostos. O mês tem 30 dias. O forno a gás é estimativa nossa: potência da ficha de dois fogões, 44 minutos na chama máxima, botijão de 13 kg com 168 kWh de calor a R$ 116, média da ANP de 13 a 19 de dezembro. O número de rodadas é uma conta simples, não um teste. Não testamos os aparelhos. Os fornos das imagens são ilustrações.",
@@ -158,6 +158,8 @@
   ["Canaltech, teste da Mondial New Pratic 3,5 litros", "https://canaltech.com.br/fritadeiras/analise/review-mondial-new-pratic-3-5l-boa-airfryer-custo-beneficio/"],
   ["Electrolux, manual de fogões com forno de 2.100 W", "https://gazin-marketplace.s3.amazonaws.com/midias/manuais/fogao-electrolux-4-bocas-52lbr-automatico-mesa-de-inox-forno-70l-112107401954.pdf"],
   ["Magazine Luiza, ficha do Atlas Tropical, forno de 1,78 kW", "https://www.magazineluiza.com.br/fogao-de-piso-4-bocas-atlas-tropical-top-glass-mesa-vidro-acendimento-automatico-forno-48l-bivolt/p/kc7ebag93k/ed/fg4b/"],
+  ["ANP, calor do gás de botijão (fatores de conversão 2026)", "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2026/outras-pecas-documentais/fatores-de-conversao-2026.pdf"],
+  ["Times Brasil, preço médio do botijão na ANP, 13 a 19/12/2026", "https://timesbrasil.com.br/brasil/gasolina-recua-015-e-diesel-cai-084-gas-de-cozinha-encarece/"],
   ["Calculadora de Energia, tarifas da ANEEL em 25/12/2026", "https://calculadoraenergia.com.br/tarifa/light"]
  ],
  "carrossel": {
@@ -171,7 +173,7 @@
     "tipo": "capa",
     "linhas": ["Air fryer gasta", "mais luz que", "o forno?"],
     "etiqueta": "Fizemos a conta",
-    "gancho": "E o caso em que o forno vira o jogo"
+    "gancho": "E quando essa vantagem pode sumir"
    },
    {
     "tipo": "valor",
@@ -214,7 +216,7 @@
       "foto": "forno-eletrico",
       "t": "Família grande",
       "r": "Forno",
-      "s": "Na terceira rodada a economia some, e ele assa tudo de uma vez"
+      "s": "Da terceira rodada em diante a economia pode sumir, e ele assa tudo junto"
      }
     ]
    },
@@ -226,7 +228,7 @@
     "pergunta": "Conta aqui nos comentários"
    }
   ],
-  "legenda": "Air fryer gasta mais luz que o forno? Meio quilo de frango custou R$ 0,33 na air fryer e R$ 0,77 no forno elétrico, com o kWh a R$ 1. Mas na terceira rodada a economia some. A conta completa está no link da bio. O que você mais faz na sua? #airfryer #contadeluz #economia #cozinha #casa"
+  "legenda": "Air fryer gasta mais luz que o forno? Meio quilo de frango custou R$ 0,33 na air fryer e R$ 0,77 no forno elétrico, com o kWh a R$ 1. Mas, da terceira rodada em diante, a economia pode sumir. A conta completa está no link da bio. O que você mais faz na sua? #airfryer #contadeluz #economia #cozinha #casa"
  },
- "facebook": "Air fryer gasta muita luz? Fizemos a conta com consumo medido em teste e kWh a R$ 1:\n\nMeio quilo de frango na air fryer: R$ 0,33\nO mesmo frango no forno elétrico: R$ 0,77\nPorção de batata congelada: R$ 0,23 contra R$ 0,68\n\nPara uma ou duas pessoas, ela ganha fácil. Se precisar de três rodadas para servir todo mundo, a economia some.\n\nDá para calcular com o preço do seu kWh aqui: https://valeocupom.com.br/guia/air-fryer-gasta-muita-energia/\n\nO que você mais faz na sua air fryer?"
+ "facebook": "Air fryer gasta muita luz? Fizemos a conta com consumo medido em teste e kWh a R$ 1:\n\nMeio quilo de frango na air fryer: R$ 0,33\nO mesmo frango no forno elétrico: R$ 0,77\nPorção de batata congelada: R$ 0,23 contra R$ 0,68\n\nPara uma ou duas pessoas, ela ganha fácil. Se precisar de três rodadas para servir todo mundo, a economia pode sumir.\n\nDá para calcular com o preço do seu kWh aqui: https://valeocupom.com.br/guia/air-fryer-gasta-muita-energia/\n\nO que você mais faz na sua air fryer?"
 }

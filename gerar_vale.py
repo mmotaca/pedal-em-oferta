@@ -2005,7 +2005,8 @@ def aro29_page():
 # Guias com conta (série pedida pelo Marcelo em 27/12): um arquivo em guias/*.json por guia, publicado em /guia/<slug>/ e listado
 # no alto de /guia/. As listas automáticas por categoria continuam no mesmo endereço, logo abaixo.
 # calc.itens: "kwh_h" (consumo por hora), "kwh_ano" (etiqueta do ar-condicionado, 2.080 h) ou "kwh_mes" (aparelho sempre ligado,
-# como geladeira: as horas não mudam a conta). "max_w" é opcional e desenha até onde o gasto pode ir.
+# como geladeira: as horas não mudam a conta) ou "kwh_uso" (gasto de cada receita; "horas" vira vezes por semana, com "rotulo" e "max").
+# ofertas.so_conferida tira do guia a oferta com "conferir" (preço em dúvida) até a revisão confirmar. "max_w" é opcional e desenha até onde o gasto pode ir.
 HORAS_ANO_AR = 2080
 
 
@@ -2021,7 +2022,7 @@ def guia_da_cat(cat, titulo=None):
 
 
 def _kwh_h(x):
-    return x["kwh_h"] if "kwh_h" in x else x["kwh_ano"] / HORAS_ANO_AR if "kwh_ano" in x else 0
+    return x["kwh_h"] if "kwh_h" in x else x["kwh_uso"] / 7 if "kwh_uso" in x else x["kwh_ano"] / HORAS_ANO_AR if "kwh_ano" in x else 0
 
 
 def calc_html(c):
@@ -2030,7 +2031,7 @@ def calc_html(c):
     topo = max(max(v, m) for _, v, m in linhas)
     r = lambda v: "R$ " + f"{v:,.0f}".replace(",", ".")
     li = "".join(f"""<li class="{e(x["tipo"])}" data-h="{_kwh_h(x):.5f}" data-mes="{x.get("kwh_mes", 0)}" data-max="{x.get("max_w", 0)}"><p><span>{e(x["nome"])}</span><b><span class="v">{r(v)}</span>{f'<small>até <span class="x">{r(m)}</span></small>' if m else ""}</b></p><span class="cbar" aria-hidden="true"><i class="m" style="width:{m / topo * 100:.1f}%"></i><i class="g" style="width:{v / topo * 100:.1f}%"></i></span></li>""" for x, v, m in linhas)
-    horas = "" if all("kwh_mes" in x for x in c["itens"]) else f"""<label>Horas por dia: <output id="c-ho">{h}</output><input id="c-h" type="range" min="1" max="24" value="{h}"></label>"""
+    horas = "" if all("kwh_mes" in x for x in c["itens"]) else f"""<label>{e(c.get("rotulo", "Horas por dia"))}: <output id="c-ho">{h}</output><input id="c-h" type="range" min="1" max="{c.get("max", 24)}" value="{h}"></label>"""
     maxi = f'<span><i class="m"></i>{e(c["legenda"][1])}</span>' if any(m for *_, m in linhas) else ""
     vento = f'<span><i class="v"></i>{e(c.get("preta", "Ventilador"))}</span>' if any(x["tipo"] == "vento" for x in c["itens"]) else ""
     return f"""<h2 class="g-faq">{e(c["titulo"])}</h2><p>{e(c["intro"])}</p><div class="calc"><div class="calc-c">{horas}<label>Preço do kWh (R$)<input id="c-k" type="text" inputmode="decimal" autocomplete="off" value="{f"{k:.2f}".replace(".", ",")}"></label></div>
@@ -2055,7 +2056,7 @@ def guia_conta_page(g):
                      + (f'<ul class="guia-l">{"".join(f"<li>{e(x)}</li>" for x in t["lista"])}</ul>' if t.get("lista") else "") for t in g["textos"])
     of, blocos, usadas = g["ofertas"], "", []
     for gr in of["grupos"]:
-        ps = sorted((p for p in produtos if p.get("cat") in g["cats"] and re.search(gr["inclui"], p["titulo"], re.I)), key=lambda p: p["preco"])[:gr["max"]]
+        ps = sorted((p for p in produtos if p.get("cat") in g["cats"] and re.search(gr["inclui"], p["titulo"], re.I) and not (of.get("so_conferida") and p.get("conferir"))), key=lambda p: p["preco"])[:gr["max"]]
         if ps:
             usadas += ps
             blocos += f"<h3>{e(gr['nome'])}</h3>" + "".join(f"""<div class="escolha"><a href="/oferta/{e(p['slug'])}/">{foto_card(p, p["titulo"])}</a><div><p class="val">{_rs(p['preco'])}</p><p><a href="/oferta/{e(p['slug'])}/">{e(p['titulo'])}</a>{f" ({_pct(p)}% OFF)" if _pct(p) else ""}{", com cupom" if p.get("cupom") else ""}</p>{f'<p class="gas">{e(of["consumo"][p["id"]])}</p>' if p["id"] in of["consumo"] else ""}<a class="btn" href="{e(p['link'])}" target="_blank" rel="sponsored noopener">Ver oferta{I_ARROW}</a></div></div>""" for p in ps)
