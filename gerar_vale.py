@@ -2005,8 +2005,7 @@ def aro29_page():
 # Guias com conta (série pedida pelo Marcelo em 27/12): um arquivo em guias/*.json por guia, publicado em /guia/<slug>/ e listado
 # no alto de /guia/. As listas automáticas por categoria continuam no mesmo endereço, logo abaixo.
 # calc.itens: "kwh_h" (consumo por hora), "kwh_ano" (etiqueta do ar-condicionado, 2.080 h) ou "kwh_mes" (aparelho sempre ligado,
-# como geladeira: as horas não mudam a conta) ou "kwh_uso" (gasto de cada receita; "horas" vira vezes por semana, com "rotulo" e "max").
-# ofertas.so_conferida tira do guia a oferta com "conferir" (preço em dúvida) até a revisão confirmar. "max_w" é opcional e desenha até onde o gasto pode ir.
+# como geladeira: as horas não mudam a conta). "max_w" é opcional e desenha até onde o gasto pode ir.
 HORAS_ANO_AR = 2080
 
 
@@ -2022,6 +2021,7 @@ def guia_da_cat(cat, titulo=None):
 
 
 def _kwh_h(x):
+    # kwh_uso: gasto de cada receita; "horas" vira vezes por semana ("rotulo" e "max" no calc).
     return x["kwh_h"] if "kwh_h" in x else x["kwh_uso"] / 7 if "kwh_uso" in x else x["kwh_ano"] / HORAS_ANO_AR if "kwh_ano" in x else 0
 
 
@@ -2055,6 +2055,7 @@ def guia_conta_page(g):
     textos = "".join(f'<h2 class="g-faq">{e(t["h2"])}</h2>' + "".join(f"<p>{x}</p>" for x in t.get("p", []))
                      + (f'<ul class="guia-l">{"".join(f"<li>{e(x)}</li>" for x in t["lista"])}</ul>' if t.get("lista") else "") for t in g["textos"])
     of, blocos, usadas = g["ofertas"], "", []
+    # so_conferida: a oferta com "conferir" (preço em dúvida) fica fora do guia até a revisão confirmar.
     for gr in of["grupos"]:
         ps = sorted((p for p in produtos if p.get("cat") in g["cats"] and re.search(gr["inclui"], p["titulo"], re.I) and not (of.get("so_conferida") and p.get("conferir"))), key=lambda p: p["preco"])[:gr["max"]]
         if ps:
