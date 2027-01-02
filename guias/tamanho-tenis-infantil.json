@@ -2,7 +2,7 @@
  "slug": "tamanho-de-tenis-infantil-por-idade",
  "data": "2027-01-02",
  "nome": "Tamanho de tênis infantil: que número comprar",
- "h1": "Que número de tênis comprar para a criança? Tabela por idade e em cm",
+ "h1": "Tamanho de tênis infantil: tabela por idade e em cm",
  "title": "Tamanho de tênis infantil por idade e em cm",
  "descricao": "Pé de 18 cm calça 27, de 20 cm calça 30 e de 22 cm calça 33. Veja a tabela por idade, ponha a medida do pé e descubra o número antes de comprar pela internet.",
  "chamada": "A tabela por idade e em centímetros, uma calculadora e tênis em oferta para a volta às aulas",
@@ -148,7 +148,7 @@
     "acima de 10"
    ]
   ],
-  "nota": "Medidas do pé na tabela da Molekinha. Outras marcas mudam alguns milímetros, então confira também a tabela do anúncio."
+  "nota": "Medidas do pé na tabela da Molekinha. Em outras marcas o mesmo pé pode dar um número diferente, então confira também a tabela do anúncio."
  },
  "textos": [
   {
@@ -209,12 +209,12 @@
   ],
   "consumo": {
    "ml181": "Forma larga, segundo o anúncio",
-   "ml151": "Do 27 ao 36",
+   "ml151": "Sola antiderrapante",
    "ml123": "Fecho no lugar do cadarço",
-   "ml124": "Branco, calce fácil",
+   "ml124": "Mais de 500 vendidos",
    "ml150": "Calce fácil, palmilha macia",
-   "ml121": "Com zíper",
-   "ml122": "Estilo iate",
+   "ml121": "Mais de 5 mil vendidos",
+   "ml122": "Mais de 1.000 vendidos",
    "ml125": "Nota 4,9"
   }
  },
@@ -240,7 +240,7 @@
    "Quando a folga acabar. Como referência, a Centauro fala em 4 a 6 meses dos 3 aos 6 anos e em cerca de 6 meses depois disso. Se ainda sobra espaço e a sola está boa, não precisa."
   ]
  ],
- "como": "A tabela em centímetros é a da Molekinha, publicada pelo LookSize. Comparamos com as da Centauro, da Shopee e do Tua Saúde, e as diferenças ficaram em até um número. A idade de cada linha vem de cruzar essa medida com a tabela da Centauro, então é aproximada. A folga de 1 a 1,5 cm é a da Centauro; o estudo espanhol aceita de 0,5 a 1,5 cm. A medida da palmilha é a do pé mais a folga, conta nossa. O crescimento de 4 a 6 milímetros por ano é de crianças alemãs de 6 a 14 anos, citado no estudo espanhol. Não testamos os tênis. Se a criança sente dor ou manca, procure o pediatra.",
+ "como": "A tabela em centímetros é a da Molekinha, publicada pelo LookSize. Comparamos com as da Centauro, da Shopee e do Tua Saúde, e elas batem em até um número na maioria das medidas; acima de 21 cm, a do Tua Saúde chega a dar dois a menos. A idade de cada linha vem de cruzar essa medida com a tabela da Centauro, então é aproximada. A folga de 1 a 1,5 cm é a da Centauro; o estudo espanhol aceita de 0,5 a 1,5 cm. A medida da palmilha é a do pé mais a folga, conta nossa. O crescimento de 4 a 6 milímetros por ano é de crianças alemãs de 6 a 14 anos, citado no estudo espanhol. Não testamos os tênis. Se a criança sente dor ou manca, procure o pediatra.",
  "fontes": [
   [
    "Centauro, tamanho de tênis infantil por idade e como medir",
@@ -274,11 +274,13 @@
    "ml150",
    "ml124",
    "ml123",
-   "ml125"
+   "ml125",
+   "ml121",
+   "ml122"
   ],
   "capa": [
    "ml181",
-   "ml151"
+   "ml123"
   ],
   "og": {
    "linhas": [
@@ -346,15 +348,9 @@
       22,
       0,
       "k"
-     ],
-     [
-      "Número 36",
-      24,
-      0,
-      "k"
      ]
     ],
-    "sub": "Medida do pé, não da palmilha. Entre dois números, leve o maior"
+    "sub": "É a medida do pé. Entre dois números, leve o maior"
    },
    {
     "tipo": "compra",

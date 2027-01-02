@@ -2032,7 +2032,7 @@ def calc_pe_html(c):
     campo = lambda i, t: f'<label>{t}<input id="{i}" type="text" inputmode="decimal" autocomplete="off" value="{br(c["pe"])}"></label>'
     return f"""<h2 class="g-faq">{e(c["titulo"])}</h2><p>{e(c["intro"])}</p><div class="calc"><div class="calc-c">{campo("t-e", "Pé esquerdo (cm)")}{campo("t-d", "Pé direito (cm)")}</div>
 <div class="t-res" aria-live="polite"><b id="t-n"></b><p id="t-r"></p></div><table class="t-tab"><thead><tr><th>Número</th><th>Pé de até</th><th>Idade aproximada</th></tr></thead><tbody>{li}</tbody></table><p class="nota">{e(c["nota"])}</p></div>
-<script>(function(){{var $=function(i){{return document.getElementById(i)}},n=function(i){{return parseFloat($(i).value.replace(',','.'))}},k=function(v){{return v.toLocaleString('pt-BR',{{minimumFractionDigits:1,maximumFractionDigits:1}})}},T=[].slice.call(document.querySelectorAll('.t-tab tbody tr'));
+<script>(function(){{var $=function(i){{return document.getElementById(i)}},n=function(i){{return parseFloat($(i).value.replace(',','.'))}},k=function(v){{return v.toLocaleString('pt-BR',{{maximumFractionDigits:1}})}},T=[].slice.call(document.querySelectorAll('.t-tab tbody tr'));
 function f(){{var p=Math.max(n('t-e')||0,n('t-d')||0),a=null;T.forEach(function(t){{t.className='';if(!a&&+t.dataset.cm>=p-.001)a=t}});
 if(p<12||!a){{$('t-n').textContent='?';$('t-r').textContent=p<12?'Ponha a medida do pé em centímetros, como 19,5.':'Esse pé passa do 36. Procure na numeração adulta.';return}}
 a.className='on';$('t-n').textContent=a.cells[0].textContent;$('t-r').textContent='é o número para um pé de '+k(p)+' cm. Se o anúncio der a medida da palmilha, procure de '+k(p+1)+' a '+k(p+1.5)+' cm.'}}
