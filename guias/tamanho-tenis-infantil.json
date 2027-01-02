@@ -204,7 +204,7 @@
    {
     "nome": "Slip on, sem cadarço",
     "inclui": "infantil.*slip on",
-    "max": 3
+    "max": 2
    }
   ],
   "consumo": {
@@ -275,8 +275,7 @@
    "ml124",
    "ml123",
    "ml125",
-   "ml121",
-   "ml122"
+   "ml121"
   ],
   "capa": [
    "ml181",
