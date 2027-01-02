@@ -217,6 +217,7 @@ footer{border-top:1px solid var(--line)}footer div{max-width:1120px;margin:auto;
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:18px;color:var(--t2);margin:0 0 8px}.leg span{display:flex;align-items:center;gap:6px}.leg i{position:static;display:inline-block;width:18px;height:12px;border-radius:3px}.leg .m{background:repeating-linear-gradient(135deg,rgba(215,38,30,.5) 0 3px,transparent 3px 7px)}.leg .g{background:#d7261e}.leg .v{background:#111}
 .guia-l{padding-left:20px;margin:0 0 8px;color:var(--t2);font-size:15px;line-height:24px}.guia-l li{margin-bottom:6px}.guia-l a{color:inherit}.escolha .gas{font:13px/18px var(--mono);color:var(--t3);margin:-6px 0 10px}
 @media(max-width:480px){.calc-c{grid-template-columns:1fr}.conta{padding:16px}.conta dd{font-size:28px}.conta .cf dt{padding-left:58px;min-height:64px}.conta .cf img{width:48px;height:64px}}
+.t-res{display:flex;align-items:center;gap:16px;margin:0 0 16px}.t-res b{font:600 52px/1 var(--mono);color:#d7261e;min-width:68px}.calc .t-res p{margin:0}.t-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;margin:0 0 12px}.t-tab th{text-align:left;font-size:13px;font-weight:500;color:var(--t2);padding:6px 8px}.t-tab td{padding:6px 8px;border-top:1px solid var(--line)}.t-tab td:first-child{font:600 15px var(--mono)}.t-tab .on td{background:#111;color:#fff}
 .cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.cont div{border:1px solid var(--line);border-radius:12px;padding:12px}.cont b{display:block;font:500 22px/28px var(--mono);color:var(--ac2)}.cont span{font-size:12px;color:var(--t3)}
 .cps{list-style:none;padding:0;margin:8px 0 0}.cp{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.cp-esq{border-right:1.5px dashed rgba(20,20,20,.18);padding-right:12px;text-align:center}.cp-val{display:block;font:600 17px/22px var(--sans);color:var(--ac2)}.cp-tipo{font:11px var(--mono);color:var(--t3);letter-spacing:.04em}.cp h3{font-size:15px;font-weight:500;margin:0 0 2px}.cp h3 a{color:inherit;text-decoration:none}.cp-regra{font-size:13px!important;line-height:18px!important;margin:0}.passos{padding-left:20px;color:var(--t2);line-height:26px}.rel a{display:inline-block;margin:0 12px 8px 0;font-size:14px;color:var(--t2)}
 @media(max-width:600px){.cont{grid-template-columns:repeat(2,1fr)}.cp{grid-template-columns:72px minmax(0,1fr)}.cp .btn{grid-column:1/-1;justify-content:center}}
@@ -2024,7 +2025,23 @@ def _kwh_h(x):
     return x["kwh_h"] if "kwh_h" in x else x["kwh_ano"] / HORAS_ANO_AR if "kwh_ano" in x else 0
 
 
+def calc_pe_html(c):
+    """Número do tênis pelo comprimento do pé. "numeros": [número, pé em cm, idade aproximada], do menor para o maior."""
+    br = lambda v: f"{v:.1f}".replace(".", ",")
+    li = "".join(f'<tr data-cm="{cm}"><td>{n}</td><td>{br(cm)} cm</td><td>{e(i)}</td></tr>' for n, cm, i in c["numeros"])
+    campo = lambda i, t: f'<label>{t}<input id="{i}" type="text" inputmode="decimal" autocomplete="off" value="{br(c["pe"])}"></label>'
+    return f"""<h2 class="g-faq">{e(c["titulo"])}</h2><p>{e(c["intro"])}</p><div class="calc"><div class="calc-c">{campo("t-e", "Pé esquerdo (cm)")}{campo("t-d", "Pé direito (cm)")}</div>
+<div class="t-res" aria-live="polite"><b id="t-n"></b><p id="t-r"></p></div><table class="t-tab"><thead><tr><th>Número</th><th>Pé de até</th><th>Idade aproximada</th></tr></thead><tbody>{li}</tbody></table><p class="nota">{e(c["nota"])}</p></div>
+<script>(function(){{var $=function(i){{return document.getElementById(i)}},n=function(i){{return parseFloat($(i).value.replace(',','.'))}},k=function(v){{return v.toLocaleString('pt-BR',{{minimumFractionDigits:1,maximumFractionDigits:1}})}},T=[].slice.call(document.querySelectorAll('.t-tab tbody tr'));
+function f(){{var p=Math.max(n('t-e')||0,n('t-d')||0),a=null;T.forEach(function(t){{t.className='';if(!a&&+t.dataset.cm>=p-.001)a=t}});
+if(p<12||!a){{$('t-n').textContent='?';$('t-r').textContent=p<12?'Ponha a medida do pé em centímetros, como 19,5.':'Esse pé passa do 36. Procure na numeração adulta.';return}}
+a.className='on';$('t-n').textContent=a.cells[0].textContent;$('t-r').textContent='é o número para um pé de '+k(p)+' cm. Se o anúncio der a medida da palmilha, procure de '+k(p+1)+' a '+k(p+1.5)+' cm.'}}
+['t-e','t-d'].forEach(function(i){{$(i).addEventListener('input',f)}});f()}})();</script>"""
+
+
 def calc_html(c):
+    if c.get("tipo") == "pe":
+        return calc_pe_html(c)
     h, k = c["horas"], c["kwh"]
     linhas = [(x, (x["kwh_mes"] if "kwh_mes" in x else _kwh_h(x) * h * 30) * k, x.get("max_w", 0) / 1000 * h * 30 * k) for x in c["itens"]]
     topo = max(max(v, m) for _, v, m in linhas)
@@ -2049,7 +2066,8 @@ def _recibo_foto(x):
 def guia_conta_page(g):
     url = f"/guia/{g['slug']}/"
     rc = g["recibo"]
-    fx = lambda a, b: f"R$ {a}" if a == b else f"R$ {a} a {b}"
+    un = rc.get("un")  # sem "un", os valores são em reais
+    fx = lambda a, b: (f"{a} {un}" if un else f"R$ {a}") if a == b else f"{a} a {b} {un}" if un else f"R$ {a} a {b}"
     recibo = f"""<div class="conta"><p class="conta-t">{e(rc["titulo"])}</p><dl>{"".join(f'<div{" class=cf" if x.get("foto") else ""}><dt>{_recibo_foto(x)}{e(x["nome"])}<small>{e(x["nota"])}</small></dt><dd>{fx(*x["faixa"])}</dd></div>' for x in rc["itens"])}</dl><p class="pe">{e(rc["pe"])}</p></div>"""
     textos = "".join(f'<h2 class="g-faq">{e(t["h2"])}</h2>' + "".join(f"<p>{x}</p>" for x in t.get("p", []))
                      + (f'<ul class="guia-l">{"".join(f"<li>{e(x)}</li>" for x in t["lista"])}</ul>' if t.get("lista") else "") for t in g["textos"])

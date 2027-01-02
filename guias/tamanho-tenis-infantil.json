@@ -1,0 +1,393 @@
+{
+ "slug": "tamanho-de-tenis-infantil-por-idade",
+ "data": "2027-01-02",
+ "nome": "Tamanho de tênis infantil: que número comprar",
+ "h1": "Que número de tênis comprar para a criança? Tabela por idade e em cm",
+ "title": "Tamanho de tênis infantil por idade e em cm",
+ "descricao": "Pé de 18 cm calça 27, de 20 cm calça 30 e de 22 cm calça 33. Veja a tabela por idade, ponha a medida do pé e descubra o número antes de comprar pela internet.",
+ "chamada": "A tabela por idade e em centímetros, uma calculadora e tênis em oferta para a volta às aulas",
+ "nicho": "Calçados e roupas",
+ "cats": [
+  "Tênis"
+ ],
+ "so": "infantil",
+ "imagem": "guia-tenis-infantil-v1.jpg",
+ "resposta": "<b>Compre pela medida do pé, não pela idade.</b> Pé de 18 cm calça 27, de 20 cm calça 30 e de 22 cm calça 33. A idade só dá uma pista: aos 6 anos, a criança pode calçar do 27 ao 29. Com o tênis no pé, deve sobrar cerca de 1 cm na frente do dedo mais comprido.",
+ "recibo": {
+  "titulo": "Número mais comum por idade",
+  "un": " ",
+  "itens": [
+   {
+    "nome": "4 anos",
+    "faixa": [
+     "24",
+     "26"
+    ],
+    "nota": "pé de 16 a 17 cm",
+    "foto": "guia-tenis-4-anos-v1.webp"
+   },
+   {
+    "nome": "6 anos",
+    "faixa": [
+     "27",
+     "29"
+    ],
+    "nota": "pé de 18 a 19 cm",
+    "foto": "guia-tenis-6-anos-v1.webp"
+   },
+   {
+    "nome": "8 anos",
+    "faixa": [
+     "30",
+     "32"
+    ],
+    "nota": "pé de 20 a 21 cm",
+    "foto": "guia-tenis-8-anos-v1.webp"
+   },
+   {
+    "nome": "10 anos",
+    "faixa": [
+     "33",
+     "35"
+    ],
+    "nota": "pé de 22 a 23 cm",
+    "foto": "guia-tenis-10-anos-v1.webp"
+   }
+  ],
+  "pe": "Faixas da tabela da Centauro. As fotos são de tênis em oferta nesta página; confira no anúncio se há o número que você precisa."
+ },
+ "calc": {
+  "tipo": "pe",
+  "titulo": "Descubra o número pela medida do pé",
+  "intro": "Meça os dois pés. A conta usa o maior e, se ele ficar entre dois números, sobe para o de cima.",
+  "pe": 19.5,
+  "numeros": [
+   [
+    20,
+    13.3,
+    "2 anos"
+   ],
+   [
+    21,
+    14,
+    "2 anos"
+   ],
+   [
+    22,
+    14.7,
+    "3 anos"
+   ],
+   [
+    23,
+    15.4,
+    "3 anos"
+   ],
+   [
+    24,
+    16,
+    "3 a 4 anos"
+   ],
+   [
+    25,
+    16.6,
+    "4 anos"
+   ],
+   [
+    26,
+    17.3,
+    "5 anos"
+   ],
+   [
+    27,
+    18,
+    "5 a 6 anos"
+   ],
+   [
+    28,
+    18.7,
+    "6 anos"
+   ],
+   [
+    29,
+    19.3,
+    "7 anos"
+   ],
+   [
+    30,
+    20,
+    "7 a 8 anos"
+   ],
+   [
+    31,
+    20.6,
+    "8 anos"
+   ],
+   [
+    32,
+    21.3,
+    "9 anos"
+   ],
+   [
+    33,
+    22,
+    "9 a 10 anos"
+   ],
+   [
+    34,
+    22.6,
+    "10 anos"
+   ],
+   [
+    35,
+    23.3,
+    "acima de 10"
+   ],
+   [
+    36,
+    24,
+    "acima de 10"
+   ]
+  ],
+  "nota": "Medidas do pé na tabela da Molekinha. Outras marcas mudam alguns milímetros, então confira também a tabela do anúncio."
+ },
+ "textos": [
+  {
+   "h2": "Como medir em casa, em 2 minutos",
+   "lista": [
+    "Encoste uma folha de papel na parede, no chão.",
+    "A criança pisa de meia, com o calcanhar na parede e o peso nos dois pés.",
+    "Risque na ponta do dedo mais comprido, que nem sempre é o dedão.",
+    "Meça da borda do papel até o risco. Faça nos dois pés e use o maior.",
+    "Prefira o fim do dia, quando o pé está um pouco mais inchado."
+   ]
+  },
+  {
+   "h2": "Tênis curto é mais comum do que parece",
+   "p": [
+    "Pesquisadores mediram os pés e os calçados de 505 crianças de 3 a 12 anos em Sevilha, na Espanha. Em 1 de cada 3, o calçado era menor por dentro do que o próprio pé. Contando a folga necessária, 72,5% usavam calçado curto.",
+    "A criança nem sempre reclama. Por isso, vale conferir antes de as aulas começarem."
+   ]
+  },
+  {
+   "h2": "Comprar maior para durar mais?",
+   "p": [
+    "Um pouco, sim. De um número para o outro são cerca de 7 milímetros. Se a criança está no limite do número, suba um.",
+    "Dois números a mais já é exagero: a sobra passa de 1,5 cm, acima da folga que o estudo espanhol e a Centauro consideram adequada.",
+    "Quanto dura? Pela tabela da Centauro, dos 4 aos 10 anos o pé ganha perto de 1 cm por ano, ou um número e meio. Um estudo com crianças alemãs achou menos, de 4 a 6 milímetros. Meça de novo a cada poucos meses."
+   ]
+  },
+  {
+   "h2": "Quando o tênis chegar",
+   "lista": [
+    "Experimente com a meia da escola e a criança em pé.",
+    "Aperte a ponta: deve sobrar cerca de 1 cm. Menos de meio centímetro já é curto.",
+    "Ande pela casa, sem sair na rua. Se o calcanhar sai do tênis ou o dedo encosta na frente, troque.",
+    "Guarde a caixa e a etiqueta até ter certeza. Veja no anúncio o prazo para troca."
+   ]
+  },
+  {
+   "h2": "Pode passar o tênis de um irmão para o outro?",
+   "p": [
+    "Um ortopedista de pé e tornozelo ouvido pela Rádio Folha, do Recife, não recomenda: o calçado já se moldou ao pé do primeiro filho. Ele também alerta para calos e unha encravada quando a criança segue usando um tênis que ficou pequeno."
+   ]
+  }
+ ],
+ "ofertas": {
+  "titulo": "Tênis infantis em oferta hoje",
+  "intro": "Preços conferidos no anúncio. Com a medida do pé na mão, veja se há o número antes de pagar.",
+  "grupos": [
+   {
+    "nome": "Para a escola",
+    "inclui": "infantil.*(escolar|branco|bibi|molekinh[oa])",
+    "max": 5
+   },
+   {
+    "nome": "Slip on, sem cadarço",
+    "inclui": "infantil.*slip on",
+    "max": 3
+   }
+  ],
+  "consumo": {
+   "ml181": "Forma larga, segundo o anúncio",
+   "ml151": "Do 27 ao 36",
+   "ml123": "Fecho no lugar do cadarço",
+   "ml124": "Branco, calce fácil",
+   "ml150": "Calce fácil, palmilha macia",
+   "ml121": "Com zíper",
+   "ml122": "Estilo iate",
+   "ml125": "Nota 4,9"
+  }
+ },
+ "faq": [
+  [
+   "Que número calça uma criança de 6 anos?",
+   "Do 27 ao 29 na maioria das vezes, com pé de 18 a 19 cm. Meça antes de comprar, porque a diferença entre crianças da mesma idade é grande."
+  ],
+  [
+   "Pé de 20 cm calça quanto?",
+   "30 na tabela da Molekinha. Na da Shopee, 20 cm fica entre o 29 e o 30. Nesse caso, escolha o maior."
+  ],
+  [
+   "Quanto de folga deixar no tênis infantil?",
+   "Cerca de 1 cm na frente do dedo mais comprido, no máximo 1,5 cm."
+  ],
+  [
+   "O anúncio mostra a medida da palmilha. Como comparo?",
+   "A palmilha deve ser de 1 a 1,5 cm maior que o pé. Para um pé de 19,5 cm, procure de 20,5 a 21 cm."
+  ],
+  [
+   "De quanto em quanto tempo trocar?",
+   "Quando a folga acabar. Como referência, a Centauro fala em 4 a 6 meses dos 3 aos 6 anos e em cerca de 6 meses depois disso. Se ainda sobra espaço e a sola está boa, não precisa."
+  ]
+ ],
+ "como": "A tabela em centímetros é a da Molekinha, publicada pelo LookSize. Comparamos com as da Centauro, da Shopee e do Tua Saúde, e as diferenças ficaram em até um número. A idade de cada linha vem de cruzar essa medida com a tabela da Centauro, então é aproximada. A folga de 1 a 1,5 cm é a da Centauro; o estudo espanhol aceita de 0,5 a 1,5 cm. A medida da palmilha é a do pé mais a folga, conta nossa. O crescimento de 4 a 6 milímetros por ano é de crianças alemãs de 6 a 14 anos, citado no estudo espanhol. Não testamos os tênis. Se a criança sente dor ou manca, procure o pediatra.",
+ "fontes": [
+  [
+   "Centauro, tamanho de tênis infantil por idade e como medir",
+   "https://www.centauro.com.br/arena/artigo/esportes/tamanho-de-tenis-infantil-por-idade"
+  ],
+  [
+   "LookSize, tabela de medidas da Molekinha",
+   "https://www.looksize.com/brand-size-chart/molekinha"
+  ],
+  [
+   "Shopee, como escolher o tamanho de calçado",
+   "https://shopee.com.br/blog/como-escolher-o-tamanho-de-calcado/"
+  ],
+  [
+   "Tua Saúde, tamanho de sapato por idade",
+   "https://www.tuasaude.com/como-comprar-sapatos-para-o-bebe/"
+  ],
+  [
+   "BMC Musculoskeletal Disorders (2019), calçado de 505 crianças de Sevilha (em inglês)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6511213/"
+  ],
+  [
+   "Rádio Folha, ortopedista fala sobre tênis escolar",
+   "https://www.folhape.com.br/radio-folha/tenis-escolar-merece-atencao-escolha-errada-pode-causar-dores-e/503879/"
+  ]
+ ],
+ "carrossel": {
+  "fotos": [
+   "ml181",
+   "ml151",
+   "ml150",
+   "ml124",
+   "ml123",
+   "ml125"
+  ],
+  "capa": [
+   "ml181",
+   "ml151"
+  ],
+  "og": {
+   "linhas": [
+    "Que número de",
+    "tênis comprar",
+    "para a criança?"
+   ],
+   "etiqueta": "Tabela por idade e em cm"
+  },
+  "slides": [
+   {
+    "tipo": "capa",
+    "linhas": [
+     "O tênis do seu",
+     "filho já ficou",
+     "pequeno?"
+    ],
+    "etiqueta": "Como acertar o número",
+    "gancho": "Em um estudo, 1 em cada 3 crianças usava calçado menor que o próprio pé"
+   },
+   {
+    "tipo": "valor",
+    "foto": "ml150",
+    "sobre": "Na frente do dedo, deve sobrar",
+    "valor": "1 cm",
+    "unidade": "de folga",
+    "sub": "Aperte a ponta com a criança em pé. Menos de meio centímetro já é curto"
+   },
+   {
+    "tipo": "valor",
+    "foto": "ml124",
+    "sobre": "Aos 6 anos, pode ser do",
+    "valor": "27 ao 29",
+    "unidade": "",
+    "sub": "A idade engana. Meça o pé no papel, com o calcanhar na parede"
+   },
+   {
+    "tipo": "barras",
+    "un": "cm",
+    "linhas": [
+     "O número para",
+     "cada pé"
+    ],
+    "itens": [
+     [
+      "Número 24",
+      16,
+      0,
+      "k"
+     ],
+     [
+      "Número 27",
+      18,
+      0,
+      "k"
+     ],
+     [
+      "Número 30",
+      20,
+      0,
+      "k"
+     ],
+     [
+      "Número 33",
+      22,
+      0,
+      "k"
+     ],
+     [
+      "Número 36",
+      24,
+      0,
+      "k"
+     ]
+    ],
+    "sub": "Medida do pé, não da palmilha. Entre dois números, leve o maior"
+   },
+   {
+    "tipo": "compra",
+    "linhas": [
+     "Qual comprar?"
+    ],
+    "itens": [
+     {
+      "foto": "ml123",
+      "t": "Ainda não amarra o cadarço",
+      "r": "Com fecho",
+      "s": "Ou slip on, que é só enfiar o pé"
+     },
+     {
+      "foto": "ml151",
+      "t": "Já calça do 27 ao 36",
+      "r": "Sapatênis",
+      "s": "Vai da escola ao passeio"
+     }
+    ]
+   },
+   {
+    "tipo": "final",
+    "linhas": [
+     "Que número o",
+     "seu calça?"
+    ],
+    "sub": "No site tem a tabela completa e tênis infantis em oferta com preço conferido",
+    "etiqueta": "valeocupom.com.br",
+    "pergunta": "Conta a idade e o número"
+   }
+  ],
+  "legenda": "O tênis do seu filho já ficou pequeno? Pé de 18 cm calça 27, de 20 cm calça 30 e de 22 cm calça 33. Deixe cerca de 1 cm de folga na frente. A tabela completa e os tênis em oferta estão no link da bio. Que número o seu calça? #voltaasaulas #tenisinfantil #maes #escola #calcadoinfantil"
+ },
+ "facebook": "Vai comprar tênis para a volta às aulas pela internet? Meça o pé da criança antes:\n\nPé de 16 cm: número 24\nPé de 18 cm: número 27\nPé de 20 cm: número 30\nPé de 22 cm: número 33\n\nFolha no chão, calcanhar na parede, risco na ponta do dedo mais comprido. Com o tênis no pé, deve sobrar cerca de 1 cm.\n\nA tabela completa e os tênis em oferta estão aqui: https://valeocupom.com.br/guia/tamanho-de-tenis-infantil-por-idade/\n\nQue número o seu calça?"
+}

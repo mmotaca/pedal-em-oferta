@@ -29,3 +29,4 @@ Os robôs gravam commits com "[skip ci]" no branch. No squash, o GitHub copia es
 - Na calculadora, cada aparelho usa `kwh_h` (por hora), `kwh_ano` (etiqueta de ar-condicionado, 2.080 h) ou `kwh_mes` (sempre ligado, como geladeira). `max_w` é opcional.
 - Fotos do carrossel: o push do JSON num branch `claude/**` roda "Fotos do guia", que salva em `guias/fotos/`. Depois, `node guias/carrossel.js guias/<guia>.json <pasta>` monta TikTok, Instagram e a imagem de compartilhar.
 - Postar no Instagram, depois do ok: copie as fotos para `guias/instagram/<guia>/`, junte na main e rode "Guia no Instagram" (`guia-instagram.yml`) com o nome do JSON.
+- `calc.tipo: "pe"` troca a calculadora de luz pela de número de tênis, com a tabela `numeros` ([número, pé em cm, idade]). Em `recibo`, `un: " "` mostra o valor sem R$ e sem unidade.
